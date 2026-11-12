@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Generated output (regenerate, never hand-edit)
+build/
+
+# Personal scratch space
+scratch/
+
+# Rasterized pages of reference/problems.pdf: regenerate with
+# `python -m tools rasterize` (see README, "Design notes").
+problems/_pages/*
+!problems/_pages/.gitkeep
+
+# OS and editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+*~

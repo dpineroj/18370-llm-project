@@ -1,0 +1,28 @@
+[project]
+name = "llm-project-18370"
+version = "0.1.0"
+description = "Private working environment for the 18-370 (Fall 2026) LLM course project, Question 1."
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0",
+    "python-frontmatter>=1.1",
+    "pymupdf>=1.24",
+    "typer>=0.12",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["reference", "scratch", "build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

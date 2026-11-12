@@ -1,0 +1,10 @@
+# Text files are stored and checked out with LF line endings, on every OS.
+* text=auto eol=lf
+
+# Official course files: store and check out byte-for-byte, never converted,
+# whatever line endings a future version of them ships with.
+reference/** -text
+
+# Binary files
+*.pdf binary
+*.png binary
