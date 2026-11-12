@@ -1,4 +1,4 @@
-"""The validator catches each error class in README "Validation rules" (one fixture each)."""
+"""The validator catches each error class it reports (one fixture each)."""
 
 from __future__ import annotations
 
