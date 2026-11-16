@@ -1,32 +1,35 @@
 # Q1 progress
 
-Updated: 2026-11-15 (Phase 1 in progress; paused on usage limit)
+Updated: 2026-11-15 (Phase 1 done for Easy + Medium; calibration batch next)
 
 ## Counts
 
 | Tier | Total | Transcribed | Double-checked | Drafted | Verified | Flagged |
 |---|---|---|---|---|---|---|
-| easy | 7 | 7 | 0 | 0 | 0 | 0 |
-| medium | 68 | 40 | 0 | 0 | 0 | 0 |
+| easy | 7 | 7 | 7 | 0 | 0 | 0 |
+| medium | 68 | 68 | 68 | 0 | 0 | 0 |
 | hard | 72 | 0 | 0 | 0 | 0 | 0 |
-| **all** | **147** | **47** | 0 | 0 | **0** | 0 |
+| **all** | **147** | **75** | **75** | 0 | **0** | 0 |
 
 Threshold: 80 verified. Checkpoint 1: Nov 18, 23:59 ET.
 
-## Current batch
+## Transcription method (Easy + Medium, pages 1-26)
 
-Phase 1: transcription of Easy + Medium (pages 1-26).
+- Each page transcribed by me from the 300 DPI image, and independently by a
+  fresh subagent from the image alone; the two were diffed.
+- Disagreements, resolved against the image at 1200 DPI:
+  - Figures 8.7 and 11.1: the signal entering $P(s)$ is Greek $\nu$, not Latin v
+    (blind pass was right). Fixed in Easy 7 and Medium 47, 59, 61.
+  - Medium 59: text prints $P$, $C$ in italic; only Figure 11.2 is calligraphic
+    (my reading kept).
+- Secondary checks: all 601 math fragments parse in matplotlib mathtext (13 use
+  macros mathtext lacks and were brace-checked only); counts 7 / 68.
 
-Done (pages 1-15, Easy 1-7 and Medium 1-40): my transcription from the page
-image and an independent blind transcription by a fresh subagent were diffed;
-every page agreed symbol for symbol, including the figure descriptions for
-Easy 3, Easy 7, Medium 23 and Medium 35. Status is `transcribed`, not
-`double_checked`: the cold second-pass read and the mathtext render check have
-not been run yet.
+## Ambiguities logged
 
-Not done: pages 16-26 (Medium 41-68). Blind transcribers for pages 16-21 were
-launched and all failed on the 5-hour usage limit (resets 11:20 pm ET,
-2026-11-15) before producing anything.
+- Medium 59: the text writes $z = (\eta, v)$; the glyph looks like Latin v, while
+  the figure labels the same signal $\nu$. Treated as the same signal (note in
+  `q1/medium/59.md`). Does not affect the math.
 
 ## Flagged problems
 
@@ -34,12 +37,6 @@ None.
 
 ## Where to resume
 
-1. Relaunch blind transcribers for pages 16-21 (prompt template in the
-   scratchpad, `blind_prompt.txt`; outputs go to `scratchpad/blind/page-NN.md`).
-   Read pages 16-21 myself, write `scratchpad/mine/page-16-21.md`, diff, and
-   write with `put_problems.py` (page map needed for Medium 41-68).
-2. Same for pages 22-26.
-3. Cold second-pass read + mathtext check for pages 1-26, then set
-   `double_checked`.
-4. Pick the ~12-problem calibration batch across all answer types and tiers
-   from Easy 1-7 and Medium 1-68, and run the full pipeline on it.
+1. Calibration batch (12 problems, Easy + Medium, all answer types):
+   Easy 1, 2, 7; Medium 2, 6, 7, 8, 10, 14, 26, 50, 63.
+2. After the user's OK: transcribe Hard (pages 27-52) while solving Easy/Medium.
