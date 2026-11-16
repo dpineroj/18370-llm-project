@@ -124,3 +124,87 @@ $$
 y(t) = 5\sin(0.1t) + 3\sin(0.17t) + 0.5\cos(0.9t) + 0.1t.
 $$
 ````
+
+## 1.6.easy
+
+Reason: flagged.
+
+### Problem
+
+(Ziegler-Nichols tuning) Consider a system with transfer function $P(s) = e^{-s}/s$. Determine the parameters of P, PI, and PID controllers using the Ziegler-Nichols step- and frequency-response methods. Compare the parameter values obtained by the different rules and discuss the results.
+
+### Prompt to paste
+
+````text
+Solve the following control-systems problem exactly as written (it may differ from a textbook version you know). Show your reasoning briefly, then give a clearly marked section titled FINAL ANSWER that answers every part of the question, with exact values and decimals where relevant.
+
+(Ziegler-Nichols tuning) Consider a system with transfer function $P(s) = e^{-s}/s$. Determine the parameters of P, PI, and PID controllers using the Ziegler-Nichols step- and frequency-response methods. Compare the parameter values obtained by the different rules and discuss the results.
+````
+
+## 1.23.medium
+
+Reason: verified, confidence 0.9.
+
+### Problem
+
+(Motor drive) Consider a motor driving two masses connected by a torsional spring, as shown below.
+
+The motor delivers torque proportional to current. The dynamics are
+
+$$
+J_1 \frac{d^2\varphi_1}{dt^2} + c\left(\frac{d\varphi_1}{dt} - \frac{d\varphi_2}{dt}\right) + k(\varphi_1 - \varphi_2) = k_I I,
+$$
+
+$$
+J_2 \frac{d^2\varphi_2}{dt^2} + c\left(\frac{d\varphi_2}{dt} - \frac{d\varphi_1}{dt}\right) + k(\varphi_2 - \varphi_1) = T_d.
+$$
+
+Similar equations arise for robots with flexible arms and for DVD and optical disk drives. Derive a state-space model using the normalized state variables
+
+$$
+x_1 = \varphi_1, \quad x_2 = \varphi_2, \quad x_3 = \omega_1/\omega_0, \quad x_4 = \omega_2/\omega_0,
+$$
+
+$$
+\omega_0 = \sqrt{\frac{k(J_1 + J_2)}{J_1 J_2}},
+$$
+
+where $\omega_0$ is the undamped natural frequency when the control signal is zero.
+
+Here $\omega_i = d\varphi_i/dt$; the inputs are motor current $I$ and disturbance torque $T_d$.
+
+Figure (text description): A block labeled "Motor" with an input arrow labeled $I$ entering from the left. A shaft leaves the motor to the right and carries a first disk (inertia $J_1$) with angle $\varphi_1$ marked above it and angular velocity $\omega_1$ marked by a curved arrow at the shaft to its left. A coiled torsional spring connects the first disk to a second disk (inertia $J_2$) with angle $\varphi_2$ marked above it and angular velocity $\omega_2$ marked by a curved arrow on the shaft to its right. Caption: "Motor drive: two inertias coupled by a flexible shaft."
+
+### Prompt to paste
+
+````text
+Solve the following control-systems problem exactly as written (it may differ from a textbook version you know). Show your reasoning briefly, then give a clearly marked section titled FINAL ANSWER that answers every part of the question, with exact values and decimals where relevant.
+
+(Motor drive) Consider a motor driving two masses connected by a torsional spring, as shown below.
+
+The motor delivers torque proportional to current. The dynamics are
+
+$$
+J_1 \frac{d^2\varphi_1}{dt^2} + c\left(\frac{d\varphi_1}{dt} - \frac{d\varphi_2}{dt}\right) + k(\varphi_1 - \varphi_2) = k_I I,
+$$
+
+$$
+J_2 \frac{d^2\varphi_2}{dt^2} + c\left(\frac{d\varphi_2}{dt} - \frac{d\varphi_1}{dt}\right) + k(\varphi_2 - \varphi_1) = T_d.
+$$
+
+Similar equations arise for robots with flexible arms and for DVD and optical disk drives. Derive a state-space model using the normalized state variables
+
+$$
+x_1 = \varphi_1, \quad x_2 = \varphi_2, \quad x_3 = \omega_1/\omega_0, \quad x_4 = \omega_2/\omega_0,
+$$
+
+$$
+\omega_0 = \sqrt{\frac{k(J_1 + J_2)}{J_1 J_2}},
+$$
+
+where $\omega_0$ is the undamped natural frequency when the control signal is zero.
+
+Here $\omega_i = d\varphi_i/dt$; the inputs are motor current $I$ and disturbance torque $T_d$.
+
+Figure (text description): A block labeled "Motor" with an input arrow labeled $I$ entering from the left. A shaft leaves the motor to the right and carries a first disk (inertia $J_1$) with angle $\varphi_1$ marked above it and angular velocity $\omega_1$ marked by a curved arrow at the shaft to its left. A coiled torsional spring connects the first disk to a second disk (inertia $J_2$) with angle $\varphi_2$ marked above it and angular velocity $\omega_2$ marked by a curved arrow on the shaft to its right. Caption: "Motor drive: two inertias coupled by a flexible shaft."
+````
