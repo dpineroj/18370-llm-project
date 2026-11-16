@@ -8,6 +8,7 @@ import pathlib
 import sys
 
 import numpy as np
+import sympy as sp
 from scipy.optimize import brentq
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
@@ -44,4 +45,14 @@ for a1, a2, k0 in [(1, 10, 2), (3, 7, 9.5), (0.2, 50, 1)]:
     c.check(f"(a1,a2,k0)=({a1},{a2},{k0}): GM {1/abs(L[i]):.5f} = (a1+a2)/k0 = {(a1+a2)/k0:.5f}",
             abs(1 / abs(L[i]) - (a1 + a2) / k0) / ((a1 + a2) / k0) < 1e-4)
 c.check("k = 0 endpoint excluded (closed-loop pole at s = 0)", abs(maxre(0.0, 1, 10)) < 1e-12)
+
+# Endpoint closure must be decided exactly, never by a floating-point sign test.
+CLAIM_UPPER_ENDPOINT_INCLUDED = False  # claim: 0 < k < a1 + a2 (open)
+s, A1, A2 = sp.symbols("s a1 a2", positive=True)
+chi_b = sp.expand(s**3 + (A1 + A2) * s**2 + A1 * A2 * s + (A1 + A2) * A1 * A2)
+roots_b = sp.roots(sp.Poly(sp.factor(chi_b), s))
+on_axis = any(sp.simplify(sp.re(r)) == 0 for r in roots_b)
+c.check("exact: at k = a1 + a2 the roots are +-j sqrt(a1 a2), -(a1+a2), so the endpoint is "
+        "not stable and must be excluded", on_axis and not CLAIM_UPPER_ENDPOINT_INCLUDED,
+        str(list(roots_b)))
 c.finish()

@@ -29,6 +29,15 @@ scaffold them unless asked. See README.md for the workflow and commands.
 - `status: verified` needs no `fail` in `checks`, `pass` for ab_agree,
   deliverables, conventions and red_team, and an existing `verify_script`.
 - `solved_by.version` records what the environment reports, not what a prompt says.
+- Final answers commit to ONE headline answer under the most standard reading, then
+  brief supporting detail. Never present two competing answers.
+- Red team prompts (template in the session scratchpad) also audit the conventions
+  lock and the deliverables list against the raw problem text.
+- Verify scripts must contain checks that could fail: independent recomputation,
+  brute-force sweeps, counterexample search. Reject circular checks. Decide
+  interval endpoints and boundary cases exactly (sympy), never by a float sign test.
+- Gate validation (2026-11-15): 6 planted errors; red team caught 6/6, verify
+  scripts 5/6 (missed deliverable is the deliverables audit's job, by design).
 - Keep `q1_progress.md` current; it says where to resume after an interruption.
 
 ## Quick reference

@@ -9,6 +9,7 @@ import pathlib
 import sys
 
 import numpy as np
+import sympy as sp
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from _check import Checks  # noqa: E402
@@ -27,8 +28,14 @@ st = np.array([stable(a) for a in alphas])
 first = alphas[np.argmax(st)]
 c.check("alpha sweep (-5..50, step 1e-3): stable set is one interval starting near 0.618",
         st[alphas > A0 + 1e-3].all() and not st[alphas < A0 - 1e-3].any(), f"first stable {first:.3f}")
-c.check("endpoint alpha = (sqrt5-1)/2 is marginal (roots on imaginary axis), excluded",
-        abs(np.max(np.roots([1, 1 + A0, A0, 1]).real)) < 1e-9)
+s_, a_ = sp.symbols("s a")
+a_end = (sp.sqrt(5) - 1) / 2
+chi_end = sp.expand((s_**3 + (1 + a_) * s_**2 + a_ * s_ + 1).subs(a_, a_end))
+# Exact identity: chi = (s^2 + a)(s + 1 + a) at the endpoint (a^2 + a = 1), so roots +-j sqrt(a).
+ident = sp.simplify(sp.expand((s_**2 + a_end) * (s_ + 1 + a_end)) - chi_end)
+c.check("exact: at alpha = (sqrt5-1)/2, chi = (s^2 + alpha)(s + 1 + alpha), roots +-j sqrt(alpha) "
+        "on the imaginary axis, so the endpoint is excluded (claim: open interval)",
+        ident == 0 and sp.simplify(a_end) > 0, f"residual {ident}")
 
 rng = np.random.default_rng(5)
 worst = 0.0
