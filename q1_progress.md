@@ -1,35 +1,31 @@
 # Q1 progress
 
-Updated: 2026-11-15 (Phase 1 done for Easy + Medium; calibration batch next)
+Updated: 2026-11-15 (calibration batch done; waiting for OK to scale)
 
 ## Counts
 
 | Tier | Total | Transcribed | Double-checked | Drafted | Verified | Flagged |
 |---|---|---|---|---|---|---|
-| easy | 7 | 7 | 7 | 0 | 0 | 0 |
-| medium | 68 | 68 | 68 | 0 | 0 | 0 |
+| easy | 7 | 7 | 7 | 0 | 3 | 0 |
+| medium | 68 | 68 | 68 | 0 | 9 | 0 |
 | hard | 72 | 0 | 0 | 0 | 0 | 0 |
-| **all** | **147** | **75** | **75** | 0 | **0** | 0 |
+| **all** | **147** | **75** | **75** | 0 | **12** | 0 |
 
 Threshold: 80 verified. Checkpoint 1: Nov 18, 23:59 ET.
 
-## Transcription method (Easy + Medium, pages 1-26)
+## Current batch
 
-- Each page transcribed by me from the 300 DPI image, and independently by a
-  fresh subagent from the image alone; the two were diffed.
-- Disagreements, resolved against the image at 1200 DPI:
-  - Figures 8.7 and 11.1: the signal entering $P(s)$ is Greek $\nu$, not Latin v
-    (blind pass was right). Fixed in Easy 7 and Medium 47, 59, 61.
-  - Medium 59: text prints $P$, $C$ in italic; only Figure 11.2 is calligraphic
-    (my reading kept).
-- Secondary checks: all 601 math fragments parse in matplotlib mathtext (13 use
-  macros mathtext lacks and were brace-checked only); counts 7 / 68.
+Calibration batch (12): Easy 1, 2, 7; Medium 2, 6, 7, 8, 10, 14, 26, 50, 63.
+All 12 verified: A/B agreement, verify script PASS, red team found no error.
+Cross-model packet: 1.7.easy, 1.2.medium, 1.14.medium, 1.63.medium
+(confidence 0.92-0.94, interpretation risk, not math risk).
 
-## Ambiguities logged
+## Models used (for the submission header)
 
-- Medium 59: the text writes $z = (\eta, v)$; the glyph looks like Latin v, while
-  the figure labels the same signal $\nu$. Treated as the same signal (note in
-  `q1/medium/59.md`). Does not affect the math.
+- Transcription: Claude Fable 5.1 (`claude-fable-5-1`), pages 1-15, orchestrator and
+  blind passes; Claude Opus 5.5 (`claude-opus-5-5`), pages 16-26.
+- Solving, verification, red team (calibration batch): Claude Opus 5.5
+  (`claude-opus-5-5`), effort not set explicitly.
 
 ## Flagged problems
 
@@ -37,6 +33,6 @@ None.
 
 ## Where to resume
 
-1. Calibration batch (12 problems, Easy + Medium, all answer types):
-   Easy 1, 2, 7; Medium 2, 6, 7, 8, 10, 14, 26, 50, 63.
-2. After the user's OK: transcribe Hard (pages 27-52) while solving Easy/Medium.
+1. Wait for the user's OK on the calibration report.
+2. Then: Easy 3-6 (Easy 1, 2, 7 done), Medium numeric/symbolic/boolean, and in
+   parallel transcribe Hard (pages 27-52) with blind double transcription.

@@ -26,3 +26,8 @@ extend-exclude = ["reference", "scratch", "build"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Verification scripts: long check messages, and lambdas evaluated immediately inside
+# the same loop iteration (B023 false positives).
+"verify/**" = ["E501", "E731", "B023", "B007"]
