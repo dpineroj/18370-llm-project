@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+from pathlib import Path
 
 import pytest
 
@@ -19,6 +20,12 @@ VALID_ANSWER = {
         {"model": "fixture-model", "version": "0", "effort": None, "tools": ["python"]},
     ],
     "verification": {"method": "", "agrees": None},
+    "topics": ["routh_hurwitz"],
+    "twists": ["gain is 2, not the textbook's 1"],
+    "deliverables_count": 2,
+    "checks": {**dict.fromkeys(schema.CHECK_KEYS, "n/a"), "ab_agree": "pass"},
+    "triage_rounds": 1,
+    "verify_script": "verify/medium/03.py",
     "notes": "",
 }
 
@@ -125,6 +132,19 @@ ANSWER_CASES = [
     (_set_nested("verification", "method", None), "`verification.method` must be a string"),
     (_set("verification", {"method": ""}), "`verification` is missing `agrees`"),
     (_set("notes", None), "`notes` must be a string"),
+    (_set("topics", "stability"), "`topics` must be a list of non-empty strings"),
+    (_set("topics", [""]), "`topics` must be a list of non-empty strings"),
+    (_set("twists", [None]), "`twists` must be a list of non-empty strings"),
+    (_set("deliverables_count", 0), "`deliverables_count` must be an integer (1 or more)"),
+    (_set("deliverables_count", "two"), "`deliverables_count` must be an integer (1 or more)"),
+    (_set("checks", "all pass"), "`checks` must map each check name"),
+    (_set_nested("checks", "ab_agree", "ok"), "`checks.ab_agree` must be pass | fail | n/a"),
+    (_set_nested("checks", "ab_agree", True), "`checks.ab_agree` must be pass | fail | n/a"),
+    (_set_nested("checks", "extra", "pass"), "`checks` has unknown `extra`"),
+    (_set("checks", dict.fromkeys(schema.CHECK_KEYS[1:], "n/a")), "`checks` is missing `ab_agree`"),
+    (_set("triage_rounds", -1), "`triage_rounds` must be an integer (0 or more)"),
+    (_set("triage_rounds", None), "`triage_rounds` must be an integer (0 or more)"),
+    (_set("verify_script", None), "`verify_script` must be a string"),
     (_delete("status"), "frontmatter is missing `status`"),
     (_set("stauts", "drafted"), "frontmatter has unknown `stauts`"),
 ]
@@ -139,6 +159,37 @@ def test_invalid_answer_meta_rejected(mutate, expected):
     assert len(errors) == 1, [str(e) for e in issues]
     assert expected in errors[0].message
     assert str(errors[0]).startswith("ERROR q1/medium/03.md: ")
+
+
+def _verified_entry(**checks):
+    answer, _ = q1.read_entry(FIXTURE_ANSWERS / "valid_verified.md", "a.md")
+    answer.meta["checks"].update(checks)
+    return answer
+
+
+FIXTURE_ANSWERS = Path(__file__).parent / "fixtures" / "answers"
+
+
+@pytest.mark.parametrize("key", schema.REQUIRED_FOR_VERIFIED)
+def test_verified_requires_each_required_check_to_pass(key):
+    entry = _verified_entry(**{key: "n/a"})
+    errors = _errors(schema.check_answer(entry, "a.md", TIERS, 40, ("easy", 1)))
+    assert len(errors) == 1, [str(e) for e in errors]
+    assert f"`{key}` must be `pass`" in errors[0].message
+
+
+@pytest.mark.parametrize("key", schema.CHECK_KEYS)
+def test_verified_rejects_any_failed_check(key):
+    entry = _verified_entry(**{key: "fail"})
+    errors = _errors(schema.check_answer(entry, "a.md", TIERS, 40, ("easy", 1)))
+    assert any(f"`{key}` failed in `checks`" in e.message for e in errors), [str(e) for e in errors]
+
+
+def test_drafted_may_have_failed_checks_and_no_script():
+    entry = _verified_entry(ab_agree="fail")
+    entry.meta["status"] = "flagged"
+    entry.meta["verify_script"] = ""
+    assert _errors(schema.check_answer(entry, "a.md", TIERS, 40, ("easy", 1))) == []
 
 
 PROBLEM_CASES = [

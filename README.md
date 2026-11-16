@@ -49,6 +49,7 @@ If Windows won't run `Activate.ps1`, run this once, then try again:
 | `problems/` | One file per problem. We type each problem in here. |
 | `problems/_pages/` | A picture of each PDF page. Made by `rasterize`. Not on GitHub. |
 | `q1/` | One file per answer. |
+| `verify/` | One Python script per problem that re-checks the answer. |
 | `tools/` | Our helper program. |
 | `tests/` | Tests that make sure the helper program works. |
 | `config/q1.yaml` | Settings. |
@@ -72,16 +73,24 @@ Problem numbers start over at 1 in each level. So medium problem 5 is in
    - Write which model you used in `solved_by`: its name, exact version,
      effort setting, and any tools it used.
    - Set `status: drafted`.
-4. **Check it a different way.** For example, redo the math in Python, or ask
-   a different model and see if it gets the same answer.
+4. **Check it a different way.** Solve it a second time by a different method
+   (for example, redo the math in Python with `scipy` or `control`), and have
+   someone look for an error in the solution on purpose.
+   - Put a script that re-checks the answer in `verify/<tier>/NN.py`. It should
+     print PASS or FAIL. Write its path in `verify_script`.
    - Write what you did under `## Verification`.
-   - Fill in `verification.method`.
-   - Set `verification.agrees` to `true` or `false`.
+   - Fill in `verification.method`, and set `verification.agrees` to `true` or `false`.
+   - In `checks`, mark each check `pass`, `fail`, or `n/a` (not done or not needed).
+     Only write `pass` if the check really ran and passed.
 5. **Mark it.** If the check matched, set `status: verified`. If it didn't,
    set `status: flagged` and write what's wrong in `notes`.
 6. **Run `python -m tools validate`** to catch mistakes.
 
-Only `verified` answers go into what we hand in.
+Only `verified` answers go into what we hand in. `validate` won't accept
+`verified` if any check says `fail`, if `ab_agree`, `deliverables`,
+`conventions` or `red_team` isn't `pass`, or if `verify_script` is empty.
+
+`q1_progress.md` tracks the counts and says where to pick up next.
 
 ## Answer statuses
 

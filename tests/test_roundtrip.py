@@ -42,6 +42,9 @@ def test_load_save_build_is_byte_identical(initialized, cfg, fixtures):
     source = fixtures / "answers/latex_roundtrip.md"
     target = initialized.answer_file("easy", 1)
     shutil.copyfile(source, target)
+    script = initialized.verify_script("easy", 1)
+    script.parent.mkdir(parents=True, exist_ok=True)
+    script.write_text("print('PASS: fixture')\n")
 
     entry, _ = q1.read_entry(target, "x")  # load
     q1.write_entry(target, entry)  # save

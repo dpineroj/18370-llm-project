@@ -75,6 +75,14 @@ class RepoPaths:
     def answer_file(self, tier: str, number: int) -> Path:
         return self.answers_dir / tier / entry_filename(number)
 
+    # Verification scripts, one per problem
+    @property
+    def verify_dir(self) -> Path:
+        return self.root / "verify"
+
+    def verify_script(self, tier: str, number: int) -> Path:
+        return self.verify_dir / tier / f"{number:02d}.py"
+
     # Generated output
     @property
     def build_dir(self) -> Path:

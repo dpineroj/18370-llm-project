@@ -65,6 +65,12 @@ def test_frontmatter_is_correct_for_every_file(initialized, cfg):
             "confidence": None,
             "solved_by": [],
             "verification": {"method": "", "agrees": None},
+            "topics": [],
+            "twists": [],
+            "deliverables_count": None,
+            "checks": dict.fromkeys(schema.CHECK_KEYS, "n/a"),
+            "triage_rounds": 0,
+            "verify_script": "",
             "notes": "",
         }
         assert answer.body == BLANK_ANSWER_BODY
@@ -84,6 +90,21 @@ def test_generated_file_text(initialized):
         "verification:\n"
         '  method: ""\n'
         "  agrees: null\n"
+        "topics: []\n"
+        "twists: []\n"
+        "deliverables_count: null\n"
+        "checks:\n"
+        "  ab_agree: n/a\n"
+        "  deliverables: n/a\n"
+        "  twists: n/a\n"
+        "  conventions: n/a\n"
+        "  limiting_cases: n/a\n"
+        "  units: n/a\n"
+        "  red_team: n/a\n"
+        "  type_specific: n/a\n"
+        "  cross_problem: n/a\n"
+        "triage_rounds: 0\n"
+        'verify_script: ""\n'
         'notes: ""\n'
         "---\n"
         "\n"
@@ -145,6 +166,8 @@ def test_dry_run_writes_nothing(repo, cfg):
         ("q1/_TEMPLATE.md", "status: unsolved", "status: verified"),
         ("q1/_TEMPLATE.md", "  agrees: null", "  agrees: true"),
         ("q1/_TEMPLATE.md", "confidence: null", "confidence: 0.9"),
+        ("q1/_TEMPLATE.md", "  ab_agree: n/a", "  ab_agree: pass"),
+        ("q1/_TEMPLATE.md", 'verify_script: ""', "verify_script: verify/easy/01.py"),
         (
             "problems/_TEMPLATE.md",
             "transcription_status: todo",

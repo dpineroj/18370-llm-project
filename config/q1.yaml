@@ -9,7 +9,7 @@ build_include_statuses: [verified]
 short_answer_warning_chars: 40
 
 # Default resolution for `rasterize` (override with --dpi).
-rasterize_dpi: 200
+rasterize_dpi: 300
 
 # Correct answers needed for the guaranteed 85% (handout, "Grading").
 threshold: 80

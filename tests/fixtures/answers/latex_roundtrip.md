@@ -14,6 +14,21 @@ solved_by:
 verification:
   method: 'Synthetic fixture: checks \frac, \\, $ and $$ survive load, save and build.'
   agrees: true
+topics: []
+twists: []
+deliverables_count: null
+checks:
+  ab_agree: pass
+  deliverables: pass
+  twists: n/a
+  conventions: pass
+  limiting_cases: n/a
+  units: n/a
+  red_team: pass
+  type_specific: n/a
+  cross_problem: n/a
+triage_rounds: 0
+verify_script: verify/easy/01.py
 notes: |-
   Backslashes in YAML: \zeta, \omega_n, \frac{1}{s+1}, \\ and \$.
   Second line: 'single' and "double" quotes, a colon: here, and # hash.

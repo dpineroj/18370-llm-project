@@ -17,6 +17,8 @@ ANSWER_ERROR_CASES = [
     ("number_mismatch.md", "`number` is 2 but the file name is 01.md"),
     ("verified_empty_final.md", "status is `verified` but `## Final Answer` is empty"),
     ("verified_not_agreed.md", "`verification.agrees` is false; it must be true"),
+    ("verified_failed_check.md", "status is `verified` but `units` failed in `checks`"),
+    ("verified_script_missing.md", "`verify_script` 'verify/easy/99.py' does not exist"),
     ("unbalanced_inline.md", "unbalanced `$`"),
     ("unbalanced_display.md", "unbalanced `$$`"),
     ("display_not_own_line.md", "`$$` must be alone on its own line"),
@@ -29,9 +31,17 @@ ANSWER_ERROR_CASES = [
 ]
 
 
+def _with_script(paths):
+    """The verified fixtures record verify/easy/01.py; make it exist."""
+    script = paths.verify_script("easy", 1)
+    script.parent.mkdir(parents=True, exist_ok=True)
+    script.write_text("print('PASS: fixture')\n")
+
+
 @pytest.mark.parametrize(("fixture", "expected"), ANSWER_ERROR_CASES)
 def test_answer_error_classes(initialized, cfg, fixtures, fixture, expected):
     shutil.copyfile(fixtures / "answers" / fixture, initialized.answer_file("easy", 1))
+    _with_script(initialized)
 
     scan = q1.scan_tree(initialized, cfg)
 
@@ -63,8 +73,8 @@ def test_error_messages_carry_line_numbers(initialized, cfg, fixtures):
         fixtures / "answers/display_not_own_line.md", initialized.answer_file("easy", 1)
     )
     (error,) = q1.scan_tree(initialized, cfg).errors
-    assert error.line == 17  # the line in the file, so editors can jump to it
-    assert str(error).startswith("ERROR q1/easy/01.md:17: ")
+    assert error.line == 32  # the line in the file, so editors can jump to it
+    assert str(error).startswith("ERROR q1/easy/01.md:32: ")
 
 
 def test_missing_files(initialized, cfg):
@@ -103,6 +113,7 @@ def test_unexpected_folder(initialized, cfg):
 
 def test_valid_complex_answer_passes(initialized, cfg, fixtures):
     shutil.copyfile(fixtures / "answers/valid_verified.md", initialized.answer_file("easy", 1))
+    _with_script(initialized)
     assert q1.scan_tree(initialized, cfg).issues == []
 
 
@@ -115,6 +126,7 @@ WARNING_CASES = [
 @pytest.mark.parametrize(("fixture", "expected"), WARNING_CASES)
 def test_warning_classes(initialized, cfg, fixtures, fixture, expected):
     shutil.copyfile(fixtures / "answers" / fixture, initialized.answer_file("easy", 1))
+    _with_script(initialized)
 
     scan = q1.scan_tree(initialized, cfg)
 
@@ -144,4 +156,4 @@ def test_validate_command_exit_codes(initialized, fixtures):
     shutil.copyfile(fixtures / "answers/url.md", initialized.answer_file("easy", 1))
     bad = runner.invoke(app, ["--root", str(initialized.root), "validate"])
     assert bad.exit_code == 1
-    assert "ERROR q1/easy/01.md:17: URL is not allowed" in bad.output
+    assert "ERROR q1/easy/01.md:32: URL is not allowed" in bad.output

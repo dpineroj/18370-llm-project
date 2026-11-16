@@ -23,3 +23,6 @@ desktop.ini
 .DS_Store
 *.swp
 *~
+
+# Plots written by verify/<tier>/NN.py for human reference; never submitted
+verify/**/plots/

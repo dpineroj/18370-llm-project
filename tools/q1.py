@@ -290,6 +290,12 @@ def scan_tree(paths: RepoPaths, cfg: Q1Config) -> TreeScan:
                     scan.issues += schema.check_answer(
                         entry, rel, cfg.tiers, cfg.short_answer_warning_chars, (tier, number)
                     )
+                    script = entry.meta.get("verify_script")
+                    if isinstance(script, str) and script.strip():
+                        if not (paths.root / script).is_file():
+                            scan.issues.append(
+                                schema.error(rel, f"`verify_script` {script!r} does not exist")
+                            )
     scan.issues.sort(key=lambda i: (i.path, i.line or 0))
     return scan
 

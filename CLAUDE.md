@@ -18,6 +18,18 @@ scaffold them unless asked. See README.md for the workflow and commands.
   `problems.pdf` text layer; it loses the math.
 - Only `## Final Answer` is submitted. It must use LaTeX math, with each `$$` alone
   on its line, and contain no images, links, URLs or headings.
+- Solve the problem exactly as written in `problems.pdf`; the course staff changed
+  details from the textbook versions. Never use solution manuals or published
+  solutions.
+- Every answer needs two independent solutions (A analytical, B a different
+  numeric route) that agree, a red-team review framed as "this solution contains
+  at least one error", and a verification script at `verify/<tier>/NN.py` that
+  prints PASS/FAIL. Record each check in `checks` as pass | fail | n/a; `pass`
+  only when the check actually ran.
+- `status: verified` needs no `fail` in `checks`, `pass` for ab_agree,
+  deliverables, conventions and red_team, and an existing `verify_script`.
+- `solved_by.version` records what the environment reports, not what a prompt says.
+- Keep `q1_progress.md` current; it says where to resume after an interruption.
 
 ## Quick reference
 

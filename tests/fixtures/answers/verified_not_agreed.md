@@ -13,6 +13,21 @@ solved_by:
 verification:
   method: Synthetic test fixture, not a real verification.
   agrees: false
+topics: []
+twists: []
+deliverables_count: null
+checks:
+  ab_agree: pass
+  deliverables: pass
+  twists: n/a
+  conventions: pass
+  limiting_cases: n/a
+  units: n/a
+  red_team: pass
+  type_specific: n/a
+  cross_problem: n/a
+triage_rounds: 0
+verify_script: verify/easy/01.py
 notes: ""
 ---
 

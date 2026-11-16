@@ -62,10 +62,34 @@ ANSWER_KEYS = (
     "confidence",
     "solved_by",
     "verification",
+    "topics",
+    "twists",
+    "deliverables_count",
+    "checks",
+    "triage_rounds",
+    "verify_script",
     "notes",
 )
 SOLVED_BY_KEYS = ("model", "version", "effort", "tools")
 VERIFICATION_KEYS = ("method", "agrees")
+
+# The verification gate: one result per check. `n/a` means "not applicable or
+# not run" and is the blank value; `pass` is only ever written after the check
+# actually ran and passed.
+CHECK_KEYS = (
+    "ab_agree",
+    "deliverables",
+    "twists",
+    "conventions",
+    "limiting_cases",
+    "units",
+    "red_team",
+    "type_specific",
+    "cross_problem",
+)
+CHECK_RESULTS = ("pass", "fail", "n/a")
+# Checks that must be `pass` (not merely non-failing) before `status: verified`.
+REQUIRED_FOR_VERIFIED = ("ab_agree", "deliverables", "conventions", "red_team")
 
 # Values of a record nobody has worked on yet. `init` refuses a template whose
 # fields differ from these, so it can never stamp data into 147 files.
@@ -82,6 +106,12 @@ BLANK_ANSWER_FIELDS: dict[str, Any] = {
     "confidence": None,
     "solved_by": [],
     "verification": {"method": "", "agrees": None},
+    "topics": [],
+    "twists": [],
+    "deliverables_count": None,
+    "checks": dict.fromkeys(CHECK_KEYS, "n/a"),
+    "triage_rounds": 0,
+    "verify_script": "",
     "notes": "",
 }
 
@@ -648,6 +678,39 @@ def check_answer_meta(
             if "agrees" in ver and agrees is not None and not isinstance(agrees, bool):
                 c.fail(f"`verification.agrees` must be true, false or null (got {show(agrees)})")
 
+    for key in ("topics", "twists"):
+        if key in meta:
+            value = meta[key]
+            if not (
+                isinstance(value, list) and all(isinstance(t, str) and t.strip() for t in value)
+            ):
+                c.fail(
+                    f"`{key}` must be a list of non-empty strings (got {show(value)}); [] for none"
+                )
+
+    if "deliverables_count" in meta:
+        value = meta["deliverables_count"]
+        if value is not None and not (is_int(value) and value >= 1):
+            c.fail(
+                f"`deliverables_count` must be an integer (1 or more) or null (got {show(value)})"
+            )
+
+    if "checks" in meta:
+        checks = meta["checks"]
+        if not isinstance(checks, dict):
+            c.fail(f"`checks` must map each check name to pass | fail | n/a (got {show(checks)})")
+        else:
+            c.keys(checks, CHECK_KEYS, "`checks`")
+            for key, value in checks.items():
+                if key in CHECK_KEYS and value not in CHECK_RESULTS:
+                    c.fail(f"`checks.{key}` must be pass | fail | n/a (got {show(value)})")
+
+    if "triage_rounds" in meta:
+        value = meta["triage_rounds"]
+        if not (is_int(value) and value >= 0):
+            c.fail(f"`triage_rounds` must be an integer (0 or more) (got {show(value)})")
+
+    c.string("verify_script")
     c.string("notes")
     return c.issues
 
@@ -721,6 +784,26 @@ def check_answer(
                     "status is `verified` but `verification.method` is empty; "
                     "record how the answer was independently checked",
                 )
+            )
+        checks = meta.get("checks")
+        checks = checks if isinstance(checks, dict) else {}
+        failed = [k for k in CHECK_KEYS if checks.get(k) == "fail"]
+        if failed:
+            issues.append(
+                error(path, f"status is `verified` but {_names(failed)} failed in `checks`")
+            )
+        not_passed = [k for k in REQUIRED_FOR_VERIFIED if checks.get(k) != "pass"]
+        if not_passed:
+            issues.append(
+                error(
+                    path,
+                    f"status is `verified` but {_names(not_passed)} must be `pass` in `checks`",
+                )
+            )
+        script = meta.get("verify_script")
+        if not (isinstance(script, str) and script.strip()):
+            issues.append(
+                error(path, "status is `verified` but `verify_script` is empty; record its path")
             )
         if meta.get("answer_type") is None:
             issues.append(warning(path, "verified answer has no `answer_type`"))

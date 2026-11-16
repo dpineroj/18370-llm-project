@@ -5,7 +5,7 @@ import shutil
 
 import pytest
 
-from tools import q1
+from tools import q1, schema
 
 # Copied by hand from reference/submission_template.md, so the build is checked
 # against the template text independently of the code that extracts it.
@@ -30,6 +30,11 @@ def set_answer(paths, tier, number, status, final, **meta):
             {"model": "fixture-model", "version": "0", "effort": None, "tools": []}
         ]
         entry.meta["verification"] = {"method": "Synthetic test data.", "agrees": True}
+        entry.meta["checks"].update(dict.fromkeys(schema.REQUIRED_FOR_VERIFIED, "pass"))
+        script = paths.verify_script(tier, number)
+        script.parent.mkdir(parents=True, exist_ok=True)
+        script.write_text("print('PASS: synthetic test data')\n")
+        entry.meta["verify_script"] = paths.rel(script)
     entry.meta.update(meta)
     entry.body = f"## Final Answer\n\n{final}\n\n## Working\n\n## Verification"
     q1.write_entry(path, entry)
