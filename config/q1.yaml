@@ -19,3 +19,10 @@ tiers:
   easy: 7
   medium: 68
   hard: 72
+
+# Immutable course-source byte digests, recorded before execution upgrades.
+reference_hashes:
+  reference/18370_F26_Project.pdf: 3bdab3a9264a9636ec1e9441b3f3656114572ed0651baa87879c61b66461189b
+  reference/diversity_prompt.md: 9ad1bd4f592cbe1461cb3396d71ed3d4bddcaeed5d00499fbc3d3df4fec03f91
+  reference/problems.pdf: 3de02117edc2645e2952c00e3048bee5ede0667fffcd50dbcb4fe820180acba5
+  reference/submission_template.md: c3131746917f8d548116055087588bf47a36d781c9d0c0ca786b95c58bf37a49

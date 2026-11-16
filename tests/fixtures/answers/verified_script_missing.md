@@ -28,6 +28,7 @@ checks:
   cross_problem: n/a
 triage_rounds: 0
 verify_script: verify/easy/99.py
+evidence_hashes: {}
 notes: ""
 ---
 

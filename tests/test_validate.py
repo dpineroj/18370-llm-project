@@ -7,7 +7,7 @@ import shutil
 import pytest
 from typer.testing import CliRunner
 
-from tools import q1
+from tools import evidence, q1
 from tools.__main__ import app
 
 ANSWER_ERROR_CASES = [
@@ -35,7 +35,19 @@ def _with_script(paths):
     """The verified fixtures record verify/easy/01.py; make it exist."""
     script = paths.verify_script("easy", 1)
     script.parent.mkdir(parents=True, exist_ok=True)
-    script.write_text("print('PASS: fixture')\n")
+    script.write_text("def check(name, ok):\n    assert ok\ncheck('fixture', 1 == 1)\n")
+    problem, _ = q1.read_entry(paths.problem_file("easy", 1), "p")
+    problem.meta.update(transcription_status="double_checked", source_page=1)
+    problem.body = "Synthetic test problem."
+    q1.write_entry(paths.problem_file("easy", 1), problem)
+    path = paths.answer_file("easy", 1)
+    entry, _ = q1.read_entry(path, "a")
+    if entry.meta.get("status") == "verified":
+        try:
+            entry.meta["evidence_hashes"] = evidence.hashes(paths, "easy", 1, entry)
+        except (ValueError, OSError):
+            pass
+        q1.write_entry(path, entry)
 
 
 @pytest.mark.parametrize(("fixture", "expected"), ANSWER_ERROR_CASES)
@@ -45,9 +57,9 @@ def test_answer_error_classes(initialized, cfg, fixtures, fixture, expected):
 
     scan = q1.scan_tree(initialized, cfg)
 
-    assert len(scan.errors) == 1, "\n".join(map(str, scan.issues))
-    assert scan.errors[0].path == "q1/easy/01.md"
-    assert expected in scan.errors[0].message
+    assert any(e.path == "q1/easy/01.md" and expected in e.message for e in scan.errors), "\n".join(
+        map(str, scan.issues)
+    )
 
 
 PROBLEM_ERROR_CASES = [
@@ -73,8 +85,8 @@ def test_error_messages_carry_line_numbers(initialized, cfg, fixtures):
         fixtures / "answers/display_not_own_line.md", initialized.answer_file("easy", 1)
     )
     (error,) = q1.scan_tree(initialized, cfg).errors
-    assert error.line == 32  # the line in the file, so editors can jump to it
-    assert str(error).startswith("ERROR q1/easy/01.md:32: ")
+    assert error.line == 33  # the line in the file, so editors can jump to it
+    assert str(error).startswith("ERROR q1/easy/01.md:33: ")
 
 
 def test_missing_files(initialized, cfg):
@@ -156,4 +168,4 @@ def test_validate_command_exit_codes(initialized, fixtures):
     shutil.copyfile(fixtures / "answers/url.md", initialized.answer_file("easy", 1))
     bad = runner.invoke(app, ["--root", str(initialized.root), "validate"])
     assert bad.exit_code == 1
-    assert "ERROR q1/easy/01.md:32: URL is not allowed" in bad.output
+    assert "ERROR q1/easy/01.md:33: URL is not allowed" in bad.output

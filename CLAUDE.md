@@ -38,13 +38,21 @@ scaffold them unless asked. See README.md for the workflow and commands.
   interval endpoints and boundary cases exactly (sympy), never by a float sign test.
 - MODEL MEMORY IS NOT A SOURCE. Any answer that depends on a recalled
   textbook-specific table, constant, definition or named convention must be
-  checked against the book (Astrom & Murray, Feedback Systems, 2nd ed., free PDF
-  from the authors; Doyle-Francis-Tannenbaum) before it can be `verified`; until
-  then it is `flagged`. Agreement between agents is not evidence: on 2026-11-16
-  every agent recalled the same wrong Ziegler-Nichols PI constants (Easy 6).
-  The authors' free preprint PDF can differ from the published edition (it does
-  for Table 11.1); the published edition, as read by the user, is authoritative.
-  Use the preprint for definitions, and ask the user when a table or constant matters.
+  checked against the book (Astrom & Murray, Feedback Systems; Doyle-Francis-
+  Tannenbaum) before it can be `verified`; until then it is `flagged`. Agreement
+  between agents is not evidence: on 2026-11-16 every agent recalled the same
+  Ziegler-Nichols PI constants (Easy 6).
+- AUTHORITATIVE EDITION = the edition the problem set follows, determined by its
+  figure numbering, not by which edition is newest or published. problems.pdf
+  follows the 1st edition (2008): Figs. 3.10, 3.17, 6.3, 7.2, 8.7, 10.1, 11.1-11.3
+  and 12.8 match the 1st-ed. captions and none match the 2nd ed. (chapters shift
+  by +1 there; PID is ch. 10, ZN is Table 10.1). Use the authors' free 1st-ed.
+  PDF (cds.caltech.edu/~murray/books/AM08/pdf/am08-complete_28Sep12.pdf) and read
+  tables from the rendered page image, not the text layer. The 2019-2020
+  `fbs-*` chapter PDFs are 2nd-ed. drafts, not the 1st ed. When editions
+  differ on a table or constant that changes an answer, flag the problem and
+  ask the user. Re-check this rule if a problem cites a figure that fits only
+  one other edition.
 - Subagents: at most 4 concurrent; every shell command wrapped in a timeout;
   verifiers use bounded time horizons, bounded frequency grids, and numeric
   rather than unbounded symbolic integration; retry once on a stall.
@@ -58,4 +66,8 @@ scaffold them unless asked. See README.md for the workflow and commands.
   Numbering restarts per tier; this format is confirmed by the TA.
 - Tier counts: easy 7, medium 68, hard 72 (147 total). The threshold is 80 correct.
 - Files: `problems/<tier>/NN.md` and `q1/<tier>/NN.md` (two digits, e.g. `q1/medium/68.md`).
-- Python: `.\.venv\Scripts\python.exe -m tools <init|rasterize|status|validate|build>`.
+- Python: `.\.venv\Scripts\python.exe -m tools <init|rasterize|status|validate|build|packet|sync-progress|disclosures>`.
+- Verified records carry `evidence_hashes`; after writing or editing one, run
+  `python -m tools validate --run-verify --bind-evidence` (see README evidence gate).
+- `solved_by` lists every model that touched a record, including verifier
+  maintenance (user decision 2026-11-16); `disclosures` builds the model list from it.

@@ -68,6 +68,7 @@ ANSWER_KEYS = (
     "checks",
     "triage_rounds",
     "verify_script",
+    "evidence_hashes",
     "notes",
 )
 SOLVED_BY_KEYS = ("model", "version", "effort", "tools")
@@ -112,6 +113,7 @@ BLANK_ANSWER_FIELDS: dict[str, Any] = {
     "checks": dict.fromkeys(CHECK_KEYS, "n/a"),
     "triage_rounds": 0,
     "verify_script": "",
+    "evidence_hashes": {},
     "notes": "",
 }
 
@@ -711,6 +713,23 @@ def check_answer_meta(
             c.fail(f"`triage_rounds` must be an integer (0 or more) (got {show(value)})")
 
     c.string("verify_script")
+    if "evidence_hashes" in meta:
+        value = meta["evidence_hashes"]
+        keys = {"problem", "final_answer", "verify_script"}
+        if not isinstance(value, dict) or (
+            value
+            and (
+                set(value) != keys
+                or any(
+                    not isinstance(v, str) or re.fullmatch(r"[0-9a-f]{64}", v) is None
+                    for v in value.values()
+                )
+            )
+        ):
+            c.fail(
+                "`evidence_hashes` must be empty or exactly three SHA-256 hex digests: "
+                "problem, final_answer, verify_script"
+            )
     c.string("notes")
     return c.issues
 

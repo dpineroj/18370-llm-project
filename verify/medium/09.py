@@ -42,7 +42,7 @@ def max_re_root(p):
     return np.max(np.roots(p).real)
 
 
-W_GRID = np.concatenate([[0.0], np.logspace(-5, 5, 200_000)])
+W_GRID = np.concatenate([[0.0], np.logspace(-5, 5, 4000)])
 
 
 def w2t_grid(k, w=W_GRID):

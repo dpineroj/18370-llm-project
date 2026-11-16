@@ -71,6 +71,7 @@ def test_frontmatter_is_correct_for_every_file(initialized, cfg):
             "checks": dict.fromkeys(schema.CHECK_KEYS, "n/a"),
             "triage_rounds": 0,
             "verify_script": "",
+            "evidence_hashes": {},
             "notes": "",
         }
         assert answer.body == BLANK_ANSWER_BODY
@@ -105,6 +106,7 @@ def test_generated_file_text(initialized):
         "  cross_problem: n/a\n"
         "triage_rounds: 0\n"
         'verify_script: ""\n'
+        'evidence_hashes: {}\n'
         'notes: ""\n'
         "---\n"
         "\n"

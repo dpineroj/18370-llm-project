@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import shutil
 
+from test_validate import _with_script
+
 from tools import q1, schema
 
 
@@ -50,6 +52,7 @@ def test_load_save_build_is_byte_identical(initialized, cfg, fixtures):
     q1.write_entry(target, entry)  # save
     assert target.read_bytes() == source.read_bytes()
 
+    _with_script(initialized)
     output = q1.build_q1(initialized, cfg).output.read_bytes()  # build
     final = _final_answer_bytes(source.read_bytes())
     assert b"### 1.1.easy\n\n**Answer:**\n" + final + b"\n" in output

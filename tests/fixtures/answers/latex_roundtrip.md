@@ -29,6 +29,7 @@ checks:
   cross_problem: n/a
 triage_rounds: 0
 verify_script: verify/easy/01.py
+evidence_hashes: {}
 notes: |-
   Backslashes in YAML: \zeta, \omega_n, \frac{1}{s+1}, \\ and \$.
   Second line: 'single' and "double" quotes, a colon: here, and # hash.

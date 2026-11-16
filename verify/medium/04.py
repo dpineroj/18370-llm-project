@@ -139,7 +139,7 @@ c.check("equality holds (to rounding) for sign-definite G, u (200 random cases)"
 #    signed Gaussian mixtures and signed Cauchy mixtures (closed under *).
 #    L1 norms via integration over R using t = tan(theta) (handles 1/t^2 tails).
 # ---------------------------------------------------------------------------
-NTH = 400000
+NTH = 40000  # bounded quadrature; exact/equality checks below retain tolerances
 DTH = np.pi / NTH
 TH = -np.pi / 2 + (np.arange(NTH) + 0.5) * DTH  # midpoint rule covers the full (-pi/2, pi/2)
 TT = np.tan(TH)

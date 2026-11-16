@@ -1,15 +1,59 @@
+<!-- BEGIN GENERATED Q1 PROGRESS -->
+
+| Tier | Verified | Drafted | Flagged | Unsolved | Omitted |
+|---|---:|---:|---:|---:|---:|
+| easy | 7 | 0 | 0 | 0 | 0 |
+| medium | 39 | 0 | 0 | 29 | 0 |
+| hard | 8 | 8 | 0 | 56 | 0 |
+
+Declared verified: 54/147; threshold: 80.
+Double-checked transcriptions: 147/147.
+Validation: 0 errors, 0 warnings.
+
+<!-- END GENERATED Q1 PROGRESS -->
+
 # Q1 progress
 
-Updated: 2026-11-16 (Easy 6 book-checked; Hard 1-15 transcribed)
+Current execution (2026-11-16): Phase 1 resolved Easy 6, Medium 52 and Medium 57; 30 declared verified. Phase 2 integrity and synchronization tooling implemented; Phase 3 helpers implemented with regression tests. Phase 4 source gate complete: all 147 transcriptions double-checked, with detailed tracked audits in config/. Hard 1-8 now have Solver A drafts; independent verification and adversarial review remain pending and they are excluded from the verified-only build. Parallel agents stopped at the service usage limit. A revalidation exposed Medium 45's 60-second timeout; its frequency solves were batched without dropping samples or relaxing tolerances, and evidence must be rebound only after successful execution.
 
-## Counts
+The notes below are historical unless replaced by generated counts; pending Easy 6/52/57 statements are superseded.
+
+## Latest (2026-11-16, 16:30 ET, Claude Opus 5.5)
+
+- User confirmed: Easy 6 1st-edition constants were authorized by the user (the
+  verified record stands). Keep every model that touched a record in `solved_by`
+  so `disclosures` lists it (Astra entries on Easy 2, Medium 4/7/9/22 stay).
+- Declared verified: 54 (Easy 7, Medium 39, Hard 1-8). Hard 9-16 drafted.
+- Batches 2 and 3 done (16 verified): Medium 12, 16, 18, 20, 21, 27, 31, 33, 36, 37,
+  39, 42, 44, 47, 61, 62. Red-team catches applied: 31 (consumption rises three
+  steps, not two), 39 (matrix row breaks lost in typesetting), 62 (well-posedness is
+  1+P(inf)C(inf) != 0, not 1+PC !== 0; counterexample P=1, C=-s/(s+1)), 16/33/42
+  wording. Session scratchpad: wave2b/, wave3/ (analysis, solve, packets, spec.py).
+- Tooling lesson: Bash heredocs and `python -c` collapse double backslashes here.
+  Write LaTeX or escape-heavy files with the Write/Edit tools; the scan script
+  (scratchpad scripts/scan_latex.py) checks for lost matrix row breaks and tabs.
+- Open review point (not yet requested by the user): Easy 6, Medium 52/57 red teams
+  were same-agent reviews; Hard 1-8 Solver B was a proof review, not an independent
+  solution. Candidates for an independent re-check after the 80 threshold.
+- RESUME HERE: Medium batch 4 = 17, 24, 25, 29, 30, 34, 40, 46 (all proofs). The
+  analysis/conventions lock is written (session scratchpad wave4/analysis.md); the
+  four solver agents were stopped at the user's request before producing anything,
+  so restart from the solvers (A/B per group of four: 17/24/25/29 and 30/34/40/46).
+  Then verifiers, red teams, records, `python -m tools validate --run-verify
+  --bind-evidence`. Remaining unsolved Medium after batch 4: 05 11 13 15 19 28 35 38
+  41 43 48 51 53 54 56 58 64 65 66 67 68. Hard 9-16 are drafted (need B, verifier,
+  red team). 26 more verified answers needed to reach 80.
+
+Updated: 2026-11-16 (edition check done; Easy 6 flagged; wave 2 batch 1: 6 verified; Hard 16-72 transcribed)
+
+## Historical counts before this execution
 
 | Tier | Total | Double-checked | Verified | Flagged | Unsolved |
 |---|---|---|---|---|---|
-| easy | 7 | 7 | 7 | 0 | 0 |
-| medium | 68 | 68 | 15 | 0 | 53 |
+| easy | 7 | 7 | 6 | 1 | 0 |
+| medium | 68 | 68 | 21 | 0 | 47 |
 | hard | 72 | 15 | 0 | 0 | 72 |
-| **all** | **147** | **90** | **22** | **0** | **125** |
+| **all** | **147** | **90** | **27** | **1** | **119** |
 
 Threshold: 80 verified. Checkpoint 1: Nov 18, 23:59 ET.
 
@@ -33,19 +77,34 @@ script, writes the record. Gate validated by mutation test (6/6 caught).
   sympy integral, unbounded ODE horizon, root on a grid boundary) without
   loosening checks.
 
+## Wave 2, batch 1 (Medium 32, 45, 49, 52, 55, 57, 59, 60)
+
+- Solvers batched 4 problems per agent (A1/B1, A2/B2) to stay at 4 concurrent agents;
+  A and B stay separate per problem. Verifiers and red teams 2 problems per agent.
+- Verified: 32, 45, 49, 55, 59, 60. 52 and 57: A/B agree, verifier pending, red team not run.
+- Red-team catches: 49 (overstatement: "any nonzero disturbance" excites e^t),
+  59 (derivation lines missing from Final Answer), 60 (static-gain reading; headline
+  kept, scaling remark added, confidence 0.85). All applied.
+- Working files: session scratchpad wave2/ (analysis.md, solve/, packets/, spec.py).
+
 ## Flagged problems
 
-None.
+- 1.6.easy: edition conflict, waiting on the user. The answer uses the 2nd ed. published
+  Table 11.1; the problem set follows the 1st ed., whose Table 10.1 has different PI
+  rows (step Ti = 3 tau; freq kp = 0.4kc, Ti = 0.8Tc). Both answer sets are in the
+  record's notes. Do not change the Final Answer until the user decides.
 
 ## Book checks (rule: model memory is not a source)
 
-- 1.6.easy: Ziegler-Nichols constants from the published 2nd ed. Table 11.1 (user
-  read it). The authors' free preprint has different PI rows; published wins.
-  Recomputed all six rows; verify 48/48; red team v2 clean. Verified.
+- Edition: problems.pdf follows the 1st ed. (2008) figure numbering (10 figure
+  references checked against both editions). The authoritative edition is the 1st;
+  see CLAUDE.md. The earlier "preprint" was the 2nd ed. draft chapters.
+- 1.6.easy: flagged (see above). 1st ed. Table 10.1 read from the rendered page.
 - Re-audit of all verified problems: only Easy 6 depended on a recalled
-  book-specific table. Definitions used elsewhere were checked in the preprint:
-  minimum phase and its sign convention (Medium 2), 2% settling time (Easy 2),
-  a and tau of the step method (Easy 6), motor-drive normalization (Medium 23).
+  book-specific table. Definitions re-checked in the 1st ed. on 2026-11-16, all consistent:
+  minimum phase (Medium 2; Sec. 9.4 p. 283, but the 1st ed. is silent on the sign
+  convention), 2% settling and 10-90% rise (Easy 2; Sec. 5.3 p. 151), a and tau of
+  the step method (Easy 6; p. 302), motor-drive normalization (Medium 23; Ex. 2.10).
   The rest use definitions stated in the problem or standard ones.
 - 1.23.medium: physical time kept. Book exercise normalizes states only; Hard 43
   matrices match the formula (omega0 = 1 there, so they are consistent but do not
@@ -61,11 +120,11 @@ None.
   (`claude-opus-5-5`), pages 16-26.
 - Solving, verification, red team: Claude Opus 5.5 (`claude-opus-5-5`).
 
-## Where to resume
+## Historical resume list (superseded)
 
-1. Wave 2 (max 4 concurrent subagents, timeouts, bounded methods): Medium
-   numeric/symbolic/boolean: 32, 45, 49, 52, 55, 57, 59, 60, then
-   proof/design/computational.
-2. Hard transcription: pages 27-29 done (Hard 1-15). Next pages 30-52; page 38
-   (Hard 42-44) was read for the Medium 23 check but is not loaded yet.
-3. Ping the user at 80 verified.
+1. Wave 2: finish 52 and 57 (verifier, then red team, then records). Then the
+   next Medium batch (proof/design/computational).
+2. Hard transcription: all 72 transcribed (16-72 at `transcribed`). Blind second
+   transcription of pages 30-52 is running; compare and mark `double_checked`.
+3. Easy 6: waiting on the user's edition decision (see Flagged).
+4. Ping the user at 80 verified.

@@ -5,7 +5,7 @@ import shutil
 
 import pytest
 
-from tools import q1, schema
+from tools import evidence, q1, schema
 
 # Copied by hand from reference/submission_template.md, so the build is checked
 # against the template text independently of the code that extracts it.
@@ -33,10 +33,16 @@ def set_answer(paths, tier, number, status, final, **meta):
         entry.meta["checks"].update(dict.fromkeys(schema.REQUIRED_FOR_VERIFIED, "pass"))
         script = paths.verify_script(tier, number)
         script.parent.mkdir(parents=True, exist_ok=True)
-        script.write_text("print('PASS: synthetic test data')\n")
+        script.write_text("def check(name, ok):\n    assert ok\ncheck('fixture', 1 == 1)\n")
         entry.meta["verify_script"] = paths.rel(script)
+        problem, _ = q1.read_entry(paths.problem_file(tier, number), "p")
+        problem.meta.update(transcription_status="double_checked", source_page=1)
+        problem.body = "Synthetic test problem."
+        q1.write_entry(paths.problem_file(tier, number), problem)
     entry.meta.update(meta)
     entry.body = f"## Final Answer\n\n{final}\n\n## Working\n\n## Verification"
+    if status == "verified":
+        entry.meta["evidence_hashes"] = evidence.hashes(paths, tier, number, entry)
     q1.write_entry(path, entry)
 
 
@@ -151,9 +157,8 @@ def test_render_is_pure_and_matches_the_file(initialized, cfg):
     assert lines[start] == "## Question 1" and lines[end] == "## Question 2"
 
 
-def test_template_with_crlf_still_builds_lf(initialized, cfg):
+def test_template_byte_change_is_rejected(initialized, cfg):
     template = initialized.submission_template
     template.write_bytes(template.read_bytes().replace(b"\n", b"\r\n"))
-    data = q1.build_q1(initialized, cfg).output.read_bytes()
-    assert b"\r" not in data
-    assert data.decode("utf-8") == EMPTY_SECTION
+    with pytest.raises(q1.BuildError, match="validation found"):
+        q1.build_q1(initialized, cfg)

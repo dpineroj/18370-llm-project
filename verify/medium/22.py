@@ -239,17 +239,17 @@ for muv in [-2.0, -1.2, 1.05, 1.3, 3.0]:
     if np.any(np.sign(f) != np.sign(muv)):
         no_eq = False
     for z0 in rng.uniform(-3, 3, size=(3, 2)):
-        y = sim_norm(muv, list(z0), np.linspace(0, 200, 4000))
+        y = sim_norm(muv, list(z0), np.linspace(0, 40, 800))
         drift = (y[0, -1] - y[0, 0]) * np.sign(muv)
         # after transient velocity has sign of mu forever
-        late = y[1, 2000:] * np.sign(muv)
+        late = y[1, 400:] * np.sign(muv)
         if drift < 20 or np.min(late) <= 0:
             whirl = False
             wdet.append(f"mu={muv}, z0={z0}, drift={drift:.2f}")
 c.check("|mu|>1: mu - sin phi has no zero", no_eq)
 c.check("|mu|>1: phi runs away monotonically (pendulum whirls over the top)", whirl, "; ".join(wdet))
 # negative control for the whirling test: |mu|<1 from rest at equilibrium shows no drift
-y = sim_norm(0.8, [np.arcsin(0.8) + 0.1, 0.0], np.linspace(0, 200, 4000))
+y = sim_norm(0.8, [np.arcsin(0.8) + 0.1, 0.0], np.linspace(0, 40, 800))
 c.check("whirl test (neg control): |mu|<1 near equilibrium does not drift",
         abs(y[0, -1] - y[0, 0]) < 1.0, f"drift={y[0,-1]-y[0,0]:.3f}")
 

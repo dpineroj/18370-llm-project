@@ -24,6 +24,7 @@ checks:
   cross_problem: n/a
 triage_rounds: 0
 verify_script: ""
+evidence_hashes: {}
 notes: ""
 ---
 

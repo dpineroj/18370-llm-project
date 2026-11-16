@@ -3,6 +3,41 @@
 This is our team's folder for Question 1 of the 18-370 project.
 Questions 2 and 3 are not set up here yet.
 
+## Evidence gate and generated metadata
+
+Read `config/conventions.md` for source authority and explicit mathematical defaults.
+Verified answers require a visually `double_checked` source and matching SHA-256
+digests of the problem bytes, parsed Final Answer text and verifier bytes.
+`config/q1.yaml` also locks every file under `reference/`; do not regenerate that
+manifest to conceal a changed course source.
+
+```powershell
+.\.venv\Scripts\python.exe -m tools validate --run-verify
+.\.venv\Scripts\python.exe -m tools validate --run-verify --bind-evidence
+.\.venv\Scripts\python.exe -m tools packet
+.\.venv\Scripts\python.exe -m tools sync-progress
+.\.venv\Scripts\python.exe -m tools disclosures
+.\.venv\Scripts\python.exe -m tools build
+```
+
+The first command checks current evidence and runs every attached verifier in a
+process pool, with a 60-second subprocess timeout each. After a reviewed content
+change, the second command refreshes hashes only after all runs succeed and the
+inputs remain unchanged. Neither command promotes answers or sets review checks.
+AST lint rejects missing check calls and literal-True stubs; `Checks.finish()`
+rejects zero executed checks. These guards do not certify arbitrary Python logic.
+The three hashes do not cover imported dependencies or authenticate review history;
+rerun the scripts after library/environment changes.
+
+`packet` selects flagged answers and verified answers with confidence below 0.97
+or figures. It includes only source statements and figure notes. Unknown confidence
+is not guessed. `sync-progress` replaces a delimited generated block and preserves
+other notes; historical counts outside that block are labeled as historical.
+`disclosures` writes `build/model_disclosures.md` from recorded provenance for
+included answers. It does not invent missing metadata or assemble absent Q2/Q3 work.
+These three commands support `--dry-run`. Shared numerical helpers and their scope
+are documented in `verify/_lib/README.md`.
+
 ## What we have to do
 
 - There are 147 control problems in `reference/problems.pdf`.

@@ -17,6 +17,9 @@ class Checks:
         return ok
 
     def finish(self) -> None:
+        if not self.results:
+            print(f"{self.problem_id}: FAIL (zero checks executed)")
+            sys.exit(1)
         failed = [n for n, ok, _ in self.results if not ok]
         print("-" * 60)
         if failed:

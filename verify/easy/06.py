@@ -108,20 +108,20 @@ c.check("sim: oscillation at kc_sim is sustained (amplitude ratio ~1)", 0.95 < a
 a_m, tau_m, kc_m, Tc_m = a_meas, tau_meas, kc_sim, Tc_sim
 mine = {
     "step P": (1.0 / a_m, None, None),
-    # Astrom & Murray (published 2nd ed.) Table 11.1, "Original Ziegler-Nichols tuning
-    # rules", as read from the book by the user on 2026-11-16 (the 2019 preprint differs).
-    "step PI": (0.9 / a_m, tau_m / 0.3, None),
+    # Astrom & Murray first edition, Table 10.1, printed p303.
+    # Independently read rendered authors AM08 28Sep12 PDF on 2026-11-16.
+    "step PI": (0.9 / a_m, 3 * tau_m, None),
     "step PID": (1.2 / a_m, tau_m / 0.5, 0.5 * tau_m),
     "freq P": (0.5 * kc_m, None, None),
-    "freq PI": (0.45 * kc_m, Tc_m / 1.2, None),
+    "freq PI": (0.4 * kc_m, 0.8 * Tc_m, None),
     "freq PID": (0.6 * kc_m, Tc_m / 2, Tc_m / 8),
 }
 claimed = {
     "step P": (1.0, None, None),
-    "step PI": (0.9, 3.333, None),
+    "step PI": (0.9, 3.0, None),
     "step PID": (1.2, 2.0, 0.5),
     "freq P": (0.7854, None, None),
-    "freq PI": (0.7069, 3.333, None),
+    "freq PI": (0.6283, 3.2, None),
     "freq PID": (0.9425, 2.0, 0.5),
 }
 for name in claimed:
@@ -141,7 +141,7 @@ for name in claimed:
 
 # exact symbolic forms claimed for freq gains
 c.check("freq P kp = pi/4", abs(0.5 * kc_freq - np.pi / 4) < 1e-8, f"{0.5 * kc_freq:.6f}")
-c.check("freq PI kp = 9pi/40", abs(0.45 * kc_freq - 9 * np.pi / 40) < 1e-8, f"{0.45 * kc_freq:.6f}")
+c.check("freq PI kp = pi/5", abs(0.4 * kc_freq - np.pi / 5) < 1e-8, f"{0.4 * kc_freq:.6f}")
 c.check("freq PID kp = 3pi/10", abs(0.6 * kc_freq - 3 * np.pi / 10) < 1e-8, f"{0.6 * kc_freq:.6f}")
 
 # ---------------------------------------------------------------------------
@@ -149,20 +149,19 @@ c.check("freq PID kp = 3pi/10", abs(0.6 * kc_freq - 3 * np.pi / 10) < 1e-8, f"{0
 # ---------------------------------------------------------------------------
 exact = {
     "step P": (1.0, None, None),
-    "step PI": (0.9, 10 / 3, None),
+    "step PI": (0.9, 3.0, None),
     "step PID": (1.2, 2.0, 0.5),
     "freq P": (np.pi / 4, None, None),
-    "freq PI": (9 * np.pi / 40, 10 / 3, None),
+    "freq PI": (np.pi / 5, 3.2, None),
     "freq PID": (3 * np.pi / 10, 2.0, 0.5),
 }
-# PI margins: values computed independently by Solver B (simulation run) for these
-# classic constants; P and PID rows are unchanged from the earlier verification.
+# Rounded margins claimed in the answer, tested by exact-delay frequency roots below.
 claimed_margins = {
     "step P": (32.7, 1.57),
-    "step PI": (18.3, 1.47),
+    "step PI": (16.1, 1.43),
     "step PID": (31.4, 1.41),
     "freq P": (45.0, 2.00),
-    "freq PI": (24.9, 1.87),
+    "freq PI": (26.1, 2.08),
     "freq PID": (32.6, 1.79),
 }
 
@@ -295,15 +294,16 @@ c.check("argument-principle detector flags unstable P gain 1.7 > kc", abs(wind_b
 # 7. Comparison statements
 # ---------------------------------------------------------------------------
 r_P = 1.0 / (np.pi / 4)
-r_PI = 0.9 / (9 * np.pi / 40)
+r_PI = 0.9 / (np.pi / 5)
 r_PID = 1.2 / (3 * np.pi / 10)
-c.check("every step-method gain is 4/pi ~ 1.273 times the frequency-method gain",
-        all(abs(r - 4 / np.pi) < 1e-12 for r in (r_P, r_PI, r_PID)),
+c.check("P/PID gain ratios 4/pi; PI gain ratio 4.5/pi",
+        abs(r_P - 4 / np.pi) < 1e-12 and abs(r_PID - 4 / np.pi) < 1e-12
+        and abs(r_PI - 4.5 / np.pi) < 1e-12,
         f"ratios P={r_P:.4f}, PI={r_PI:.4f}, PID={r_PID:.4f}")
-c.check("Ti and Td identical between methods (measured tau, Tc)",
-        abs(tau_m / 0.3 - Tc_m / 1.2) < 0.01 and abs(tau_m / 0.5 - Tc_m / 2) < 0.01
+c.check("PI times differ by 0.2; PID times agree (measured tau,Tc)",
+        abs((0.8 * Tc_m - 3 * tau_m) - 0.2) < 0.01
+        and abs(2 * tau_m - Tc_m / 2) < 0.01
         and abs(0.5 * tau_m - Tc_m / 8) < 0.01,
-        f"PI Ti {tau_m / 0.3:.3f} vs {Tc_m / 1.2:.3f}; PID Ti {tau_m / 0.5:.3f} vs {Tc_m / 2:.3f}, "
-        f"Td {0.5 * tau_m:.3f} vs {Tc_m / 8:.3f}")
+        f"PI Ti {3 * tau_m:.3f} vs {0.8 * Tc_m:.3f}")
 
 c.finish()

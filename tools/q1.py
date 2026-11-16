@@ -20,7 +20,7 @@ from rich.console import Console
 from rich.table import Table
 from rich.text import Text
 
-from tools import schema
+from tools import evidence, schema
 from tools.paths import TIERS, RepoPaths, entry_filename
 from tools.schema import Entry, Issue
 
@@ -34,6 +34,7 @@ CONFIG_KEYS = (
     "threshold",
     "total_problems",
     "tiers",
+    "reference_hashes",
 )
 MIN_DPI, MAX_DPI = 36, 1200
 
@@ -50,6 +51,7 @@ class Q1Config:
     threshold: int
     total_problems: int
     tiers: dict[str, int]
+    reference_hashes: dict[str, str] = field(default_factory=dict)
 
     def slots(self) -> Iterator[tuple[str, int]]:
         """Every (tier, number) in submission order: easy 1.., medium 1.., hard 1.."""
@@ -131,6 +133,21 @@ def parse_config(raw: Any, where: str = "config") -> Q1Config:
     if threshold and total and threshold > total:
         problems.append(f"`threshold` ({threshold}) is larger than `total_problems` ({total})")
 
+    reference_hashes = raw.get("reference_hashes", {})
+    if (
+        not isinstance(reference_hashes, dict)
+        or not reference_hashes
+        or any(
+            not isinstance(k, str)
+            or not k.startswith("reference/")
+            or ".." in Path(k).parts
+            or not isinstance(v, str)
+            or len(v) != 64
+            or any(c not in "0123456789abcdef" for c in v)
+            for k, v in reference_hashes.items()
+        )
+    ):
+        problems.append("`reference_hashes` must map reference/ paths to SHA-256 digests")
     if problems:
         raise ConfigError(f"{where}:\n  - " + "\n  - ".join(problems))
     return Q1Config(
@@ -140,6 +157,7 @@ def parse_config(raw: Any, where: str = "config") -> Q1Config:
         threshold=threshold,
         total_problems=total,
         tiers=tier_counts,
+        reference_hashes=reference_hashes,
     )
 
 
@@ -296,6 +314,7 @@ def scan_tree(paths: RepoPaths, cfg: Q1Config) -> TreeScan:
                             scan.issues.append(
                                 schema.error(rel, f"`verify_script` {script!r} does not exist")
                             )
+    scan.issues += evidence.audit(paths, scan.problems, scan.answers, cfg.reference_hashes)
     scan.issues.sort(key=lambda i: (i.path, i.line or 0))
     return scan
 

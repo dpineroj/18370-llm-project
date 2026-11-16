@@ -13,7 +13,7 @@ import typer
 from rich.console import Console
 from rich.text import Text
 
-from tools import q1
+from tools import evidence, q1, sync
 from tools.paths import DEFAULT_ROOT, RepoPaths
 from tools.rasterize import MAX_DPI, MIN_DPI, rasterize_pdf
 
@@ -148,7 +148,7 @@ def status(ctx: typer.Context) -> None:
 
 
 @app.command()
-def validate(ctx: typer.Context) -> None:
+def validate(ctx: typer.Context, run_verify: bool = False, bind_evidence: bool = False) -> None:
     """Check every problem and answer file; exit 1 if there is any error.
 
     Errors: schema violations; missing or extra files; tier, number or id that
@@ -159,6 +159,39 @@ def validate(ctx: typer.Context) -> None:
     """
     paths, cfg = setup(ctx)
     scan = q1.scan_tree(paths, cfg)
+    if bind_evidence and not run_verify:
+        fail("--bind-evidence requires --run-verify")
+    if run_verify:
+        # Stale hashes may be refreshed only after a successful current-content run.
+        blocking = [i for i in scan.errors if "stale or missing evidence_hashes" not in i.message]
+        if blocking:
+            for issue in blocking:
+                say(str(issue), style="red")
+            fail("Fix validation errors before executing verifiers.")
+        candidates = [(key, e) for key, e in scan.answers.items() if e.meta.get("verify_script")]
+        snapshots = {key: evidence.hashes(paths, *key, e) for key, e in candidates}
+        results = evidence.run_scripts(paths, [e.meta["verify_script"] for _, e in candidates])
+        by_path = {r.script: r for r in results}
+        for result in results:
+            say(f"{'PASS' if result.passed else 'FAIL'} {result.script}")
+            if not result.passed:
+                say(result.output)
+        if any(not r.passed for r in results):
+            fail("Verifier execution failed; no evidence was bound.")
+        pending = []
+        for key, old_entry in candidates:
+            path = paths.answer_file(*key)
+            current, issues = q1.read_entry(path, paths.rel(path))
+            if current is None or issues or evidence.hashes(paths, *key, current) != snapshots[key]:
+                fail(f"Content changed during verification: {paths.rel(path)}; rerun.")
+            result = by_path[str(evidence.script_path(paths, old_entry.meta["verify_script"]))]
+            if bind_evidence and result.passed:
+                current.meta["evidence_hashes"] = snapshots[key]
+                pending.append((path, current))
+        # Check every snapshot before writing any new binding.
+        for path, current in pending:
+            q1.write_entry(path, current)
+        scan = q1.scan_tree(paths, cfg)
     for issue in scan.issues:
         say(str(issue), style="red" if issue.is_error else "yellow")
     errors, warnings = len(scan.errors), len(scan.warnings)
@@ -204,6 +237,48 @@ def build(ctx: typer.Context, dry_run: DryRun = False) -> None:
             + ", ".join(section.skipped_empty),
             style="yellow",
         )
+
+
+def _sync_output(ctx: typer.Context, name: str, dry_run: bool) -> None:
+    paths, cfg = setup(ctx)
+    scan = q1.scan_tree(paths, cfg)
+    if scan.errors:
+        fail("Fix validation errors before generating review/submission metadata.")
+    if name == "packet":
+        output = paths.root / "cross_model_packet.md"
+        text = sync.render_packet(scan, cfg, paths)
+    elif name == "sync-progress":
+        output = paths.root / "q1_progress.md"
+        text = sync.render_progress(
+            scan, cfg, output.read_text(encoding="utf-8") if output.exists() else ""
+        )
+    else:
+        output = paths.build_dir / "model_disclosures.md"
+        text = sync.render_disclosures(scan, cfg)
+    if dry_run:
+        say(text)
+    else:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(text.encode("utf-8"))
+        say(f"Wrote {paths.rel(output)}")
+
+
+@app.command()
+def packet(ctx: typer.Context, dry_run: DryRun = False) -> None:
+    """Generate a blind independent-review packet."""
+    _sync_output(ctx, "packet", dry_run)
+
+
+@app.command()
+def sync_progress(ctx: typer.Context, dry_run: DryRun = False) -> None:
+    """Refresh generated progress counts, preserving surrounding notes."""
+    _sync_output(ctx, "sync-progress", dry_run)
+
+
+@app.command()
+def disclosures(ctx: typer.Context, dry_run: DryRun = False) -> None:
+    """Generate recorded model disclosures for included answers."""
+    _sync_output(ctx, "disclosures", dry_run)
 
 
 if __name__ == "__main__":

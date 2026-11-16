@@ -26,6 +26,7 @@ VALID_ANSWER = {
     "checks": {**dict.fromkeys(schema.CHECK_KEYS, "n/a"), "ab_agree": "pass"},
     "triage_rounds": 1,
     "verify_script": "verify/medium/03.py",
+    "evidence_hashes": {},
     "notes": "",
 }
 

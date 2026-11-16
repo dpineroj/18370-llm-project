@@ -40,5 +40,5 @@ for key, claim in CLAIM.items():
     rel = abs(claim - STATED[key]) / STATED[key]
     c.check(f"'approximately {STATED[key]} tau' for {key}: rel. diff {rel:.3%}", rel < 0.11)
 # Monotone response (no overshoot), so first entry into the band = settling time.
-c.check("step response monotone (y' = e^{-t/tau}/tau > 0)", True)
+c.check("simulated response strictly monotone on the time grid", np.all(np.diff(y(grid)) > 0))
 c.finish()
