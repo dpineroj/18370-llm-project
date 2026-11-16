@@ -109,7 +109,7 @@ for trial in range(N):
         ls_converged_same += int(spread < 1e-5)
     unique_ok += int(np.allclose(J0, J, rtol=1e-4, atol=1e-4 * np.abs(J).max()))
 
-c.check(f"single-output: Jacobian of coefficient map full rank n on all observable pairs",
+c.check("single-output: Jacobian of coefficient map full rank n on all observable pairs",
         tried > 300 and full_rank == tried, f"{full_rank}/{tried}, min rel sv={min_sv:.2e}")
 c.check("single-output: coefficient map is affine in L (FD Jacobian at random L equals J)",
         unique_ok == tried, f"{unique_ok}/{tried}")
