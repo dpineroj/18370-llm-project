@@ -36,6 +36,18 @@ scaffold them unless asked. See README.md for the workflow and commands.
 - Verify scripts must contain checks that could fail: independent recomputation,
   brute-force sweeps, counterexample search. Reject circular checks. Decide
   interval endpoints and boundary cases exactly (sympy), never by a float sign test.
+- MODEL MEMORY IS NOT A SOURCE. Any answer that depends on a recalled
+  textbook-specific table, constant, definition or named convention must be
+  checked against the book (Astrom & Murray, Feedback Systems, 2nd ed., free PDF
+  from the authors; Doyle-Francis-Tannenbaum) before it can be `verified`; until
+  then it is `flagged`. Agreement between agents is not evidence: on 2026-11-16
+  every agent recalled the same wrong Ziegler-Nichols PI constants (Easy 6).
+  The authors' free preprint PDF can differ from the published edition (it does
+  for Table 11.1); the published edition, as read by the user, is authoritative.
+  Use the preprint for definitions, and ask the user when a table or constant matters.
+- Subagents: at most 4 concurrent; every shell command wrapped in a timeout;
+  verifiers use bounded time horizons, bounded frequency grids, and numeric
+  rather than unbounded symbolic integration; retry once on a stall.
 - Gate validation (2026-11-15): 6 planted errors; red team caught 6/6, verify
   scripts 5/6 (missed deliverable is the deliverables audit's job, by design).
 - Keep `q1_progress.md` current; it says where to resume after an interruption.
