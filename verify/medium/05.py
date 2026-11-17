@@ -167,12 +167,52 @@ def gain():
     return sp.Rational(int(rng.choice([-3, -2, -1, 1, 2, 3, 5])), int(rng.choice([1, 2, 3])))
 
 
-N_INST = 180
+N_INST = 140
+N_TARGET = 50
 mismatch_pair, mismatch_all, mismatch_det, mismatch_tf = [], [], [], []
-n_internal_unstable = 0
-n_pair_stable_with_cancel = 0
-n_ST_ok_unstable = n_PS_only = n_CS_only = 0
+stats = {"unstable": 0, "pair_stable_cancel": 0, "ST_ok_unstable": 0, "PS_ok_unstable": 0, "CS_ok_unstable": 0}
 idx_all = list(range(len(pool)))
+ZTEST = (0.37 + 1.91j, -0.83 + 0.55j, 2.2 - 1.3j)
+
+
+def run_instance(it, Np, Dp, Nc, Dc):
+    phi = sp.expand(Dp * Dc + Np * Nc)
+    phiH = hurwitz(phi)
+    sS = stable_tf(Dp * Dc, phi)
+    sT = stable_tf(Np * Nc, phi)
+    sPS = stable_tf(Np * Dc, phi)
+    sCS = stable_tf(Dp * Nc, phi)
+    cancel = sp.degree(sp.gcd(sp.Poly(Np * Nc, s), sp.Poly(Dp * Dc, s))) > 0
+    if (sPS and sCS) != phiH:
+        mismatch_pair.append((Np, Dp, Nc, Dc))
+    if (sS and sT and sPS and sCS) != phiH:
+        mismatch_all.append((Np, Dp, Nc, Dc))
+    if not phiH:
+        stats["unstable"] += 1
+        stats["ST_ok_unstable"] += int(sS and sT)
+        stats["PS_ok_unstable"] += int(sPS)
+        stats["CS_ok_unstable"] += int(sCS)
+    if sPS and sCS and cancel:
+        stats["pair_stable_cancel"] += 1
+    # numerical: char poly of the interconnection equals phi; transfer matrix equals table
+    A, Bw, Co, Do = closed_loop(Np, Dp, Nc, Dc)
+    cphi, cnp, cdp, cnc, cdc = (poly_coeffs(x) for x in (phi, Np, Dp, Nc, Dc))
+    lead = cphi[0]
+    for z in ZTEST:
+        fz = np.polyval(cphi, z)
+        det = np.linalg.det(z * np.eye(A.shape[0]) - A)
+        if abs(det * lead - fz) > 1e-7 * max(1.0, abs(fz)):
+            mismatch_det.append((it, z, det * lead, fz))
+        G = Co @ np.linalg.solve(z * np.eye(A.shape[0]) - A, Bw) + Do
+        Pz = np.polyval(cnp, z) / np.polyval(cdp, z)
+        Cz = np.polyval(cnc, z) / np.polyval(cdc, z)
+        Sz = 1 / (1 + Pz * Cz)
+        Tz = 1 - Sz
+        Gtab = np.array([[Sz, -Pz * Sz, -Sz], [Cz * Sz, -Tz, -Cz * Sz], [Tz, Pz * Sz, -Tz]])
+        if np.max(np.abs(G - Gtab)) > 1e-7 * max(1.0, np.max(np.abs(Gtab))):
+            mismatch_tf.append((it, z))
+
+
 for it in range(N_INST):
     dp_f, dp_deg = pick_factors(4, idx_all, min_deg=1)
     if dp_deg == 0:
@@ -192,45 +232,32 @@ for it in range(N_INST):
         Nc = sp.expand(sum(sp.Integer(int(rng.integers(-4, 5))) * s**k for k in range(dc_deg + 1)))
         if sp.Poly(Nc, s).is_zero or sp.degree(sp.gcd(Nc, Dc), s) > 0:
             Nc = gain()
-    phi = sp.expand(Dp * Dc + Np * Nc)
-    phiH = hurwitz(phi)
-    sS = stable_tf(Dp * Dc, phi)
-    sT = stable_tf(Np * Nc, phi)
-    sPS = stable_tf(Np * Dc, phi)
-    sCS = stable_tf(Dp * Nc, phi)
-    cancel = sp.degree(sp.gcd(sp.Poly(Np * Nc, s), sp.Poly(Dp * Dc, s))) > 0
-    if (sPS and sCS) != phiH:
-        mismatch_pair.append((Np, Dp, Nc, Dc))
-    if (sS and sT and sPS and sCS) != phiH:
-        mismatch_all.append((Np, Dp, Nc, Dc))
-    if not phiH:
-        n_internal_unstable += 1
-        n_ST_ok_unstable += int(sS and sT)
-        n_PS_only += int(sPS)
-        n_CS_only += int(sCS)
-    if sPS and sCS and cancel:
-        n_pair_stable_with_cancel += 1
-    # numerical: char poly of the interconnection equals phi; transfer matrix equals table
-    A, Bw, Co, Do = closed_loop(Np, Dp, Nc, Dc)
-    fphi = sp.lambdify(s, phi, "numpy")
-    fP = sp.lambdify(s, Np / Dp, "numpy")
-    fC = sp.lambdify(s, Nc / Dc, "numpy")
-    lead = float(sp.Poly(phi, s).LC())
-    for z in (0.37 + 1.91j, -0.83 + 0.55j, 2.2 - 1.3j):
-        det = np.linalg.det(z * np.eye(A.shape[0]) - A)
-        if abs(det * lead - fphi(z)) > 1e-7 * max(1.0, abs(fphi(z))):
-            mismatch_det.append((it, z, det * lead, fphi(z)))
-        G = Co @ np.linalg.solve(z * np.eye(A.shape[0]) - A, Bw) + Do
-        Pz, Cz = fP(z), fC(z)
-        Sz = 1 / (1 + Pz * Cz)
-        Tz = 1 - Sz
-        Gtab = np.array([[Sz, -Pz * Sz, -Sz], [Cz * Sz, -Tz, -Cz * Sz], [Tz, Pz * Sz, -Tz]])
-        if np.max(np.abs(G - Gtab)) > 1e-7 * max(1.0, np.max(np.abs(Gtab))):
-            mismatch_tf.append((it, z))
+    run_instance(it, Np, Dp, Nc, Dc)
+
+# targeted batch: low-gain loops with deliberate stable and unstable pole/zero cancellations
+stable_lin = [s + 1, s + 2, s + 3]
+for it in range(N_TARGET):
+    extra = [s, s - 1, s**2 + 1, s + 4][it % 4]  # possibly marginal/unstable plant pole
+    canc = stable_lin[int(rng.integers(0, 3))]
+    other = [f for f in stable_lin if f != canc][int(rng.integers(0, 2))]
+    Dp = sp.expand(canc * other * (extra if it % 3 else 1))
+    Np = sp.Rational(int(rng.integers(1, 6)), 2) * (s + 5 if it % 2 else 1)
+    k = sp.Rational(int(rng.integers(1, 12)), 4)
+    if it % 5 == 4 and sp.Poly(Dp, s).degree() >= 2 and sp.rem(Dp, s - 1, s) == 0:
+        Nc, Dc = k * (s - 1), sp.expand((s + 6) * (s + 7))  # unstable pole cancellation
+    else:
+        Nc, Dc = k * canc * (s + 8), sp.expand((s + 6) * (s + 7))  # stable pole cancellation
+    run_instance(1000 + it, Np, Dp, Nc, Dc)
+
+n_internal_unstable = stats["unstable"]
+n_pair_stable_with_cancel = stats["pair_stable_cancel"]
+n_ST_ok_unstable = stats["ST_ok_unstable"]
+n_PS_only = stats["PS_ok_unstable"]
+n_CS_only = stats["CS_ok_unstable"]
 
 c.check("random instances: {PS, CS} stable <=> phi Hurwitz (exact Routh, exact gcd cancellation)",
         len(mismatch_pair) == 0,
-        f"{N_INST} instances, {n_internal_unstable} internally unstable, mismatches={len(mismatch_pair)}"
+        f"{N_INST}+{N_TARGET} instances, {n_internal_unstable} internally unstable, mismatches={len(mismatch_pair)}"
         + (f", first={mismatch_pair[0]}" if mismatch_pair else ""))
 c.check("random instances: all nine stable <=> phi Hurwitz", len(mismatch_all) == 0,
         f"mismatches={len(mismatch_all)}")
@@ -295,10 +322,13 @@ okc = abs(Sb - 1) < 1e-5 and abs(1 - Sb) < 1e-5 and abs(Pz(zbig) * Sb) < 1e-5 an
 c.check("properness/high-frequency limits S->1, T->0, PS->0, CS->C(inf)", okc, f"S(1e7j)={Sb:.3g}")
 # (d) units/scaling: P -> aP, C -> C/a leaves phi roots (internal stability) unchanged; PS scales by a
 a = sp.Rational(7, 3)
-phiA = sp.expand((s - 2) * (s + 4) + 3 * (s + 5))
-phiB = sp.expand(a * ((s - 2) * (s + 4)) + (a * 3) * (s + 5))  # (aNp)(Nc/a)... cleared denominators
-okd = hurwitz(phiA) == hurwitz(phiB)
-c.check("units: scaling P by a and C by 1/a leaves internal stability unchanged", okd,
-        f"hurwitz={hurwitz(phiA)}")
+A1, _, _, _ = closed_loop(3 * (s + 5), (s - 2) * (s + 4), 2 * s + 1, s + 6)
+A2, _, _, _ = closed_loop(a * 3 * (s + 5), (s - 2) * (s + 4), (2 * s + 1) / a, s + 6)
+ev1 = np.sort_complex(np.linalg.eigvals(A1))
+ev2 = np.sort_complex(np.linalg.eigvals(A2))
+phiA = sp.expand((s - 2) * (s + 4) * (s + 6) + 3 * (s + 5) * (2 * s + 1))
+okd = np.allclose(ev1, ev2, atol=1e-8) and (bool(np.all(ev1.real < 0)) == hurwitz(phiA))
+c.check("units: scaling P by a and C by 1/a leaves closed-loop eigenvalues (internal stability) unchanged", okd,
+        f"eig={np.round(ev1, 4)}, hurwitz(phi)={hurwitz(phiA)}")
 
 c.finish()
