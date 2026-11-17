@@ -23,13 +23,21 @@ _sol = solve_ivp(
     lambda t, x: [x[1], 1.0 - x[0] - 0.5 * x[1]],
     (0.0, 40.0),
     [0.0, 0.0],
-    method="DOP853",
-    rtol=1e-12,
-    atol=1e-14,
+    method="RK45",
+    rtol=1e-10,
+    atol=1e-12,
     dense_output=True,
 )
 TG = np.linspace(0.0, 30.0, 150001)  # dt = 2e-4
 _XG = _sol.sol(TG)
+_radau = solve_ivp(
+    lambda t, x: [x[1], 1.0 - x[0] - 0.5 * x[1]],
+    (0.0, 40.0), [0.0, 0.0], method="Radau",
+    rtol=1e-10, atol=1e-12, dense_output=True,
+)
+c.check("RK45 and Radau succeed and agree on the declared simulation grid",
+        _sol.success and _radau.success and
+        np.max(np.abs(_XG - _radau.sol(TG))) < 1e-8)
 
 
 def ysim_fun(a):

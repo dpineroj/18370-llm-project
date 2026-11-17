@@ -102,6 +102,70 @@ where $\omega_0$ is the undamped natural frequency when the control signal is ze
 
 Here $\omega_i = d\varphi_i/dt$; the inputs are motor current $I$ and disturbance torque $T_d$.
 
+## 1.29.medium
+
+Source: problems/medium/29.md; page 12
+
+Figure notes: 
+
+(Impulse response and convolution) Let $u$ be a causal, locally integrable input, extended by zero for negative time. Interpret $\delta$ as the Dirac distribution, with the usual causal-convolution convention. Show that
+
+$$
+u(t) = \int_{-\infty}^{\infty} \delta(t - \tau) u(\tau)\, d\tau.
+$$
+
+Use this identity, linearity, and time invariance to derive the zero-state response
+
+$$
+y(t) = \int_0^t h(t - \tau) u(\tau)\, d\tau, \qquad t > 0,
+$$
+
+where $h$ is the causal impulse response of the system.
+
+## 1.31.medium
+
+Source: problems/medium/31.md; page 13
+
+Figure notes: 
+
+(Keynesian economics) Consider the discrete-time macroeconomic model
+
+$$
+\begin{bmatrix} C[t+1] \\ I[t+1] \end{bmatrix} = \begin{bmatrix} a & a \\ ab - b & ab \end{bmatrix} [\, C[t] \quad I[t] \,]^T + [\, a \quad ab \,]^T G[t],
+$$
+
+$$
+Y[t] = C[t] + I[t] + G[t].
+$$
+
+Determine the eigenvalues of the dynamics matrix. When do they have magnitude less than 1? Assume equilibrium with constant consumption $C$, investment $I$, and government expenditure $G$. Explore what happens when government expenditure increases by 10%. Use $a = 0.25$ and $b = 0.5$.
+
+## 1.35.medium
+
+Source: problems/medium/35.md; page 14
+
+Figure notes: Two parts. Left: a cart of mass $M$ on wheels on a horizontal surface, pushed by a horizontal force $F$ from the left; its position $p$ is measured from a fixed reference line to a dashed vertical line through the cart's center. Two identical inverted pendula are hinged to the top of the cart, each a rod of length $l$ with a point mass $m$ at the top; the left one makes angle $\theta_1$ with the vertical and the right one angle $\theta_2$ with the vertical (dashed vertical reference lines at each hinge). Right: a block diagram in which one input line splits into two identical blocks each labeled $S$ (one above the other), each with its own output arrow to the right; the outputs are not combined. Caption: "Figure 6.3: An unreachable system. The two identical pendula are affected by the same input, so their states cannot be controlled arbitrarily."
+
+(Unreachable systems) Consider the system shown in Figure 6.3. Write the dynamics of the two subsystems as
+
+$$
+\frac{dx}{dt} = Ax + Bu, \qquad \frac{dz}{dt} = Az + Bu.
+$$
+
+If $x$ and $z$ have the same initial condition, they will always have the same state regardless of the input. Show that this violates the definition of reachability and that the reachability matrix $W_r$ is not full rank.
+
+## 1.47.medium
+
+Source: problems/medium/47.md; page 18
+
+Figure notes: Block diagram (same structure as Figure 11.1, without the dashed boxes). Signal $r$ enters block $F(s)$; its output goes to a summing junction $\Sigma$ whose other input comes from below, from the output of a block labeled $-1$. The junction output is $e$, which enters $C(s)$; its output is $u$, which enters a summing junction $\Sigma$ with $d$ entering from above; the sum is $\nu$, which enters $P(s)$; its output is $\eta$, which enters a summing junction $\Sigma$ with $n$ entering from above; the sum is $y$, which exits to the right and is fed back along the bottom into the $-1$ block. No signs are marked on the summing junctions; the sign inversion is the explicit $-1$ block. Implied equations: $e = F r - y$, $u = C e$, $\nu = u + d$, $\eta = P \nu$, $y = \eta + n$. The signal between the disturbance junction and $P(s)$ is the Greek letter $\nu$ (nu); confirmed at 1200 DPI against the embedded figure (it can be misread as Latin v). Caption: "Figure 8.7: Feedback system with reference r, process disturbance d, and measurement noise n."
+
+Using block-diagram algebra, show that the transfer functions from $d$ to $y$ and $n$ to $y$ in Figure 8.7 are
+
+$$
+G_{yd} = \frac{P}{1 + PC}, \qquad G_{yn} = \frac{1}{1 + PC}.
+$$
+
 ## 1.59.medium
 
 Source: problems/medium/59.md; page 23
@@ -125,6 +189,18 @@ $$
 Design a feedforward compensator giving a response with critical damping ($\zeta = 1$).
 
 Use a cascade feedforward compensator $F(s)$, so the reference-to-output transfer function is $P(s)F(s)$. Assume $m, c, k > 0$.
+
+## 1.61.medium
+
+Source: problems/medium/61.md; page 24
+
+Figure notes: Figure 11.1, identical to the one in Medium 59: block diagram with dashed "Controller" and "Process" boxes. $r \to F(s) \to \Sigma$ (other input from a $-1$ block fed by $y$) $\to e \to C(s) \to u \to \Sigma$ (with $d$ from above) $\to \nu \to P(s) \to \eta \to \Sigma$ (with $n$ from above) $\to y$, which exits right and is fed back to the $-1$ block. No signs on summing junctions; sign inversion by the explicit $-1$ block. Implied equations: $e = F r - y$, $u = C e$, $\nu = u + d$, $\eta = P \nu$, $y = \eta + n$. Caption: "Figure 11.1: Basic feedback loop with two degrees of freedom."
+
+(Sensitivity of feedback and feedforward) For Figure 11.1 let $G_{yr}$ relate the measured signal $y$ to reference $r$. Show that its sensitivities to $F$ and $C$ are
+
+$$
+\frac{dG_{yr}}{dF} = \frac{CP}{1 + PC}, \qquad \frac{dG_{yr}}{dC} = \frac{FP}{(1 + PC)^2} = \frac{G_{yr} S}{C}.
+$$
 
 ## 1.63.medium
 

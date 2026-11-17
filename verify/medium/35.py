@@ -148,7 +148,7 @@ def make_u(seed):
     amps = r.normal(size=6)
     freqs = r.uniform(0.2, 5.0, size=6)
     phs = r.uniform(0, 2 * np.pi, size=6)
-    return lambda t: float(np.sum(amps * np.sin(freqs * t + phs)) + 3.0 * np.sign(np.sin(1.7 * t)))
+    return lambda t: float(np.sum(amps * np.sin(freqs * t + phs)))
 
 
 max_dev = 0.0
@@ -156,13 +156,31 @@ for seed in range(5):
     u = make_u(seed)
     x0 = rng.normal(size=2)
 
-    def f(t, s, u=u):
+    def f(t, s, square, u=u):
         x, z = s[:2], s[2:]
-        uu = u(t)
+        uu = u(t) + square
         return np.concatenate([An @ x + Bn[:, 0] * uu, An @ z + Bn[:, 0] * uu])
 
-    sol = solve_ivp(f, (0, 3.0), np.concatenate([x0, x0]), rtol=1e-11, atol=1e-12, max_step=0.03)
-    dev = np.max(np.abs(sol.y[:2] - sol.y[2:])) / max(1.0, np.max(np.abs(sol.y)))
+    grid = np.linspace(0, 3.0, 301)
+    # Restart at the known square-wave jump. A solver must not step across it.
+    trajectories = []
+    successes = []
+    for method in ("RK45", "Radau"):
+        initial = np.concatenate([x0, x0])
+        trajectory = np.empty((4, len(grid)))
+        for left, right, square in ((0.0, np.pi / 1.7, 3.0), (np.pi / 1.7, 3.0, -3.0)):
+            segment = solve_ivp(lambda t, state, square=square: f(t, state, square),
+                                (left, right), initial, method=method, dense_output=True,
+                                rtol=1e-10, atol=1e-12, max_step=0.03)
+            successes.append(segment.success)
+            mask = (grid >= left) & (grid <= right)
+            trajectory[:, mask] = segment.sol(grid[mask])
+            initial = segment.y[:, -1]
+        trajectories.append(trajectory)
+    c.check(f"equal-start simulation {seed}: RK45/Radau success and agreement",
+            all(successes) and np.allclose(*trajectories, rtol=1e-8, atol=1e-8))
+    result = trajectories[0]
+    dev = np.max(np.abs(result[:2] - result[2:])) / max(1.0, np.max(np.abs(result)))
     max_dev = max(max_dev, dev)
 c.check("simulation: x(0)=z(0) => x(t)=z(t) for random inputs (rel dev < 1e-9)", max_dev < 1e-9, f"max rel dev={max_dev:.2e}")
 
@@ -182,7 +200,11 @@ for seed in range(4):
         uu = K @ np.array([np.sin(t), np.cos(2 * t), t, 1.0])
         return np.concatenate([A3 @ x + B3 @ uu, A3 @ z + B3 @ uu])
 
-    sol = solve_ivp(f3, (0, T), np.concatenate([x0, z0]), rtol=1e-11, atol=1e-12)
+    grid = np.linspace(0, T, 151)
+    sol = solve_ivp(f3, (0, T), np.concatenate([x0, z0]), method="RK45", t_eval=grid, rtol=1e-10, atol=1e-12)
+    radau = solve_ivp(f3, (0, T), np.concatenate([x0, z0]), method="Radau", t_eval=grid, rtol=1e-10, atol=1e-12)
+    c.check(f"unequal-start simulation {seed}: RK45/Radau success and agreement",
+            sol.success and radau.success and np.allclose(sol.y, radau.y, rtol=1e-8, atol=1e-8))
     e_sim = sol.y[:3, -1] - sol.y[3:, -1]
     errs.append(np.max(np.abs(e_sim - expm(A3 * T) @ (x0 - z0))))
 c.check("simulation: x(T)-z(T) = e^{AT}(x0-z0) independent of input", max(errs) < 1e-7, f"max err={max(errs):.2e}")

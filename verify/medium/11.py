@@ -8,6 +8,7 @@ import mpmath as mp
 import numpy as np
 import sympy as sp
 from scipy import integrate
+from scipy.linalg import matrix_balance
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from _check import Checks  # noqa: E402
@@ -194,18 +195,32 @@ c.check("exact e(t) at t=10,15,20,30 matches claimed magnitudes (within 6%)", ok
 # xp' = Ap xp + Bp(u + d), u = Cc xc + Dk e, xc' = Ac xc + Bc e, e = r - Cp xp  (Acl assembled above)
 Br = np.concatenate([Bp[:, 0] * Dk, Bc[:, 0]])
 Bd = np.concatenate([Bp[:, 0], np.zeros(5)])
+# Balance the canonical realization before tight-tolerance integration. This is
+# an invertible state similarity, not a transfer-function reduction.
+balanced_A, transform = matrix_balance(Acl)
+balanced_Br = np.linalg.solve(transform, Br)
+balanced_Bd = np.linalg.solve(transform, Bd)
+c.check("balanced realization retains every physical closed-loop state",
+        np.allclose(Acl @ transform, transform @ balanced_A, rtol=1e-12, atol=1e-12)
+        and np.linalg.matrix_rank(transform) == 8)
 
 
 def rhs(tt, x):
-    return Acl @ x + Br * tt + Bd * np.sin(2 * tt)
+    return balanced_A @ x + balanced_Br * tt + balanced_Bd * np.sin(2 * tt)
 
 
-tgrid = np.linspace(0, 40, 100001)
-simres = integrate.solve_ivp(rhs, (0, 40), np.zeros(8), t_eval=tgrid, method="DOP853", rtol=1e-11, atol=1e-13)
+tgrid = np.linspace(0, 40, 10001)
+simres = integrate.solve_ivp(rhs, (0, 40), np.zeros(8), t_eval=tgrid, method="RK45", rtol=1e-10, atol=1e-12)
+radau = integrate.solve_ivp(rhs, (0, 40), np.zeros(8), t_eval=tgrid, method="Radau", jac=balanced_A, rtol=1e-10, atol=1e-12)
+simres.y = transform @ simres.y
+radau.y = transform @ radau.y
+c.check("RK45 and Radau both succeed and agree on all state samples",
+        simres.success and radau.success and
+        np.allclose(simres.y, radau.y, rtol=1e-8, atol=1e-8))
 e_sim = tgrid - (Cp @ simres.y[:3])[0]
 imax = int(np.argmax(np.abs(e_sim)))
-e_exact_grid = np.array([float(fe(mp.mpf(float(x)))) for x in tgrid[::500]])
-agree = np.max(np.abs(e_sim[::500] - e_exact_grid))
+e_exact_grid = np.array([float(fe(mp.mpf(float(x)))) for x in tgrid[::50]])
+agree = np.max(np.abs(e_sim[::50] - e_exact_grid))
 c.check("simulation success and sim error agrees with exact inverse Laplace of E (|diff|<1e-6)",
         simres.success and agree < 1e-6, f"max diff={agree:.3g}")
 c.check("simulated max|e| ~ 0.342 at t ~ 4.65", abs(np.abs(e_sim[imax]) - 0.342) < 0.005 and abs(tgrid[imax] - 4.65) < 0.1,

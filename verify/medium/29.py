@@ -92,7 +92,7 @@ for eps in (0.1, 0.01, 0.001):
     dist_err.append(abs(np.sum(sm * phi(tg)) * dt - ref))
 c.check("distributional: <delta_eps*u, phi> -> <u, phi> for discontinuous causal u",
         dist_err[-1] < 1e-6 * max(1.0, abs(ref)) and dist_err[0] > dist_err[-1],
-        f"errors={['%.2e' % e for e in dist_err]}, <u,phi>={ref:.6f}")
+        f"errors={[format(e, '.2e') for e in dist_err]}, <u,phi>={ref:.6f}")
 
 # ======================================================================
 # Part 2: Step 2 estimate for u_Delta -> u
@@ -116,7 +116,7 @@ for Delta in (0.2, 0.05, 0.01):
     if err > bnd:
         step2_bad += 1
 c.check("Step 2 bound |<u_D,phi>-<u,phi>| <= D*|phi'|_inf*int|u| holds and error -> 0",
-        step2_bad == 0 and s2_errs[-1] < s2_errs[0], f"errs={['%.2e' % e for e in s2_errs]}")
+        step2_bad == 0 and s2_errs[-1] < s2_errs[0], f"errs={[format(e, '.2e') for e in s2_errs]}")
 
 
 # ======================================================================
@@ -175,7 +175,7 @@ for Delta in (0.1, 0.01, 0.001):
             tot += uk * Delta * (C @ expm(A * (t0 - kk * Delta)) @ B).item()
     rs_err.append(abs(tot - y_true))
 c.check("Riemann sum sum u_k*Delta*h(t-k*Delta) -> convolution as Delta -> 0 (first order: ~10x per decade)",
-        rs_err[-1] < 2e-2 * rs_err[0] and rs_err[-1] < 2e-3, f"errs={['%.2e' % e for e in rs_err]}")
+        rs_err[-1] < 2e-2 * rs_err[0] and rs_err[-1] < 2e-3, f"errs={[format(e, '.2e') for e in rs_err]}")
 
 # ======================================================================
 # Exact symbolic check against ODE and Laplace transform (exact rational a, w for speed)
@@ -229,7 +229,7 @@ for w_ in (1e-1, 1e-2, 1e-3):
     hv = np.array([(C @ expm(A * tt) @ B).item() for tt in (0.5, 1.0, 2.0)])
     pul_err.append(np.max(np.abs(yv - hv)))
 c.check("limit u -> delta: zero-state response to narrow unit pulse -> h(t)", pul_err[-1] < 2e-3 and pul_err[-1] < pul_err[0],
-        f"errs={['%.2e' % e for e in pul_err]}")
+        f"errs={[format(e, '.2e') for e in pul_err]}")
 
 # (ii) feedthrough: h = D delta + h_r gives y = D u + h_r*u
 D = 0.8

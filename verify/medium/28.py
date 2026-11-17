@@ -17,29 +17,29 @@ rng = np.random.default_rng(2828)
 t, s, tau = sp.symbols("t s tau", real=True)
 
 # ---------------- Exact symbolic instances of h*u' = (h*u)' ----------------
-def I(f, a, b):
+def exact_integral(f, a, b):
     """Exact improper integral over tau, after expanding sin/cos(t - tau) so t factors out (fast in sympy)."""
     return sp.integrate(sp.expand(sp.expand_trig(f)), (tau, a, b), conds="none")
 
 
 # (1) causal h = e^{-tau} 1(tau), u = sin
 h1 = sp.exp(-tau)
-y1 = I(h1 * sp.sin(t - tau), 0, sp.oo)
-r1 = I(h1 * sp.cos(t - tau), 0, sp.oo)
+y1 = exact_integral(h1 * sp.sin(t - tau), 0, sp.oo)
+r1 = exact_integral(h1 * sp.cos(t - tau), 0, sp.oo)
 c.check("exact: h=e^-t 1(t), u=sin: d/dt(h*u) == h*u'", sp.simplify(sp.diff(y1, t) - r1) == 0, f"y={sp.simplify(y1)}, h*u'={sp.simplify(r1)}")
 
 # (2) two-sided h = e^{-|tau|}/2, u = exp(-t^2)*... use u = 1/(1+e^{-t}) (logistic, bounded C1, u' bounded) - do numerically below;
 # symbolic: u = cos(2t), h = e^{-|tau|}/2
 h2p = sp.exp(-tau) / 2
-y2 = I(h2p * sp.cos(2 * (t - tau)), 0, sp.oo) + I(sp.exp(tau) / 2 * sp.cos(2 * (t - tau)), -sp.oo, 0)
-r2 = I(h2p * sp.diff(sp.cos(2 * (t - tau)), t), 0, sp.oo) + I(sp.exp(tau) / 2 * sp.diff(sp.cos(2 * (t - tau)), t), -sp.oo, 0)
+y2 = exact_integral(h2p * sp.cos(2 * (t - tau)), 0, sp.oo) + exact_integral(sp.exp(tau) / 2 * sp.cos(2 * (t - tau)), -sp.oo, 0)
+r2 = exact_integral(h2p * sp.diff(sp.cos(2 * (t - tau)), t), 0, sp.oo) + exact_integral(sp.exp(tau) / 2 * sp.diff(sp.cos(2 * (t - tau)), t), -sp.oo, 0)
 c.check("exact: two-sided h=e^-|t|/2, u=cos 2t: d/dt(h*u) == h*u'", sp.simplify(sp.diff(y2, t) - r2) == 0, f"y={sp.simplify(y2)}")
 
 # (3) u growing linearly (u' bounded but u unbounded): u = t + sin t, h = tau e^{-tau} 1(tau) (needs finite first moment)
 h3 = tau * sp.exp(-tau)
 u3 = lambda x: x + sp.sin(x)  # noqa: E731
-y3 = I(h3 * u3(t - tau), 0, sp.oo)
-r3 = I(h3 * (1 + sp.cos(t - tau)), 0, sp.oo)
+y3 = exact_integral(h3 * u3(t - tau), 0, sp.oo)
+r3 = exact_integral(h3 * (1 + sp.cos(t - tau)), 0, sp.oo)
 c.check("exact: unbounded u=t+sin t (u' bounded), h=t e^-t: d/dt(h*u) == h*u'", sp.simplify(sp.diff(y3, t) - r3) == 0, f"y={sp.simplify(y3)}")
 
 # ---------------- Numeric: non-smooth u' (C1 but not C2), heavy-tail h ----------------
