@@ -3,10 +3,10 @@
 | Tier | Verified | Drafted | Flagged | Unsolved | Omitted |
 |---|---:|---:|---:|---:|---:|
 | easy | 7 | 0 | 0 | 0 | 0 |
-| medium | 39 | 0 | 0 | 29 | 0 |
+| medium | 47 | 0 | 0 | 21 | 0 |
 | hard | 8 | 8 | 0 | 56 | 0 |
 
-Declared verified: 54/147; threshold: 80.
+Declared verified: 62/147; threshold: 80.
 Double-checked transcriptions: 147/147.
 Validation: 0 errors, 0 warnings.
 

@@ -111,21 +111,51 @@ pd = np.poly1d([1, -5, 6])
 pn = np.poly1d([1, -1])
 
 
+PD_C, PN_C = pd.coeffs, pn.coeffs
+JW = 1j * WG
+PD_JW = np.polyval(PD_C, JW)
+
+
+def _trim(a):
+    a = np.atleast_1d(np.asarray(a, dtype=float))
+    nz = np.flatnonzero(a)
+    return a[nz[0]:] if nz.size else np.zeros(1)
+
+
+def _padd(a, b):
+    n = max(len(a), len(b))
+    return np.pad(a, (n - len(a), 0)) + np.pad(b, (n - len(b), 0))
+
+
+def _roots(p):
+    p = _trim(p)
+    if len(p) < 2:
+        return np.zeros(0, dtype=complex)
+    comp = np.diag(np.ones(len(p) - 2), -1)
+    comp[0, :] = -p[1:] / p[0]
+    return np.linalg.eigvals(comp)
+
+
 def stab_and_norm(num, den):
-    """num/den numpy coefficient arrays of C. Return (stable, gridnorm, S(1), S(2), S(3))."""
-    cn, cd = np.poly1d(num), np.poly1d(den)
-    if len(cn.coeffs) > len(cd.coeffs):
+    """num/den numpy coefficient arrays of C. Return (stable, gridnorm, S(1), S(2), S(3)).
+
+    Same logic as the original poly1d version (leading zeros trimmed, properness, Hurwitz
+    closed loop, no RHP cancellation, grid norm); plain arrays only, for speed."""
+    num, den = _trim(num), _trim(den)
+    if len(num) > len(den):
         return False, None, None
-    ch = pd * cd + pn * cn
-    r = np.roots(ch.coeffs)
+    ch = _padd(np.convolve(PD_C, den), np.convolve(PN_C, num))
+    r = _roots(ch)
     if np.any(r.real >= -1e-9):
         return False, None, None
     # no RHP cancellation
-    if abs(cn(2)) < 1e-8 or abs(cn(3)) < 1e-8 or abs(cd(1)) < 1e-8:
+    if abs(np.polyval(num, 2)) < 1e-8 or abs(np.polyval(num, 3)) < 1e-8 or abs(np.polyval(den, 1)) < 1e-8:
         return False, None, None
-    jw = 1j * WG
-    S = pd(jw) * cd(jw) / ch(jw)
-    return True, float(np.max(np.abs(S))), (cd(1) * pd(1) / ch(1), pd(2) * cd(2) / ch(2), pd(3) * cd(3) / ch(3))
+    S = PD_JW * np.polyval(den, JW) / np.polyval(ch, JW)
+    ch1, ch2, ch3 = np.polyval(ch, 1), np.polyval(ch, 2), np.polyval(ch, 3)
+    return True, float(np.max(np.abs(S))), (np.polyval(den, 1) * np.polyval(PD_C, 1) / ch1,
+                                             np.polyval(PD_C, 2) * np.polyval(den, 2) / ch2,
+                                             np.polyval(PD_C, 3) * np.polyval(den, 3) / ch3)
 
 
 rng = np.random.default_rng(16)
