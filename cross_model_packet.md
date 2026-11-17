@@ -28,7 +28,7 @@ For each input-output transfer function, set all other independent inputs to zer
 
 Source: problems/medium/02.md; page 4
 
-Figure notes: 
+Figure notes:
 
 True or false: Can the Bode phase plot be uniquely constructed from the Bode magnitude plot alone for a stable, minimum-phase transfer function?
 
@@ -36,7 +36,7 @@ True or false: Can the Bode phase plot be uniquely constructed from the Bode mag
 
 Source: problems/medium/14.md; page 7
 
-Figure notes: 
+Figure notes:
 
 Let $P(s) = 4(s - 2)/(s + 1)^2$ be controlled in unity negative feedback by a proper controller, with internal stability and $S = 1/(1 + PC)$. Suppose $\|S\|_\infty = 1.5$. Give a strictly positive lower bound on
 
@@ -54,7 +54,7 @@ $$
 
 Source: problems/medium/22.md; page 10
 
-Figure notes: 
+Figure notes:
 
 (Electric generator) A generator connected to a strong grid satisfies
 
@@ -106,7 +106,7 @@ Here $\omega_i = d\varphi_i/dt$; the inputs are motor current $I$ and disturbanc
 
 Source: problems/medium/29.md; page 12
 
-Figure notes: 
+Figure notes:
 
 (Impulse response and convolution) Let $u$ be a causal, locally integrable input, extended by zero for negative time. Interpret $\delta$ as the Dirac distribution, with the usual causal-convolution convention. Show that
 
@@ -126,7 +126,7 @@ where $h$ is the causal impulse response of the system.
 
 Source: problems/medium/31.md; page 13
 
-Figure notes: 
+Figure notes:
 
 (Keynesian economics) Consider the discrete-time macroeconomic model
 
@@ -178,7 +178,7 @@ Figure notes: Two figures. Figure 11.1: block diagram with two dashed boxes, "Co
 
 Source: problems/medium/60.md; page 23
 
-Figure notes: 
+Figure notes:
 
 Consider the spring-mass system with transfer function
 
@@ -206,7 +206,7 @@ $$
 
 Source: problems/medium/63.md; page 24
 
-Figure notes: 
+Figure notes:
 
 (Disturbance reduction through feedback) An output has been measured to estimate potential disturbance attenuation by feedback. An analysis shows that a closed-loop system can be designed with sensitivity
 
@@ -219,3 +219,17 @@ Estimate the possible disturbance reduction for measured disturbance
 $$
 y(t) = 5\sin(0.1t) + 3\sin(0.17t) + 0.5\cos(0.9t) + 0.1t.
 $$
+
+## 1.9.hard
+
+Source: problems/hard/09.md; page 28
+
+Figure notes:
+
+(Robust stability under real parameter variation) For $C(s) = 10$ and plant $1/(s - a)$:
+
+(a) Find the range of $a$ for internal stability.
+
+(b) Treat $a$ as a perturbation with nominal plant $P(s) = 1/s$, apply robust stability theory, and compare with (a).
+
+(c) Repeat with nominal plant $P(s) = 1/(s + 100)$.

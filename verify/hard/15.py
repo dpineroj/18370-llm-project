@@ -360,6 +360,19 @@ for label, Cx, target in (("C0", C0, float(S0)), ("C1", C1, 0.0)):
     slow = np.min(np.abs(np.roots(denc).real))
     T = np.linspace(0, 25 / slow, 20000)
     _, e = signal.step((numc, denc), T=T)
+    from scipy.integrate import solve_ivp
+    As, Bs, Cs, Ds = signal.tf2ss(numc, denc)
+    samples = np.linspace(0, T[-1], 501)
+    outputs = []
+    for method in ('RK45', 'Radau'):
+        sol = solve_ivp(lambda t, x: As @ x + Bs[:, 0], (0, T[-1]),
+                        np.zeros(len(As)), method=method, t_eval=samples,
+                        rtol=1e-10, atol=1e-12)
+        outputs.append((Cs @ sol.y + Ds[0, 0]).ravel())
+        c.check(f'{label} {method} succeeds and approaches exact DC error',
+                sol.success and abs(outputs[-1][-1] - target) < 1e-4, '')
+    c.check(f'{label}: RK45 and Radau agree',
+            np.max(np.abs(outputs[0] - outputs[1])) < 1e-8, '')
     c.check(f"time sim: unit-step error e(T) for {label} matches predicted {target:.4g}",
             abs(e[-1] - target) < 1e-4, f"e(T)={e[-1]:.6g}, T={T[-1]:.3g}")
 

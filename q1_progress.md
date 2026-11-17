@@ -3,10 +3,10 @@
 | Tier | Verified | Drafted | Flagged | Unsolved | Omitted |
 |---|---:|---:|---:|---:|---:|
 | easy | 7 | 0 | 0 | 0 | 0 |
-| medium | 55 | 0 | 0 | 13 | 0 |
-| hard | 12 | 4 | 0 | 56 | 0 |
+| medium | 57 | 0 | 0 | 11 | 0 |
+| hard | 16 | 0 | 0 | 56 | 0 |
 
-Declared verified: 74/147; threshold: 80.
+Declared verified: 80/147; threshold: 80.
 Double-checked transcriptions: 147/147.
 Validation: 0 errors, 0 warnings.
 
@@ -14,9 +14,9 @@ Validation: 0 errors, 0 warnings.
 
 # Q1 progress
 
-Current continuation: reviewed Claude commits through eea289d and recovered wave5 A/B work. All 147 source transcriptions are double-checked. Existing 64 verifiers passed on review; Medium 5, 11, 13, 15, 35 and 38 have now completed review and individual verification, 70 verified after passing the full evidence-binding gate. See config/claude_handoff_review.md for corrections and provenance. Tests: 166 passed; Ruff clean. Resume with Hard 9-16 (eight drafts need independent verification and red-team release), then Medium 41/43 to target 80. Remaining Medium: 41, 43, 48, 51, 53, 54, 56, 58, 64, 65, 66, 67, 68. Generated counts above reflect the final gate state.
+Current continuation (2026-11-17): reviewed Claude through fe0b377 and retained his completed Hard 13/14 records. Completed Hard 15/16 and Medium 41/48 using recovered independent solutions, adversarial review and current verifier execution. The full gate passed all 80 scripts with zero errors/warnings and bound evidence hashes. All 147 transcriptions remain double-checked. Milestone 1 reached: 80/147 verified (7 easy, 57 medium, 16 hard); 67 remain. See config/claude_nov17_handoff_review.md for review details and corrections.
 
-Claude resumed 2026-11-17 09:40 ET from df612fd (70 verified, ChatGPT continuation committed). In progress: Hard 9-16 Solver B (drafts in q1/hard used as Solver A; session scratchpad waveH1/), and Medium batch 6 group 1 (41, 43, 48, 51; scratchpad wave6/). Batch-6 group 2 (53, 54, 56, 58) and batch 7 (64-68) have analyses written (wave6/, wave7/). Hard 17-72 not started.
+Resume with Medium 43 and 51: independent Claude A/B solutions are recovered in scratch/claude-nov17/wave6/solve/A1 and B1; verifier construction and adversarial review are still required. Remaining Medium: 43, 51, 53, 54, 56, 58, 64, 65, 66, 67, 68. Hard 17-72 remain unsolved. Do not count recovered drafts as verified. New review-agent attempts hit a service usage limit; principal reviewer completed this batch directly. Earlier infrastructure/review history is in config/claude_handoff_review.md. No reference files were changed.
 
 The notes below are historical unless replaced by generated counts; pending Easy 6/52/57 statements are superseded.
 

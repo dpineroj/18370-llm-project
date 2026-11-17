@@ -22,6 +22,8 @@ tiers:
 
 # Immutable course-source byte digests, recorded before execution upgrades.
 reference_hashes:
+  # Operational handoff added under reference/ at the user's explicit request.
+  reference/claude_code_handoff.md: 29ac4b1e773862da854be14320f865df278b0e3cc6c60a4d49ba0c93437a099b
   reference/18370_F26_Project.pdf: 3bdab3a9264a9636ec1e9441b3f3656114572ed0651baa87879c61b66461189b
   reference/diversity_prompt.md: 9ad1bd4f592cbe1461cb3396d71ed3d4bddcaeed5d00499fbc3d3df4fec03f91
   reference/problems.pdf: 3de02117edc2645e2952c00e3048bee5ede0667fffcd50dbcb4fe820180acba5
