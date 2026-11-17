@@ -1,6 +1,6 @@
-# 18-370 LLM Project: Question 1
+# 18-370 LLM Project
 
-This is our team's folder for Question 1 of the 18-370 project.
+Team folder
 Questions 2 and 3 are not set up here yet.
 
 ## Evidence gate and generated metadata
@@ -55,13 +55,13 @@ are documented in `verify/_lib/README.md`.
 | **Dec 9** | Final due date. |
 
 - 80 right answers (and no wrong ones) locks in at least 85% of Q1's points.
-- Wrong answers can cost us points. So we only hand in answers we have checked.
+- Wrong answers can cost us points.
 - The team with the most right answers gets a bonus worth one attendance quiz.
 - Turning in at a checkpoint lets us see where we are on the leaderboard.
 
 ## Getting set up (do this once)
 
-You need Git and Python 3.11 or newer.
+Git and Python 3.11 or newer.
 
 ```powershell
 git clone https://github.com/dpineroj/18370-llm-project.git
@@ -80,7 +80,7 @@ If Windows won't run `Activate.ps1`, run this once, then try again:
 
 | Folder | What's inside |
 |---|---|
-| `reference/` | The official course files. **Never change these.** |
+| `reference/` | The official course files. |
 | `problems/` | One file per problem. We type each problem in here. |
 | `problems/_pages/` | A picture of each PDF page. Made by `rasterize`. Not on GitHub. |
 | `q1/` | One file per answer. |
@@ -88,19 +88,19 @@ If Windows won't run `Activate.ps1`, run this once, then try again:
 | `tools/` | Our helper program. |
 | `tests/` | Tests that make sure the helper program works. |
 | `config/q1.yaml` | Settings. |
-| `build/` | Files the helper program makes. Don't edit these by hand. |
+| `build/` | Files the helper program makes.  |
 
 Problem numbers start over at 1 in each level. So medium problem 5 is in
 `problems/medium/05.md`, and its answer is in `q1/medium/05.md`.
 
-## How to do one problem
+## how one problem is done by the model
 
-1. **Type it up.** Open the page picture in `problems/_pages/`. Type the
-   problem into its file in `problems/`. Write math in LaTeX, like
-   `$G(s) = \frac{1}{s+1}$`. If the problem has a figure, describe it in words in
-   `figure_notes`. Then set `transcription_status: transcribed`.
-   - Don't copy text out of the PDF. The math comes out scrambled.
-2. **Double-check it.** Look at the page picture again and compare it to what
+1. **Type it up.** Opens the page picture in `problems/_pages/`. Types the
+   problem into its file in `problems/`. Writse math in LaTeX, like
+   `$G(s) = \frac{1}{s+1}$`. If the problem has a figure, describes it in words in
+   `figure_notes`. Then sets `transcription_status: transcribed`.
+   - Dosen't copy text out of the PDF. The math comes out scrambled.
+2. **Double-check it.** Looks at the page picture again and compare it to what
    was typed. If it all matches, set `transcription_status: double_checked`.
 3. **Solve it.** Give the problem to an AI model.
    - Put the answer in the answer file under `## Final Answer`.
@@ -161,20 +161,5 @@ A computer reads our `## Final Answer` sections, so:
 
 `validate` checks the first three rules for us.
 
-## Big rules
 
-- Never change anything in `reference/`.
-- Never make up an answer or a check. If we don't know something, leave it empty.
-- Only mark an answer `verified` if we really checked it.
-- Write down every AI model we use. We have to list them all when we hand in.
 
-## Questions to ask the TAs
-
-- Does one wrong answer cancel the 85% guarantee? The handout says
-  "80 correct answers *without unqualifying answers*".
-- Does Q1 have to be single-shot (one question to the model, one reply)?
-  The handout says so for Q2, but not clearly for Q1.
-- For "prove that..." and "plot this" problems, what counts as the final answer?
-- If we have a wrong answer at a checkpoint, do we lose that checkpoint's boost?
-- The template says to use `### 1.N` headings, but a TA said to use
-  `### 1.N.easy`, `### 1.N.medium`, and `### 1.N.hard`. We use the TA's version.
