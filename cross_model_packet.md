@@ -283,3 +283,161 @@ Figure notes:
 (b) Treat $a$ as a perturbation with nominal plant $P(s) = 1/s$, apply robust stability theory, and compare with (a).
 
 (c) Repeat with nominal plant $P(s) = 1/(s + 100)$.
+
+## 1.31.hard
+
+Source: problems/hard/31.md; page 34
+
+Figure notes: Two circuit diagrams. Top (oscillator): three inverting op-amp stages in a ring, every + input grounded. Stage 1 (left): inverting node fed by $R_2$ from $v_1$ (a wire from the $v_1$ output runs along the top of the drawing back to the left), by $R_{22}$ from the output of a multiplier, and by capacitor $C_2$ from the stage output $v_2$; the multiplier inputs are $a_e$ and $v_2$. Stage 2 (middle): $v_2$ through $R_3$ into the inverting node, feedback resistor $R_4$, output $v_3$. Stage 3 (right): $v_3$ through $R_1$ into the inverting node, which also receives $R_{11}$ from a second multiplier (inputs $a_e$ and $v_1$) and capacitor $C_1$ from the output $v_1$. Bottom (amplitude error): $v_1$ and $v_2$ each pass through a multiplier (squarer) giving $v_1^2$ and $v_2^2$, summed through resistors $R$ into an inverting amplifier with feedback $R$; its output and $v_0^2$ (each through $R$) feed a second inverting amplifier with feedback $R$, whose output is $a_e$. Caption: "Nonlinear oscillator circuit and amplitude-error computation."
+
+(Operational-amplifier oscillator) A linear operational-amplifier oscillator can have a stable but not asymptotically stable oscillatory solution. A modified circuit with nonlinear elements is shown below.
+
+Feedback around each amplifier containing a capacitor is implemented using multipliers. The amplitude error is $a_e = v_1^2 + v_2^2 - v_0^2$. Show that the system is modeled by
+
+$$
+\frac{dv_1}{dt} = \frac{R_4}{R_1 R_3 C_1} v_2 + \frac{1}{R_{11} C_1} v_1 (v_0^2 - v_1^2 - v_2^2),
+$$
+
+$$
+\frac{dv_2}{dt} = -\frac{1}{R_2 C_2} v_1 + \frac{1}{R_{22} C_2} v_2 (v_0^2 - v_1^2 - v_2^2).
+$$
+
+Show that the circuit gives an oscillation with a stable limit cycle of amplitude $v_0$.
+
+Assume $v_0 > 0$, all components are positive, and they are matched so that $R_4/(R_1 R_3 C_1) = 1/(R_2 C_2) = \omega_0 > 0$. The nonlinear feedback coefficients $1/(R_{11} C_1)$ and $1/(R_{22} C_2)$ need not be equal. Use the radial energy $v_1^2 + v_2^2$ to justify attraction to the circular orbit.
+
+Model the operational amplifiers as ideal, with infinite open-loop gain, zero input currents, and virtual shorts in their linear operating regime. Model each multiplier as ideal with unit gain: its output equals the product of its two input signals in the normalized voltage units used here. Neglect offsets, bandwidth limits, and saturation.
+
+## 1.45.hard
+
+Source: problems/hard/45.md; page 39
+
+Figure notes: Illustration of Teorell's compartment model: a "Blood circulation" loop drawn as a rounded band, with an inner label "Tissue boundaries" whose leader lines point to the compartment walls. Below the loop, left to right: a syringe labeled "Dose $N_0$" injecting into a dotted compartment labeled "Subcutis etc." (exchange with blood marked $k_1$, arrow up into blood); a compartment drawn with wavy lines; a compartment with organ sketches (arrow labeled $k_4$ up into blood); a compartment of cells (arrows labeled $k_2$ down from blood and $k_3$ up into blood); and an arrow labeled $k_5$ to the right, to "Chemical inactivation \"fixation\" etc." Caption: "Figure 3.17: Teorell's compartmental abstraction of drug distribution. Flow rates are proportional to concentration differences and parameterized by the constants $k_i$." The figure is illustrative; the model is fully given by $A$ and $B$ in the text.
+
+*Computational exercise: plotting or simulation software may be used.*
+
+(Observer for Teorell's compartment model) The model in Figure 3.17 has state-space representation $\dot{x} = Ax + Bu$, with
+
+$$
+A = \begin{bmatrix} -k_1 & 0 & 0 & 0 & 0 \\ k_1 & -k_2 - k_4 & 0 & k_3 & 0 \\ 0 & k_4 & 0 & 0 & 0 \\ 0 & k_2 & 0 & -k_3 - k_5 & 0 \\ 0 & 0 & 0 & k_5 & 0 \end{bmatrix}, \qquad B = \begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \\ 0 \end{bmatrix}.
+$$
+
+Use $k_1 = 0.02$, $k_2 = 0.1$, $k_3 = 0.05$, and $k_4 = k_5 = 0.005$. The concentration of a drug active in compartment 5 is measured in the bloodstream (compartment 2). Determine which compartments are observable from that measurement and design an estimator for these concentrations by eigenvalue assignment. Choose eigenvalues $-0.03$, $-0.05$, and $-0.1$. Simulate a pulse-injection input.
+
+Use output $y = x_2$, initial state zero, and input $u(t) = 1$ for $0 \le t < 10$, with $u(t) = 0$ thereafter. Simulate to $t = 300$. Set the initial estimated observable states to zero. These pulse and initial-state settings specify the simulation task.
+
+## 1.50.hard
+
+Source: problems/hard/50.md; page 42
+
+Figure notes: Op-amp circuit. Input terminal $v_1$ (left, with a ground terminal below) connects through $R_1$ to the inverting input node, labeled $v$. From that node a series branch $R_2$ then capacitor $C$ runs to the op-amp output. The non-inverting (+) input is grounded. A curved arrow labeled $i_0$ between the two inputs marks the amplifier input current. The output terminal is $v_2$, measured to the common ground line. Caption: "Figure 3.10: PI controller formed by feedback around an operational amplifier."
+
+*Computational exercise: plotting or simulation software may be used.*
+
+(Operational amplifier) A PI controller can be constructed by replacing resistor $R_2$ with a resistor and capacitor in series, as in Figure 3.10. The transfer function is
+
+$$
+G(s) = -\left(R_2 + \frac{1}{Cs}\right)\frac{kCs}{(kR_1C + R_2C)s + 1},
+$$
+
+where $k$ is amplifier gain, $R_1, R_2$ are compensation resistances, and $C$ is capacitance.
+
+(a) Sketch the Bode plot assuming $k \gg R_2 > R_1$. Label low-frequency gain and phase, gain-curve slopes, break frequencies, and other key features.
+
+(b) Include amplifier dynamics by replacing $k$ with $H(s) = k/(1 + sT)$. Compute the resulting transfer function and find its poles and zeros for
+
+$$
+R_2/R_1 = 100, \qquad k = 10^6, \qquad R_2 C = 1, \qquad T = 0.01.
+$$
+
+(c) Sketch the Bode plot for (b) using straight-line approximations and compare with the exact plot using MATLAB. Label important features.
+
+Take positive component values and interpret all frequency-response plots with zero initial conditions.
+
+## 1.52.hard
+
+Source: problems/hard/52.md; page 43
+
+Figure notes: Block diagram, left to right: $u_1$ enters a block $r/(Js^2)$ whose output is $\theta$; $\theta$ enters a block $-mg$; its output enters a summing junction $\Sigma$. A branch taken from $u_1$ before the first block runs along the top and enters the same summing junction from above. No signs are marked on the junction (both inputs added). The junction output $\nu$ enters a block $1/(ms^2 + cs)$ whose output is $x$. Caption: "Block diagram for lateral aircraft dynamics."
+
+(Vectored-thrust aircraft) Consider the lateral dynamics described by the block diagram below. Show that the transfer functions from $u_1$ to $\theta$ and $x$ satisfy
+
+$$
+H_{\theta u_1}(s) = \frac{r}{Js^2}, \qquad H_{x u_1}(s) = \frac{Js^2 - mgr}{Js^2(ms^2 + cs)}.
+$$
+
+## 1.53.hard
+
+Source: problems/hard/53.md; page 44
+
+Figure notes: Two parts. Left: a photograph of an off-road race car chassis with exposed suspension, captioned "(Porter Class I race car driven by Todd Cuffaro)"; illustrative only. Right: quarter-car schematic, top to bottom: a "Body" block (height $x_b$, arrow up), an "Actuator" block exerting force $F$ upward on the body and $F$ downward on the wheel, a "Wheel" block (height $x_w$, arrow up), and a coil spring (tire) from the wheel down to a sloped road surface (height $x_r$, arrow up). A feedback path takes the body signal (marked $+$) and the wheel signal (marked $-$) into a summing junction $\Sigma$ whose output drives the actuator, i.e. the actuator uses the rattle space $x_b - x_w$. Caption: "Quarter-car model and a race-car suspension example (Porter Class I car driven by Todd Cuffaro)."
+
+(Vehicle suspension) Active and passive damping provide a smooth ride on a bumpy road. The quarter-car model below represents one quarter of the body mass and a wheel. An actuator exerts force $F$ between them using feedback of their relative displacement (the rattle space).
+
+Let $x_b, x_w, x_r$ be the heights of body, wheel, and road measured from equilibrium. Newton's equations give
+
+$$
+m_b\ddot{x}_b = F, \qquad m_w\ddot{x}_w = -F + k_t(x_r - x_w),
+$$
+
+where $m_b$ is a quarter of body mass, $m_w$ is the effective unsprung wheel mass including brakes and part of the suspension, and $k_t$ is tire stiffness. A conventional spring-damper gives $F = k(x_w - x_b) + c(\dot{x}_w - \dot{x}_b)$. An active damper permits more general dependence on riding conditions. Rider comfort is characterized by the transfer function $G_{ax_r}$ from road height to body acceleration $a = \ddot{x}_b$. Show that
+
+$$
+G_{ax_r}(i\omega_t) = \frac{k_t}{m_b}, \qquad \omega_t = \sqrt{\frac{k_t}{m_w}},
+$$
+
+where $\omega_t$ is the tire-hop frequency. Assume a well-posed, stable suspension loop with a finite response at $\omega_t$. This implies a fundamental comfort limitation for any such damper.
+
+## 1.54.hard
+
+Source: problems/hard/54.md; page 45
+
+Figure notes: Mechanical schematic. Mass $m_1$ (top, wide block) with an upward force arrow $F$ on top and displacement $x_1$ (upward arrow, right side). Below $m_1$, a damper $c_1$ and a spring $k_1$ connect $m_1$ to the ground in parallel. A spring $k_2$ hangs from $m_1$ to a second mass $m_2$ (displacement $x_2$, upward arrow, right side); $m_2$ has no other connection. Caption: "Vibration absorber with two masses, two springs, and a damper."
+
+(Vibration absorber) Consider the damper shown below. A sinusoidal disturbance force acts on mass $m_1$; the absorber consists of $m_2$ and spring $k_2$.
+
+Show that the transfer function from disturbance force to displacement $x_1$ is
+
+$$
+G_{x_1 F}(s) = \frac{m_2 s^2 + k_2}{m_1 m_2 s^4 + m_2 c_1 s^3 + (m_1 k_2 + m_2(k_1 + k_2))s^2 + k_2 c_1 s + k_1 k_2}.
+$$
+
+How should $m_2$ and $k_2$ be chosen to eliminate a sinusoidal oscillation of frequency $\omega_0$?
+
+## 1.58.hard
+
+Source: problems/hard/58.md; page 47
+
+Figure notes: Two block diagrams. Figure 11.1 (same as in Medium 59): dashed "Controller" box with $r \to F(s) \to \Sigma \to e \to C(s) \to u$, the $\Sigma$ other input coming from a $-1$ block whose input is $y$; dashed "Process" box with $u$ and $d$ (from above) summed to $\nu$, $\nu \to P(s) \to \eta$, $\eta$ and $n$ (from above) summed to $y$, which exits right and is fed back. Implied equations: $e = Fr - y$, $u = Ce$, $\nu = u + d$, $\eta = P\nu$, $y = \eta + n$. Caption: "Figure 11.1: Basic feedback loop with two degrees of freedom." Figure 11.3: $r$ splits into two branches. Upper: $r \to F_u(s) \to u_{fr}$, which enters a summing junction $\Sigma$; that junction also receives $u_{fd}$ from $F_d(s)$, whose input is the disturbance $d$ (tapped from a vertical line on the right). The junction output $u_{ff}$ goes down into a second summing junction. Lower: $r \to F_m(s) \to y_m \to \Sigma \to e \to C(s) \to u_{fb}$; the first $\Sigma$ also receives the output of a $-1$ block whose input is the plant output $y$. $u_{fb}$ and $u_{ff}$ are summed to $\nu$, $\nu \to P_1(s) \to \eta$; $\eta$ and $d$ (from above) are summed into a signal labeled $y$, which enters $P_2(s)$; the output of $P_2(s)$ is also labeled $y$ and is the signal fed back to the $-1$ block. No signs are marked on any junction. Caption as printed (one glyph is missing in the source): "Figure 11.3: Feedforward compensation. F[missing glyph] sets the desired output, $F_u$ generates the feedforward command, and F_d attempts to cancel measured disturbances." From the diagram the missing subscript is $m$ ($F_m$).
+
+Show that the systems in Figures 11.1 and 11.3 give the same response to command signals if
+
+$$
+F_m C + F_u = CF.
+$$
+
+Set disturbances and measurement noise to zero when comparing command responses, and identify $P = P_1 P_2$ in Figure 11.3.
+
+## 1.67.hard
+
+Source: problems/hard/67.md; page 50
+
+Figure notes: Two block diagrams. (a) "Stable process": the input enters a summing junction $\Sigma$, then block $Q$; the output of $Q$ (the control signal) goes to block $P$, whose output is the system output (arrow to the right), and also to a block $-P$. The output of $P$ (tapped after the block) and the output of $-P$ are added in a second $\Sigma$, whose output is labeled $v$; $v$ passes through a $-1$ block back into the first $\Sigma$. (b) "Unstable process": the input enters $\Sigma$, then block $G_0$, then a second $\Sigma$ that also receives the output of block $Q$ from above; that sum goes through block $F_0^{-1}$, whose output (the control signal) drives block $P$ (output to the right) and also, tapped upward, block $B$. The output of $B$ and the output of block $-A$ (whose input is the process output, tapped upward) are added in a $\Sigma$ whose output is labeled $v$; $v$ runs along the top into $Q$. The process output also passes through a $-1$ block back into the first $\Sigma$. No signs are marked on any junction. Caption: "Figure 12.8: Youla parameterization for a stable process (a) and unstable process (b)."
+
+(Smith predictor) For a process $P(s) = e^{-s\tau} P_0(s)$, the Smith predictor is a special version of Figure 12.8a with
+
+$$
+C(s) = \frac{C_0(s)}{1 + C_0(s)P_0(s)(1 - e^{-s\tau})}.
+$$
+
+Treat $C_0$ as a given nominal controller for $P_0$. Show that the sensitivity functions are
+
+$$
+S(s) = \frac{1 + (1 - e^{-s\tau})P_0(s)C_0(s)}{1 + P_0(s)C_0(s)},
+$$
+
+$$
+T(s) = \frac{P_0(s)C_0(s)}{1 + P_0(s)C_0(s)} e^{-s\tau}.
+$$
+
+Assume $P_0$ is stable strictly proper, $C_0$ is a given proper controller, and the relevant interconnections are well posed. This is an algebraic transfer-function identity exercise; no numerical controller design is requested.
