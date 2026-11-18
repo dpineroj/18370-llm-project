@@ -28,7 +28,7 @@ For each input-output transfer function, set all other independent inputs to zer
 
 Source: problems/medium/02.md; page 4
 
-Figure notes:
+Figure notes: 
 
 True or false: Can the Bode phase plot be uniquely constructed from the Bode magnitude plot alone for a stable, minimum-phase transfer function?
 
@@ -36,7 +36,7 @@ True or false: Can the Bode phase plot be uniquely constructed from the Bode mag
 
 Source: problems/medium/14.md; page 7
 
-Figure notes:
+Figure notes: 
 
 Let $P(s) = 4(s - 2)/(s + 1)^2$ be controlled in unity negative feedback by a proper controller, with internal stability and $S = 1/(1 + PC)$. Suppose $\|S\|_\infty = 1.5$. Give a strictly positive lower bound on
 
@@ -54,7 +54,7 @@ $$
 
 Source: problems/medium/22.md; page 10
 
-Figure notes:
+Figure notes: 
 
 (Electric generator) A generator connected to a strong grid satisfies
 
@@ -106,7 +106,7 @@ Here $\omega_i = d\varphi_i/dt$; the inputs are motor current $I$ and disturbanc
 
 Source: problems/medium/29.md; page 12
 
-Figure notes:
+Figure notes: 
 
 (Impulse response and convolution) Let $u$ be a causal, locally integrable input, extended by zero for negative time. Interpret $\delta$ as the Dirac distribution, with the usual causal-convolution convention. Show that
 
@@ -126,7 +126,7 @@ where $h$ is the causal impulse response of the system.
 
 Source: problems/medium/31.md; page 13
 
-Figure notes:
+Figure notes: 
 
 (Keynesian economics) Consider the discrete-time macroeconomic model
 
@@ -166,6 +166,56 @@ $$
 G_{yd} = \frac{P}{1 + PC}, \qquad G_{yn} = \frac{1}{1 + PC}.
 $$
 
+## 1.51.medium
+
+Source: problems/medium/51.md; page 19
+
+Figure notes: 
+
+*Computational exercise: plotting or simulation software may be used.*
+
+(Atomic force microscope) In tapping mode, cantilever vibrations decay as $\exp(-\zeta\omega_0 t)$, where $\zeta$ is damping ratio and $\omega_0$ the undamped natural frequency. Model the cantilever by
+
+$$
+G(s) = \frac{a}{s + a}, \qquad a = \zeta\omega_0.
+$$
+
+The averaging process is
+
+$$
+y(t) = \frac{1}{\tau} \int_{t-\tau}^{t} u(v)\, dv,
+$$
+
+where $\tau$ is a multiple $n$ of the oscillation period $2\pi/\omega_0$. Neglect the much faster piezo-scanner dynamics. The complete model is
+
+$$
+P(s) = \frac{a(1 - e^{-s\tau})}{s\tau(s + a)}.
+$$
+
+In unity negative feedback with proportional controller $K > 0$, express the Nyquist curve and first stability-boundary gain in terms of the dimensionless product $z = a\tau$. An implicitly defined phase-crossover root is acceptable. For a numerical Nyquist plot and numerical gain value, use $a = 1$ per second and $\tau = 1$ second. Identify the first positive phase-crossover frequency. Both the symbolic and specified numerical parts are required.
+
+Assume $a > 0$ and $\tau > 0$.
+
+## 1.56.medium
+
+Source: problems/medium/56.md; page 21
+
+Figure notes: Two block diagrams side by side. (a) "PID using error feedback": $r$ enters a summing junction $\Sigma$ whose other input comes from below, from a block labeled $-1$ fed by $y$. The junction output is $e$, which branches into three parallel blocks inside a dashed box labeled "Controller": $k_i/s$ (top), $k_p$ (middle), $k_d s$ (bottom). Their outputs enter a second summing junction $\Sigma$ whose output is $u$, which enters $P(s)$; its output is $y$, which exits right and is fed back through the $-1$ block. Implied: $e = r - y$, $u = (k_p + k_i/s + k_d s) e$, $y = P u$. (b) "PID using two degrees of freedom": $r$ enters a summing junction $\Sigma$ whose other input comes from below; its output enters only the $k_i/s$ block. The feedback signal from the $-1$ block (fed by $y$) goes up into that summing junction and also branches right into the $k_p$ block and the $k_d s$ block. The outputs of $k_i/s$, $k_p$ and $k_d s$ enter a second summing junction $\Sigma$ whose output is $u$, which enters $P(s)$; its output is $y$. The whole controller is in a dashed box labeled "Controller". No signs are marked on the summing junctions. Implied: $u = (k_i/s)(r - y) - k_p y - k_d s y$, $y = P u$. Caption: "Figure 10.1: Ideal PID control using error feedback (a) and two degrees of freedom (b)."
+
+*Computational exercise: plotting or simulation software may be used.*
+
+(Ideal PID controllers) Consider the systems in Figure 10.1, with $P(s) = b/(s + a)$. Show that the transfer functions from $r$ to $y$ are
+
+$$
+\text{(a)} \quad G_{yr}(s) = \frac{b k_d s^2 + b k_p s + b k_i}{(1 + b k_d) s^2 + (a + b k_p) s + b k_i},
+$$
+
+$$
+\text{(b)} \quad G_{yr}(s) = \frac{b k_i}{(1 + b k_d) s^2 + (a + b k_p) s + b k_i}.
+$$
+
+Choose parameters and compare the step responses.
+
 ## 1.59.medium
 
 Source: problems/medium/59.md; page 23
@@ -178,7 +228,7 @@ Figure notes: Two figures. Figure 11.1: block diagram with two dashed boxes, "Co
 
 Source: problems/medium/60.md; page 23
 
-Figure notes:
+Figure notes: 
 
 Consider the spring-mass system with transfer function
 
@@ -206,7 +256,7 @@ $$
 
 Source: problems/medium/63.md; page 24
 
-Figure notes:
+Figure notes: 
 
 (Disturbance reduction through feedback) An output has been measured to estimate potential disturbance attenuation by feedback. An analysis shows that a closed-loop system can be designed with sensitivity
 
@@ -224,7 +274,7 @@ $$
 
 Source: problems/hard/09.md; page 28
 
-Figure notes:
+Figure notes: 
 
 (Robust stability under real parameter variation) For $C(s) = 10$ and plant $1/(s - a)$:
 

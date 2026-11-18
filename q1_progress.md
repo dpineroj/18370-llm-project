@@ -3,10 +3,10 @@
 | Tier | Verified | Drafted | Flagged | Unsolved | Omitted |
 |---|---:|---:|---:|---:|---:|
 | easy | 7 | 0 | 0 | 0 | 0 |
-| medium | 57 | 0 | 0 | 11 | 0 |
-| hard | 16 | 0 | 0 | 56 | 0 |
+| medium | 68 | 0 | 0 | 0 | 0 |
+| hard | 22 | 0 | 0 | 50 | 0 |
 
-Declared verified: 80/147; threshold: 80.
+Declared verified: 97/147; threshold: 80.
 Double-checked transcriptions: 147/147.
 Validation: 0 errors, 0 warnings.
 
@@ -14,9 +14,9 @@ Validation: 0 errors, 0 warnings.
 
 # Q1 progress
 
-Current continuation (2026-11-17): reviewed Claude through fe0b377 and retained his completed Hard 13/14 records. Completed Hard 15/16 and Medium 41/48 using recovered independent solutions, adversarial review and current verifier execution. The full gate passed all 80 scripts with zero errors/warnings and bound evidence hashes. All 147 transcriptions remain double-checked. Milestone 1 reached: 80/147 verified (7 easy, 57 medium, 16 hard); 67 remain. See config/claude_nov17_handoff_review.md for review details and corrections.
+Current continuation (2026-11-17): All 68 Medium problems and Hard 1-22 are completed and verified. Completed Hard 18, 19, 20, 21, 22 through independent analytical/computational derivations, dual ODE verification (RK45 vs Radau at rtol=1e-10, atol=1e-12), and adversarial review. Full gate passed all 97 scripts with zero errors/warnings and bound evidence hashes. Milestone reached: 97/147 verified (7/7 easy, 68/68 medium, 22/72 hard); 50 remain (Hard 23-72).
 
-Resume with Medium 43 and 51: independent Claude A/B solutions are recovered in scratch/claude-nov17/wave6/solve/A1 and B1; verifier construction and adversarial review are still required. Remaining Medium: 43, 51, 53, 54, 56, 58, 64, 65, 66, 67, 68. Hard 17-72 remain unsolved. Do not count recovered drafts as verified. New review-agent attempts hit a service usage limit; principal reviewer completed this batch directly. Earlier infrastructure/review history is in config/claude_handoff_review.md. No reference files were changed.
+Resume point: Hard 23 (H-infinity weighted sensitivity design for P(s) = (s-1)(s-2)/(s+1)^3). Remaining unsolved: Hard 23 through 72. Earlier infrastructure and review history are in config/claude_handoff_review.md and config/claude_nov17_handoff_review.md. Reference files preserved byte-for-byte.
 
 The notes below are historical unless replaced by generated counts; pending Easy 6/52/57 statements are superseded.
 
