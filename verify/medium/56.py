@@ -111,6 +111,21 @@ c.check("System (b) steady-state value reaches 1.0", abs(y_b[-1] - 1.0) < 1e-3, 
 peak_a = float(np.max(y_a))
 peak_b = float(np.max(y_b))
 c.check("System (a) has higher peak than System (b)", peak_a > peak_b, f"peak_a={peak_a:.3f}, peak_b={peak_b:.3f}")
+
+# Re-check (2026-11-18): stated poles, zeros and peak values, derived from the numeric coefficients
+_poles = np.roots(den_coeffs)
+_pole_claim = np.array([-5.0 / 3.0 + 1j * 5.0 * np.sqrt(2.0) / 6.0, -5.0 / 3.0 - 1j * 5.0 * np.sqrt(2.0) / 6.0])
+c.check("poles are -5/3 +- j 5 sqrt(2)/6 (~ +-1.179j)",
+        bool(max(min(abs(p - _pole_claim)) for p in _poles) < 1e-12), f"poles = {_poles}")
+_zeros = np.sort(np.roots(num_a_coeffs).real)
+_zero_claim = np.sort(np.array([(-3.0 - np.sqrt(5.0)) / 0.4, (-3.0 + np.sqrt(5.0)) / 0.4]))
+c.check("zeros of (a) are (-3 +- sqrt 5)/0.4 ~ -13.090, -1.910",
+        bool(np.max(np.abs(_zeros - _zero_claim)) < 1e-12 and abs(_zeros[1] + 1.910) < 1e-3), f"zeros = {_zeros}")
+_tf = np.linspace(0, 10, 200001)
+_, _ya = signal.step(sys_a, T=_tf)
+_, _yb = signal.step(sys_b, T=_tf)
+c.check("peak of (a) is 1.052", bool(abs(_ya.max() - 1.052) < 5e-4), f"peak_a = {_ya.max():.5f}")
+c.check("peak of (b) is 1.012", bool(abs(_yb.max() - 1.012) < 5e-4), f"peak_b = {_yb.max():.5f}")
 c.check("System (a) has non-zero initial jump while System (b) is smooth at origin", (y_a[0] > 0.1) and (abs(y_b[0]) < 1e-5), "Confirmed")
 
 # --- 3. ODE Integration Dual-Method Verification (RK45 vs Radau) ---

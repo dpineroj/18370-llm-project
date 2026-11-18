@@ -176,6 +176,37 @@ def main() -> None:
         f"y(0)={y_rk[0]:.4f}, y(15)={y_rk[-1]:.4f}",
     )
 
+    # 7. Re-check: indentation arc s = eps*e^{i theta}, theta: -pi/2 -> pi/2 (through Re s > 0,
+    # counterclockwise) contributes +i*pi*Res F, Res F = T_mp'(0). Test with T_mp = 1/(s+1),
+    # F = log(T_mp)/s^2, whose residue at 0 is T_mp'(0) = -1, so the arc integral -> -i*pi.
+    eps_arc = 1e-4
+    theta = np.linspace(-np.pi / 2.0, np.pi / 2.0, 200001)
+    s_arc = eps_arc * np.exp(1j * theta)
+    F_arc = np.log(1.0 / (s_arc + 1.0)) / s_arc**2
+    arc_int = np.trapezoid(F_arc * 1j * s_arc, theta)
+    Tmp_slope = float(sp.diff(1 / (s + 1), s).subs(s, 0))
+    c.check(
+        "Indentation arc through Re s > 0 contributes +i*pi*T_mp'(0) (counterclockwise half turn)",
+        abs(arc_int - 1j * np.pi * Tmp_slope) < 1e-3,
+        f"arc integral = {arc_int:.6f}, +i*pi*T_mp'(0) = {1j * np.pi * Tmp_slope:.6f}",
+    )
+
+    # 8. Re-check: an RHP zero does not by itself force |T(i w)| > 1.
+    # T5(s) = (1 - s/10)/(s + 1)^2: T5(0) = 1, RHP zero z = 10, T5'(0) from sympy.
+    T5 = (1 - s / 10) / (s + 1) ** 2
+    T5_slope = float(sp.diff(T5, s).subs(s, 0))
+    num5 = [-0.1, 1.0]
+    den5 = [1.0, 2.0, 1.0]
+    I5_num = numerical_integral(num5, den5)
+    I5_pred = 0.5 * np.pi * T5_slope + np.pi * (1.0 / 10.0)
+    w_dense = np.logspace(-4, 4, 200001)
+    T5_mag_max = float(np.max(np.abs(np.polyval(num5, 1j * w_dense) / np.polyval(den5, 1j * w_dense))))
+    c.check(
+        "Counterexample T = (1 - s/10)/(s+1)^2: integral matches formula, is negative, and |T(i w)| <= 1",
+        abs(I5_num - I5_pred) < 1e-6 and I5_pred < 0 and T5_mag_max <= 1.0 + 1e-12,
+        f"I5_num = {I5_num:.6f}, I5_pred = {I5_pred:.6f}, max|T5| = {T5_mag_max:.9f}",
+    )
+
     c.finish()
 
 

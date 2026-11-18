@@ -26,6 +26,8 @@ change, the second command refreshes hashes only after all runs succeed and the
 inputs remain unchanged. Neither command promotes answers or sets review checks.
 AST lint rejects missing check calls and literal-True stubs; `Checks.finish()`
 rejects zero executed checks. These guards do not certify arbitrary Python logic.
+Verifier subprocess output is explicitly UTF-8, including on Windows consoles
+that otherwise default to a legacy encoding.
 The three hashes do not cover imported dependencies or authenticate review history;
 rerun the scripts after library/environment changes.
 
@@ -37,6 +39,10 @@ other notes; historical counts outside that block are labeled as historical.
 included answers. It does not invent missing metadata or assemble absent Q2/Q3 work.
 These three commands support `--dry-run`. Shared numerical helpers and their scope
 are documented in `verify/_lib/README.md`.
+
+The November 18 review-corrections release and its evidence limitations are
+documented in `config/review_release_2026-11-18.md`. A final independent
+mathematical verification remains separate from passing the executable gates.
 
 ## What we have to do
 

@@ -1,13 +1,15 @@
-"""Verification script for Hard 71: Observer-feedback robustness and sensitivity.
+"""Verification script for Hard 71: observer-based output feedback, 2% gain change, sensitivity.
 
-Plant: A = [[-1, 0], [1, 0]], B = [[0.5], [1]], C = [[0, 1]] (a = 1.5)
-State feedback: det(sI - (A - BK)) = s^2 + 6s + 25
-Observer: det(sI - (A - LC)) = s^2 + 12s + 100
-Perturbation: B_pert = 1.02 * B
+Problem convention (stated in the problem): det(sI - A - BK) and det(sI - A - LC),
+so u = K xhat and xhat' = A xhat + B u + L (C xhat - y).
+Plant: A = [[-1, 0], [1, 0]], B = [[a-1], [1]], C = [[0, 1]], a = 1.5.
+Controller written as u = -C(s) y, loop L = P C, S = 1/(1+L), T = L/(1+L).
+Perturbation: B -> 1.02 B in the plant only.
 """
 
 import pathlib
 import sys
+
 import numpy as np
 import scipy.linalg as la
 import sympy as sp
@@ -16,84 +18,106 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from _check import Checks
 
 c = Checks("1.71.hard")
-
-# 1. State feedback gain K and observer gain L
-A = np.array([[-1.0, 0.0], [1.0, 0.0]])
-B = np.array([[0.5], [1.0]])
-C = np.array([[0.0, 1.0]])
-
-# Symbolic solution for K and L
 s = sp.Symbol("s")
 k1, k2, l1, l2 = sp.symbols("k1 k2 l1 l2")
-A_sp = sp.Matrix([[-1, 0], [1, 0]])
-B_sp = sp.Matrix([[sp.Rational(1, 2)], [1]])
-C_sp = sp.Matrix([[0, 1]])
+R = sp.Rational
+A = sp.Matrix([[-1, 0], [1, 0]])
+B = sp.Matrix([[R(1, 2)], [1]])
+Cm = sp.Matrix([[0, 1]])
+I2 = sp.eye(2)
 
-# Target polynomials
-poly_c = (s * sp.eye(2) - (A_sp - B_sp * sp.Matrix([[k1, k2]]))).det()
-sol_k = sp.solve([poly_c.as_poly(s).coeff_monomial(s) - 6, poly_c.as_poly(s).coeff_monomial(1) - 25], (k1, k2))
-K_exact = np.array([[float(sol_k[k1]), float(sol_k[k2])]])
-c.check("state_feedback_gain_K", bool(abs(K_exact[0, 0] - (-70.0 / 3.0)) < 1e-10 and abs(K_exact[0, 1] - (50.0 / 3.0)) < 1e-10))
+# 1. Gains under the problem's convention (A + BK, A + LC)
+pc = sp.Poly((s * I2 - A - B * sp.Matrix([[k1, k2]])).det(), s)
+sol_k = sp.solve([pc.coeff_monomial(s) - 6, pc.coeff_monomial(1) - 25], [k1, k2], dict=True)[0]
+K = sp.Matrix([[sol_k[k1], sol_k[k2]]])
+c.check("K_equals_[70/3,-50/3]", K == sp.Matrix([[R(70, 3), R(-50, 3)]]), f"K = {K}")
+po = sp.Poly((s * I2 - A - sp.Matrix([[l1], [l2]]) * Cm).det(), s)
+sol_l = sp.solve([po.coeff_monomial(s) - 12, po.coeff_monomial(1) - 100], [l1, l2], dict=True)[0]
+L = sp.Matrix([[sol_l[l1]], [sol_l[l2]]])
+c.check("L_equals_[-89,-11]", L == sp.Matrix([[-89], [-11]]), f"L = {L}")
+c.check("A+BK_poly", sp.expand((s * I2 - A - B * K).det() - (s**2 + 6 * s + 25)) == 0)
+c.check("A+LC_poly", sp.expand((s * I2 - A - L * Cm).det() - (s**2 + 12 * s + 100)) == 0)
 
-poly_o = (s * sp.eye(2) - (A_sp - sp.Matrix([[l1], [l2]]) * C_sp)).det()
-sol_l = sp.solve([poly_o.as_poly(s).coeff_monomial(s) - 12, poly_o.as_poly(s).coeff_monomial(1) - 100], (l1, l2))
-L_exact = np.array([[float(sol_l[l1])], [float(sol_l[l2])]])
-c.check("observer_gain_L", bool(abs(L_exact[0, 0] - 89.0) < 1e-10 and abs(L_exact[1, 0] - 11.0) < 1e-10))
+# Negative control: the opposite-sign gains do not place the poles under the stated convention
+Kw, Lw = -K, -L
+c.check("neg_flipped_K_unstable",
+        sp.expand((s * I2 - A - B * Kw).det() - (s**2 - 4 * s - 25)) == 0)
+c.check("neg_flipped_L_unstable",
+        sp.expand((s * I2 - A - Lw * Cm).det() - (s**2 - 10 * s - 100)) == 0)
 
-# 2. Closed-loop eigenvalues under nominal conditions
-A_cl_nom = np.block([
-    [A, -B @ K_exact],
-    [L_exact @ C, A - B @ K_exact - L_exact @ C]
-])
-eig_nom = la.eigvals(A_cl_nom)
-# Nominal poles should be -3 +/- 4j and -6 +/- 8j
-expected_nom = [-3.0 + 4.0j, -3.0 - 4.0j, -6.0 + 8.0j, -6.0 - 8.0j]
-diff_nom = np.max([min(abs(e - en) for en in expected_nom) for e in eig_nom])
-c.check("nominal_eigenvalues_match_separation_principle", bool(diff_nom < 1e-10))
+# 2. Controller, loop, S, T derived from the state-space controller
+Actrl = A + B * K + L * Cm
+Cu = sp.factor((K * (s * I2 - Actrl).inv() * (-L))[0, 0])  # u = Cu y
+Cs = sp.factor(-Cu)  # u = -C(s) y
+P = sp.factor((Cm * (s * I2 - A).inv() * B)[0, 0])
+Lp = sp.factor(P * Cs)
+S = sp.factor(1 / (1 + Lp))
+T = sp.factor(Lp / (1 + Lp))
+C_claim = 40 * (125 - 142 * s) / (3 * s**2 + 51 * s + 6220)
+L_claim = 20 * (2 * s + 3) * (125 - 142 * s) / (s * (s + 1) * (3 * s**2 + 51 * s + 6220))
+S_claim = s * (s + 1) * (3 * s**2 + 51 * s + 6220) / (3 * (s**2 + 6 * s + 25) * (s**2 + 12 * s + 100))
+T_claim = 20 * (2 * s + 3) * (125 - 142 * s) / (3 * (s**2 + 6 * s + 25) * (s**2 + 12 * s + 100))
+c.check("plant_P", sp.simplify(P - (2 * s + 3) / (2 * s * (s + 1))) == 0, f"P = {P}")
+c.check("controller_C", sp.simplify(Cs - C_claim) == 0, f"C = {Cs}")
+c.check("loop_L", sp.simplify(Lp - L_claim) == 0, f"L = {Lp}")
+c.check("sensitivity_S", sp.simplify(S - S_claim) == 0, f"S = {S}")
+c.check("complementary_T", sp.simplify(T - T_claim) == 0, f"T = {T}")
+c.check("S_plus_T_is_1", sp.simplify(S_claim + T_claim - 1) == 0)
+c.check("T0_equals_1", T_claim.subs(s, 0) == 1, f"T(0) = {T_claim.subs(s, 0)}")
+c.check("controller_rhp_zero_125/142", sp.solve(sp.numer(sp.together(C_claim)), s) == [R(125, 142)])
+num1L = sp.Poly(sp.numer(sp.together(1 + L_claim)), s)
+target = sp.Poly(3 * (s**2 + 6 * s + 25) * (s**2 + 12 * s + 100), s)
+c.check("1+L_numerator_is_closed_loop_poly", sp.expand(num1L.as_expr() - target.as_expr()) == 0)
+# Negative control: the opposite-sign loop gives an unstable return difference
+num_bad = sp.Poly(sp.numer(sp.together(1 - L_claim)), s)
+c.check("neg_flipped_loop_unstable",
+        bool(np.max(np.real(np.roots([float(x) for x in num_bad.all_coeffs()]))) > 0))
 
-# 3. Perturbed eigenvalues under 2% process-gain increase (B -> 1.02 * B)
-B_pert = 1.02 * B
-A_cl_pert = np.block([
-    [A, -B_pert @ K_exact],
-    [L_exact @ C, A - B @ K_exact - L_exact @ C]
-])
-eig_pert = la.eigvals(A_cl_pert)
+# 3. Closed loop (x, xhat) nominal and with 1.02 B in the plant
+An = np.array(A.tolist(), dtype=float)
+Bn = np.array(B.tolist(), dtype=float)
+Cn = np.array(Cm.tolist(), dtype=float)
+Kn = np.array(K.tolist(), dtype=float)
+Ln = np.array(L.tolist(), dtype=float)
 
-# Sort by imaginary part
-sorted_pert = sorted(eig_pert, key=lambda z: (z.real, z.imag))
-# Expected: -6.9042 +/- 2.5637j and -2.0958 +/- 6.5285j
-dominant_pair = [e for e in sorted_pert if abs(e.real + 2.0958) < 0.05]
-c.check("perturbed_dominant_eigenvalue_real_part", bool(len(dominant_pair) == 2 and abs(dominant_pair[0].real - (-2.0958)) < 1e-3))
-c.check("perturbed_dominant_eigenvalue_imag_part", bool(abs(abs(dominant_pair[0].imag) - 6.5285) < 1e-3))
 
-# 4. Controller transfer function zeros
-# C(s) = K (sI - (A - BK - LC))^{-1} L
-A_ctrl = A_sp - B_sp * sp.Matrix([[sol_k[k1], sol_k[k2]]]) - sp.Matrix([[sol_l[l1]], [sol_l[l2]]]) * C_sp
-C_tf = (sp.Matrix([[sol_k[k1], sol_k[k2]]]) * (s * sp.eye(2) - A_ctrl).inv() * sp.Matrix([[sol_l[l1]], [sol_l[l2]]]))[0, 0]
-C_tf_simp = sp.simplify(C_tf)
+def acl(gain):
+    return np.block([[An, gain * Bn @ Kn], [-Ln @ Cn, An + Bn @ Kn + Ln @ Cn]])
 
-# Controller zero is root of numerator
-ctrl_zero = 125.0 / 142.0
-c.check("controller_has_rhp_zero_at_0_88", bool(abs(ctrl_zero - 0.88028) < 1e-4))
 
-# 5. Sensitivity and complementary sensitivity frequency sweep
-def S_func(w):
-    s_val = 1j * w
-    num = s_val * (s_val + 1.0) * (3.0 * s_val**2 + 51.0 * s_val + 6220.0)
-    den = 3.0 * (s_val**2 + 6.0 * s_val + 25.0) * (s_val**2 + 12.0 * s_val + 100.0)
-    return num / den
+e_nom = la.eigvals(acl(1.0))
+exp_nom = np.array([-3 + 4j, -3 - 4j, -6 + 8j, -6 - 8j])
+c.check("nominal_eigs", bool(max(min(abs(e - exp_nom)) for e in e_nom) < 1e-9), f"{e_nom}")
+e_p = la.eigvals(acl(1.02))
+exp_p = np.array([-2.0958 + 6.5285j, -2.0958 - 6.5285j, -6.9042 + 2.5637j, -6.9042 - 2.5637j])
+c.check("perturbed_eigs", bool(max(min(abs(e - exp_p)) for e in e_p) < 2e-4), f"{e_p}")
+dom = e_p[np.argmax(e_p.real)]
+zeta = -dom.real / abs(dom)
+c.check("perturbed_damping_0.306", bool(abs(zeta - 0.306) < 1e-3), f"zeta = {zeta:.4f}")
+# Instability threshold of the gain factor (bisection on max real part)
+lo, hi = 1.02, 1.2
+c.check("unstable_at_1.2", bool(np.max(la.eigvals(acl(hi)).real) > 0))
+for _ in range(60):
+    mid = 0.5 * (lo + hi)
+    if np.max(la.eigvals(acl(mid)).real) < 0:
+        lo = mid
+    else:
+        hi = mid
+c.check("gain_margin_factor_about_1.05", bool(abs(lo - 1.0497) < 5e-4), f"k* = {lo:.5f}")
 
-omega_grid = np.logspace(-1, 2, 50000)
-S_vals = S_func(omega_grid)
-Ms = np.max(np.abs(S_vals))
-w_peak = omega_grid[np.argmax(np.abs(S_vals))]
+# 4. Peaks of S and T on a frequency grid
+fS = sp.lambdify(s, S_claim, "numpy")
+fT = sp.lambdify(s, T_claim, "numpy")
+w = np.logspace(-2, 3, 200001)
+aS, aT = np.abs(fS(1j * w)), np.abs(fT(1j * w))
+Ms, wS, Mt = aS.max(), w[aS.argmax()], aT.max()
+c.check("Ms_21.12", bool(abs(Ms - 21.12) < 0.01), f"Ms = {Ms:.4f}")
+c.check("Ms_frequency_6.91", bool(abs(wS - 6.91) < 0.01), f"w = {wS:.4f}")
+c.check("Mt_20.12", bool(abs(Mt - 20.12) < 0.01), f"Mt = {Mt:.4f}")
+c.check("1/Ms_below_5pct", bool(1 / Ms < 0.05), f"1/Ms = {1 / Ms:.4f}")
 
-c.check("peak_sensitivity_Ms_high", bool(abs(Ms - 21.12) < 0.2))
-c.check("peak_frequency_near_7_rad_s", bool(abs(w_peak - 6.91) < 0.1))
-
-# 6. Damping reduction quantification
-# Nominal damping was 0.60; perturbed damping is 2.0958 / sqrt(2.0958^2 + 6.5285^2) ~ 0.306
-zeta_pert = abs(dominant_pair[0].real) / abs(dominant_pair[0])
-c.check("damping_halved_by_two_percent_gain_change", bool(abs(zeta_pert - 0.306) < 0.01))
+# 5. A-priori predictor: near pole-zero cancellation (zero -3/2 near pole -1), small det Wr
+Wr = sp.Matrix.hstack(B, A * B)
+c.check("det_Wr_is_a(a-1)=0.75", sp.simplify(sp.Abs(Wr.det()) - R(3, 4)) == 0, f"det Wr = {Wr.det()}")
 
 c.finish()

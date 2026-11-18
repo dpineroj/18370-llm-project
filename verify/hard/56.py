@@ -171,6 +171,49 @@ def main() -> None:
         f"analytic_diff={analytic_diff}",
     )
 
+    # Re-check (2026-11-18): high-frequency phase comparison, phase-error figures,
+    # pure-delay step response (no undershoot), and the all-pass factor phase identity.
+    w_hf = np.logspace(-3, 4, 70001)
+    ph2_unwrapped = np.unwrap(np.angle((1.0 - 1j * w_hf * tau_val / 2.0) / (1.0 + 1j * w_hf * tau_val / 2.0)))
+    w_lin = np.linspace(0.0, 2000.0, 400001)  # fine linear grid so unwrapping exp(-i w tau) is valid
+    ph1_unwrapped = np.unwrap(np.angle(np.exp(-1j * w_lin * tau_val)))
+    c.check(
+        "Unwrapped phase of G2 tends to -pi; phase of G1 decreases without bound",
+        abs(ph2_unwrapped[-1] + np.pi) < 1e-3 and ph2_unwrapped.min() > -np.pi
+        and abs(ph1_unwrapped[-1] + w_lin[-1] * tau_val) < 1e-6 and ph1_unwrapped[-1] < -2000.0,
+        f"arg G2(w=1e4)={ph2_unwrapped[-1]:.6f}, arg G1(w=2000)={ph1_unwrapped[-1]:.1f}",
+    )
+    claimed_err_deg = {0.5: 0.6, 1.0: 4.2, 2.0: 24.6, np.pi: 65.0}
+    errs_deg = {}
+    for x_val, claimed in claimed_err_deg.items():
+        w_x = x_val / tau_val
+        g2 = (1.0 - 1j * w_x * tau_val / 2.0) / (1.0 + 1j * w_x * tau_val / 2.0)
+        # principal angle of G2 is the unwrapped one for omega*tau/2 finite (phase in (-pi, 0))
+        errs_deg[x_val] = float(np.degrees(np.angle(g2) - (-w_x * tau_val)))
+    c.check(
+        "Phase error at omega*tau = 0.5, 1, 2, pi is about 0.6, 4.2, 24.6, 65 deg",
+        all(abs(errs_deg[x] - claimed_err_deg[x]) < 0.05 * max(1.0, claimed_err_deg[x]) for x in claimed_err_deg),
+        f"errors (deg) = {errs_deg}",
+    )
+    t_sym = sp.symbols("t", positive=True)
+    y1_step = sp.inverse_laplace_transform(sp.exp(-s_sym * tau_sym) / s_sym, s_sym, t_sym)
+    c.check(
+        "Pure-delay step response is Heaviside(t - tau): no undershoot",
+        sp.simplify(y1_step - sp.Heaviside(t_sym - tau_sym)) == 0,
+        f"y1(t) = {y1_step}",
+    )
+    z_sym = 2 / tau_sym
+    A_iw = (sp.I * omega_sym - z_sym) / (sp.I * omega_sym + z_sym)
+    G2_minus_A = sp.simplify(G2_s + ((s_sym - z_sym) / (s_sym + z_sym)))
+    w_chk = np.array([0.1, 1.0, 7.0])
+    A_num = sp.lambdify(omega_sym, A_iw.subs(tau_sym, tau_val), "numpy")(w_chk)
+    z_num = 2.0 / tau_val
+    c.check(
+        "All-pass factor (s - z)/(s + z) has phase 2 arctan(z/omega), and G2 = -(s - z)/(s + z)",
+        G2_minus_A == 0 and np.allclose(np.angle(A_num), 2.0 * np.arctan(z_num / w_chk), atol=1e-12),
+        f"G2 + A = {G2_minus_A}, angles = {np.angle(A_num)}",
+    )
+
     c.finish()
 
 

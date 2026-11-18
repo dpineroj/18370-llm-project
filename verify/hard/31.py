@@ -104,4 +104,24 @@ J0 = np.array([[gamma1_num * v0_num**2, omega0_num], [-omega0_num, gamma2_num * 
 evals_0 = np.linalg.eigvals(J0)
 c.check("negative_control_origin_unstable", bool(np.all(np.real(evals_0) > 0)), f"origin_evals_real = {np.real(evals_0)}")
 
+# Re-check (2026-11-18): origin is a focus only if |g1-g2| v0^2 < 2 w0, otherwise a node.
+J_sym = sp.Matrix([dv1, dv2]).jacobian([v1, v2]).subs({v1: 0, v2: 0})
+lam = sp.symbols("lam")
+cp = sp.Poly(J_sym.charpoly(lam).as_expr(), lam)
+a1, a0 = cp.all_coeffs()[1], cp.all_coeffs()[2]
+disc = sp.expand(a1**2 - 4 * a0)
+c.check("origin_jacobian_discriminant",
+        bool(sp.expand(disc - ((gamma1 - gamma2) ** 2 * v0**4 - 4 * omega0**2)) == 0),
+        f"discriminant = {sp.factor(disc)}")
+v0p = sp.symbols("v0p", positive=True)  # problem statement: v0 > 0
+c.check("origin_trace_det_positive", bool((-a1).subs(v0, v0p).is_positive and a0.subs(v0, v0p).is_positive),
+        f"trace = {-a1}, det = {a0}")
+# Node case: g1 = 3, g2 = 0.1, v0 = 1, w0 = 1 gives |g1-g2| v0^2 = 2.9 > 2 w0 = 2
+J_node = np.array(J_sym.subs({gamma1: 3.0, gamma2: 0.1, v0: 1.0, omega0: 1.0}).tolist(), dtype=float)
+ev_node = np.linalg.eigvals(J_node)
+c.check("origin_node_case_real_eigs", bool(np.all(np.abs(np.imag(ev_node)) < 1e-12) and np.all(np.real(ev_node) > 0)),
+        f"eigs = {ev_node}")
+# Focus case for the main test values: |1.5-2.5|*4 = 4 < 10
+c.check("origin_focus_case_complex_eigs", bool(np.all(np.abs(np.imag(evals_0)) > 0)), f"eigs = {evals_0}")
+
 c.finish()

@@ -114,4 +114,55 @@ H_formula = (1.0 / (1.0 + p_t * c_t)) * np.array([
 ])
 c.check("gang_of_four_matrix_identity", bool(np.max(np.abs(H_expected - H_formula)) < 1e-14))
 
+
+# 5. Re-check: limits compared with sigma_bar computed from the SVD of the problem's H(P, C)
+def sigma_bar_svd(p, ck):
+    H = (1.0 / (1.0 + p * ck)) * np.array([[1.0, p], [ck, p * ck]])
+    return float(np.linalg.svd(H, compute_uv=False)[0])
+
+
+def chordal(p, ck):
+    return abs(p + 1.0 / ck) / (np.sqrt(1.0 + abs(p) ** 2) * np.sqrt(1.0 + abs(1.0 / ck) ** 2))
+
+
+# (a) C -> infinity with P finite, nonzero: d -> |P|/sqrt(1+|P|^2) and sigma_bar -> sqrt(1+|P|^2)/|P|
+P_c = 0.7 - 1.3j
+C_huge = 1e9 * (0.6 + 0.8j)
+d_Cinf = chordal(P_c, C_huge)
+sb_Cinf = sigma_bar_svd(P_c, C_huge)
+c.check(
+    "limit_C_approaches_infinity",
+    bool(abs(d_Cinf - abs(P_c) / np.sqrt(1.0 + abs(P_c) ** 2)) < 1e-7 and abs(d_Cinf * sb_Cinf - 1.0) < 1e-7
+         and abs(sb_Cinf - np.sqrt(1.0 + abs(P_c) ** 2) / abs(P_c)) < 1e-7),
+    f"d = {d_Cinf:.9f}, 1/sigma_bar = {1.0 / sb_Cinf:.9f}",
+)
+
+# (b) P -> infinity with C finite: sigma_bar (SVD) -> sqrt(1 + |C|^2)/|C|
+sb_Pinf = sigma_bar_svd(1e9, C_fixed)
+c.check(
+    "sigma_bar_limit_P_approaches_infinity",
+    bool(abs(sb_Pinf - np.sqrt(1.0 + abs(C_fixed) ** 2) / abs(C_fixed)) < 1e-7
+         and abs(d_lim_Pinf * sb_Pinf - 1.0) < 1e-7),
+    f"sigma_bar = {sb_Pinf:.9f}",
+)
+
+# (c) P -> infinity and C -> infinity together: d -> 1, sigma_bar -> 1
+d_both = chordal(1e8, 1e8j)
+sb_both = sigma_bar_svd(1e8, 1e8j)
+c.check(
+    "limit_P_and_C_both_infinite",
+    bool(abs(d_both - 1.0) < 1e-7 and abs(sb_both - 1.0) < 1e-7),
+    f"d = {d_both:.9f}, sigma_bar = {sb_both:.9f}",
+)
+
+# (d) System 1 at omega -> 0: C1 = 2 + 1/s has a pole, P1(0) = 1, so d -> 1/sqrt(2) = 1/sigma_bar
+w0 = 1e-9
+p0 = 1.0 / (1j * w0 + 1.0)
+c0 = 2.0 + 1.0 / (1j * w0)
+c.check(
+    "system_1_controller_pole_at_dc",
+    bool(abs(chordal(p0, c0) - 1.0 / np.sqrt(2.0)) < 1e-7 and abs(chordal(p0, c0) * sigma_bar_svd(p0, c0) - 1.0) < 1e-7),
+    f"d(0) = {chordal(p0, c0):.9f}, 1/sqrt(2) = {1.0 / np.sqrt(2.0):.9f}",
+)
+
 c.finish()

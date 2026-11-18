@@ -79,7 +79,15 @@ class RunResult:
 
 def _run_one(job: tuple[str, str, float]) -> RunResult:
     root, script, timeout = job
-    env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    # Match the decoder below, including on Windows with a legacy console code
+    # page or an inherited PYTHONIOENCODING override. Verifiers print math symbols.
+    env = dict(
+        os.environ,
+        OPENBLAS_NUM_THREADS="1",
+        OMP_NUM_THREADS="1",
+        MKL_NUM_THREADS="1",
+        PYTHONIOENCODING="utf-8",
+    )
     try:
         result = subprocess.run(
             [sys.executable, script],

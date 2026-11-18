@@ -134,4 +134,35 @@ a_fail = 1.05
 W2_at_1_fail = 100.0 * a_fail / 101.0
 c.check("negative_control_a_exceeds_sup", bool(W2_at_1_fail > 1.0), f"a = {a_fail} forces ||W2 T|| >= {W2_at_1_fail:.4f} > 1")
 
+# Re-check (2026-11-18): sufficiency construction for a arbitrarily close to 1.01.
+s_ = sp.symbols("s")
+a_s, eps_s, tau_s = sp.symbols("a epsilon tau", positive=True)
+beta_s = a_s * (1 + eps_s) * (1 + tau_s) / sp.Rational(101, 100)
+W2_s = a_s * s_ / (sp.Rational(1, 100) * s_ + 1)
+P_s = 1 / (s_ - 1)
+T_s = beta_s * (sp.Rational(1, 100) * s_ + 1) / (a_s * (s_ + eps_s) * (tau_s * s_ + 1))
+c.check("suff_T_interpolates", bool(sp.simplify(T_s.subs(s_, 1) - 1) == 0), "T(1) = 1")
+C_claim = beta_s * (sp.Rational(1, 100) * s_ + 1) / (a_s * tau_s * s_ + beta_s - a_s * eps_s)
+C_from_T = T_s / (P_s * (1 - T_s))
+c.check("suff_controller_formula", bool(sp.simplify(C_from_T - C_claim) == 0),
+        "C = T/(P(1-T)) = beta(0.01s+1)/(a tau s + beta - a eps)")
+nC = beta_s * (sp.Rational(1, 100) * s_ + 1)
+dC = a_s * tau_s * s_ + beta_s - a_s * eps_s
+char_poly = sp.expand((s_ - 1) * dC + nC)
+c.check("suff_closed_loop_poly", bool(sp.expand(char_poly - a_s * (s_ + eps_s) * (tau_s * s_ + 1)) == 0),
+        f"char poly = {sp.factor(char_poly)}")
+c.check("suff_W2T_form", bool(sp.simplify(W2_s * T_s - beta_s * s_ / ((s_ + eps_s) * (tau_s * s_ + 1))) == 0),
+        "W2 T = beta s/((s+eps)(tau s+1))")
+# Numerical instance near the supremum
+vals = {a_s: 1.005, eps_s: 0.001, tau_s: 0.001}
+f_num = sp.lambdify(s_, (W2_s * T_s).subs(vals), "numpy")
+w_suff = np.logspace(-6, 6, 400001)
+norm_suff = float(np.max(np.abs(f_num(1j * w_suff))))
+norm_suff_formula = float((beta_s / (1 + eps_s * tau_s)).subs(vals))
+c.check("suff_norm_near_sup", bool(norm_suff < 1.0 and abs(norm_suff - norm_suff_formula) < 1e-6
+                                   and abs(norm_suff - 0.99704) < 1e-5),
+        f"a = 1.005: ||W2 T|| = {norm_suff:.6f} (formula {norm_suff_formula:.6f})")
+cl_roots_suff = np.roots([float(cf) for cf in sp.Poly(char_poly.subs(vals), s_).all_coeffs()])
+c.check("suff_closed_loop_stable", bool(np.all(np.real(cl_roots_suff) < 0)), f"roots = {cl_roots_suff}")
+
 c.finish()

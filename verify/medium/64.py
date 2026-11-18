@@ -120,4 +120,55 @@ c.check("Simulated attenuation advantage matches sqrt(122) ≈ 11.05", abs(sim_r
 # Negative control: check that PI does not outperform Resonant
 c.check("Negative control: Resonant controller provides > 10x better attenuation than PI", amp_res_sim < 0.1 * amp_pi_sim, "Verified")
 
+# --- 4. Re-check additions (2026-11-18): phase lag, percentage, loop Bode margins ---
+from scipy.optimize import brentq  # noqa: E402
+
+
+def C_res_jw(w):
+    jw = 1j * w
+    return kp_val + ks_val * jw / (jw**2 + 2 * zeta_val * w0_val * jw + w0_val**2)
+
+
+G_res_j = 1.0 / (1j * 1.0 + C_res_jw(1.0))  # 1/(s + C(s)) at s = j
+phi_res = -np.degrees(np.angle(G_res_j))
+c.check("phi_res = phase lag of G_yd,res(j) ~ 5.19 deg = atan(1/11)",
+        abs(phi_res - 5.19) < 0.01 and abs(phi_res - np.degrees(np.arctan(1 / 11))) < 1e-9,
+        f"phi_res = {phi_res:.4f} deg")
+
+# Steady-state phase from simulation: fit y = A sin t + B cos t over [80, 100]
+y_ss = sol_rad_res.y[0][idx_ss]
+tt = t_eval[idx_ss]
+coef, *_ = np.linalg.lstsq(np.column_stack([np.sin(tt), np.cos(tt)]), y_ss, rcond=None)
+phi_sim = -np.degrees(np.arctan2(coef[1], coef[0]))
+c.check("simulated steady-state phase lag ~ 5.19 deg", abs(phi_sim - 5.19) < 0.02, f"phi_sim = {phi_sim:.4f} deg")
+
+reduction_pct = 100 * (1 - abs(G_res_j))
+c.check("suppression of sinusoidal output is about 90.9% (not over 91%)",
+        abs(reduction_pct - 90.9) < 0.05 and reduction_pct < 91, f"{reduction_pct:.3f}%")
+
+
+def loop_margins(L):
+    wr = np.logspace(-2, 2, 200001)
+    Lv = L(wr)
+    idx = np.where(np.diff(np.sign(np.abs(Lv) - 1)) != 0)[0]
+    wcs = [brentq(lambda x: abs(L(x)) - 1, wr[i], wr[i + 1], xtol=1e-13) for i in idx]
+    pms = [180 + np.degrees(np.angle(L(wc))) for wc in wcs]
+    return wcs, pms, 1 / np.abs(1 + Lv).min()
+
+
+L_res = lambda w: C_res_jw(w) / (1j * w)  # noqa: E731
+L_pi = lambda w: (1 + 1 / (1j * w)) / (1j * w)  # noqa: E731
+wcs_r, pms_r, Ms_r = loop_margins(L_res)
+wcs_p, pms_p, Ms_p = loop_margins(L_pi)
+c.check("resonant loop: single crossover ~1.556 rad/s, PM ~45.95 deg, Ms ~1.28",
+        len(wcs_r) == 1 and abs(wcs_r[0] - 1.556) < 1e-3 and abs(pms_r[0] - 45.95) < 0.01 and abs(Ms_r - 1.28) < 0.005,
+        f"wc={wcs_r}, PM={pms_r}, Ms={Ms_r:.4f}")
+c.check("PI loop: single crossover ~1.272 rad/s, PM ~51.83 deg, Ms ~1.155",
+        len(wcs_p) == 1 and abs(wcs_p[0] - 1.272) < 1e-3 and abs(pms_p[0] - 51.83) < 0.01 and abs(Ms_p - 1.155) < 1e-3,
+        f"wc={wcs_p}, PM={pms_p}, Ms={Ms_p:.4f}")
+c.check("resonant loop |L(j)| = 11 with phase -90 deg; local peak at w = 1",
+        abs(abs(L_res(1.0)) - 11) < 1e-12 and abs(np.degrees(np.angle(L_res(1.0))) + 90) < 1e-9
+        and abs(L_res(0.95)) < 11 and abs(L_res(1.05)) < 11,
+        f"|L(j)|={abs(L_res(1.0)):.6f}, |L(0.95j)|={abs(L_res(0.95)):.3f}, |L(1.05j)|={abs(L_res(1.05)):.3f}")
+
 c.finish()

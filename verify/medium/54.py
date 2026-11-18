@@ -11,6 +11,7 @@ import sys
 
 import numpy as np
 import sympy as sp
+from scipy.optimize import brentq
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from _check import Checks  # noqa: E402
@@ -120,9 +121,17 @@ f_sym = ((u_sym**2 - 1)**2 + 4 * zeta**2 * u_sym**2) / u_sym**4
 # For z < 1/sqrt(2), the minimum occurs at t = 1 - 2z^2 > 0, i.e. u^2 = 1/(1-2z^2),
 # and s_m^2 = 4z^2(1-z^2), s_m = 2z*sqrt(1-z^2).
 
-c.check("s_m formula: 2*zeta*sqrt(1-zeta^2) for zeta < 1/sqrt(2)",
-        abs(float(sp.sqrt(4 * sp.Rational(1, 4) * (1 - sp.Rational(1, 4)))) - 2 * 0.5 * np.sqrt(1 - 0.25)) < 1e-10,
-        f"at zeta=0.5: s_m = {2*0.5*np.sqrt(1-0.25):.6f}")
+# Symbolic check: substitute u = 1/sqrt(t) in |1+L|^2 and minimise over t symbolically.
+t_sym = sp.Symbol("t", positive=True)
+g_t = sp.simplify(f_sym.subs(u_sym, 1 / sp.sqrt(t_sym)))
+t_crit = sp.solve(sp.diff(g_t, t_sym), t_sym)
+c.check("symbolic: stationary point of |1+L|^2 in t = 1/u^2 is t* = 1 - 2 zeta^2",
+        len(t_crit) == 1 and sp.simplify(t_crit[0] - (1 - 2 * zeta**2)) == 0, f"t* = {t_crit}")
+g_min = sp.factor(sp.simplify(g_t.subs(t_sym, 1 - 2 * zeta**2)))
+c.check("symbolic: min |1+L|^2 = 4 zeta^2 (1 - zeta^2)",
+        sp.simplify(g_min - 4 * zeta**2 * (1 - zeta**2)) == 0, f"g(t*) = {g_min}")
+c.check("symbolic: |1+L|^2 -> 1 as u -> oo (s_m = 1 branch limit)",
+        sp.limit(f_sym, u_sym, sp.oo) == 1, f"limit = {sp.limit(f_sym, u_sym, sp.oo)}")
 
 
 # --- Numerical verification ---
@@ -154,7 +163,7 @@ def compute_margins(zeta_val, w0_val=1.0):
 
     # Numerical verification of s_m
     w_range = np.logspace(-3, 3, 100000) * w0_val
-    sens_vals = np.array([sens_mag(w) for w in w_range])
+    sens_vals = sens_mag(w_range)  # vectorised (same values, faster)
     s_m_num = np.min(sens_vals)
 
     return w_gc, pm, s_m, s_m_num
@@ -201,6 +210,37 @@ c.check("PM is monotonically increasing in zeta",
 # PM -> 90 as zeta -> inf
 c.check("PM -> 90 for large zeta", abs(compute_margins(100)[1] - 90) < 0.1,
         f"PM(zeta=100) = {compute_margins(100)[1]:.4f}")
+
+
+# --- s_m = 1 branch (zeta >= 1/sqrt(2)): brute force from L(jw) directly, independent
+# of the closed form. |1+L| > 1 on the whole grid and approaches 1 at high frequency.
+for z in [1 / np.sqrt(2), 0.8, 1.0, 2.0]:
+    wr = np.logspace(-3, 5, 200001)
+    vals = np.abs(1 + (2 * z * 1j * wr + 1) / (1j * wr) ** 2)
+    c.check(f"zeta={z:.4f}: |1+L| >= 1 everywhere and inf -> 1 (s_m = 1)",
+            np.all(vals >= 1 - 1e-12) and abs(vals.min() - 1) < 1e-6,
+            f"min={vals.min():.10f}, argmin w={wr[np.argmin(vals)]:.3g}")
+
+
+# --- Value table (brute force from L(jw) with w0 = 1, not the closed forms) ---
+def brute_margins(z):
+    wr = np.logspace(-3, 5, 400001)
+    Lv = (2 * z * 1j * wr + 1) / (1j * wr) ** 2
+    mag = np.abs(Lv)
+    i = np.where(np.diff(np.sign(mag - 1)) != 0)[0][0]
+    wgc = brentq(lambda x: abs((2 * z * 1j * x + 1) / (1j * x) ** 2) - 1, wr[i], wr[i + 1], xtol=1e-14)
+    pm = 180 + np.degrees(np.angle((2 * z * 1j * wgc + 1) / (1j * wgc) ** 2))
+    return wgc, pm, np.abs(1 + Lv).min()
+
+
+table = [(0.1, 1.0100, 11.42, 0.199), (0.2, 1.0408, 22.60, 0.392), (0.3, 1.0937, 33.27, 0.572),
+         (0.5, 1.2720, 51.83, 0.866), (0.6, 1.3972, 59.19, 0.960), (1 / np.sqrt(2), 1.5538, 65.53, 1.0),
+         (1.0, 2.0582, 76.35, 1.0), (2.0, 4.0078, 86.43, 1.0)]
+for z, wgc_t, pm_t, sm_t in table:
+    wgc_b, pm_b, sm_b = brute_margins(z)
+    c.check(f"table row zeta={z:.4f}: w_gc/w0, PM, s_m match brute force",
+            abs(wgc_b - wgc_t) < 6e-5 and abs(pm_b - pm_t) < 6e-3 and abs(sm_b - sm_t) < 6e-4,
+            f"brute: {wgc_b:.5f}, {pm_b:.3f}, {sm_b:.5f}")
 
 
 c.finish()

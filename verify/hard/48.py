@@ -105,4 +105,25 @@ y_free = (C_num @ sol_free.y).flatten()
 max_y_free = float(np.max(np.abs(y_free)))
 c.check("negative_control_observable_mode_produces_output", bool(max_y_free > 1.0), f"max|y_free(t)| = {max_y_free:.2f} > 1.0")
 
+# Re-check (2026-11-18): the printed modal matrix T and its printed inverse.
+# Each column of T must be an eigenvector of the problem's A (eigenvalues -4, -3, -2, -1 in order),
+# and the printed T^{-1} must satisfy T^{-1} T = I and T^{-1} A T = diag(-4, -3, -2, -1).
+R = sp.Rational
+T_printed = sp.Matrix([[1, 0, 1, 2], [-5, 1, 1, 2], [1, 1, 1, 2], [2, 0, 0, 1]])
+Tinv_printed = sp.Matrix([
+    [0, R(-1, 6), R(1, 6), 0],
+    [-1, 0, 1, 0],
+    [1, R(-1, 2), R(1, 2), -2],
+    [0, R(1, 3), R(-1, 3), 1],
+])
+cols_are_eigvecs = all(
+    (A_sym - lam * sp.eye(4)) * T_printed[:, j] == sp.zeros(4, 1) for j, lam in enumerate([-4, -3, -2, -1])
+)
+c.check("recheck_T_columns_eigenvectors", bool(cols_are_eigvecs), "A v_j = lambda_j v_j for printed T")
+c.check("recheck_printed_Tinv", bool(Tinv_printed * T_printed == sp.eye(4)), f"Tinv*T = {Tinv_printed * T_printed}")
+c.check("recheck_printed_Tinv_diagonalizes",
+        bool(Tinv_printed * A_sym * T_printed == sp.diag(-4, -3, -2, -1)
+             and Tinv_printed * B_sym == sp.Matrix([0, 0, 0, 1])),
+        f"Tinv A T = {Tinv_printed * A_sym * T_printed}, Tinv B = {(Tinv_printed * B_sym).T}")
+
 c.finish()

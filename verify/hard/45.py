@@ -149,4 +149,47 @@ PBH_mat_0 = np.vstack([0.0 * np.eye(5) - A_full, C_full])
 rank_PBH_0 = np.linalg.matrix_rank(PBH_mat_0)
 c.check("negative_control_compartment_5_unobservable", bool(rank_PBH_0 < 5), f"rank(PBH at 0) = {rank_PBH_0} < 5")
 
+# 7. Re-check (2026-11-18): displayed error characteristic polynomial, built from the
+# symbolic k_i of the problem statement and then substituted
+k1s, k2s, k3s, k4s, k5s = sp.symbols("k1 k2 k3 k4 k5")
+A_obs_k = sp.Matrix([[-k1s, 0, 0], [k1s, -k2s - k4s, k3s], [0, k2s, -k3s - k5s]])
+k_subs = {k1s: sp.Rational(2, 100), k2s: sp.Rational(1, 10), k3s: sp.Rational(5, 100),
+          k4s: sp.Rational(5, 1000), k5s: sp.Rational(5, 1000)}
+poly_k = sp.Poly(sp.expand((s * sp.eye(3) - (A_obs_k - L_sym * C_obs_sym)).det().subs(k_subs)), s)
+claimed_poly = sp.Poly(
+    s**3 + (sp.Rational(18, 100) + l2) * s**2
+    + (sp.Rational(3975, 10**6) + sp.Rational(2, 100) * l1 + sp.Rational(75, 1000) * l2 + sp.Rational(5, 100) * l3) * s
+    + (sp.Rational(155, 10**7) + sp.Rational(11, 10000) * l1 + sp.Rational(11, 10000) * l2 + sp.Rational(1, 1000) * l3),
+    s,
+)
+c.check("recheck_error_char_poly", bool(sp.expand(poly_k.as_expr() - claimed_poly.as_expr()) == 0),
+        f"char poly = {poly_k.as_expr()}")
+
+# 8. Re-check: pulse-response numbers (dense, high-accuracy simulation of the plant from the problem data)
+def f_plant(t_val, x):
+    return A_full @ x + B_full.flatten() * (1.0 if t_val < 10.0 else 0.0)
+
+sp1 = integrate.solve_ivp(f_plant, (0, 10.0), np.zeros(5), method="Radau", rtol=1e-11, atol=1e-13)
+sp2 = integrate.solve_ivp(f_plant, (10.0, 300.0), sp1.y[:, -1], method="Radau", rtol=1e-11, atol=1e-13,
+                          dense_output=True)
+t_dense = np.linspace(10.0, 300.0, 29001)
+Y_dense = sp2.sol(t_dense)
+i_max = int(np.argmax(Y_dense[1]))
+x2_peak, t_peak = float(Y_dense[1, i_max]), float(t_dense[i_max])
+c.check("recheck_x2_peak", bool(abs(x2_peak - 2.28) < 0.01 and abs(t_peak - 81) < 1.0),
+        f"x2 max = {x2_peak:.4f} at t = {t_peak:.2f}")
+x300 = Y_dense[:, -1]
+claimed_x300 = np.array([0.027, 1.007, 2.53, 2.007, 4.42])
+c.check("recheck_state_at_300", bool(np.all(np.abs(x300 - claimed_x300) < 0.01)),
+        f"x(300) = {np.array2string(x300, precision=4)}")
+eigs_obs = np.sort(np.linalg.eigvals(A_obs).real)
+c.check("recheck_observable_eigs", bool(np.allclose(eigs_obs, [-0.155, -0.02, -0.005], atol=1e-12)),
+        f"eig(A_obs) = {eigs_obs}")
+dense_err = integrate.solve_ivp(f_free, (10.0, 300.0), sol_err1.y[:, -1], method="Radau", rtol=1e-11,
+                                atol=1e-14, dense_output=True)
+e_norm = np.linalg.norm(dense_err.sol(t_dense)[[0, 1, 3], :] - dense_err.sol(t_dense)[5:8, :], axis=0)
+t_below = float(t_dense[np.where(e_norm > 1e-4)[0].max() + 1])
+c.check("recheck_error_below_1e-4_time", bool(abs(t_below - 268) < 1.5 and abs(e_norm[-1] - 3.9e-5) < 0.1e-5),
+        f"error < 1e-4 from t = {t_below:.2f}; error(300) = {e_norm[-1]:.3e}")
+
 c.finish()

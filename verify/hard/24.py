@@ -106,6 +106,30 @@ c.check("W1_hf_magnitude", bool(W1_inf < 1e-3), f"|W1(inf)| = {W1_inf:.6f} < 1e-
 CS_inf = float(np.abs(h_CS[-1]))
 c.check("CS_hf_magnitude", bool(np.isclose(CS_inf, 43.0, atol=1e-2)), f"|CS(inf)| = {CS_inf:.4f} (expected 43.0)")
 
+# 6b. Re-check (2026-11-18): |S| rises to a peak (not monotone decreasing); sup |W1 S| at DC.
+# S = 1/(1 + P C) evaluated directly from P(s) = (s-1)/((s-2)(s+1)) and C.
+def S_of(wv):
+    sv = 1j * np.asarray(wv)
+    Pv = (sv - 1) / ((sv - 2) * (sv + 1))
+    Cv = np.polyval(C_num, sv) / np.polyval(C_den, sv)
+    return 1.0 / (1.0 + Pv * Cv)
+
+
+S_j1 = float(abs(S_of(1.0)))
+S_j3 = float(abs(S_of(3.0)))
+c.check("S_at_1_and_3", bool(abs(S_j1 - 3.30) < 0.01 and abs(S_j3 - 4.95) < 0.01),
+        f"|S(j1)| = {S_j1:.4f}, |S(j3)| = {S_j3:.4f}")
+w_fine = np.linspace(1e-6, 20.0, 400001)
+S_fine = np.abs(S_of(w_fine))
+i_pk = int(np.argmax(S_fine))
+c.check("S_peak_value", bool(abs(S_fine[i_pk] - 4.98) < 0.01 and abs(w_fine[i_pk] - 3.35) < 0.02
+                             and abs(20 * np.log10(S_fine[i_pk]) - 13.9) < 0.05),
+        f"|S|_max = {S_fine[i_pk]:.4f} ({20*np.log10(S_fine[i_pk]):.2f} dB) at w = {w_fine[i_pk]:.4f}")
+W1S_dc = a * float(abs(S_of(0.0)))
+W1S_fine = a * S_fine / np.abs(100 * 1j * w_fine + 1)
+c.check("W1S_sup_at_dc", bool(abs(W1S_dc - 22.0 / 45.0) < 1e-12 and np.all(W1S_fine < W1S_dc)),
+        f"|W1 S(0)| = {W1S_dc:.6f}, max over w>0 = {W1S_fine.max():.6f}")
+
 # 7. Dual ODE Simulation of Closed-Loop Step Response
 T_num = np.convolve(P_num, C_num)
 T_den = cl_den
