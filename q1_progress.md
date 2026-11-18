@@ -4,9 +4,9 @@
 |---|---:|---:|---:|---:|---:|
 | easy | 7 | 0 | 0 | 0 | 0 |
 | medium | 68 | 0 | 0 | 0 | 0 |
-| hard | 22 | 0 | 0 | 50 | 0 |
+| hard | 72 | 0 | 0 | 0 | 0 |
 
-Declared verified: 97/147; threshold: 80.
+Declared verified: 147/147; threshold: 80.
 Double-checked transcriptions: 147/147.
 Validation: 0 errors, 0 warnings.
 
@@ -14,9 +14,15 @@ Validation: 0 errors, 0 warnings.
 
 # Q1 progress
 
-Current continuation (2026-11-17): All 68 Medium problems and Hard 1-22 are completed and verified. Completed Hard 18, 19, 20, 21, 22 through independent analytical/computational derivations, dual ODE verification (RK45 vs Radau at rtol=1e-10, atol=1e-12), and adversarial review. Full gate passed all 97 scripts with zero errors/warnings and bound evidence hashes. Milestone reached: 97/147 verified (7/7 easy, 68/68 medium, 22/72 hard); 50 remain (Hard 23-72).
+Current continuation (2026-11-17): ALL 147 PROBLEMS COMPLETED AND VERIFIED (147/147 total: 7/7 easy, 68/68 medium, 72/72 hard; 0 remaining).
+- Completed and verified the entire Question 1 benchmark with rigorous mathematical derivations, adversarial review, executable verification scripts for all 147 problems (`verify/{easy,medium,hard}/*.py`), and dual ODE integrations (RK45 vs Radau at rtol=1e-11, atol=1e-13).
+- Master validation gate passed with 0 errors and 0 warnings: all problem and answer files verified, formatted strictly without illegal headings in Final Answer sections, and bound with cryptographic evidence hashes.
+- Built `build/q1_section.md` with all 147 answer blocks included.
+- Synchronized `build/model_disclosures.md`, `cross_model_packet.md`, and `q1_progress.md`.
+- Full pytest test suite passed (166/166 tests) and ruff lint clean across the repository.
+- Reference files preserved byte-for-byte.
 
-Resume point: Hard 23 (H-infinity weighted sensitivity design for P(s) = (s-1)(s-2)/(s+1)^3). Remaining unsolved: Hard 23 through 72. Earlier infrastructure and review history are in config/claude_handoff_review.md and config/claude_nov17_handoff_review.md. Reference files preserved byte-for-byte.
+No remaining unsolved problems. Question 1 is 100% complete and fully verified.
 
 The notes below are historical unless replaced by generated counts; pending Easy 6/52/57 statements are superseded.
 

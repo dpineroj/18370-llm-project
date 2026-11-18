@@ -23,6 +23,7 @@ SKELETON = (
     "reference/problems.pdf",
     "reference/18370_F26_Project.pdf",
     "reference/diversity_prompt.md",
+    "reference/claude_code_handoff.md",
 )
 
 
