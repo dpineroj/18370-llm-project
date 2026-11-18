@@ -188,6 +188,32 @@ c.check("same z gives same critical gain",
         abs(1.0 / abs(P2) - K_max) < 1e-8, f"K_max = {1.0/abs(P2):.10f}")
 
 
+# --- 13. Later Nyquist behaviour (a = tau = 1): loops through origin at w = 2 pi k,
+# later negative-real-axis crossings closer to origin than the first one.
+for k in (1, 2, 3):
+    pk = P_jw(2 * np.pi * k, a_num, tau_num)
+    c.check(f"P(j 2 pi {k}) = 0 (curve passes through origin)", abs(pk) < 1e-12,
+            f"|P| = {abs(pk):.2e}")
+
+w_grid = np.linspace(2 * np.pi + 1e-6, 6 * np.pi - 1e-6, 200001)
+im_vals = np.array([P_jw(w, a_num, tau_num).imag for w in w_grid])
+later = []
+for i in np.where(np.diff(np.sign(im_vals)) != 0)[0]:
+    wr = brentq(lambda x: P_jw(x, a_num, tau_num).imag, w_grid[i], w_grid[i + 1], xtol=1e-14)
+    pr = P_jw(wr, a_num, tau_num).real
+    if pr < -1e-9:
+        later.append((wr, pr))
+c.check("two later negative-real-axis crossings in (2pi, 6pi)", len(later) == 2, f"{later}")
+if len(later) == 2:
+    (w2, p2), (w3, p3) = later
+    c.check("second crossing at w ~ 9.632, P ~ -0.0213",
+            abs(w2 - 9.632) < 1e-3 and abs(p2 + 0.0213) < 5e-5, f"w={w2:.5f}, P={p2:.6f}")
+    c.check("third crossing at w ~ 15.83, P ~ -0.0079",
+            abs(w3 - 15.83) < 5e-3 and abs(p3 + 0.0079) < 5e-5, f"w={w3:.5f}, P={p3:.6f}")
+    c.check("later crossings closer to origin than first (first sets K_max)",
+            max(abs(p2), abs(p3)) < mag_at_pc, f"|P2|={abs(p2):.4f}, |P1|={mag_at_pc:.4f}")
+
+
 # --- Report
 print("\nNumerical results for a=1, tau=1 (z=1):")
 print(f"  Phase crossover frequency: w_pc = {w_pc:.10f} rad/s")

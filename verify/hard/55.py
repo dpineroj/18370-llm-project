@@ -183,6 +183,41 @@ def main() -> None:
         f"diff={max_step_diff:.6f}",
     )
 
+    # 10. Re-check (2026-11-18): the stationarity equation 2 theta (sin theta - theta cos theta) = 1
+    # (kappa = 0.5) has several positive roots; the global minimizer of d(theta) is the one near 1.14423.
+    from scipy.optimize import brentq
+
+    def stat_eq(th: float) -> float:
+        return 2.0 * th * (np.sin(th) - th * np.cos(th)) - 1.0
+
+    def d_of(th):
+        return np.sqrt(1.0 - np.sin(th) / th + 1.0 / (4.0 * th**2))
+
+    th_grid = np.linspace(1e-3, 20.0, 400001)
+    f_grid = stat_eq(th_grid)
+    roots = [brentq(stat_eq, th_grid[i], th_grid[i + 1], xtol=1e-14)
+             for i in np.where(np.sign(f_grid[:-1]) != np.sign(f_grid[1:]))[0]]
+    d_roots = [float(d_of(r)) for r in roots]
+    c.check(
+        "Stationarity equation has multiple positive roots (not unique)",
+        len(roots) >= 4 and abs(roots[1] - 4.468) < 1e-3 and abs(roots[2] - 7.734) < 1e-3
+        and abs(roots[3] - 10.90) < 1e-2,
+        f"roots={[round(r, 4) for r in roots[:5]]}, d={[round(v, 4) for v in d_roots[:5]]}",
+    )
+    i_best = int(np.argmin(d_roots))
+    c.check(
+        "Global minimizer theta* ~ 1.14423 with d^2 ~ 0.39531",
+        abs(roots[i_best] - 1.14423) < 1e-5 and abs(d_roots[i_best] ** 2 - 0.39531) < 1e-5
+        and all(v > 0.9 for j, v in enumerate(d_roots) if j != i_best),
+        f"theta*={roots[i_best]:.6f}, d^2={d_roots[i_best] ** 2:.6f}",
+    )
+    th_far = np.linspace(2.0, 2000.0, 2000001)
+    c.check(
+        "For theta >= 2, d^2 >= 1 - 1/theta >= 1/2 > d(theta*)^2",
+        bool(np.all(d_of(th_far) ** 2 >= 1.0 - 1.0 / th_far - 1e-15) and 0.5 > d_roots[i_best] ** 2),
+        f"min d on [2, 2000] = {float(np.min(d_of(th_far))):.4f}",
+    )
+
     c.finish()
 
 

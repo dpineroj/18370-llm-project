@@ -108,6 +108,24 @@ c.check("W1_hf_magnitude", bool(W1_inf < 1e-3), f"|W1(inf)| = {W1_inf:.6f} < 1e-
 CS_inf = float(np.abs(h_CS[-1]))
 c.check("CS_hf_magnitude", bool(np.isclose(CS_inf, 0.5, atol=1e-3)), f"|CS(inf)| = {CS_inf:.4f} (expected 0.5)")
 
+# 6b. Re-check (2026-11-18): resonant peaks of |S| and |CS| and exact sup of |W1 S|
+# Evaluate directly from P(s) = (s-1)(s-2)/(s+1)^3 and C = k on a dense grid.
+w_fine = np.linspace(0.0, 5.0, 500001)
+s_fine = 1j * w_fine
+P_fine = (s_fine - 1) * (s_fine - 2) / (s_fine + 1) ** 3
+S_fine = 1.0 / (1.0 + P_fine * k)
+i_pk = int(np.argmax(np.abs(S_fine)))
+S_peak = float(np.abs(S_fine[i_pk]))
+w_peak = float(w_fine[i_pk])
+c.check("S_peak_value", bool(abs(S_peak - 2.89) < 0.01 and abs(w_peak - 0.79) < 0.01),
+        f"|S|_max = {S_peak:.4f} ({20*np.log10(S_peak):.2f} dB) at w = {w_peak:.4f}")
+CS_peak = float(np.max(np.abs(k * S_fine)))
+c.check("CS_peak_value", bool(abs(CS_peak - 1.445) < 0.005 and abs(20 * np.log10(CS_peak) - 3.2) < 0.05),
+        f"|CS|_max = {CS_peak:.4f} ({20*np.log10(CS_peak):.2f} dB)")
+W1S_fine = np.abs(a / (100 * s_fine + 1) * S_fine)
+c.check("W1S_sup_at_dc", bool(abs(W1S_fine[0] - 0.5) < 1e-12 and np.all(W1S_fine[1:] < W1S_fine[0])),
+        f"|W1 S(0)| = {W1S_fine[0]:.6f}, max over w>0 = {W1S_fine[1:].max():.6f}")
+
 # 7. Dual ODE Simulation of Closed-Loop Step Response
 T_num = np.convolve(P_num, C_num)
 T_den = cl_den

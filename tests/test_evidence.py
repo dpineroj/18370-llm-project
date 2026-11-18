@@ -71,6 +71,22 @@ def test_reference_changes_are_blocked(initialized, cfg):
     )
 
 
+@pytest.mark.parametrize("failing", [False, True])
+def test_runner_unicode_output_with_legacy_parent_encoding(tmp_path, monkeypatch, failing):
+    monkeypatch.setenv("PYTHONIOENCODING", "cp1252")
+    script = tmp_path / "unicode_check.py"
+    script.write_text(
+        "print('PASS approximation \\u2248 and bounds \\u2264')\n"
+        + ("print('FAIL negative control \\u2260')\n" if failing else "")
+        + "print('fixture: PASS (all 1 checks passed)')\n",
+        encoding="utf-8",
+    )
+    result = evidence._run_one((str(tmp_path), str(script), 5))
+    assert result.passed is not failing
+    assert "approximation \u2248 and bounds \u2264" in result.output
+    assert "UnicodeEncodeError" not in result.output
+
+
 def test_sync_selection_blindness_and_preservation(initialized, cfg):
     set_answer(initialized, "easy", 1, "verified", "$secret=2$", confidence=0.96)
     scan = q1.scan_tree(initialized, cfg)

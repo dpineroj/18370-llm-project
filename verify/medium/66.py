@@ -264,4 +264,48 @@ for k in [0.67, 0.7, 0.8, 0.9, 1.1, 1.5, 1.9, 1.99]:
                 f"min|1+kL| = {min_sens:.6f}")
 
 
+# --- 6. Re-check additions (2026-11-18) ---
+import sympy as sp  # noqa: E402
+
+k_s = sp.symbols("k", positive=True)
+sol_set = sp.solve_univariate_inequality(2 * sp.Abs(1 - k_s) / k_s < 1, k_s, relational=False).intersect(
+    sp.Interval.open(0, sp.oo))
+c.check("small-gain condition 2|1-k|/k < 1 (k > 0) is exactly 2/3 < k < 2",
+        sol_set == sp.Interval.open(sp.Rational(2, 3), 2), f"solution set = {sol_set}")
+
+# Example with an open-loop RHP pole and M_s = 2: L = 1.5/(s - 1), S = (s-1)/(s+0.5).
+w_line = np.linspace(-2e4, 2e4, 2000001)
+
+
+def cw_encirclements(k):
+    """Clockwise encirclements N of the origin by 1 + kL along the Nyquist contour
+    (up the imaginary axis; the large right semicircle maps to 1 since L -> 0)."""
+    f = 1 + k * 1.5 / (1j * w_line - 1)
+    ccw = np.sum(np.diff(np.unwrap(np.angle(f)))) / (2 * np.pi)
+    return -ccw
+
+
+Ms_rhp = 1 / np.min(np.abs(1 + 1.5 / (1j * np.logspace(-4, 4, 20001) - 1)))
+c.check("RHP-pole example L = 1.5/(s-1) has M_s = 2 (at w -> 0)", abs(Ms_rhp - 2) < 1e-6, f"M_s = {Ms_rhp:.8f}")
+N1 = cw_encirclements(1.0)
+c.check("winding number of 1+L at k=1 is -P = -1 (not zero) for the RHP-pole example",
+        abs(N1 + 1) < 1e-3, f"N = {N1:.5f}")
+for k in (0.7, 1.0, 1.5, 1.99):
+    Nk = cw_encirclements(k)
+    pole = 1 - 1.5 * k  # closed-loop pole: s - 1 + 1.5k = 0
+    c.check(f"RHP-pole example k={k}: N stays -1, Z = N + P = 0, closed-loop pole {pole:.3f} < 0",
+            abs(Nk + 1) < 1e-3 and pole < 0, f"N = {Nk:.5f}")
+
+# Endpoint tightness examples (static loops with M_s = 2)
+for Lval, k_end in [(sp.Rational(-1, 2), 2), (sp.Rational(-3, 2), sp.Rational(2, 3))]:
+    Ms_val = sp.Abs(1 / (1 + Lval))
+    c.check(f"tightness: L = {Lval} has M_s = 2 and 1 + {k_end} L = 0",
+            Ms_val == 2 and sp.simplify(1 + k_end * Lval) == 0, f"M_s = {Ms_val}")
+
+# The Nyquist curve may touch the boundary circle |1+L| = 1/2 (not the closure-exclusion claimed before)
+c.check("constructed loop touches the circle |1+L| = 1/2 (min|1+L| = 1/M_s)",
+        abs(min(abs(1 + L_opt(w)) for w in w_range) - 0.5) < 0.01,
+        f"min|1+L| = {min(abs(1 + L_opt(w)) for w in w_range):.6f}")
+
+
 c.finish()

@@ -121,6 +121,24 @@ y_final = float(y_traj[-1])
 diff_y_ss = abs(y_final - y_ss_theory)
 c.check("post_disturbance_steady_state_match", bool(diff_y_ss < 1e-4), f"y_final = {y_final:.4f}, theory = {y_ss_theory:.4f}")
 
+# Re-check (2026-11-18): exact disturbance offset and timing claims of the Final Answer
+_R = sp.Rational
+_A = sp.Matrix([[0, 0, 1, 0], [0, 0, 0, 1], [-_R(9, 10), _R(9, 10), -_R(9, 100), _R(9, 100)],
+                [_R(1, 10), -_R(1, 10), _R(1, 100), -_R(1, 100)]])
+_B = sp.Matrix([0, 0, _R(9, 10), 0])
+_E = sp.Matrix([0, 0, 0, _R(1, 10)])
+_C = sp.Matrix([[0, 1, 0, 0]])
+_K = sp.Matrix([[_R(134, 15), _R(1598, 45), _R(49, 9), _R(911, 9)]])
+_off = (-_C * (_A - _B * _K).inv() * _E)[0, 0]
+c.check("exact_disturbance_offset_447/2000", bool(_off == _R(447, 2000)), f"offset = {_off}")
+c.check("y_ss_matches_exact_2447/2000", bool(abs(y_ss_theory - 2447 / 2000) < 1e-12), f"y_ss = {y_ss_theory}")
+_tf = np.linspace(0.0, 10.0, 100001)
+_sol = integrate.solve_ivp(f_motor, (0, 10.0), x0, t_eval=_tf, method="Radau", rtol=1e-11, atol=1e-13)
+_y = (C @ _sol.y).flatten()
+_t50 = float(_tf[np.argmax(_y >= 0.5)])
+c.check("half_rise_time_2.27", bool(abs(_t50 - 2.27) < 0.01), f"t50 = {_t50:.4f}")
+c.check("no_overshoot_before_disturbance", bool(_y.max() < 1.0), f"max y = {_y.max():.6f}")
+
 # 5. Negative Control: Open-Loop System Is Unstable
 sol_ol = integrate.solve_ivp(
     lambda t_v, s: A @ s + (B * 1.0).flatten(), (0, 30.0), x0, method="RK45", rtol=1e-10, atol=1e-12

@@ -11,7 +11,7 @@ tau = 1 + eps != 1 => 1 - exp(-s) + exp(-tau*s) = 0 has roots with Re(s) > 0.
 import pathlib
 import sys
 import numpy as np
-from scipy.optimize import root
+from scipy.optimize import brentq, root
 import sympy as sp
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
@@ -99,5 +99,40 @@ t_eval = np.linspace(0.0, 2.0, 2001)
 y_s_step = np.where(t_eval < 1.0, 1.0, 0.0)
 int_pulse = np.trapezoid(y_s_step, t_eval)
 c.check("nominal_step_response_finite_pulse", bool(abs(int_pulse - 1.0) < 1e-3))
+
+# 6. Re-check: exact unstable family tau_m = 1 +- 1/(2m), s_m = sigma_m + 2*pi*m*i,
+# x = exp(-sigma_m) solving x + x**tau_m = 1. Residual is taken in the ORIGINAL characteristic
+# equation 1 - exp(-s) + exp(-tau*s) = 0 (from P = exp(-tau s), C = 1/(1 - exp(-s))).
+
+family_ok = True
+sigma_last = None
+max_resid = 0.0
+for m in range(1, 101):
+    for sgn in (1.0, -1.0):
+        tau_m = 1.0 + sgn / (2.0 * m)
+        x_m = brentq(lambda x: x + x**tau_m - 1.0, 1e-15, 1.0 - 1e-15, xtol=1e-15)
+        sigma_m = -np.log(x_m)
+        s_m = sigma_m + 2j * np.pi * m
+        resid = abs(1.0 - np.exp(-s_m) + np.exp(-tau_m * s_m))
+        max_resid = max(max_resid, resid)
+        family_ok = family_ok and sigma_m > 0.0 and resid < 1e-9
+        if m == 100:
+            sigma_last = sigma_m
+c.check(
+    "exact_family_tau_m_unstable_roots",
+    bool(family_ok and abs(sigma_last - ln2) < 0.01),
+    f"max residual {max_resid:.2e}, sigma_100 = {sigma_last:.6f}, ln2 = {ln2:.6f}",
+)
+
+# 7. Re-check: for a FIXED eps the real parts do not converge to ln 2. Any root satisfies
+# exp(sigma) = |1 - exp(-eps*s)| <= 1 + exp(-eps*sigma); for eps = 1/2 this bounds
+# sigma <= sigma_star with exp(sigma_star) = 1 + exp(-sigma_star/2), well below ln 2.
+sigma_star = brentq(lambda sg: np.exp(sg) - 1.0 - np.exp(-0.5 * sg), 0.0, 2.0, xtol=1e-14)
+x_half = brentq(lambda x: x + x**1.5 - 1.0, 1e-15, 1.0 - 1e-15, xtol=1e-15)
+c.check(
+    "fixed_eps_half_max_real_part_below_ln2",
+    bool(abs(sigma_star - 0.5624) < 1e-4 and abs(-np.log(x_half) - sigma_star) < 1e-9 and sigma_star < ln2 - 0.1),
+    f"sigma_star = {sigma_star:.6f} (attained by m=1 family root {-np.log(x_half):.6f}), ln2 = {ln2:.6f}",
+)
 
 c.finish()

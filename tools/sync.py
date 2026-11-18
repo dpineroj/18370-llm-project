@@ -31,7 +31,7 @@ def render_packet(scan, cfg, paths):
             f"Source: {paths.rel(paths.problem_file(*key))}; "
             f"page {problem.meta.get('source_page')}",
             "",
-            f"Figure notes: {problem.meta.get('figure_notes', '')}",
+            f"Figure notes: {problem.meta.get('figure_notes', '')}".rstrip(),
             "",
             problem.body,
             "",

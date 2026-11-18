@@ -102,4 +102,38 @@ c.check("dual_ode_rk45_radau", bool(diff_ode < 1e-8), f"diff_ode = {diff_ode:.2e
 G_ideal_hf = float(sp.simplify(expected_hf.subs({R2: 100 * R1, k: 1000000})))
 c.check("negative_control_ideal_model_infinite_bandwidth", bool(G_ideal_hf > 90.0), f"ideal HF gain = {G_ideal_hf:.2f} (flat forever)")
 
+# 6. Re-check (2026-11-18): exact-vs-asymptote deviations and midband phase.
+# Exact G is evaluated straight from the problem formula with k -> k/(1+sT), using
+# C = 1, R2 = 1 (R2 C = 1), R1 = R2/100, k = 1e6, T = 0.01.
+def G_exact(w):
+    s_c = 1j * np.asarray(w, dtype=float)
+    k_v, T_v, R1_v, R2_v, C_v = 1e6, 0.01, 0.01, 1.0, 1.0
+    H_v = k_v / (1 + s_c * T_v)
+    return -(R2_v + 1 / (C_v * s_c)) * H_v * C_v * s_c / ((H_v * R1_v * C_v + R2_v * C_v) * s_c + 1)
+
+
+def asym_db(w):
+    # straight-line gain: 120 dB, -20 dB/dec from 1e-4 to 1, flat at 40 dB to 1e6, then -20 dB/dec
+    lw = np.log10(w)
+    return 120.0 - 20.0 * np.clip(lw + 4.0, 0.0, 4.0) - 20.0 * np.clip(lw - 6.0, 0.0, None)
+
+
+dev = {w: 20 * np.log10(abs(G_exact(w))) - asym_db(w) for w in (1e-4, 1.0, 1e6)}
+c.check("recheck_below_asymptote_at_poles", bool(abs(dev[1e-4] + 3.01) < 0.02 and abs(dev[1e6] + 3.01) < 0.02),
+        f"exact - asymptote at 1e-4: {dev[1e-4]:.3f} dB, at 1e6: {dev[1e6]:.3f} dB")
+c.check("recheck_above_asymptote_at_zero", bool(abs(dev[1.0] - 3.01) < 0.02),
+        f"exact - asymptote at 1 rad/s: {dev[1.0]:+.3f} dB (|G| = {20 * np.log10(abs(G_exact(1.0))):.2f} dB)")
+ph_break = [np.degrees(np.angle(G_exact(w))) for w in (1e-4, 1.0, 1e6)]  # in (-180, 180]
+c.check("recheck_phase_minus225_at_breaks", bool(all(abs(p - 135.0) < 0.05 for p in ph_break)),
+        f"principal phases {ph_break} (135 deg == -225 deg)")
+w_mid_grid = np.logspace(2, 4, 2001)
+ph_mid = np.degrees(np.mod(np.angle(G_exact(w_mid_grid)), 2 * np.pi)) - 360.0
+c.check("recheck_phase_within_0p6_on_1e2_1e4", bool(np.max(np.abs(ph_mid + 180.0)) < 0.6),
+        f"max |phase + 180| on [1e2, 1e4] = {np.max(np.abs(ph_mid + 180.0)):.3f} deg")
+ph10 = float(np.degrees(np.mod(np.angle(G_exact(10.0)), 2 * np.pi)) - 360.0)
+c.check("recheck_phase_at_10", bool(abs(ph10 + 185.7) < 0.05), f"phase(10) = {ph10:.3f} deg")
+mag_mid = 20 * np.log10(np.abs(G_exact(np.logspace(1, 4, 3001))))
+c.check("recheck_midband_mag_within_0p05dB", bool(np.max(np.abs(mag_mid - 40.0)) < 0.05),
+        f"midband magnitude range [{mag_mid.min():.3f}, {mag_mid.max():.3f}] dB")
+
 c.finish()

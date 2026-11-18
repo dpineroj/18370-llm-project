@@ -147,6 +147,19 @@ if gc_pert:
     c.check("perturbing gamma changes PM (negative control)", abs(pm_pert - phase_margins[0]) > 1,
             f"PM_original={phase_margins[0]:.2f}, PM_perturbed={pm_pert:.2f}")
 
+# --- 7. Stability margin s_m = min_w |1 + L(jw)| (grid search + local refinement)
+from scipy.optimize import minimize_scalar  # noqa: E402
+
+dist = np.array([abs(1 + L_jw(w)) for w in w_scan])
+i_min = int(np.argmin(dist))
+res = minimize_scalar(lambda w: abs(1 + L_jw(w)),
+                      bounds=(w_scan[max(i_min - 1, 0)], w_scan[i_min + 1]), method="bounded",
+                      options={"xatol": 1e-10})
+s_m, w_sm = res.fun, res.x
+c.check("stability margin s_m ~ 0.670 at w ~ 1.84 rad/s",
+        abs(s_m - 0.670) < 1e-3 and abs(w_sm - 1.84) < 5e-3, f"s_m={s_m:.6f}, w={w_sm:.5f}")
+c.check("max sensitivity M_s = 1/s_m ~ 1.49", abs(1 / s_m - 1.49) < 5e-3, f"M_s={1/s_m:.5f}")
+
 print(f"\nResults: PM = {phase_margins[0]:.2f} deg, GM = inf, w_gc = {gain_crossovers[0]:.4f}")
 
 c.finish()

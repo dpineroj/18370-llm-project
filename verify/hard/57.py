@@ -241,6 +241,41 @@ def main() -> None:
         f"file size = {plot_path.stat().st_size} bytes",
     )
 
+    # Re-check (2026-11-18): spiral direction and shape of the basin of the origin.
+    sol_dir = integrate.solve_ivp(dynamics, (0.0, 3.0), [0.1, 0.0], max_step=0.01, rtol=1e-10, atol=1e-12)
+    ang = np.unwrap(np.arctan2(sol_dir.y[1], sol_dir.y[0]))
+    f_at = dynamics(0.0, np.array([0.1, 0.0]))
+    c.check(
+        "Spiral around origin is counterclockwise in (e, x2)",
+        bool(ang[-1] - ang[0] > 1.0 and f_at[0] < 0 and f_at[1] > 0),
+        f"field at (0.1,0) = {f_at}, angle change over 3 s = {ang[-1] - ang[0]:.3f} rad",
+    )
+
+    def final_state(ic, t_end=120.0):
+        sol = integrate.solve_ivp(dynamics, (0.0, t_end), ic, max_step=0.01, rtol=1e-9, atol=1e-11)
+        return sol.y[:, -1]
+
+    far_ics = [(10.0, 0.0), (10.0, 0.9), (10.0, -0.9), (-10.0, 0.5)]
+    far_final = [float(np.linalg.norm(final_state(ic))) for ic in far_ics]
+    c.check(
+        "Basin is unbounded in e: (10,0), (10,+-0.9), (-10,0.5) converge to origin",
+        all(v < 1e-6 for v in far_final),
+        f"final norms = {far_final}",
+    )
+
+    lo, hi = 1.5, 2.0
+    for _ in range(12):
+        mid = 0.5 * (lo + hi)
+        if np.linalg.norm(final_state((0.0, mid), t_end=60.0)) < 1e-3:
+            lo = mid
+        else:
+            hi = mid
+    c.check(
+        "Basin limited in x2: threshold on e = 0 is about |x2| = 1.879",
+        bool(abs(0.5 * (lo + hi) - 1.879) < 0.005),
+        f"threshold in [{lo:.4f}, {hi:.4f}]",
+    )
+
     c.finish()
 
 

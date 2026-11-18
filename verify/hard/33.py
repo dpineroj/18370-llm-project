@@ -129,4 +129,32 @@ evals_def, evecs_def = linalg.eig(A_defective)
 rank_evecs = np.linalg.matrix_rank(evecs_def)
 c.check("negative_control_defective_rank_deficient", bool(rank_evecs == 1), "Defective matrix has rank(eigenvectors) = 1 < 2")
 
+# Re-check (2026-11-18): why the real modal T is invertible.
+# [v_R, v_I] = [v, conj v] M with M = [[1/2, 1/(2i)], [1/2, -1/(2i)]]; det M != 0, so the spans agree.
+vr_s, vi_s = sp.symbols("v_R v_I")
+v_s = vr_s + sp.I * vi_s
+vbar_s = vr_s - sp.I * vi_s
+M_change = sp.Matrix([[sp.Rational(1, 2), 1 / (2 * sp.I)], [sp.Rational(1, 2), -1 / (2 * sp.I)]])
+recon = sp.Matrix([[v_s, vbar_s]]) * M_change
+c.check("span_change_of_basis", bool(sp.simplify(recon[0] - vr_s) == 0 and sp.simplify(recon[1] - vi_s) == 0
+                                      and sp.simplify(M_change.det()) != 0),
+        f"det M = {sp.simplify(M_change.det())}")
+# Random real 6x6 with spectrum {-1, 2, -0.5 +- 3i, 1 +- 0.7i}: complex eigvec matrix rank 6 and real T rank 6.
+rng = np.random.default_rng(7)
+blocks = linalg.block_diag(-1.0, 2.0, np.array([[-0.5, 3.0], [-3.0, -0.5]]), np.array([[1.0, 0.7], [-0.7, 1.0]]))
+S_rand = rng.standard_normal((6, 6))
+A_rand = S_rand @ blocks @ np.linalg.inv(S_rand)
+ev_r, V_r = np.linalg.eig(A_rand)
+cols = []
+for i_e, lam_e in enumerate(ev_r):
+    if abs(lam_e.imag) < 1e-9:
+        cols.append(V_r[:, i_e].real / np.linalg.norm(V_r[:, i_e].real))
+    elif lam_e.imag > 0:
+        cols.append(V_r[:, i_e].real)
+        cols.append(V_r[:, i_e].imag)
+T_rand = np.column_stack(cols)
+c.check("complex_eigvecs_independent", bool(np.linalg.matrix_rank(V_r) == 6), f"rank of complex eigvec matrix = {np.linalg.matrix_rank(V_r)}")
+c.check("real_modal_T_full_rank", bool(np.linalg.matrix_rank(T_rand) == 6 and np.isrealobj(T_rand)),
+        f"rank(T_real) = {np.linalg.matrix_rank(T_rand)}, cond = {np.linalg.cond(T_rand):.2e}")
+
 c.finish()

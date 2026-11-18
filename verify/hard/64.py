@@ -127,6 +127,34 @@ def main() -> None:
         f"norm at a=0.0001: {low_freq_norms[-1]:.1f}",
     )
 
+    # 4b. Re-check: ||Delta_F||_inf = |1 - a| * max(1, 1/a) for a > 0, evaluated from the
+    # symbolically derived Delta_F on a dense frequency grid (includes a > 2, where the
+    # earlier formula max(1, |1 - a|/a) is wrong).
+    Delta_F_fn = sp.lambdify((s, a), Delta_F_sym, "numpy")
+    w_dense = np.concatenate(([0.0], np.logspace(-6, 6, 200001)))
+    norm_ok = True
+    norm_detail = []
+    for a_val in [0.25, 0.5, 2.0, 3.0, 5.0]:
+        h_num = float(np.max(np.abs(Delta_F_fn(1j * w_dense, a_val))))
+        h_formula = abs(1.0 - a_val) * max(1.0, 1.0 / a_val)
+        norm_ok = norm_ok and abs(h_num - h_formula) < 1e-6
+        norm_detail.append(f"a={a_val}: {h_num:.6f} vs {h_formula:.6f}")
+    c.check(
+        "||Delta_F||_inf = |1 - a| max(1, 1/a) for a > 0",
+        norm_ok,
+        "; ".join(norm_detail),
+    )
+
+    # 4c. Re-check: Delta_F is uniquely determined by P_a (the defining equation is linear in
+    # Delta_F), so for a < 0 the only representing Delta_F has an RHP pole at s = -a.
+    D = sp.symbols("D")
+    D_solutions = sp.solve(sp.Eq(Pa, P1 / (1 + D * P1)), D)
+    c.check(
+        "Feedback uncertainty Delta_F is unique: P_a = P1/(1 + D P1) has exactly one solution D",
+        len(D_solutions) == 1 and sp.simplify(D_solutions[0] - expected_Delta_F) == 0,
+        f"solutions = {D_solutions}",
+    )
+
     # 5. Dual ODE simulation of plant P_a(s) for a = -1 (NMP plant)
     # Pa(s) = (s - 1)/(s + 1)^2 = (s - 1)/(s^2 + 2s + 1)
     num_pa = [1.0, -1.0]

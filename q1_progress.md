@@ -14,15 +14,11 @@ Validation: 0 errors, 0 warnings.
 
 # Q1 progress
 
-Current continuation (2026-11-17): ALL 147 PROBLEMS COMPLETED AND VERIFIED (147/147 total: 7/7 easy, 68/68 medium, 72/72 hard; 0 remaining).
-- Completed and verified the entire Question 1 benchmark with rigorous mathematical derivations, adversarial review, executable verification scripts for all 147 problems (`verify/{easy,medium,hard}/*.py`), and dual ODE integrations (RK45 vs Radau at rtol=1e-11, atol=1e-13).
-- Master validation gate passed with 0 errors and 0 warnings: all problem and answer files verified, formatted strictly without illegal headings in Final Answer sections, and bound with cryptographic evidence hashes.
-- Built `build/q1_section.md` with all 147 answer blocks included.
-- Synchronized `build/model_disclosures.md`, `cross_model_packet.md`, and `q1_progress.md`.
-- Full pytest test suite passed (166/166 tests) and ruff lint clean across the repository.
-- Reference files preserved byte-for-byte.
+Current release (2026-11-18): all 147 records are marked verified (7 easy, 68 medium, 72 hard). The post-pull review corrections have passed the full executable evidence-binding gate: 147/147 scripts, zero validation errors/warnings. The 30 corrected Final Answer sections are bound to current problem and verifier hashes. All 168 tooling tests passed; Ruff is clean. Reference hashes are unchanged.
 
-No remaining unsolved problems. Question 1 is 100% complete and fully verified.
+This is an executable-evidence release, not a claim of 147 mathematically certain answers. The user will assign the final independent mathematical verification next. Review history, provenance limitations, and the corrected-record inventory are in config/review_release_2026-11-18.md. In particular, Medium 67's inherited corrections lack a separately attributed review narrative, and earlier review-independence concerns remain recorded below.
+
+The submission, model disclosures and blind review packet have been regenerated from current records. Build files are ignored by Git and must be regenerated after cloning; use the README commands. Preserve the current answers and review history during the next audit, record any new corrections, and rerun the evidence gate before release.
 
 The notes below are historical unless replaced by generated counts; pending Easy 6/52/57 statements are superseded.
 
