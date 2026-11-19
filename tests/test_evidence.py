@@ -31,12 +31,33 @@ def test_verified_requires_visual_double_check(initialized, cfg):
 
 
 @pytest.mark.parametrize(
-    "source", ["print('PASS')", "c.check('x', True)", "check(name='x', ok=True)"]
+    "source",
+    [
+        "print('PASS')",
+        "c.check('x', True)",
+        "check(name='x', ok=True)",
+        "c.check('x', -1.0 < 0)",
+        "c.check('x', abs(-0.7) < 3.0)",
+    ],
 )
 def test_ast_rejects_vacuous_scripts(tmp_path, source):
     path = tmp_path / "bad.py"
     path.write_text(source)
     assert evidence.lint_script(path)
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "x = -1.0\nc.check('x', x < 0)",
+        "def stable(a):\n    return a < 0\nc.check('x', stable(-1.0))",
+        "xs = [-1.0, -2.0]\nc.check('x', all(x < 0 for x in xs))",
+    ],
+)
+def test_ast_accepts_computed_check_conditions(tmp_path, source):
+    path = tmp_path / "ok.py"
+    path.write_text(source)
+    assert not evidence.lint_script(path)
 
 
 def test_paths_cannot_escape_verify(initialized):

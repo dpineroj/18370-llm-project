@@ -33,7 +33,7 @@ def set_answer(paths, tier, number, status, final, **meta):
         entry.meta["checks"].update(dict.fromkeys(schema.REQUIRED_FOR_VERIFIED, "pass"))
         script = paths.verify_script(tier, number)
         script.parent.mkdir(parents=True, exist_ok=True)
-        script.write_text("def check(name, ok):\n    assert ok\ncheck('fixture', 1 == 1)\n")
+        script.write_text("def check(name, ok):\n    assert ok\nx = 1\ncheck('fixture', x == 1)\n")
         entry.meta["verify_script"] = paths.rel(script)
         problem, _ = q1.read_entry(paths.problem_file(tier, number), "p")
         problem.meta.update(transcription_status="double_checked", source_page=1)

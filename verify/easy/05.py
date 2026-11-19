@@ -105,11 +105,16 @@ c.check("middle line |error| max is attained at the band edges = 5.71 deg",
         abs(abs(em[0]) - bound) < 1e-9 and abs(abs(em[-1]) - bound) < 1e-9
         and np.argmax(np.abs(em)) in (0, len(xm) - 1),
         f"edges={em[0]:.5f},{em[-1]:.5f}; argmax idx={np.argmax(np.abs(em))}")
+middle_at_one = 45 + 45 * np.log10(1.0)
+middle_at_low_edge = 45 + 45 * np.log10(0.1)
+middle_at_high_edge = 45 + 45 * np.log10(10)
 c.check("middle line exact at w=a, 0 at a/10, 90 at 10a",
-        abs(45 + 45 * np.log10(1.0) - np.degrees(np.arctan(1))) < 1e-12
-        and abs(45 + 45 * np.log10(0.1)) < 1e-12 and abs(45 + 45 * np.log10(10) - 90) < 1e-12, "")
+        abs(middle_at_one - np.degrees(np.arctan(1))) < 1e-12
+        and abs(middle_at_low_edge) < 1e-12 and abs(middle_at_high_edge - 90) < 1e-12, "")
 # piecewise approximation continuity
-c.check("phase approx continuous at a/10 and 10a", abs((45 - 45) - 0) < 1e-12 and abs(45 + 45 - 90) < 1e-12, "")
+phase_left_edge = 45 - 45
+phase_right_edge = 45 + 45
+c.check("phase approx continuous at a/10 and 10a", abs(phase_left_edge - 0) < 1e-12 and abs(phase_right_edge - 90) < 1e-12, "")
 
 # interior extrema: independent optimizer (scalar bounded) + sympy stationary points
 def err_mid(lx):

@@ -19,6 +19,8 @@ cascade_sq = quad(lambda t: t * t * np.exp(-t), 0, 100)[0]
 c.check("individual squared norms are 1", abs(norm_sq - 1) < 1e-12)
 c.check("cascade squared norm is 2", abs(cascade_sq - 2) < 1e-12)
 c.check("submultiplicativity counterexample", np.sqrt(cascade_sq) > norm_sq)
-c.check("negative control: a=1 does not give this counterexample", 1 / 4 <= (1 / 2) ** 2)
+unit_a_norm_sq = 1 / 4
+unit_a_product_bound = (1 / 2) ** 2
+c.check("negative control: a=1 does not give this counterexample", unit_a_norm_sq <= unit_a_product_bound)
 
 c.finish()

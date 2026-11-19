@@ -28,9 +28,10 @@ c.check("PM bound = 2*arcsin(1/4) ≈ 28.96 deg", abs(pm_bound_deg - 28.955) < 0
         f"PM_min = {pm_bound_deg:.4f} deg")
 
 # Verify the identity: pi - 2*arccos(1/4) = 2*arcsin(1/4)
+trig_identity_residual = np.pi - 2 * np.arccos(0.25) - 2 * np.arcsin(0.25)
 c.check("pi - 2*arccos(1/4) = 2*arcsin(1/4)",
-        abs(np.pi - 2 * np.arccos(0.25) - 2 * np.arcsin(0.25)) < 1e-14,
-        f"diff = {abs(np.pi - 2*np.arccos(0.25) - 2*np.arcsin(0.25)):.2e}")
+        abs(trig_identity_residual) < 1e-14,
+        f"diff = {abs(trig_identity_residual):.2e}")
 
 # Check: at the bound, |1 + exp(j*phi)| = 1/2
 phi_min = -(np.pi - pm_bound)  # = -pi + 2*arcsin(1/4) = -2*arccos(1/4)
@@ -154,33 +155,44 @@ c.check("sin(PM_min/2) = 1/4", abs(np.sin(pm_bound / 2) - 0.25) < 1e-14,
 # Case k < 1: (1-k)/k < 1/2 => 1-k < k/2 => 1 < 3k/2 => k > 2/3.
 # So for 2/3 < k < 2, -1/k lies inside B(-1, 1/2).
 
+def gain_disk_distance(k):
+    return abs(-1 / k + 1)
+
+
 # Verify: at k=2/3, |-1/k + 1| = |-3/2 + 1| = 1/2 (boundary)
+k_low_boundary = 2 / 3
+k_high_boundary = 2
+k_nominal = 1
+k_inside_low = 0.9
+k_inside_high = 1.5
+k_outside_low = 0.5
+k_outside_high = 3
 c.check("k=2/3: -1/k = -3/2 is on the boundary of B(-1,1/2)",
-        abs(abs(-1 / (2 / 3) + 1) - 0.5) < 1e-14, f"dist = {abs(-1/(2/3) + 1):.10f}")
+        abs(gain_disk_distance(k_low_boundary) - 0.5) < 1e-14, f"dist = {gain_disk_distance(k_low_boundary):.10f}")
 
 # At k=2, |-1/k + 1| = |-1/2 + 1| = 1/2 (boundary)
 c.check("k=2: -1/k = -1/2 is on the boundary of B(-1,1/2)",
-        abs(abs(-1 / 2 + 1) - 0.5) < 1e-14, f"dist = {abs(-1/2 + 1):.10f}")
+        abs(gain_disk_distance(k_high_boundary) - 0.5) < 1e-14, f"dist = {gain_disk_distance(k_high_boundary):.10f}")
 
 # At k=1 (nominal), |-1/k + 1| = 0 < 1/2 (interior)
 c.check("k=1: -1/k = -1 is center of exclusion disk",
-        abs(-1 / 1 + 1) < 1e-14, f"dist = {abs(-1/1 + 1):.10f}")
+        gain_disk_distance(k_nominal) < 1e-14, f"dist = {gain_disk_distance(k_nominal):.10f}")
 
 # At k=0.9 (inside interval), point -1/k is inside disk
-c.check("k=0.9: -1/k inside B(-1,1/2)", abs(-1 / 0.9 + 1) < 0.5,
-        f"dist = {abs(-1/0.9 + 1):.6f}")
+c.check("k=0.9: -1/k inside B(-1,1/2)", gain_disk_distance(k_inside_low) < 0.5,
+        f"dist = {gain_disk_distance(k_inside_low):.6f}")
 
 # At k=1.5 (inside interval), point -1/k is inside disk
-c.check("k=1.5: -1/k inside B(-1,1/2)", abs(-1 / 1.5 + 1) < 0.5,
-        f"dist = {abs(-1/1.5 + 1):.6f}")
+c.check("k=1.5: -1/k inside B(-1,1/2)", gain_disk_distance(k_inside_high) < 0.5,
+        f"dist = {gain_disk_distance(k_inside_high):.6f}")
 
 # At k=0.5 (outside interval), point -1/k is outside disk
-c.check("k=0.5: -1/k outside B(-1,1/2)", abs(-1 / 0.5 + 1) > 0.5,
-        f"dist = {abs(-1/0.5 + 1):.6f}")
+c.check("k=0.5: -1/k outside B(-1,1/2)", gain_disk_distance(k_outside_low) > 0.5,
+        f"dist = {gain_disk_distance(k_outside_low):.6f}")
 
 # At k=3 (outside interval), point -1/k is outside disk
-c.check("k=3: -1/k outside B(-1,1/2)", abs(-1 / 3 + 1) > 0.5,
-        f"dist = {abs(-1/3 + 1):.6f}")
+c.check("k=3: -1/k outside B(-1,1/2)", gain_disk_distance(k_outside_high) > 0.5,
+        f"dist = {gain_disk_distance(k_outside_high):.6f}")
 
 
 # --- 4. Why endpoints are excluded ---
@@ -193,10 +205,10 @@ c.check("k=3: -1/k outside B(-1,1/2)", abs(-1 / 3 + 1) > 0.5,
 # The theorem guarantees INTERNAL stability only for the open interval.
 
 c.check("endpoint excluded: at k=2/3, -1/k is on disk boundary (may be touched)",
-        abs(abs(-1 / (2 / 3) + 1) - 0.5) < 1e-14,
+        abs(gain_disk_distance(k_low_boundary) - 0.5) < 1e-14,
         "boundary point can be reached by Nyquist curve")
 c.check("endpoint excluded: at k=2, -1/k is on disk boundary (may be touched)",
-        abs(abs(-1 / 2 + 1) - 0.5) < 1e-14,
+        abs(gain_disk_distance(k_high_boundary) - 0.5) < 1e-14,
         "boundary point can be reached by Nyquist curve")
 
 

@@ -68,7 +68,8 @@ c.check("MP never goes negative (right direction from start)", np.min(ympn) >= -
 c.check("same poles {-2,-3}", set(sp.roots(sp.Poly(s**2 + 5 * s + 6, s)).keys()) == {-2, -3}, "")
 c.check("DC gain G(0)=Gmp(0)=1", G.subs(s, 0) == 1 and Gmp.subs(s, 0) == 1, "")
 c.check("zero of G at +1, of Gmp at -1", sp.solve(sp.numer(sp.together(G)), s) == [1] and sp.solve(sp.numer(sp.together(Gmp)), s) == [-1], "")
-c.check("undershoot fraction 11/16 = 68.75%", sp.Rational(11, 16) * 100 == sp.Rational(6875, 100), "")
+undershoot_percent = sp.Rational(11, 16) * 100
+c.check("undershoot fraction 11/16 = 68.75%", undershoot_percent == sp.Rational(6875, 100), "")
 
 # --- Limiting cases ---
 c.check("final value (FVT) lim_{s->0} s*G/s = 1", sp.limit(G, s, 0) == 1, "")

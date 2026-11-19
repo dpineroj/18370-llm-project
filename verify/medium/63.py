@@ -21,7 +21,8 @@ for w, (amp, g, out) in claims.items():
     c.check(f"|S(j{w})| = {g} and amplitude {amp} -> {out}",
             round(gv, 4) == g and round(amp * gv, 4) == out, f"{gv:.6f}, {amp*gv:.6f}")
 
-c.check("S stable (poles -1/2 +- j sqrt(3)/2)", np.all(np.roots([1, 1, 1]).real < 0))
+S_poles = np.roots([1, 1, 1])
+c.check("S stable (poles -1/2 +- j sqrt(3)/2)", np.all(S_poles.real < 0))
 
 # Time-domain simulation and least-squares extraction (independent route).
 t = np.arange(0, 3000, 0.01)

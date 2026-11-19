@@ -29,11 +29,14 @@ for order in range(0, 5):
         f"proper order {order}: same leading, opposite constants",
         plus.LC() == minus.LC() and plus.TC() == -minus.TC() and plus.TC() != 0,
     )
-c.check("zero numerator constant gives forbidden origin root", (s * (s + 1) + s).subs(s, 0) == 0)
+zero_constant_example = (s * (s + 1) + s).subs(s, 0)
+c.check("zero numerator constant gives forbidden origin root", zero_constant_example == 0)
 # Static positive gain stabilizes k=+1 and destabilizes k=-1.
+positive_sign_root = np.roots([1, 2])[0]
+negative_sign_root = np.roots([1, -2])[0]
 c.check(
     "negative control: stabilizing one sign is insufficient",
-    np.roots([1, 2])[0] < 0 and np.roots([1, -2])[0] > 0,
+    positive_sign_root < 0 and negative_sign_root > 0,
 )
 
 c.finish()

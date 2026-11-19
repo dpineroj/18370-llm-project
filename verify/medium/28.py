@@ -154,6 +154,9 @@ yd2 = (np.sum(kl(t0 + 1e-5) * np.sin(sg)) - np.sum(kl(t0 - 1e-5) * np.sin(sg))) 
 c.check("LTI kernel numeric (same shape): response to u' equals y'", abs(respup2 - yd2) < 1e-7, f"G u'={respup2:.8f}, y'={yd2:.8f}")
 
 # units sanity: if t in seconds, h in 1/s, u in units U; y in U, y' in U/s, h*u' in (1/s)(U/s)(s) = U/s
-c.check("units: [h*u'] = [h][u'][s] = U/s = [y']", sp.simplify((1 / sp.Symbol("sec")) * (sp.Symbol("U") / sp.Symbol("sec")) * sp.Symbol("sec") - sp.Symbol("U") / sp.Symbol("sec")) == 0, "")
+sec = sp.Symbol("sec")
+unit = sp.Symbol("U")
+unit_balance = (1 / sec) * (unit / sec) * sec - unit / sec
+c.check("units: [h*u'] = [h][u'][s] = U/s = [y']", sp.simplify(unit_balance) == 0, "")
 
 c.finish()

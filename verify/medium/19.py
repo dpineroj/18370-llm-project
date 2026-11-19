@@ -167,7 +167,8 @@ for k in range(11):
         if not abs(v - d) <= F(5, 100000):
             dmism.append((k, float(v), dec[k]))
 c.check("(c) every decimal table entry is the 4-decimal rounding of the exact value", not dmism, str(dmism) if dmism else "all match")
-c.check("(c) table infinity entry: 2.6667 rounds 8/3", abs(F(8, 3) - F("2.6667")) <= F(5, 100000), "")
+infinity_table_entry = F("2.6667")
+c.check("(c) table infinity entry: 2.6667 rounds 8/3", abs(F(8, 3) - infinity_table_entry) <= F(5, 100000), "")
 
 # x_e consistency with (b)
 xe1 = a12 * 1 / ((1 - a11) * (1 - a22))

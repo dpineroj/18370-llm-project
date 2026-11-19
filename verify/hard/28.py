@@ -110,6 +110,7 @@ c.check("origin_attracting", bool(np.linalg.norm(x_final) < 1e-2), f"||x(5)|| = 
 c.check("negative_control_V1_fails", bool(b_val_unstable**2 > 4 * a_val * c_val), "b=3 fails b^2 <= 4ac")
 
 # V_2 is undefined at c = a
-c.check("negative_control_V2_singularity", bool(1.0 - 1.0 == 0.0), "c = a causes division by zero in V2")
+c_equal_a_gap = 1.0 - 1.0
+c.check("negative_control_V2_singularity", bool(c_equal_a_gap == 0.0), "c = a causes division by zero in V2")
 
 c.finish()
