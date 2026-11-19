@@ -102,10 +102,12 @@ c.check("dense grid [0,1]: max |S| = |S(j1)| < 0.05 and increasing", np.argmax(S
 bound = np.sqrt(901) / 870 * wl**2
 c.check("bound |S| <= sqrt(901)/870 w^2 on [0,1] (grid) and sqrt(901)/870 < 0.05",
         np.all(Sl <= bound * (1 + 1e-12)) and np.sqrt(901) / 870 < 0.05, f"sqrt(901)/870={np.sqrt(901) / 870:.7f}")
+rounded_bound_0346 = sp.Rational(346, 10000) * 870
+rounded_bound_0345 = sp.Rational(345, 10000) * 870
 c.check("correct outward-rounded bound sqrt(901)/870 < 0.0346 (exact)",
-        sp.Integer(901) < (sp.Rational(346, 10000) * 870) ** 2)
+        sp.Integer(901) < rounded_bound_0346**2)
 c.check("negative control: inward-rounded upper bound 0.0345 is false",
-        sp.Integer(901) > (sp.Rational(345, 10000) * 870) ** 2)
+        sp.Integer(901) > rounded_bound_0345**2)
 
 # ---------------- peak sensitivity ----------------
 wg = np.logspace(-4, 5, 300001)

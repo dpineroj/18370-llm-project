@@ -127,7 +127,8 @@ c.check("step_settles_to_theory", bool(abs(y_ss - y_ss_theory) < 0.001), f"y_ss 
 
 # 7. Negative Controls
 # Controller gain k <= 1 is destabilizing:
-c.check("negative_control_k_destabilizing", bool(1.0 - 1.0 >= 0.0), "k <= 1 fails internal stability")
+k_destabilizing = 1.0
+c.check("negative_control_k_destabilizing", bool(1.0 - k_destabilizing >= 0.0), "k <= 1 fails internal stability")
 
 # Gain a >= 1.01 cannot satisfy ||W2 T||_inf < 1:
 a_fail = 1.05

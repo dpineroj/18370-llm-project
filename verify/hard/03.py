@@ -23,9 +23,10 @@ for p in (1, 2, np.inf):
             abs(np.linalg.norm(A @ (radius * v), ord=p) - radius * np.linalg.norm(A @ v, ord=p))
         )
     c.check(f"normalization and linear homogeneity for norm {p}", max(errors) < 1e-12)
+zero_map_output = np.linalg.norm(np.zeros((2, 3)) @ np.zeros(3))
 c.check(
     "zero map and zero input cause no division by zero",
-    np.linalg.norm(np.zeros((2, 3)) @ np.zeros(3)) == 0,
+    zero_map_output == 0,
 )
 # On ell2, diagonal weights 1-1/n have supremum 1, never attained on unit vectors.
 n = np.array([2, 10, 100, 10000])
@@ -34,6 +35,8 @@ c.check(
     "nonattained supremum approached by basis sequence",
     np.all(weights < 1) and np.all(np.diff(weights) > 0) and weights[-1] > 0.999,
 )
-c.check("negative control: nonlinear map need not have equality", (1 - 0**2) > (1 - 1**2))
+nonlinear_at_zero = 1 - 0**2
+nonlinear_at_one = 1 - 1**2
+c.check("negative control: nonlinear map need not have equality", nonlinear_at_zero > nonlinear_at_one)
 
 c.finish()

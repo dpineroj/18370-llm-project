@@ -19,6 +19,11 @@ Read `config/conventions.md` before deriving or verifying a result.
   atol=1e-12 and checks finite-grid agreement and successful completion.
   `exact_endpoint` refuses floating endpoints and incomplete symbolic roots;
   the caller must classify roots and prove the intervening stability interval.
+- `answer.check_final_answer_numbers(c, tier, number, expected)` parses the
+  current answer record's `## Final Answer` and checks that computed numeric
+  values are actually present in the submitted text. Use it when a verifier
+  derives numeric coefficients, margins or endpoints that could be mistyped in
+  the answer file.
 
 Existing bespoke verifiers are not automatically rewritten to use these helpers.
 AST lint and hashes detect specific governance failures, not every circular or

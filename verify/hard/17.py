@@ -88,8 +88,12 @@ c.check("Uncancelled closed-loop poles are at s = -1/2 and s = -1/3 in OLHP", al
 # Check cancelled pole-zero pairs:
 # Plant pole cancelled: (s + 1)^2 => root at s = -1 (strictly stable)
 # Plant zero cancelled: (s^2 + s + 1) => roots at -0.5 +- j*sqrt(3)/2 (strictly stable)
-c.check("Cancelled plant poles at s = -1 are strictly stable", -1.0 < 0, "Stable cancellation")
-c.check("Cancelled plant zeros at s = -0.5 +- 0.866j are strictly stable", -0.5 < 0, "Stable cancellation")
+cancelled_pole_roots = [complex(r) for r in sp.Poly((s + 1) ** 2, s).all_roots()]
+cancelled_zero_roots = [complex(r) for r in sp.Poly(s**2 + s + 1, s).all_roots()]
+c.check("Cancelled plant poles at s = -1 are strictly stable",
+        all(r.real < 0 for r in cancelled_pole_roots), "Stable cancellation")
+c.check("Cancelled plant zeros at s = -0.5 +- 0.866j are strictly stable",
+        all(r.real < 0 for r in cancelled_zero_roots), "Stable cancellation")
 
 # Check all 4 Gang of Four transfer functions are stable
 # S(s) = (s-2)(s-3) / [ (s + 1/2)(s + 1/3) ]
@@ -141,6 +145,9 @@ roots_destab = [complex(r) for r in sp.Poly(sp.denom(1 / L_destab), s).all_roots
 c.check("Negative control: Simple unity gain C=1 fails to stabilize plant", any(r.real > 0 for r in roots_destab), "Unstable poles detected")
 
 # Unstable controller: C_unstab = 1 / (s - 1)
-c.check("Negative control: Controller with RHP pole at s = 1 is flagged as unstable", not (-1.0 > 0), "Correctly identified")
+C_unstab_den = s - 1
+C_unstab_poles = [complex(r) for r in sp.Poly(C_unstab_den, s).all_roots()]
+c.check("Negative control: Controller with RHP pole at s = 1 is flagged as unstable",
+        any(r.real > 0 for r in C_unstab_poles), "Correctly identified")
 
 c.finish()

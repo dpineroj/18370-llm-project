@@ -46,7 +46,7 @@ def test_load_save_build_is_byte_identical(initialized, cfg, fixtures):
     shutil.copyfile(source, target)
     script = initialized.verify_script("easy", 1)
     script.parent.mkdir(parents=True, exist_ok=True)
-    script.write_text("print('PASS: fixture')\n")
+    script.write_text("x = 1\nprint('PASS: fixture', x)\n")
 
     entry, _ = q1.read_entry(target, "x")  # load
     q1.write_entry(target, entry)  # save

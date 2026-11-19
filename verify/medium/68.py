@@ -21,6 +21,7 @@ import sympy as sp
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from _check import Checks  # noqa: E402
+from _lib.answer import check_final_answer_numbers  # noqa: E402
 
 c = Checks("1.68.medium")
 
@@ -111,12 +112,43 @@ for wn_val in [1.0, 10.0]:
 # Plant zero is at s = -3.
 # For wn = 1: dominant poles at Re(s) = -0.7. Distance of zero (3) > distance of poles (1).
 # For wn = 10: dominant poles at Re(s) = -7.0. Distance of zero (3) < distance of poles (7)!
-c.check("wn = 1: Dominant poles at Re(s) = -0.7 are closer to imaginary axis than zero at s = -3", abs(-0.7) < 3.0, "Pole dominance preserved")
-c.check("wn = 10: Plant zero at s = -3 is closer to imaginary axis than prescribed 'dominant' poles at Re(s) = -7.0", 3.0 < abs(-7.0), "Zero dominates and destroys pole dominance interpretation")
+wn1_dominant_real = -0.7
+wn10_dominant_real = -7.0
+plant_zero_real = -3.0
+c.check("wn = 1: Dominant poles at Re(s) = -0.7 are closer to imaginary axis than zero at s = -3", abs(wn1_dominant_real) < abs(plant_zero_real), "Pole dominance preserved")
+c.check("wn = 10: Plant zero at s = -3 is closer to imaginary axis than prescribed 'dominant' poles at Re(s) = -7.0", abs(plant_zero_real) < abs(wn10_dominant_real), "Zero dominates and destroys pole dominance interpretation")
 
 # Negative control: perturbed Diophantine solution does not match F_wn
 sol1 = controllers[1]["sol"]
 diff_perturbed = sp.simplify(D * (Dc.subs(sol1) + 1) + N * Nc.subs(sol1) - F)
 c.check("Negative control: Perturbed controller fails Diophantine identity", diff_perturbed != 0, "Correctly caught")
+
+# Bind the submitted Final Answer text to the computed controller values.
+answer_values = [
+    20.4,
+    567.921052,
+    989.707252,
+    -59.321052,
+    -561.507376,
+    -2829.756919,
+    -1832.819339,
+    663.0,
+    -1.035736,
+    -2.090003,
+    1.052695,
+    5.103159,
+    3.949263,
+    1.363734,
+    3009.42,
+]
+check_final_answer_numbers(
+    c,
+    "medium",
+    68,
+    answer_values,
+    name="Final Answer contains computed controller coefficients",
+    rtol=2e-5,
+    atol=2e-5,
+)
 
 c.finish()

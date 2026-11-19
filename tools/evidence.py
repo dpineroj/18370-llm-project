@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import builtins
 import hashlib
 import os
 import re
@@ -16,6 +17,7 @@ from tools import schema
 from tools.paths import RepoPaths
 
 HASH_KEYS = ("problem", "final_answer", "verify_script")
+_BUILTIN_NAMES = set(dir(builtins))
 
 
 def digest(data: bytes) -> str:
@@ -56,6 +58,7 @@ def lint_script(path: Path) -> list[str]:
             and n.func.id == "check"
         )
     ]
+    assigned = _assigned_names_by_line(tree)
     errors = []
     if not calls:
         errors.append("verifier has zero check(...) calls")
@@ -67,7 +70,100 @@ def lint_script(path: Path) -> list[str]:
         )
         if isinstance(condition, ast.Constant) and condition.value is True:
             errors.append(f"verifier line {call.lineno}: literal True check is not evidence")
+        elif isinstance(condition, ast.Constant) and condition.value is False:
+            continue
+        elif condition is not None and not _uses_computed_name(condition, assigned, call.lineno):
+            errors.append(
+                f"verifier line {call.lineno}: check condition uses no computed variable"
+            )
     return errors
+
+
+class _NameBindings(ast.NodeVisitor):
+    def __init__(self) -> None:
+        self.assigned: dict[str, int] = {}
+        self.imported: set[str] = set()
+
+    def bind(self, name: str, line: int) -> None:
+        if name not in self.imported:
+            self.assigned[name] = min(line, self.assigned.get(name, line))
+
+    def bind_target(self, target: ast.AST, line: int) -> None:
+        for node in ast.walk(target):
+            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+                self.bind(node.id, line)
+
+    def visit_Import(self, node: ast.Import) -> None:
+        for alias in node.names:
+            self.imported.add(alias.asname or alias.name.split(".")[0])
+
+    def visit_ImportFrom(self, node: ast.ImportFrom) -> None:
+        for alias in node.names:
+            self.imported.add(alias.asname or alias.name)
+
+    def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
+        self.bind(node.name, node.lineno)
+        for arg in [*node.args.posonlyargs, *node.args.args, *node.args.kwonlyargs]:
+            self.bind(arg.arg, node.lineno)
+        if node.args.vararg is not None:
+            self.bind(node.args.vararg.arg, node.lineno)
+        if node.args.kwarg is not None:
+            self.bind(node.args.kwarg.arg, node.lineno)
+        self.generic_visit(node)
+
+    def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> None:
+        self.visit_FunctionDef(node)
+
+    def visit_ClassDef(self, node: ast.ClassDef) -> None:
+        self.bind(node.name, node.lineno)
+        self.generic_visit(node)
+
+    def visit_Assign(self, node: ast.Assign) -> None:
+        for target in node.targets:
+            self.bind_target(target, node.lineno)
+        self.generic_visit(node)
+
+    def visit_AnnAssign(self, node: ast.AnnAssign) -> None:
+        self.bind_target(node.target, node.lineno)
+        self.generic_visit(node)
+
+    def visit_AugAssign(self, node: ast.AugAssign) -> None:
+        self.bind_target(node.target, node.lineno)
+        self.generic_visit(node)
+
+    def visit_For(self, node: ast.For) -> None:
+        self.bind_target(node.target, node.lineno)
+        self.generic_visit(node)
+
+    def visit_AsyncFor(self, node: ast.AsyncFor) -> None:
+        self.visit_For(node)
+
+    def visit_With(self, node: ast.With) -> None:
+        for item in node.items:
+            if item.optional_vars is not None:
+                self.bind_target(item.optional_vars, node.lineno)
+        self.generic_visit(node)
+
+    def visit_AsyncWith(self, node: ast.AsyncWith) -> None:
+        self.visit_With(node)
+
+
+def _assigned_names_by_line(tree: ast.AST) -> dict[str, int]:
+    bindings = _NameBindings()
+    bindings.visit(tree)
+    return bindings.assigned
+
+
+def _uses_computed_name(condition: ast.AST, assigned: dict[str, int], line: int) -> bool:
+    for node in ast.walk(condition):
+        if (
+            isinstance(node, ast.Name)
+            and isinstance(node.ctx, ast.Load)
+            and node.id not in _BUILTIN_NAMES
+            and assigned.get(node.id, line + 1) < line
+        ):
+            return True
+    return False
 
 
 @dataclass(frozen=True)

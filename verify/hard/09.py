@@ -82,7 +82,8 @@ c.check("(b) claimed interval |a|<10 is exactly (-10,10)",
         sp.solve_univariate_inequality(sp.Abs(a) < 10, a, relational=False) == sp.Interval.open(-10, 10), "")
 sweep = np.linspace(-9.999, 9.999, 20001)
 c.check("(b) every a in (-10,10) exactly stable (pole a-10<0) -> bound is sound", np.all(sweep - 10 < 0), "")
-c.check("(b) conservatism: a=-50 is outside small-gain set yet stable", (-50 - 10 < 0) and not (abs(-50) < 10), "")
+conservative_a = -50
+c.check("(b) conservatism: a=-50 is outside small-gain set yet stable", (conservative_a - 10 < 0) and not (abs(conservative_a) < 10), "")
 
 # ---------------- (c) nominal P = 1/(s+100) ----------------
 P1 = 1 / (s + 100)

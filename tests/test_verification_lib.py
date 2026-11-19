@@ -3,6 +3,7 @@ import numpy as np
 import pytest
 import sympy as sp
 
+from verify._lib.answer import extract_numbers, missing_expected_numbers
 from verify._lib.falsify import edge_cases, find_counterexample
 from verify._lib.loops import assert_internally_stable
 from verify._lib.numerics import exact_endpoint, integrate_twice
@@ -54,3 +55,11 @@ def test_exact_endpoint_does_not_round_away_boundary():
     assert factor == s * s + 1 and roots == {sp.I: 1, -sp.I: 1}
     with pytest.raises(ValueError, match="exact"):
         exact_endpoint(s * s + k, s, {k: 1.0})
+
+
+def test_final_answer_number_extraction_and_matching():
+    text = "C(s) = 989.707252 s^2 - 1.2e-3, margin 5/3."
+    actual = extract_numbers(text)
+    assert actual[:2] == [989.707252, 2.0]
+    assert missing_expected_numbers(actual, [989.707252, -1.2e-3], atol=1e-12) == []
+    assert missing_expected_numbers(actual, [42.0]) == [42.0]

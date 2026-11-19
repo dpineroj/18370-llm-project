@@ -35,7 +35,7 @@ def _with_script(paths):
     """The verified fixtures record verify/easy/01.py; make it exist."""
     script = paths.verify_script("easy", 1)
     script.parent.mkdir(parents=True, exist_ok=True)
-    script.write_text("def check(name, ok):\n    assert ok\ncheck('fixture', 1 == 1)\n")
+    script.write_text("def check(name, ok):\n    assert ok\nx = 1\ncheck('fixture', x == 1)\n")
     problem, _ = q1.read_entry(paths.problem_file("easy", 1), "p")
     problem.meta.update(transcription_status="double_checked", source_page=1)
     problem.body = "Synthetic test problem."
