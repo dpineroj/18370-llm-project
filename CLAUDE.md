@@ -1,7 +1,7 @@
 # Standing rules for this repo
 
-Question 1 of the 18-370 F26 LLM project. Q2 and Q3 are not set up; don't
-scaffold them unless asked. See README.md for the workflow and commands.
+Questions 1 and 2 of the 18-370 F26 LLM project. Q3 is not set up; don't
+scaffold it unless asked. See README.md and q2/README.md for workflows and commands.
 
 ## Rules
 
@@ -59,6 +59,24 @@ scaffold them unless asked. See README.md for the workflow and commands.
 - Gate validation (2026-11-15): 6 planted errors; red team caught 6/6, verify
   scripts 5/6 (missed deliverable is the deliverables audit's job, by design).
 - Keep `q1_progress.md` current; it says where to resume after an interruption.
+
+## Question 2 rules (scaffolded 2026-11-22; see q2/README.md, q2/PLAN.md)
+
+- One record per question: `q2/items/dNNN.md` + `verify/q2/dNNN.py`. Draft
+  numbers are never reused; `Q2-NNN` ids are assigned only by `q2 accept` and
+  are never renumbered after a checkpoint submission.
+- Model answers must be genuinely single-shot: the frozen `build/q2_prompts/dNNN.txt`
+  text alone, as one prompt, in a fresh conversation, no examples, no follow-up.
+  Never fabricate, edit or re-roll-and-cherry-pick silently: every reply sent is
+  recorded (a wrong reply means `rejected`, possibly a Q3 candidate).
+- Never hand-edit `## Model Answer`; it must equal the mechanical normalization
+  of `q2/raw/dNNN.md`. Never edit a sent question without sending it again.
+- `wellformed.*: pass` and `grade.correct: true` only after a real check; the
+  reference answer needs its own verify script with checks that could fail.
+  Tools never set these.
+- Run `python -m tools q2 validate --run-verify` after editing Q2 records and
+  `q2 diversity` before any submission; the official diversity prompt result
+  (build/q2_diversity_input.md) is what counts.
 
 ## Quick reference
 
