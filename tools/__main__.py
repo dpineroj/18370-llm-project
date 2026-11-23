@@ -13,7 +13,7 @@ import typer
 from rich.console import Console
 from rich.text import Text
 
-from tools import evidence, q1, sync
+from tools import evidence, q1, q2, sync
 from tools.paths import DEFAULT_ROOT, RepoPaths
 from tools.rasterize import MAX_DPI, MIN_DPI, rasterize_pdf
 
@@ -279,6 +279,183 @@ def sync_progress(ctx: typer.Context, dry_run: DryRun = False) -> None:
 def disclosures(ctx: typer.Context, dry_run: DryRun = False) -> None:
     """Generate recorded model disclosures for included answers."""
     _sync_output(ctx, "disclosures", dry_run)
+
+
+# --------------------------------------------------------------------------
+# Question 2: python -m tools q2 <command>
+
+q2_app = typer.Typer(
+    help="Question 2 (the model as student): records, single-shot capture, diversity, build.",
+    no_args_is_help=True,
+)
+app.add_typer(q2_app, name="q2")
+
+
+def _q2_paths(ctx: typer.Context) -> RepoPaths:
+    return ctx.obj
+
+
+def _q2_config(paths: RepoPaths) -> q2.Q2Config:
+    try:
+        return q2.load_config(paths)
+    except q2.ConfigError as exc:
+        fail(str(exc), code=2)
+
+
+@q2_app.command("new")
+def q2_new(ctx: typer.Context, dry_run: DryRun = False) -> None:
+    """Create the next draft record q2/items/dNNN.md and its verify/q2/dNNN.py stub."""
+    paths = _q2_paths(ctx)
+    path, script = q2.new_record(paths, dry_run=dry_run)
+    say(f"{'Would create' if dry_run else 'Created'} {paths.rel(path)} and {paths.rel(script)}")
+
+
+@q2_app.command("status")
+def q2_status(ctx: typer.Context) -> None:
+    """Count records by status and compare accepted pairs with the threshold."""
+    paths = _q2_paths(ctx)
+    cfg = _q2_config(paths)
+    result = q2.scan(paths)
+    counts: dict[str, int] = {}
+    for rec in result.records:
+        counts[rec.meta.get("status")] = counts.get(rec.meta.get("status"), 0) + 1
+    for status in q2.STATUSES:
+        say(f"{status:<9} {counts.get(status, 0):>4}")
+    accepted = len(result.accepted())
+    say(f"Accepted {accepted} / threshold {cfg.threshold} (target {cfg.target}).")
+    if result.errors:
+        say(f"{len(result.errors)} validation error(s); run `python -m tools q2 validate`.",
+            style="red")
+
+
+@q2_app.command("validate")
+def q2_validate(
+    ctx: typer.Context,
+    run_verify: Annotated[
+        bool, typer.Option("--run-verify", help="Also run every record's verify script.")
+    ] = False,
+) -> None:
+    """Check every Q2 record; exit 1 on any error."""
+    paths = _q2_paths(ctx)
+    result = q2.scan(paths)
+    failed = 0
+    if run_verify:
+        scripts = [
+            r.meta["verify_script"]
+            for r in result.records
+            if r.meta.get("verify_script") and (paths.root / r.meta["verify_script"]).is_file()
+        ]
+        for run in evidence.run_scripts(paths, scripts):
+            say(f"{'PASS' if run.passed else 'FAIL'} {paths.rel(Path(run.script))}")
+            if not run.passed:
+                failed += 1
+                say(run.output)
+    for issue in result.issues:
+        say(str(issue), style="red" if issue.is_error else "yellow")
+    errors = len(result.errors) + failed
+    say(
+        f"Checked {len(result.records)} Q2 record(s): {errors} error(s).",
+        style="bold red" if errors else "bold green",
+    )
+    raise typer.Exit(1 if errors else 0)
+
+
+@q2_app.command("send")
+def q2_send(ctx: typer.Context, draft: str) -> None:
+    """Freeze a draft's question: write build/q2_prompts/<draft>.txt and record its hash.
+
+    Paste that file's text, and nothing else, as ONE prompt into a fresh chat
+    with no examples and no follow-up turns. Save the full reply to a file.
+    """
+    paths = _q2_paths(ctx)
+    try:
+        out = q2.freeze_prompt(paths, draft)
+    except q2.ActionError as exc:
+        fail(str(exc))
+    say(f"Prompt frozen: {paths.rel(out)}. Send it single-shot in a fresh conversation.")
+
+
+@q2_app.command("record")
+def q2_record(
+    ctx: typer.Context,
+    draft: str,
+    response: Annotated[Path, typer.Option(help="File holding the model's full, unedited reply.")],
+    model: Annotated[str, typer.Option(help="Model name as the provider reports it.")],
+    version: Annotated[str, typer.Option(help="Model version/id as the environment reports it.")],
+    date: Annotated[str, typer.Option(help="Date the prompt was sent, YYYY-MM-DD.")],
+) -> None:
+    """Store a single-shot reply verbatim and fill the Model Answer section."""
+    paths = _q2_paths(ctx)
+    try:
+        q2.record_response(paths, draft, response, model, version, date)
+    except (q2.ActionError, OSError) as exc:
+        fail(str(exc))
+    say(f"Recorded {draft}: status answered. Grade it against the Reference Answer next.")
+
+
+@q2_app.command("accept")
+def q2_accept(ctx: typer.Context, draft: str) -> None:
+    """Give a graded-correct, well-formed record its permanent Q2-NNN id."""
+    paths = _q2_paths(ctx)
+    try:
+        sid = q2.accept(paths, draft)
+    except q2.ActionError as exc:
+        fail(str(exc))
+    say(f"Accepted {draft} as {sid}.")
+
+
+@q2_app.command("diversity")
+def q2_diversity(
+    ctx: typer.Context,
+    include_pending: Annotated[
+        bool,
+        typer.Option("--include-pending", help="Also count draft, sent and answered records."),
+    ] = False,
+) -> None:
+    """Estimate the official diversity rules from our labels; write the paste-ready prompt.
+
+    The estimate uses our own axis labels. The official check is the course prompt,
+    written with the questions to build/q2_diversity_input.md; run it before submitting.
+    """
+    paths = _q2_paths(ctx)
+    cfg = _q2_config(paths)
+    result = q2.scan(paths)
+    keep = {"accepted"} | ({"draft", "sent", "answered"} if include_pending else set())
+    records = [r for r in result.records if r.meta.get("status") in keep]
+    if not records:
+        fail("no records to check")
+    rules, detail = q2.diversity(records, cfg)
+    for axis, counts in detail["counts"].items():
+        ordered = sorted(counts.items(), key=lambda kv: (-kv[1], str(kv[0])))
+        say(f"Axis {axis}: " + ", ".join(f"{k}={v}" for k, v in ordered))
+    for rule in rules:
+        say(f"{rule.rule} {'PASS' if rule.passed else 'FAIL'} - {rule.value}",
+            style="green" if rule.passed else "red")
+    for cluster in detail["clusters"]:
+        say(f"near-duplicates: {', '.join(cluster)}", style="yellow")
+    out = paths.build_dir / "q2_diversity_input.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(q2.diversity_input(paths, records).encode("utf-8"))
+    say(f"Wrote {paths.rel(out)} (official prompt + {len(records)} questions).")
+
+
+@q2_app.command("build")
+def q2_build(ctx: typer.Context, dry_run: DryRun = False) -> None:
+    """Write build/q2_section.md with every accepted pair, in Q2-NNN order."""
+    paths = _q2_paths(ctx)
+    result = q2.scan(paths)
+    if result.errors:
+        for issue in result.errors:
+            say(str(issue), style="red")
+        fail("Fix Q2 validation errors before building.")
+    text = q2.render_section(result.accepted())
+    out = q2.q2_section_file(paths)
+    if dry_run:
+        say(text)
+        return
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(text.encode("utf-8"))
+    say(f"Wrote {paths.rel(out)} with {len(result.accepted())} pair(s).")
 
 
 if __name__ == "__main__":

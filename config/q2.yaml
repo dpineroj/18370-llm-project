@@ -1,0 +1,20 @@
+# Question 2 settings, read by `python -m tools q2 ...`.
+# Source: reference/18370_F26_Project.pdf, "Question 2" and "Grading and the Leaderboard".
+
+# 60 qualifying pairs (well-formed question, correct single-shot answer) with no
+# unqualifying pairs guarantees 85%. Top 3 teams by count get a bonus.
+threshold: 60
+# Our working target: a margin over the threshold, all of it accepted pairs only.
+target: 75
+
+# Local estimate of reference/diversity_prompt.md rules R1-R6 (from our own labels).
+# The official check is still the course prompt; run it before every submission.
+diversity:
+  min_a_labels: 6      # R1
+  max_a_share: 0.25    # R2
+  max_b_share: 0.35    # R3
+  max_c_share: 0.60    # R4
+  min_c3_share: 0.15   # R4
+  min_d_labels: 3      # R5
+  max_dup_share: 0.10  # R6
+  max_cluster: 3       # R6

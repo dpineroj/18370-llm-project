@@ -1,7 +1,7 @@
 # 18-370 LLM Project
 
 Team folder
-Questions 2 and 3 are not set up here yet.
+Question 2 tooling is set up (see `q2/README.md`: `python -m tools q2 --help`). Question 3 is not set up yet.
 
 ## Evidence gate and generated metadata
 

@@ -22,7 +22,7 @@ addopts = "-ra"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-extend-exclude = ["reference", "scratch", "build"]
+extend-exclude = ["reference", "scratch", "build", "config/per_problem_review_*", "config/independent_audit_*"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]

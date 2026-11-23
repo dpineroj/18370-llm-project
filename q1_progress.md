@@ -14,6 +14,12 @@ Validation: 0 errors, 0 warnings.
 
 # Q1 progress
 
+2026-11-22 Q2 scaffolding (Claude): tools/q2.py + `python -m tools q2`
+(new/status/validate/send/record/accept/diversity/build), config/q2.yaml,
+q2/README.md workflow, q2/PLAN.md targets (75 accepted). No Q2 items yet.
+Open decision: which model answers Q2 single-shot. Branch
+q1-correction-review-2026-11-22.
+
 2026-11-22 Claude review of Codex's 2026-11-20 correction pass (14 records):
 edits checked; H46 five peaks, M67 sweep ranges and M64 peak recomputed
 independently and agree. Fixed: Codex solved_by entries now say GPT-6 Astra,
