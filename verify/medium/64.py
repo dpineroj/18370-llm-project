@@ -15,12 +15,14 @@ Checks:
 import pathlib
 import sys
 
+from scipy.optimize import minimize_scalar
 import numpy as np
 import scipy.integrate as integrate
 import sympy as sp
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from _check import Checks  # noqa: E402
+from _lib.answer import final_answer_text  # noqa: E402
 
 c = Checks("1.64.medium")
 
@@ -166,9 +168,16 @@ c.check("resonant loop: single crossover ~1.556 rad/s, PM ~45.95 deg, Ms ~1.28",
 c.check("PI loop: single crossover ~1.272 rad/s, PM ~51.83 deg, Ms ~1.155",
         len(wcs_p) == 1 and abs(wcs_p[0] - 1.272) < 1e-3 and abs(pms_p[0] - 51.83) < 0.01 and abs(Ms_p - 1.155) < 1e-3,
         f"wc={wcs_p}, PM={pms_p}, Ms={Ms_p:.4f}")
-c.check("resonant loop |L(j)| = 11 with phase -90 deg; local peak at w = 1",
+c.check("resonant loop |L(j)| = 11 with phase -90 deg; neighboring samples are below resonance-frequency value",
         abs(abs(L_res(1.0)) - 11) < 1e-12 and abs(np.degrees(np.angle(L_res(1.0))) + 90) < 1e-9
         and abs(L_res(0.95)) < 11 and abs(L_res(1.05)) < 11,
         f"|L(j)|={abs(L_res(1.0)):.6f}, |L(0.95j)|={abs(L_res(0.95)):.3f}, |L(1.05j)|={abs(L_res(1.05)):.3f}")
+
+
+peak_result = minimize_scalar(lambda w: -abs(L_res(w)), bounds=(.98, 1.01), method="bounded")
+c.check("actual local loop peak is below unit frequency", abs(peak_result.x-.99747587) < 1e-5 and abs(peak_result.fun+11.01389115) < 1e-5)
+c.check("reject resonance value as exact local maximum", abs(L_res(.9975)) > abs(L_res(1.)))
+submitted = final_answer_text("medium", 64)
+c.check("submitted local peak location", "0.99748" in submitted)
 
 c.finish()

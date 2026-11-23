@@ -1,0 +1,1031 @@
+[
+  {
+    "id": "1.1.easy",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-01.png",
+    "source_image_sha256": "325a43c52aac95fa82d1f74db5a5a06e3d5e4f9385cb83b7afc61f5530bb7e0f",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.2.easy",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-01.png",
+    "source_image_sha256": "325a43c52aac95fa82d1f74db5a5a06e3d5e4f9385cb83b7afc61f5530bb7e0f",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.3.easy",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-01.png",
+    "source_image_sha256": "325a43c52aac95fa82d1f74db5a5a06e3d5e4f9385cb83b7afc61f5530bb7e0f",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.4.easy",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-02.png",
+    "source_image_sha256": "670da30bae0fa03dc212c1c48ecbc282bea3048ca285f06f9887c2526ffcf038",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.5.easy",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-02.png",
+    "source_image_sha256": "670da30bae0fa03dc212c1c48ecbc282bea3048ca285f06f9887c2526ffcf038",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.6.easy",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-02.png",
+    "source_image_sha256": "670da30bae0fa03dc212c1c48ecbc282bea3048ca285f06f9887c2526ffcf038",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.7.easy",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-03.png",
+    "source_image_sha256": "620fd72aa56ecae59f1d7faf99e81bd6dd14ebeadb1f50a4b7e0a0da479dd053",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.1.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-04.png",
+    "source_image_sha256": "d3a1e2fa124aff11e5d2a4230de8489d09323ad2f27b362a50e8d29e7bf862d8",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.2.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-04.png",
+    "source_image_sha256": "d3a1e2fa124aff11e5d2a4230de8489d09323ad2f27b362a50e8d29e7bf862d8",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.3.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-04.png",
+    "source_image_sha256": "d3a1e2fa124aff11e5d2a4230de8489d09323ad2f27b362a50e8d29e7bf862d8",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.4.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-04.png",
+    "source_image_sha256": "d3a1e2fa124aff11e5d2a4230de8489d09323ad2f27b362a50e8d29e7bf862d8",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.5.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-05.png",
+    "source_image_sha256": "2ee50d907c9b3f777dbe71a3a642083e67a50128402c5579a06a7dee61bd4980",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.6.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-05.png",
+    "source_image_sha256": "2ee50d907c9b3f777dbe71a3a642083e67a50128402c5579a06a7dee61bd4980",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.7.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-05.png",
+    "source_image_sha256": "2ee50d907c9b3f777dbe71a3a642083e67a50128402c5579a06a7dee61bd4980",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.8.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-05.png",
+    "source_image_sha256": "2ee50d907c9b3f777dbe71a3a642083e67a50128402c5579a06a7dee61bd4980",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.9.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-05.png",
+    "source_image_sha256": "2ee50d907c9b3f777dbe71a3a642083e67a50128402c5579a06a7dee61bd4980",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.10.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-06.png",
+    "source_image_sha256": "cc9dc260a97279b479cd82be85b6efc0ad5f02e757e004398338a7dbe37d9466",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.11.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-06.png",
+    "source_image_sha256": "cc9dc260a97279b479cd82be85b6efc0ad5f02e757e004398338a7dbe37d9466",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.12.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-06.png",
+    "source_image_sha256": "cc9dc260a97279b479cd82be85b6efc0ad5f02e757e004398338a7dbe37d9466",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.13.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-06.png",
+    "source_image_sha256": "cc9dc260a97279b479cd82be85b6efc0ad5f02e757e004398338a7dbe37d9466",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.14.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-07.png",
+    "source_image_sha256": "f16812349ce3805498cf9fc979dab075dd17a9034ae42ecc16b1ce9c15f078da",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.15.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-07.png",
+    "source_image_sha256": "f16812349ce3805498cf9fc979dab075dd17a9034ae42ecc16b1ce9c15f078da",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.16.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-07.png",
+    "source_image_sha256": "f16812349ce3805498cf9fc979dab075dd17a9034ae42ecc16b1ce9c15f078da",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.17.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-07.png",
+    "source_image_sha256": "f16812349ce3805498cf9fc979dab075dd17a9034ae42ecc16b1ce9c15f078da",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.18.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-08.png",
+    "source_image_sha256": "3add7107cf4bec87ba671109cbfcb726a836f3ea8eba25f386b5837c488846fb",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.19.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-08.png",
+    "source_image_sha256": "3add7107cf4bec87ba671109cbfcb726a836f3ea8eba25f386b5837c488846fb",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.20.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-09.png",
+    "source_image_sha256": "a15198b20b09ad971e6d20d6244130f86ed7a5570507e515f4105a6859de4e84",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.21.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-09.png",
+    "source_image_sha256": "a15198b20b09ad971e6d20d6244130f86ed7a5570507e515f4105a6859de4e84",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.22.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-10.png",
+    "source_image_sha256": "e2f6022c5467beb02b3f5673a873b7ee3918b5752ed52ac6739d70429c261318",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.23.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-10.png",
+    "source_image_sha256": "e2f6022c5467beb02b3f5673a873b7ee3918b5752ed52ac6739d70429c261318",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.24.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-11.png",
+    "source_image_sha256": "ecd080ac18917e5f52dec0d94b23bf1b8f7b1f47cbc6b1f821b38883423d28d6",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.25.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-11.png",
+    "source_image_sha256": "ecd080ac18917e5f52dec0d94b23bf1b8f7b1f47cbc6b1f821b38883423d28d6",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.26.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-11.png",
+    "source_image_sha256": "ecd080ac18917e5f52dec0d94b23bf1b8f7b1f47cbc6b1f821b38883423d28d6",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.27.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-11.png",
+    "source_image_sha256": "ecd080ac18917e5f52dec0d94b23bf1b8f7b1f47cbc6b1f821b38883423d28d6",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.28.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-12.png",
+    "source_image_sha256": "728a5d91311d4763aac1b74ce2971f036ed2766256e7c33200f8cf7f51edcad6",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.29.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-12.png",
+    "source_image_sha256": "728a5d91311d4763aac1b74ce2971f036ed2766256e7c33200f8cf7f51edcad6",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.30.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-12.png",
+    "source_image_sha256": "728a5d91311d4763aac1b74ce2971f036ed2766256e7c33200f8cf7f51edcad6",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.31.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-13.png",
+    "source_image_sha256": "212c7413c043dd63f210dce41ab980fa395d8cb278d8ffcc46dc1d2d35aadca4",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.32.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-13.png",
+    "source_image_sha256": "212c7413c043dd63f210dce41ab980fa395d8cb278d8ffcc46dc1d2d35aadca4",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.33.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-13.png",
+    "source_image_sha256": "212c7413c043dd63f210dce41ab980fa395d8cb278d8ffcc46dc1d2d35aadca4",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.34.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-13.png",
+    "source_image_sha256": "212c7413c043dd63f210dce41ab980fa395d8cb278d8ffcc46dc1d2d35aadca4",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.35.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-14.png",
+    "source_image_sha256": "b4f43c992382c1174a2f64616215d022922ffa7cf1cfe58bcbc2ac8dcce19719",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.36.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-14.png",
+    "source_image_sha256": "b4f43c992382c1174a2f64616215d022922ffa7cf1cfe58bcbc2ac8dcce19719",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.37.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-14.png",
+    "source_image_sha256": "b4f43c992382c1174a2f64616215d022922ffa7cf1cfe58bcbc2ac8dcce19719",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.38.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-15.png",
+    "source_image_sha256": "6c97c40f78fc26fee048eb75b042bc8116f2b628963a689138ef2e3c5b080147",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.39.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-15.png",
+    "source_image_sha256": "6c97c40f78fc26fee048eb75b042bc8116f2b628963a689138ef2e3c5b080147",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.40.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-15.png",
+    "source_image_sha256": "6c97c40f78fc26fee048eb75b042bc8116f2b628963a689138ef2e3c5b080147",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.41.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-16.png",
+    "source_image_sha256": "f2211a239a65af3eab8777b5c507756451404dd293b60dd0ac5f6c4d940f5b8a",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.42.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-16.png",
+    "source_image_sha256": "f2211a239a65af3eab8777b5c507756451404dd293b60dd0ac5f6c4d940f5b8a",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.43.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-16.png",
+    "source_image_sha256": "f2211a239a65af3eab8777b5c507756451404dd293b60dd0ac5f6c4d940f5b8a",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.44.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-17.png",
+    "source_image_sha256": "d553c5afcc7f8ec36b62c3ac4bee16306f5aae9745738805ed7988e3f2e831a3",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.45.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-17.png",
+    "source_image_sha256": "d553c5afcc7f8ec36b62c3ac4bee16306f5aae9745738805ed7988e3f2e831a3",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.46.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-17.png",
+    "source_image_sha256": "d553c5afcc7f8ec36b62c3ac4bee16306f5aae9745738805ed7988e3f2e831a3",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.47.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-18.png",
+    "source_image_sha256": "78f309a2dedda785aad2689c056bbcd416e6cdbf0e9120c2a466dfe100c56580",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.48.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-18.png",
+    "source_image_sha256": "78f309a2dedda785aad2689c056bbcd416e6cdbf0e9120c2a466dfe100c56580",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.49.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-18.png",
+    "source_image_sha256": "78f309a2dedda785aad2689c056bbcd416e6cdbf0e9120c2a466dfe100c56580",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.50.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-19.png",
+    "source_image_sha256": "cba112676cedbb03da8e2de19a328f604d13636082ce7a62dbb5485f6d948ee1",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.51.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-19.png",
+    "source_image_sha256": "cba112676cedbb03da8e2de19a328f604d13636082ce7a62dbb5485f6d948ee1",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.52.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-20.png",
+    "source_image_sha256": "84d228d719b6d2470ac03c9800520ce5b2d8cdd591a15a84a09193d5beaee01b",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.53.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-20.png",
+    "source_image_sha256": "84d228d719b6d2470ac03c9800520ce5b2d8cdd591a15a84a09193d5beaee01b",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.54.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-20.png",
+    "source_image_sha256": "84d228d719b6d2470ac03c9800520ce5b2d8cdd591a15a84a09193d5beaee01b",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.55.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-21.png",
+    "source_image_sha256": "8540611e3c948876de78c437dc6dec789b35a39ff45896c5d1f443c8bfc57d5d",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.56.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-21.png",
+    "source_image_sha256": "8540611e3c948876de78c437dc6dec789b35a39ff45896c5d1f443c8bfc57d5d",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.57.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-22.png",
+    "source_image_sha256": "7740cf8a2eebc5d28b818270d1555db999a6b04c5064b390a21325abf907b1b0",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.58.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-22.png",
+    "source_image_sha256": "7740cf8a2eebc5d28b818270d1555db999a6b04c5064b390a21325abf907b1b0",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.59.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-23.png",
+    "source_image_sha256": "dc301f808ea396716992ae00738be9af25936fb253401c00069806764d8b9808",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.60.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-23.png",
+    "source_image_sha256": "dc301f808ea396716992ae00738be9af25936fb253401c00069806764d8b9808",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.61.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-24.png",
+    "source_image_sha256": "f84a7e08f061795478f9402af19a92ffe326b64f747a0ae0cfa8f207e3dbd233",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.62.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-24.png",
+    "source_image_sha256": "f84a7e08f061795478f9402af19a92ffe326b64f747a0ae0cfa8f207e3dbd233",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.63.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-24.png",
+    "source_image_sha256": "f84a7e08f061795478f9402af19a92ffe326b64f747a0ae0cfa8f207e3dbd233",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.64.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-25.png",
+    "source_image_sha256": "3e9ddbcbc831860c66189d99158337e4ac3e8b0b2508f38cf357192e2952d8d3",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.65.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-25.png",
+    "source_image_sha256": "3e9ddbcbc831860c66189d99158337e4ac3e8b0b2508f38cf357192e2952d8d3",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.66.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-25.png",
+    "source_image_sha256": "3e9ddbcbc831860c66189d99158337e4ac3e8b0b2508f38cf357192e2952d8d3",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.67.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-26.png",
+    "source_image_sha256": "7bb59d3557b9215ed7e979ea59cc8eb3e7986297e3e67bdaf6526712678ef969",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.68.medium",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-26.png",
+    "source_image_sha256": "7bb59d3557b9215ed7e979ea59cc8eb3e7986297e3e67bdaf6526712678ef969",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.1.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-27.png",
+    "source_image_sha256": "0bd5ee781fc0df291316e1b89e1da22ba672509c88b66badec12f1afbecea90e",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.2.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-27.png",
+    "source_image_sha256": "0bd5ee781fc0df291316e1b89e1da22ba672509c88b66badec12f1afbecea90e",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.3.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-27.png",
+    "source_image_sha256": "0bd5ee781fc0df291316e1b89e1da22ba672509c88b66badec12f1afbecea90e",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.4.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-27.png",
+    "source_image_sha256": "0bd5ee781fc0df291316e1b89e1da22ba672509c88b66badec12f1afbecea90e",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.5.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-27.png",
+    "source_image_sha256": "0bd5ee781fc0df291316e1b89e1da22ba672509c88b66badec12f1afbecea90e",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.6.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-27.png",
+    "source_image_sha256": "0bd5ee781fc0df291316e1b89e1da22ba672509c88b66badec12f1afbecea90e",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.7.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-28.png",
+    "source_image_sha256": "6b00ec07886cc3da39a5a0d79af64f013886eb6ec79f489d0f9748d306426640",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.8.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-28.png",
+    "source_image_sha256": "6b00ec07886cc3da39a5a0d79af64f013886eb6ec79f489d0f9748d306426640",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.9.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-28.png",
+    "source_image_sha256": "6b00ec07886cc3da39a5a0d79af64f013886eb6ec79f489d0f9748d306426640",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.10.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-28.png",
+    "source_image_sha256": "6b00ec07886cc3da39a5a0d79af64f013886eb6ec79f489d0f9748d306426640",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.11.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-28.png",
+    "source_image_sha256": "6b00ec07886cc3da39a5a0d79af64f013886eb6ec79f489d0f9748d306426640",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.12.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-29.png",
+    "source_image_sha256": "92a7df6f4e820b766a0928a74ec9a89baf160bfd23786f6f4f0a81bb022a27cb",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.13.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-29.png",
+    "source_image_sha256": "92a7df6f4e820b766a0928a74ec9a89baf160bfd23786f6f4f0a81bb022a27cb",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.14.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-29.png",
+    "source_image_sha256": "92a7df6f4e820b766a0928a74ec9a89baf160bfd23786f6f4f0a81bb022a27cb",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.15.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-29.png",
+    "source_image_sha256": "92a7df6f4e820b766a0928a74ec9a89baf160bfd23786f6f4f0a81bb022a27cb",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.16.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-30.png",
+    "source_image_sha256": "50e93e749d10ecb17e9db905fa7d62bcacb551621776132679da08135ac7d7c8",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.17.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-30.png",
+    "source_image_sha256": "50e93e749d10ecb17e9db905fa7d62bcacb551621776132679da08135ac7d7c8",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.18.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-30.png",
+    "source_image_sha256": "50e93e749d10ecb17e9db905fa7d62bcacb551621776132679da08135ac7d7c8",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.19.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-30.png",
+    "source_image_sha256": "50e93e749d10ecb17e9db905fa7d62bcacb551621776132679da08135ac7d7c8",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.20.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-31.png",
+    "source_image_sha256": "5dbdeb75b7bb51eaf9e91b731124c27924b91766ce28361f7fe5f0155e2f4e18",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.21.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-31.png",
+    "source_image_sha256": "5dbdeb75b7bb51eaf9e91b731124c27924b91766ce28361f7fe5f0155e2f4e18",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.22.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-31.png",
+    "source_image_sha256": "5dbdeb75b7bb51eaf9e91b731124c27924b91766ce28361f7fe5f0155e2f4e18",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.23.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-31.png",
+    "source_image_sha256": "5dbdeb75b7bb51eaf9e91b731124c27924b91766ce28361f7fe5f0155e2f4e18",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.24.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-32.png",
+    "source_image_sha256": "becf8e061f3813a542cf6ce30b8fa276ef1fa69b62ca9172aba5bb3f85e8a670",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.25.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-32.png",
+    "source_image_sha256": "becf8e061f3813a542cf6ce30b8fa276ef1fa69b62ca9172aba5bb3f85e8a670",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.26.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-32.png",
+    "source_image_sha256": "becf8e061f3813a542cf6ce30b8fa276ef1fa69b62ca9172aba5bb3f85e8a670",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.27.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-32.png",
+    "source_image_sha256": "becf8e061f3813a542cf6ce30b8fa276ef1fa69b62ca9172aba5bb3f85e8a670",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.28.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-33.png",
+    "source_image_sha256": "e7d3516f0f57a0ce171a138bd83a6aec93c0e3a0e57690d1bed4b71666d69f90",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.29.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-33.png",
+    "source_image_sha256": "e7d3516f0f57a0ce171a138bd83a6aec93c0e3a0e57690d1bed4b71666d69f90",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.30.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-33.png",
+    "source_image_sha256": "e7d3516f0f57a0ce171a138bd83a6aec93c0e3a0e57690d1bed4b71666d69f90",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.31.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-34.png",
+    "source_image_sha256": "0497b6ba1c5ec710cffeac30f9f1f6fe545755930f0f570df762d1f505b2c94a",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.32.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-35.png",
+    "source_image_sha256": "a82b64baaae1e72499c436ec941526dbfac9b18174b2957d702d775f64bd8f4b",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.33.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-35.png",
+    "source_image_sha256": "a82b64baaae1e72499c436ec941526dbfac9b18174b2957d702d775f64bd8f4b",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.34.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-35.png",
+    "source_image_sha256": "a82b64baaae1e72499c436ec941526dbfac9b18174b2957d702d775f64bd8f4b",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.35.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-36.png",
+    "source_image_sha256": "56d6bcc9835e7752812e4ea940a53fd8411c686c490d224e6b4e60b21fee5965",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.36.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-36.png",
+    "source_image_sha256": "56d6bcc9835e7752812e4ea940a53fd8411c686c490d224e6b4e60b21fee5965",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.37.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-36.png",
+    "source_image_sha256": "56d6bcc9835e7752812e4ea940a53fd8411c686c490d224e6b4e60b21fee5965",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.38.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-37.png",
+    "source_image_sha256": "7b529ac7cb0a4e8d2e1571af671224cceec407ab18c863cb12eb04e66211f31a",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.39.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-37.png",
+    "source_image_sha256": "7b529ac7cb0a4e8d2e1571af671224cceec407ab18c863cb12eb04e66211f31a",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.40.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-37.png",
+    "source_image_sha256": "7b529ac7cb0a4e8d2e1571af671224cceec407ab18c863cb12eb04e66211f31a",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.41.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-37.png",
+    "source_image_sha256": "7b529ac7cb0a4e8d2e1571af671224cceec407ab18c863cb12eb04e66211f31a",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.42.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-38.png",
+    "source_image_sha256": "24d91bc48385c66d47ef7f52ad0ff94240f6d97f77e2dca1b7635813ddac1f27",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.43.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-38.png",
+    "source_image_sha256": "24d91bc48385c66d47ef7f52ad0ff94240f6d97f77e2dca1b7635813ddac1f27",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.44.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-38.png",
+    "source_image_sha256": "24d91bc48385c66d47ef7f52ad0ff94240f6d97f77e2dca1b7635813ddac1f27",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.45.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-39.png",
+    "source_image_sha256": "a0942007ee1509710e651b909e5bc2423e4482740e26c3ce86cb6623c001b9fe",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.46.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-40.png",
+    "source_image_sha256": "7d3cc8cb4ecf36372742140abda7fd928cda211b8c52219cd71a25d016b39506",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.47.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-40.png",
+    "source_image_sha256": "7d3cc8cb4ecf36372742140abda7fd928cda211b8c52219cd71a25d016b39506",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.48.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-41.png",
+    "source_image_sha256": "51b5561ba92aec126adacbb9b7065ea73eb1304ee06fefe573247cd4f112018f",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.49.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-41.png",
+    "source_image_sha256": "51b5561ba92aec126adacbb9b7065ea73eb1304ee06fefe573247cd4f112018f",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.50.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-42.png",
+    "source_image_sha256": "4346ace07afc14e8e76f04a2f2a6b9455d99885bc1f7fd36e63abb48fb9e72cc",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.51.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-43.png",
+    "source_image_sha256": "bf3609fad303d3e308f200d3c85f8e239191223fec05dc6555d227d61e12bb7b",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.52.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-43.png",
+    "source_image_sha256": "bf3609fad303d3e308f200d3c85f8e239191223fec05dc6555d227d61e12bb7b",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.53.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-44.png",
+    "source_image_sha256": "c3508841c0fe7ebccd66771742af1410fd1576e0ccc6c32a9d05f9dd296e05d1",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.54.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-45.png",
+    "source_image_sha256": "2439ae28279d08a95c850026468e16f0140b370fafabcef0bfd107c3731dab6e",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.55.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-46.png",
+    "source_image_sha256": "3e0a56c819a4dc53c5ac4667b5a8711ad76c27d50e6cd356865103e785869447",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.56.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-46.png",
+    "source_image_sha256": "3e0a56c819a4dc53c5ac4667b5a8711ad76c27d50e6cd356865103e785869447",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.57.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-46.png",
+    "source_image_sha256": "3e0a56c819a4dc53c5ac4667b5a8711ad76c27d50e6cd356865103e785869447",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.58.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-47.png",
+    "source_image_sha256": "638a53cf9071cd994ef79b1245d29d01bd12afb91885f45c4c80f6b3a1b2b6ce",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.59.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-47.png",
+    "source_image_sha256": "638a53cf9071cd994ef79b1245d29d01bd12afb91885f45c4c80f6b3a1b2b6ce",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.60.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-48.png",
+    "source_image_sha256": "838f307c59e6f8a15b93d8f91bd10ddab06620da2c63aa31b0cfb37628ca1d63",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.61.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-48.png",
+    "source_image_sha256": "838f307c59e6f8a15b93d8f91bd10ddab06620da2c63aa31b0cfb37628ca1d63",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.62.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-48.png",
+    "source_image_sha256": "838f307c59e6f8a15b93d8f91bd10ddab06620da2c63aa31b0cfb37628ca1d63",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.63.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-49.png",
+    "source_image_sha256": "66d0fe3c59878a7442cdeffb6b4a6fa5fbdbc8aa053b09685d42a5bc9721ada9",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.64.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-49.png",
+    "source_image_sha256": "66d0fe3c59878a7442cdeffb6b4a6fa5fbdbc8aa053b09685d42a5bc9721ada9",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.65.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-49.png",
+    "source_image_sha256": "66d0fe3c59878a7442cdeffb6b4a6fa5fbdbc8aa053b09685d42a5bc9721ada9",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.66.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-50.png",
+    "source_image_sha256": "f38c1f58ba09af118a0b0b21c917c2b548c349555fb955683bca3158e646968e",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.67.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-50.png",
+    "source_image_sha256": "f38c1f58ba09af118a0b0b21c917c2b548c349555fb955683bca3158e646968e",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.68.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-51.png",
+    "source_image_sha256": "4832b9812388026ba06c5e04d554f72f9e27c2d94759487a744bfcdd79fecb08",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.69.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-51.png",
+    "source_image_sha256": "4832b9812388026ba06c5e04d554f72f9e27c2d94759487a744bfcdd79fecb08",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.70.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-51.png",
+    "source_image_sha256": "4832b9812388026ba06c5e04d554f72f9e27c2d94759487a744bfcdd79fecb08",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.71.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-52.png",
+    "source_image_sha256": "900155f6f06768b9febd54a98e04950094f5f38b587740a05b39fd692f1b34f1",
+    "derivation_received": false,
+    "comparison_completed": false
+  },
+  {
+    "id": "1.72.hard",
+    "source_image": "config/per_problem_review_2026-11-19/pages/page-52.png",
+    "source_image_sha256": "900155f6f06768b9febd54a98e04950094f5f38b587740a05b39fd692f1b34f1",
+    "derivation_received": false,
+    "comparison_completed": false
+  }
+]

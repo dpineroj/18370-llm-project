@@ -1,0 +1,896 @@
+[
+  {
+    "problem": "easy 1",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "easy 2",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "easy 3",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "easy 4",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "easy 5",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "easy 6",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "easy 7",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 1",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 2",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 3",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 4",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 5",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 6",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 7",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 8",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 9",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 10",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 11",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 12",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 13",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 14",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 15",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 16",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 17",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 18",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 19",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 20",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 21",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 22",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 23",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 24",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 25",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 26",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 27",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 28",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 29",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 30",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 31",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 32",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 33",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 34",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 35",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 36",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 37",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 38",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 39",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 40",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 41",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 42",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 43",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 44",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 45",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 46",
+    "reader_calls": [
+      "final_answer_text"
+    ],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 47",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 48",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 49",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 50",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 51",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 52",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 53",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 54",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 55",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 56",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 57",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 58",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 59",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 60",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 61",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 62",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 63",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 64",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 65",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 66",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 67",
+    "reader_calls": [
+      "final_answer_text"
+    ],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 68",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 69",
+    "reader_calls": [
+      "final_answer_text"
+    ],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 70",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 71",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "hard 72",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 1",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 2",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 3",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 4",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 5",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 6",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 7",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 8",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 9",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 10",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 11",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 12",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 13",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 14",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 15",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 16",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 17",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 18",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 19",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 20",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 21",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 22",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 23",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 24",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 25",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 26",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 27",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 28",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 29",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 30",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 31",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 32",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 33",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 34",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 35",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 36",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 37",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 38",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 39",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 40",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 41",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 42",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 43",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 44",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 45",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 46",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 47",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 48",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 49",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 50",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 51",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 52",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 53",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 54",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 55",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 56",
+    "reader_calls": [
+      "final_answer_text"
+    ],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 57",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 58",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 59",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 60",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 61",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 62",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 63",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 64",
+    "reader_calls": [
+      "final_answer_text"
+    ],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 65",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 66",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 67",
+    "reader_calls": [],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  },
+  {
+    "problem": "medium 68",
+    "reader_calls": [
+      "check_final_answer_numbers"
+    ],
+    "proves_full_submitted_answer": false,
+    "limitation": "Reader-call presence is not proof coverage; numeric presence and phrase checks do not establish semantic equivalence."
+  }
+]

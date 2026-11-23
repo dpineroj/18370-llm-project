@@ -1,0 +1,100 @@
+[
+  {
+    "id": "1.25.hard",
+    "file": "q1/hard/25.md",
+    "final_answer_characters": 5327,
+    "inherited_status": "verified",
+    "review_scope": "Source-image audit plus targeted correction; not a new blind proof certificate"
+  },
+  {
+    "id": "1.31.hard",
+    "file": "q1/hard/31.md",
+    "final_answer_characters": 5871,
+    "inherited_status": "verified",
+    "review_scope": "Source-image audit plus targeted correction; not a new blind proof certificate"
+  },
+  {
+    "id": "1.39.hard",
+    "file": "q1/hard/39.md",
+    "final_answer_characters": 4788,
+    "inherited_status": "verified",
+    "review_scope": "Source-image audit plus targeted correction; not a new blind proof certificate"
+  },
+  {
+    "id": "1.46.hard",
+    "file": "q1/hard/46.md",
+    "final_answer_characters": 4367,
+    "inherited_status": "verified",
+    "review_scope": "Source-image audit plus targeted correction; not a new blind proof certificate"
+  },
+  {
+    "id": "1.49.hard",
+    "file": "q1/hard/49.md",
+    "final_answer_characters": 3601,
+    "inherited_status": "verified",
+    "review_scope": "Source-image audit plus targeted correction; not a new blind proof certificate"
+  },
+  {
+    "id": "1.63.hard",
+    "file": "q1/hard/63.md",
+    "final_answer_characters": 6664,
+    "inherited_status": "verified",
+    "review_scope": "Source-image audit plus targeted correction; not a new blind proof certificate"
+  },
+  {
+    "id": "1.67.hard",
+    "file": "q1/hard/67.md",
+    "final_answer_characters": 1168,
+    "inherited_status": "verified",
+    "review_scope": "Source-image audit plus targeted correction; not a new blind proof certificate"
+  },
+  {
+    "id": "1.69.hard",
+    "file": "q1/hard/69.md",
+    "final_answer_characters": 2477,
+    "inherited_status": "verified",
+    "review_scope": "Source-image audit plus targeted correction; not a new blind proof certificate"
+  },
+  {
+    "id": "1.4.medium",
+    "file": "q1/medium/04.md",
+    "final_answer_characters": 459,
+    "inherited_status": "verified",
+    "review_scope": "Source-image audit plus targeted correction; not a new blind proof certificate"
+  },
+  {
+    "id": "1.17.medium",
+    "file": "q1/medium/17.md",
+    "final_answer_characters": 3672,
+    "inherited_status": "verified",
+    "review_scope": "Source-image audit plus targeted correction; not a new blind proof certificate"
+  },
+  {
+    "id": "1.29.medium",
+    "file": "q1/medium/29.md",
+    "final_answer_characters": 5996,
+    "inherited_status": "verified",
+    "review_scope": "Source-image audit plus targeted correction; not a new blind proof certificate"
+  },
+  {
+    "id": "1.56.medium",
+    "file": "q1/medium/56.md",
+    "final_answer_characters": 4355,
+    "inherited_status": "verified",
+    "review_scope": "Source-image audit plus targeted correction; not a new blind proof certificate"
+  },
+  {
+    "id": "1.64.medium",
+    "file": "q1/medium/64.md",
+    "final_answer_characters": 6127,
+    "inherited_status": "verified",
+    "review_scope": "Source-image audit plus targeted correction; not a new blind proof certificate"
+  },
+  {
+    "id": "1.67.medium",
+    "file": "q1/medium/67.md",
+    "final_answer_characters": 6367,
+    "inherited_status": "verified",
+    "review_scope": "Source-image audit plus targeted correction; not a new blind proof certificate"
+  }
+]
