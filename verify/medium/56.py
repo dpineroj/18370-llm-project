@@ -19,6 +19,7 @@ import sympy as sp
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from _check import Checks  # noqa: E402
+from _lib.answer import final_answer_text  # noqa: E402
 
 c = Checks("1.56.medium")
 
@@ -173,5 +174,17 @@ c.check("Dual ODE solvers (RK45 vs Radau) agree for System (b)", max_diff_ode_b 
 
 max_diff_tf_ode_b = float(np.max(np.abs(y_b - sol_rk45_b.y[0])))
 c.check("Transfer function and ODE step response agree for System (b)", max_diff_tf_ode_b < 1e-4, f"max_diff = {max_diff_tf_ode_b:.2e}")
+
+
+# Independent all-unit-gains counterexample: architecture (b) has twice the overshoot.
+reg_t = np.linspace(0., 20., 20001)
+_, reg_a = signal.step(signal.TransferFunction([1., 1., 1.], [2., 2., 1.]), T=reg_t)
+_, reg_b = signal.step(signal.TransferFunction([1.], [2., 2., 1.]), T=reg_t)
+c.check("overshoot reduction is not universal", max(reg_b) > max(reg_a) and np.isclose(max(reg_b)-1, 2*(max(reg_a)-1), atol=1e-9))
+submitted = final_answer_text("medium", 56)
+c.check("submitted overshoot claim is qualified", "not guaranteed for arbitrary gains" in submitted)
+for name, result in list(globals().copy().items()):
+    if name.startswith("sol_") and hasattr(result, "success"):
+        c.check("ODE completed " + name, result.success and np.isclose(result.t[-1], 10.))
 
 c.finish()

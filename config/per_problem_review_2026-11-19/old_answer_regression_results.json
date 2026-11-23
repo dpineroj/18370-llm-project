@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1.46.hard",
+    "exit_code": 1,
+    "failed_checks": [
+      "FAIL  submitted scaling is restricted to tested bandwidths"
+    ],
+    "stderr": ""
+  },
+  {
+    "id": "1.67.hard",
+    "exit_code": 1,
+    "failed_checks": [
+      "FAIL  submitted proof includes return-difference step"
+    ],
+    "stderr": ""
+  },
+  {
+    "id": "1.69.hard",
+    "exit_code": 1,
+    "failed_checks": [
+      "FAIL  submitted singular-value derivation included"
+    ],
+    "stderr": ""
+  },
+  {
+    "id": "1.56.medium",
+    "exit_code": 1,
+    "failed_checks": [
+      "FAIL  submitted overshoot claim is qualified"
+    ],
+    "stderr": ""
+  },
+  {
+    "id": "1.64.medium",
+    "exit_code": 1,
+    "failed_checks": [
+      "FAIL  submitted local peak location"
+    ],
+    "stderr": ""
+  }
+]

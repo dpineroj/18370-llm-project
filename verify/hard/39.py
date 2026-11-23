@@ -122,4 +122,8 @@ c.check("negative_control_zero_speed_rank_one", bool(rank_zero == 1), f"v0=0 ran
 det_a_zero = sp.simplify(det_Wr.subs(a, 0))
 c.check("negative_control_a_zero_always_reachable", bool(det_a_zero == - v0**4 / (b**2 * h**2)), f"det at a=0 is {det_a_zero} != 0")
 
+
+c.check("negative critical speed also unreachable", sp.simplify(det_Wr.subs(v0, -v0_crit)) == 0)
+c.check("negative critical speed hides stable pole", sp.simplify(zero_P.subs(v0, -v0_crit) + sp.sqrt(g/h)) == 0)
+
 c.finish()

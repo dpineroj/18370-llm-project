@@ -1,0 +1,80 @@
+[
+  {
+    "id": "1.56.medium",
+    "reason": "Restricted overshoot reduction to the demonstrated parameter choice.",
+    "before_sha256": "c2818ead8227385e574daef6784a375b516ae727b764574667331188874c4b0e",
+    "after_sha256": "cd5dce977c214d976fc4b808d31d4f013e50ea52801b1e1a844964d8e5a81126"
+  },
+  {
+    "id": "1.64.medium",
+    "reason": "Distinguished resonance-frequency value from actual local loop-magnitude peak.",
+    "before_sha256": "1181e77e4d6ac09fd29ffab0016dea891029cd4e9854b8e3df80c974c74aa9d3",
+    "after_sha256": "efab597479606f80840e699b80307cda9e31a693a592cd3d9977534d8eb7b2a2"
+  },
+  {
+    "id": "1.67.medium",
+    "reason": "Replaced unsupported uniform damping assertion with measured finite-sweep evidence.",
+    "before_sha256": "175e9904e2a52477ef9ace3b1d585c93209ba8b608265a3b27a4cb1297ad88bc",
+    "after_sha256": "cba39b2a6bda842e5291b9f5f153444fcd2f490a99589070968d8e36d6607e8a"
+  },
+  {
+    "id": "1.46.hard",
+    "reason": "Removed false universal peak bound and limited scaling to requested bandwidths; retained counterexample.",
+    "before_sha256": "d71b7d4cdc7e9156d789b9b9e4ed23e5be3f5d294eb361aef26bdc5e0d00f2a9",
+    "after_sha256": "37b5bbe329fbcf77ec53727940b7a8ae430010f01e00562bf5f4d53b1d58db95"
+  },
+  {
+    "id": "1.49.hard",
+    "reason": "Added the nonsingularity and transfer-zero hypotheses for the optional state-space interpretation.",
+    "before_sha256": "7ede2f9503b2fd22d3951fae120750d258bc40f1b62f8c08fdf32ac0113c4cc1",
+    "after_sha256": "7b930b2ea590f30ab68c1bd54219c766f9efb0aee178b10b27ed2599922644fb"
+  },
+  {
+    "id": "1.63.hard",
+    "reason": "Corrected the necessity claim about unit DC normalization.",
+    "before_sha256": "83755d98f09333f1a980f0d285da09cc4c8eb9ebd87c4ff79005b4a8abc5784c",
+    "after_sha256": "14187484f514e4d0a65cb315e71662929bc6b6158f7153042d0fa8f210555a40"
+  },
+  {
+    "id": "1.25.hard",
+    "reason": "Made internal stability, rather than finite plant DC gain, the reason the endpoint is excluded.",
+    "before_sha256": "4b95bdda1822a212f1973a85588409066ddb80d03efa9c4c94867e0e6d43f4ac",
+    "after_sha256": "e3a283b442c991b8354480c222532393cbc70a5b9cf9cfc6ec701ef781ac2b36"
+  },
+  {
+    "id": "1.31.hard",
+    "reason": "Specified the compact invariant annulus required by the LaSalle argument.",
+    "before_sha256": "0e370f0a54fe24dcb28bc7ca9d6e3fc87b46cc6f1029fcfb9c3f1907b6f78832",
+    "after_sha256": "e5e1c9754f2848879356ad32f74c38e566f30a15060bcb7789ac1861b803d9eb"
+  },
+  {
+    "id": "1.39.hard",
+    "reason": "Included the negative critical velocity and separated reachability from stabilizability.",
+    "before_sha256": "dc97b254529b6be8d9e8a23606b8a71cf2ef9c4ca700f2c93e60e3daeb951e69",
+    "after_sha256": "edd64a0aaa7131a04e8147b9aa45c5e9a00097815cf2d06ca42f3a74c7a06d27"
+  },
+  {
+    "id": "1.67.hard",
+    "reason": "Added the return-difference derivation to the submitted answer.",
+    "before_sha256": "c3d34535b502e4f91104b18656cf8db7bad52305194786eb95ed9c0e87fd4622",
+    "after_sha256": "2dddf1241187bd0fe885c8fbfd9a417fe65e000af513cf27af7b5ed17b18137a"
+  },
+  {
+    "id": "1.69.hard",
+    "reason": "Added the outer-product proof of the singular-value formula.",
+    "before_sha256": "5af4c423a01ee01c2e24b5349b625d21d7ac7868f389132cfd7777e9d0c787ff",
+    "after_sha256": "0fedec54b431eed36ecf7e0958326d3134b001ed4062be1705b1d834a0d25aaf"
+  },
+  {
+    "id": "1.29.medium",
+    "reason": "Removed an unproved necessity assertion from the approximate-identity bound.",
+    "before_sha256": "1eb6ca9c4c86037d827fe246631749efde6196efc2bfd3a75156e1d6722f312c",
+    "after_sha256": "5bec12c5b94aa2de0b09411e3e214948e84dc1637a381550df88adb708e75776"
+  },
+  {
+    "id": "1.17.medium",
+    "reason": "Removed a positive-infinity limit that depended on the sign of the reference; the displayed ramp formula gives the correct sign.",
+    "before_sha256": "d4aa1d4a9cbbb4929c6324332246c346ee63ebaabbba332c722a0002e81619ca",
+    "after_sha256": "088e8011cd92a8148cab6afdbee58fc6108eed69be7be0d535b6132b8e94e8d5"
+  }
+]

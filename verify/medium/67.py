@@ -119,4 +119,36 @@ P_mag = np.abs(1.0 / (s_mesh * (s_mesh + 1.0)))
 uncomp_mag_err = float(np.max(np.abs(P_mag / L_target_mag - 1.0)))
 c.check("Negative control: Uncompensated plant fails magnitude specification (> 50% error)", uncomp_mag_err > 0.5, f"error = {uncomp_mag_err*100:.1f}%")
 
+# Gain-sweep claims quoted in the Final Answer (added 2026-11-22, Claude Opus 5.5).
+# Independent polynomial route: T_k = k*Nh / (s*Dh + k*Nh), 101 log-spaced k in [0.1, 10].
+from scipy import signal  # noqa: E402
+from scipy.optimize import minimize_scalar  # noqa: E402
+
+_x = -5.0 + np.arange(10) * 10.0 / 9.0
+_p = np.exp(2.0 * _x)
+_w = (2.0 / np.pi) * np.exp(_x) * 10.0 / 9.0
+_dh = np.poly(-_p)
+_nh = np.zeros(1)
+for _k in range(10):
+    _nh = np.polyadd(_nh, _w[_k] * np.poly(np.delete(-_p, _k)))
+_os, _mt, _stable = [], [], True
+for _g in np.logspace(-1, 1, 101):
+    _cd = np.polyadd(np.polymul([1.0, 0.0], _dh), _g * _nh)
+    _stable &= bool(np.all(np.roots(_cd).real < 0))
+    _tf = signal.TransferFunction(_g * _nh, _cd)
+    _, _y = signal.step(_tf, T=np.linspace(0.0, 40.0 / _g ** (2 / 3), 8001))
+    _os.append(100.0 * (_y.max() - 1.0))
+    _W = np.logspace(-3, 3, 6001)
+    _, _h = signal.freqresp(_tf, _W)
+    _i = int(np.argmax(np.abs(_h)))
+    _r = minimize_scalar(lambda lw: -abs(signal.freqresp(_tf, [10.0 ** lw])[1][0]),
+                         bounds=(np.log10(_W[max(_i - 1, 0)]), np.log10(_W[min(_i + 1, len(_W) - 1)])), method="bounded")
+    _mt.append(-_r.fun)
+c.check("gain sweep: all 101 closed loops stable", _stable)
+c.check("gain sweep: overshoot range ~29.15%..30.86%",
+        abs(min(_os) - 29.15) < 0.02 and abs(max(_os) - 30.86) < 0.02, f"{min(_os):.3f}..{max(_os):.3f}")
+c.check("gain sweep: complementary-sensitivity peak range ~1.37785..1.44745",
+        abs(min(_mt) - 1.37785) < 2e-5 and abs(max(_mt) - 1.44745) < 2e-5, f"{min(_mt):.5f}..{max(_mt):.5f}")
+c.check("gain sweep: overshoot is NOT exactly invariant (negative control)", max(_os) - min(_os) > 1.0)
+
 c.finish()

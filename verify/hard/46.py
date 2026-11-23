@@ -11,6 +11,7 @@ import sympy as sp
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from _check import Checks  # noqa: E402
+from _lib.answer import final_answer_text  # noqa: E402
 
 c = Checks("1.46.hard")
 
@@ -135,5 +136,17 @@ Ym_2nd = om**2 / (s**2 + 2 * 0.7 * om * s + om**2)
 Iff_improper = sp.simplify(I_over_Ym_eval * Ym_2nd)
 rel_deg_improper = sp.Poly(sp.denom(Iff_improper), s).degree() - sp.Poly(sp.numer(Iff_improper), s).degree()
 c.check("negative_control_second_order_generator_improper", bool(rel_deg_improper == -1), f"rel_deg = {rel_deg_improper} < 0 (improper)")
+
+
+# The feedthrough is not a universal peak bound: slower trajectories are a regression.
+small_om = 0.01
+small_num = (1000 / 9) * small_om**3 * np.array([1., .1, 1., 0., 0.])
+small_den = np.convolve([1., 10.], [1., 2.5*small_om, 2.5*small_om**2, small_om**3])
+_, small_y = signal.step(signal.TransferFunction(small_num, small_den), T=np.linspace(0., 100., 20001))
+c.check("small bandwidth disproves universal feedthrough peak bound", max(abs(small_y)) > 2.6*small_y[0])
+submitted = final_answer_text("hard", 46)
+c.check("submitted scaling is restricted to tested bandwidths", "restricted to the tested bandwidths" in submitted and "for all $t \\ge 0$" not in submitted)
+for method_name, result in [("RK45", sol_rk), ("Radau", sol_rad)]:
+    c.check("ODE completed " + method_name, result.success and np.isclose(result.t[-1], 20.))
 
 c.finish()

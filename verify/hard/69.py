@@ -15,6 +15,7 @@ import sympy as sp
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from _check import Checks
+from _lib.answer import final_answer_text  # noqa: E402
 
 c = Checks("1.69.hard")
 
@@ -107,5 +108,9 @@ p_inf = 0.0
 c_inf = 1.0
 sigma_inf = np.sqrt((1.0 + p_inf**2) * (1.0 + c_inf**2)) / abs(1.0 + p_inf * c_inf)
 c.check("high_frequency_limit_consistent", bool(abs(sigma_inf - np.sqrt(2.0)) < 1e-12))
+
+
+submitted = final_answer_text("hard", 69)
+c.check("submitted singular-value derivation included", "nonzero eigenvalue of $HH^*$" in submitted)
 
 c.finish()

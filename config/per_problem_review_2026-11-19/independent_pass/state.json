@@ -1,0 +1,8 @@
+{
+  "phase": "prepared; isolated reviewer authorization pending",
+  "total": 147,
+  "fresh_derivations_received": 0,
+  "comparisons_completed": 0,
+  "independent_proof_certified": false,
+  "baseline_sha256": "be22fafecb7a641ff0a9cf782a17d3f40f19a0d0afe9e54d344d72be12226140"
+}

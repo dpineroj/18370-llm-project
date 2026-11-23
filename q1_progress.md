@@ -14,6 +14,33 @@ Validation: 0 errors, 0 warnings.
 
 # Q1 progress
 
+2026-11-22 Claude review of Codex's 2026-11-20 correction pass (14 records):
+edits checked; H46 five peaks, M67 sweep ranges and M64 peak recomputed
+independently and agree. Fixed: Codex solved_by entries now say GPT-6 Astra,
+gpt-6-astra, medium effort (from its session log); M64 verifier mojibake;
+M67 verifier gained 4 gain-sweep checks. Full gate rerun: 147/147 PASS, 0
+errors; build regenerated. Not committed. Next: user works through
+config/self_check_list_2026-11-22.md.
+
+2026-11-20 authorized correction pass completed:
+Source-image audit covers all147. Corrected14 records: M4,17,29,56,64,67;
+H25,31,39,46,49,63,67,69. Six verifiers strengthened; five known old answers
+rejected by targeted in-memory regression checks. Clean full gate:147/147
+scripts pass, zero validation errors/warnings, evidence hashes rebound.
+Submission, disclosures, cross-model packet and generated counts regenerated.
+No commit/push performed. Source files remain unchanged.
+Evidence and correction_report.md: config/per_problem_review_2026-11-19/.
+The user's stronger goal remains unmet: this is not147 independent proof
+certificates. Prior exposure, incomplete submitted-answer binding, numeric
+versus universal proofs, and course/plot-format conventions remain limits.
+Preparation: corrected147 answers frozen in independent_pass/comparison_baseline.json.
+Fresh isolated-reviewer authorization requested and pending; none spawned.
+Next: source-only independent review for all147, following
+independent_review_manifest.json and independent_review_instructions.md.
+Those new-pass checkboxes are intentionally incomplete; do not relabel prior
+reviews or executable passes as fresh blind proofs. Current inherited statuses
+reflect the existing evidence gate, not this stronger certification.
+
 Current release (2026-11-18): all 147 records are marked verified (7 easy, 68 medium, 72 hard). The post-pull review corrections have passed the full executable evidence-binding gate: 147/147 scripts, zero validation errors/warnings. The 30 corrected Final Answer sections are bound to current problem and verifier hashes. All 168 tooling tests passed; Ruff is clean. Reference hashes are unchanged.
 
 This is an executable-evidence release, not a claim of 147 mathematically certain answers. The user will assign the final independent mathematical verification next. Review history, provenance limitations, and the corrected-record inventory are in config/review_release_2026-11-18.md. In particular, Medium 67's inherited corrections lack a separately attributed review narrative, and earlier review-independence concerns remain recorded below.

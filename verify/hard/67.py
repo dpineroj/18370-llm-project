@@ -15,6 +15,7 @@ import sympy as sp
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from _check import Checks
+from _lib.answer import final_answer_text  # noqa: E402
 
 c = Checks("1.67.hard")
 
@@ -110,5 +111,9 @@ c.check("dual_ode_integrator_agreement", bool(diff_ode < 1e-9))
 y_exact = (2.0 / 3.0) * (1.0 - np.exp(-3.0 * t_eval))
 max_err_analytical = np.max(np.abs(sol_rk45.y[0] - y_exact))
 c.check("exact_analytical_step_response_match", bool(max_err_analytical < 1e-10))
+
+
+submitted = final_answer_text("hard", 67)
+c.check("submitted proof includes return-difference step", "D+e^{-s\\tau}Q" in submitted)
 
 c.finish()
