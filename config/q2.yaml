@@ -19,5 +19,7 @@ diversity:
   max_dup_share: 0.10  # R6
   max_cluster: 3       # R6
 
-api_model: gpt-4.1-2025-04-14
-api_temperature: 0
+# Q2 counts only correctly answered pairs, so use the strongest available model.
+# Reasoning models reject a temperature setting; it is omitted.
+api_model: gpt-6.2-astra
+api_reasoning_effort: high
