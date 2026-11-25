@@ -1,7 +1,6 @@
 # Standing rules for this repo
 
-Questions 1 and 2 of the 18-370 F26 LLM project. Q3 is not set up; don't
-scaffold it unless asked. See README.md and q2/README.md for workflows and commands.
+Questions 1, 2 and 3 of the 18-370 F26 LLM project. See README.md and q2/README.md for workflows and commands.
 
 ## Rules
 
@@ -73,7 +72,8 @@ scaffold it unless asked. See README.md and q2/README.md for workflows and comma
   of `q2/raw/dNNN.md`. Never edit a sent question without sending it again.
 - `wellformed.*: pass` and `grade.correct: true` only after a real check; the
   reference answer needs its own verify script with checks that could fail.
-  Tools never set these.
+  Reviewers must record the red-team review and blind second-model solve. Tools never
+  mark well-formedness checks pass. Q2 auto-grade may record an exact certified grade.
 - Run `python -m tools q2 validate --run-verify` after editing Q2 records and
   `q2 diversity` before any submission; the official diversity prompt result
   (build/q2_diversity_input.md) is what counts.

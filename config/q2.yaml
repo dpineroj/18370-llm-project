@@ -5,7 +5,7 @@
 # unqualifying pairs guarantees 85%. Top 3 teams by count get a bonus.
 threshold: 60
 # Our working target: a margin over the threshold, all of it accepted pairs only.
-target: 75
+target: 130
 
 # Local estimate of reference/diversity_prompt.md rules R1-R6 (from our own labels).
 # The official check is still the course prompt; run it before every submission.
@@ -18,3 +18,6 @@ diversity:
   min_d_labels: 3      # R5
   max_dup_share: 0.10  # R6
   max_cluster: 3       # R6
+
+api_model: gpt-4.1-2025-04-14
+api_temperature: 0

@@ -1,0 +1,186 @@
+"""Single-shot delivery, grade isolation, and section-specific export regressions."""
+
+import json
+import shutil
+from unittest.mock import Mock
+
+import pytest
+
+from tools import api_runner, gen, q2, submission
+from tools.paths import DEFAULT_ROOT, RepoPaths
+from tools.q1 import write_entry
+
+
+@pytest.fixture
+def proxy(tmp_path, monkeypatch):
+    paths = RepoPaths(tmp_path, "q3")
+    (tmp_path / "config").mkdir()
+    shutil.copy(DEFAULT_ROOT / "config/q3.yaml", tmp_path / "config/q3.yaml")
+    path, _ = q2.new_record(paths)
+    rec = q2._load(paths, path.stem)
+    q2._set_section(rec, "Question", "Is the system stable? Answer true or false.")
+    q2._set_section(rec, "Reference Answer", "false")
+    write_entry(path, rec.entry)
+    monkeypatch.setenv("OPENAI_API_KEY", "test-only")
+    return paths
+
+
+def reply(reason="stop"):
+    return {
+        "model": "gpt-6.2-sol",
+        "choices": [{"finish_reason": reason, "message": {"content": "true"}}],
+    }
+
+
+def test_proxy_retry_capture_and_export(proxy, monkeypatch):
+    post = Mock(side_effect=[TimeoutError("no response"), reply()])
+    monkeypatch.setattr(api_runner, "post", post)
+    with pytest.raises(ValueError, match="transport"):
+        api_runner.run(proxy, "d001")
+    api_runner.run(proxy, "d001")
+    api_runner.run(proxy, "d001")
+    assert post.call_count == 2
+    assert post.call_args_list[0] == post.call_args_list[1]
+    event = json.loads((proxy.root / "logs/api_calls.jsonl").read_bytes())
+    assert event["request"]["reasoning_effort"] == "medium"
+    assert "temperature" not in event["request"]
+    assert event["transport_errors"][0]["type"] == "TimeoutError"
+    rec = q2._load(proxy, "d001")
+    assert rec.meta["status"] == "answered"
+    assert rec.meta["solved_by"][0]["effort"] == "medium"
+    assert rec.text("Model Answer") == "true"
+    rec.meta.update(submission_id="Q3-001", topic="Stability")
+    assert submission.read_fields(q2.render_section([rec], "q3"), 3)[0][2] == "false"
+
+
+def test_alias_resolved_to_dated_snapshot_is_recorded(proxy, monkeypatch):
+    dated = reply()
+    dated["model"] = "gpt-6.2-sol-2026-09-30"
+    monkeypatch.setattr(api_runner, "post", Mock(return_value=dated))
+    api_runner.run(proxy, "d001")
+    rec = q2._load(proxy, "d001")
+    assert rec.meta["status"] == "answered"
+    assert rec.meta["single_shot"]["version"] == "gpt-6.2-sol-2026-09-30"
+
+
+@pytest.mark.parametrize("returned", ["gpt-6.2-sol-mini", "gpt-4.1-2025-04-14", None])
+def test_other_served_model_is_refused(proxy, monkeypatch, returned):
+    other = reply()
+    other["model"] = returned
+    monkeypatch.setattr(api_runner, "post", Mock(return_value=other))
+    with pytest.raises(ValueError, match="mismatch"):
+        api_runner.run(proxy, "d001")
+    assert q2._load(proxy, "d001").meta["status"] == "sent"
+
+
+def test_retry_budget(proxy, monkeypatch):
+    post = Mock(side_effect=TimeoutError())
+    monkeypatch.setattr(api_runner, "post", post)
+    for _ in range(3):
+        with pytest.raises(ValueError):
+            api_runner.run(proxy, "d001")
+    assert post.call_count == 2
+    assert q2._load(proxy, "d001").meta["status"] == "sent"
+
+
+def test_truncation_rejected_with_receipt(proxy, monkeypatch):
+    post = Mock(return_value=reply("length"))
+    monkeypatch.setattr(api_runner, "post", post)
+    with pytest.raises(ValueError, match="length"):
+        api_runner.run(proxy, "d001")
+    rec = q2._load(proxy, "d001")
+    assert rec.meta["status"] == "rejected"
+    assert "finish_reason=length" in rec.meta["notes"]
+    assert q2.raw_file(proxy, "d001").read_bytes() == b"true"
+    api_runner.run(proxy, "d001")
+    post.assert_called_once()
+
+
+def test_exact_grade_preserves_reviews_and_checks(proxy, monkeypatch):
+    rec = q2._load(proxy, "d001")
+    rec.meta.update(generator={"name": "test.example"}, evidence={"generator": "abc"})
+    rec.meta["labels"]["B"] = "B3"
+    q2._set_section(rec, "Model Answer", "false")
+    monkeypatch.setattr(gen, "hashes", lambda *_: rec.meta["evidence"])
+    old = rec.meta["wellformed"].copy()
+    gen.grade(RepoPaths(proxy.root), rec)
+    assert rec.meta["grade"]["correct"] is True
+    assert rec.meta["wellformed"] == old
+    q2._set_section(rec, "Model Answer", "true, probably false")
+    with pytest.raises(q2.ActionError, match="human review"):
+        gen.grade(RepoPaths(proxy.root), rec)
+
+
+def test_proxy_model_floor(proxy):
+    cfg = proxy.root / "config/q3.yaml"
+    cfg.write_text(
+        cfg.read_text("utf-8").replace("gpt-6.2-sol", "gpt-4.1-2025-04-14"),
+        encoding="utf-8",
+        newline="\n",
+    )
+    with pytest.raises(ValueError, match="Sol-class"):
+        api_runner.model_id(proxy)
+
+
+@pytest.mark.parametrize(
+    ("section", "generator"), [("q2", "feedback.static_gain"), ("q3", "sampling.blind_horizon")]
+)
+def test_certified_lifecycle_in_isolation(tmp_path, section, generator):
+    from typer.testing import CliRunner
+
+    from tools.__main__ import app
+
+    paths = RepoPaths(tmp_path, section)
+    for folder in ("tools", "generators", "verify/_lib"):
+        shutil.copytree(
+            DEFAULT_ROOT / folder, tmp_path / folder, ignore=shutil.ignore_patterns("__pycache__")
+        )
+    shutil.copy(DEFAULT_ROOT / "verify/_check.py", tmp_path / "verify/_check.py")
+    (tmp_path / "config").mkdir()
+    shutil.copy(DEFAULT_ROOT / f"config/{section}.yaml", tmp_path / f"config/{section}.yaml")
+    runner = CliRunner()
+
+    def invoke(*args):
+        result = runner.invoke(app, ["--root", str(tmp_path), *args])
+        assert result.exit_code == 0, (result.output, result.exception)
+
+    invoke("gen", "emit", generator)
+    invoke(section, "validate", "--run-verify", "--bind-evidence")
+    with pytest.raises(ValueError, match="already emitted"):
+        gen.emit(paths, generator, 42)
+    rec = q2._load(paths, "d001")
+    answer = rec.text("Reference Answer")
+    reply_file = tmp_path / "fixture.txt"
+    reply_file.write_text(
+        answer if section == "q2" else str(answer != "true").lower(), "utf-8", newline="\n"
+    )
+    invoke(section, "send", "d001")
+    invoke(
+        section,
+        "record",
+        "d001",
+        "--model",
+        "fixture",
+        "--version",
+        api_runner.model_id(paths),
+        "--date",
+        "2026-11-24",
+        "--response",
+        str(reply_file),
+    )
+    with pytest.raises(q2.ActionError, match="well-formedness"):
+        q2.accept(paths, "d001", auto_grade=section == "q2")
+    rec = q2._load(paths, "d001")
+    rec.meta["reviews"] = {"red_team": "fixture review", "blind_second_model": "fixture solve"}
+    rec.meta["wellformed"] = dict.fromkeys(q2.WELLFORMED_KEYS, "pass")
+    if section == "q3":
+        rec.meta["grade"].update(correct=False, method="fixture comparison")
+    write_entry(rec.path, rec.entry)
+    invoke(section, "accept", "d001", *(["--auto-grade"] if section == "q2" else []))
+    invoke(section, "build")
+    body = q2.q2_section_file(paths).read_text("utf-8")
+    assert submission.read_fields(body, int(section[1]))[0][2] == answer
+    script = gen.source(paths, generator)
+    with script.open("a", encoding="utf-8", newline="\n") as out:
+        out.write("# fixture source mutation\n")
+    assert any("stale" in issue.message for issue in q2.scan(paths).errors)
