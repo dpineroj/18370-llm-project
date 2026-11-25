@@ -48,6 +48,7 @@ def _grade(paths: RepoPaths, draft: str, correct: bool) -> None:
     path = q2.item_file(paths, draft)
     entry, _ = read_entry(path, "x")
     entry.meta["wellformed"] = {k: "pass" for k in q2.WELLFORMED_KEYS}
+    entry.meta["reviews"] = {"red_team": "fixture review", "blind_second_model": "fixture solve"}
     entry.meta["grade"] = {"correct": correct, "method": "compared zeta", "graded_by": "test"}
     write_entry(path, entry)
 

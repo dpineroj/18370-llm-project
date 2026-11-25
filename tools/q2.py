@@ -11,15 +11,19 @@ reused). A record moves through these statuses:
     rejected  graded incorrect or malformed; never submitted (a Q3 candidate
               if the model was wrong on a well-formed question)
 
-The tools never grade answers, never set ``grade.correct`` and never mark a
-well-formedness check as passed. People and reviewing agents do that.
+Auto-grading is restricted to certified scalar and boolean Q2 replies.
+Reviewers record well-formedness judgments and their supporting reviews.
 """
 
 from __future__ import annotations
 
 import hashlib
+import os
 import re
+from collections import Counter
+from contextlib import contextmanager
 from dataclasses import dataclass, field
+from itertools import product
 from pathlib import Path
 from typing import Any
 
@@ -76,7 +80,7 @@ def sha256_text(text: str) -> str:
 
 
 def q2_dir(paths: RepoPaths) -> Path:
-    return paths.root / "q2"
+    return paths.root / paths.section
 
 
 def items_dir(paths: RepoPaths) -> Path:
@@ -96,7 +100,7 @@ def raw_file(paths: RepoPaths, draft: str) -> Path:
 
 
 def prompt_file(paths: RepoPaths, draft: str) -> Path:
-    return paths.build_dir / "q2_prompts" / f"{draft}.txt"
+    return paths.build_dir / f"{paths.section}_prompts" / f"{draft}.txt"
 
 
 class ConfigError(ValueError):
@@ -118,7 +122,7 @@ class Q2Config:
 
 
 def load_config(paths: RepoPaths) -> Q2Config:
-    path = paths.root / "config" / "q2.yaml"
+    path = paths.root / "config" / f"{paths.section}.yaml"
     try:
         raw = yaml.safe_load(path.read_text(encoding="utf-8"))
     except (OSError, yaml.YAMLError) as exc:
@@ -226,7 +230,7 @@ def record_sections(
 
 def accepted_hashes(paths: RepoPaths, rec: Record) -> dict[str, str]:
     script = paths.root / str(rec.meta.get("verify_script") or "")
-    return {
+    hashes = {
         "question": sha256_text(rec.text("Question")),
         "model_answer": sha256_text(rec.text("Model Answer")),
         "reference_answer": sha256_text(rec.text("Reference Answer")),
@@ -234,6 +238,12 @@ def accepted_hashes(paths: RepoPaths, rec: Record) -> dict[str, str]:
             hashlib.sha256(script.read_bytes()).hexdigest() if script.is_file() else ""
         ),
     }
+    if rec.meta.get("reviews") or rec.meta.get("generator"):
+        import json
+        hashes["certification"] = sha256_text(json.dumps(
+            {key: rec.meta.get(key) for key in ("generator", "evidence", "reviews", "labels")},
+            sort_keys=True))
+    return hashes
 
 
 def _format_issues(text: str, first_line: int, rel: str, field_name: str) -> list[Issue]:
@@ -255,7 +265,7 @@ def check_record(paths: RepoPaths, rec: Record) -> list[Issue]:
     keys = list(m)
     if keys != list(META_KEYS):
         missing = [k for k in META_KEYS if k not in m]
-        extra = [k for k in m if k not in META_KEYS]
+        extra = [k for k in m if k not in (*META_KEYS, "generator", "evidence", "reviews")]
         if missing or extra:
             err(f"frontmatter keys: missing {missing or 'none'}, unexpected {extra or 'none'}")
     stem = rec.path.stem
@@ -317,15 +327,38 @@ def check_record(paths: RepoPaths, rec: Record) -> list[Issue]:
         make = schema.error if status == "accepted" else schema.warning
         issues.extend(make(rel, f"verify script: {msg}") for msg in script_problems)
 
+    if "generator" in m or "evidence" in m:
+        from tools import gen
+        try:
+            hashes = gen.hashes(paths, rec)
+            if m.get("evidence") and hashes != m["evidence"]:
+                err("generator evidence is stale")
+            if status == "accepted" and not m.get("evidence"):
+                err("generated item needs bound evidence")
+        except (KeyError, TypeError, OSError, ValueError) as exc:
+            err(f"invalid generator evidence: {exc}")
+    if paths.section == "q3" and rec.text("Reference Answer"):
+        issues.extend(_format_issues(rec.text("Reference Answer"), 1, rel, "Correct Answer"))
     sid = m.get("submission_id")
     if status == "accepted":
-        if not isinstance(sid, str) or not SUBMISSION_RE.fullmatch(sid):
+        if paths.section == "q3":
+            from tools.api_runner import model_id
+            if ss.get("version") != model_id(paths):
+                err("recorded proxy version differs from the configured baseline-class model")
+        if "reviews" in m or m.get("generator"):
+            reviews = m.get("reviews") or {}
+            if not all(str(reviews.get(key) or "").strip()
+                       for key in ("red_team", "blind_second_model")):
+                err("record the red-team review and blind second-model solve before acceptance")
+        if not isinstance(sid, str) or not re.fullmatch(rf"{paths.section.upper()}-\d{{3}}", sid):
             err("accepted record needs submission_id like Q2-001")
         bad = [k for k in WELLFORMED_KEYS if wf.get(k) != "pass"]
         if bad:
             err(f"accepted record needs every well-formedness check = pass (not: {bad})")
-        if grade.get("correct") is not True or not str(grade.get("method") or "").strip():
-            err("accepted record needs grade.correct: true and a grade.method")
+        correct = grade.get("correct") is (paths.section == "q2")
+        if not correct or not str(grade.get("method") or "").strip():
+            err(f"accepted record needs grade.correct: {str(paths.section == 'q2').lower()} "
+                "and a grade.method")
         if not rec.text("Reference Answer"):
             err("accepted record needs a Reference Answer")
         script = m.get("verify_script")
@@ -373,13 +406,18 @@ def scan(paths: RepoPaths) -> Scan:
         result.records.append(rec)
         result.issues.extend(check_record(paths, rec))
     ids = [r.meta.get("submission_id") for r in result.accepted()]
-    expected = [f"Q2-{i:03d}" for i in range(1, len(ids) + 1)]
+    expected = [f"{paths.section.upper()}-{i:03d}" for i in range(1, len(ids) + 1)]
     if ids != expected:
         result.issues.append(
             schema.error(
-                "q2/items", f"submission ids must run Q2-001.. without gaps; found {ids}"
+                f"{paths.section}/items",
+                f"submission ids must run sequentially without gaps; found {ids}"
             )
         )
+    generators = [r.meta["generator"]["name"] for r in result.records
+                  if isinstance(r.meta.get("generator"), dict) and "name" in r.meta["generator"]]
+    if len(set(generators)) != len(generators):
+        result.issues.append(schema.error(paths.section, "more than one item per generator"))
     seen: dict[str, str] = {}
     for rec in result.records:
         h = sha256_text(" ".join(rec.text("Question").split()))
@@ -435,7 +473,8 @@ def diversity(records: list[Record], cfg: Q2Config) -> tuple[list[RuleResult], d
             f"{dup_n}/{n} in near-duplicate clusters, largest {max(map(len, dup), default=0)}",
         ),
     ]
-    return results, {"counts": counts, "clusters": dup}
+    cells = Counter(tuple(r.meta["labels"].get(axis) for axis in AXES) for r in records)
+    return results, {"counts": counts, "clusters": dup, "cells": cells}
 
 
 def diversity_input(paths: RepoPaths, records: list[Record]) -> str:
@@ -488,6 +527,22 @@ c.finish()
 '''
 
 
+@contextmanager
+def allocation_lock(paths):
+    """Serialize draft and permanent ID allocation across CLI processes."""
+    paths.build_dir.mkdir(parents=True, exist_ok=True)
+    lock = paths.build_dir / f".{paths.section}-allocation"
+    with lock.open("a+b") as handle:
+        handle.seek(0)
+        if os.name == "nt":
+            import msvcrt
+            msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
+
+
 def next_draft(paths: RepoPaths) -> str:
     stems = (p.stem for p in items_dir(paths).glob("d*.md"))
     used = [int(m.group(1)) for s in stems if (m := DRAFT_RE.fullmatch(s))]
@@ -495,15 +550,24 @@ def next_draft(paths: RepoPaths) -> str:
 
 
 def new_record(paths: RepoPaths, dry_run: bool = False) -> tuple[Path, Path]:
+    if dry_run:
+        return _new_record(paths, dry_run=True)
+    with allocation_lock(paths):
+        return _new_record(paths, dry_run=False)
+
+
+def _new_record(paths: RepoPaths, dry_run: bool) -> tuple[Path, Path]:
     draft = next_draft(paths)
-    meta = dict(TEMPLATE_META, draft=draft, verify_script=f"verify/q2/{draft}.py")
-    path, script = item_file(paths, draft), paths.root / "verify" / "q2" / f"{draft}.py"
+    meta = dict(TEMPLATE_META, draft=draft, verify_script=f"verify/{paths.section}/{draft}.py",
+                reviews={"red_team": "", "blind_second_model": ""})
+    path, script = item_file(paths, draft), paths.root / "verify" / paths.section / f"{draft}.py"
     if not dry_run:
         path.parent.mkdir(parents=True, exist_ok=True)
         script.parent.mkdir(parents=True, exist_ok=True)
         write_entry(path, Entry(meta, TEMPLATE_BODY))
         if not script.exists():
-            script.write_text(VERIFY_STUB.format(draft=draft), encoding="utf-8", newline="\n")
+            stub = VERIFY_STUB.format(draft=draft).replace("q2", paths.section)
+            script.write_text(stub, encoding="utf-8", newline="\n")
     return path, script
 
 
@@ -512,6 +576,8 @@ class ActionError(RuntimeError):
 
 
 def _load(paths: RepoPaths, draft: str) -> Record:
+    if not DRAFT_RE.fullmatch(draft):
+        raise ActionError("invalid draft id")
     path = item_file(paths, draft)
     entry, issues = read_entry(path, paths.rel(path))
     if entry is None:
@@ -564,21 +630,52 @@ def record_response(
     raw = response.read_text(encoding="utf-8")
     if not raw.strip():
         raise ActionError("response file is empty")
-    dest = raw_file(paths, draft)
+    store_response(paths, rec, raw, model, version, date)
+
+
+def store_response(paths, rec, raw, model, version, date, *, rejection=None, effort=None):
+    if rec.meta["single_shot"].get("prompt_sha256") != sha256_text(rec.text("Question")):
+        raise ActionError("frozen prompt changed")
+    dest = raw_file(paths, rec.path.stem)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_bytes(raw.encode("utf-8"))
+    dest.write_bytes(raw.replace("\r\n", "\n").replace("\r", "\n").encode("utf-8"))
+    rec.meta["solved_by"] = [*(rec.meta.get("solved_by") or []),
+                             {"model": model, "version": version, "effort": effort, "tools": []}]
     rec.meta["single_shot"].update(model=model, version=version, date=date)
-    rec.meta["status"] = "answered"
+    rec.meta["status"] = "rejected" if rejection else "answered"
+    if rejection:
+        rec.meta["notes"] = (rec.meta["notes"] + "\n" + rejection).strip()
     _set_section(rec, "Model Answer", normalize_answer(raw))
     write_entry(rec.path, rec.entry)
 
 
-def accept(paths: RepoPaths, draft: str) -> str:
+def accept(paths: RepoPaths, draft: str, auto_grade: bool = False) -> str:
+    with allocation_lock(paths):
+        return _accept(paths, draft, auto_grade)
+
+
+def _accept(paths: RepoPaths, draft: str, auto_grade: bool) -> str:
     rec = _load(paths, draft)
     if rec.meta["status"] != "answered":
         raise ActionError(f"{draft} is {rec.meta['status']}; only answered records can be accepted")
     current = scan(paths)
-    sid = f"Q2-{len(current.accepted()) + 1:03d}"
+    blocking = [i for i in current.errors if i.path == paths.rel(rec.path)
+                or i.path in (paths.section, f"{paths.section}/items")]
+    if blocking:
+        raise ActionError("; ".join(i.message for i in blocking))
+    if not all((rec.meta.get("reviews") or {}).get(key)
+               for key in ("red_team", "blind_second_model")):
+        raise ActionError("well-formedness needs a recorded red-team review and blind solve")
+    if auto_grade:
+        from tools import gen
+        gen.grade(paths, rec)
+    if paths.section == "q3":
+        script = rec.meta["verify_script"]
+        if not script or not (paths.root / script).is_file():
+            raise ActionError("Q3 needs an existing reference verifier")
+        if not evidence.run_scripts(paths, [script])[0].passed:
+            raise ActionError("Q3 reference verification failed")
+    sid = f"{paths.section.upper()}-{len(current.accepted()) + 1:03d}"
     rec.meta["submission_id"] = sid
     rec.meta["status"] = "accepted"
     rec.meta["accepted_hashes"] = accepted_hashes(paths, rec)
@@ -593,17 +690,34 @@ def accept(paths: RepoPaths, draft: str) -> str:
 # Build
 
 
-def render_section(records: list[Record]) -> str:
+def render_section(records: list[Record], section: str = "q2") -> str:
+    label, source = (("Correct Answer", "Reference Answer") if section == "q3"
+                     else ("Model answer", "Model Answer"))
     blocks = []
     for r in records:
         blocks.append(
             f"### {r.meta['submission_id']}\n\n"
             f"**Question:**\n{r.text('Question')}\n\n"
-            f"**Model answer:**\n{r.text('Model Answer')}\n\n"
+            f"**{label}:**\n{r.text(source)}\n\n"
             f"**Topic:**\n{r.meta['topic']}\n"
         )
     return "\n".join(blocks)
 
 
 def q2_section_file(paths: RepoPaths) -> Path:
-    return paths.build_dir / "q2_section.md"
+    return paths.build_dir / f"{paths.section}_section.md"
+
+
+def next_cell(records, cfg):
+    _, details = diversity(records, cfg)
+    counts = details["counts"]
+    n = len(records) + 1
+
+    def rank(cell):
+        projected = [counts[axis].get(label, 0) + 1 for axis, label in zip(AXES, cell, strict=True)]
+        caps = [cfg.max_a_share, cfg.max_b_share, cfg.max_c_share]
+        excess = sum(max(0, projected[i] / n - cap) for i, cap in enumerate(caps))
+        needs_c3 = counts["C"].get("C3", 0) / n < cfg.min_c3_share
+        return (details["cells"][cell], excess, needs_c3 and cell[2] != "C3", sum(projected))
+
+    return min(product(*AXES.values()), key=rank)

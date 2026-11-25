@@ -1,0 +1,200 @@
+"""Compile one canonical draft per generator and replay its independent solutions."""
+
+from __future__ import annotations
+
+import copy
+import json
+import random
+import re
+import runpy
+from fractions import Fraction
+from types import SimpleNamespace
+
+from tools import evidence, q2, schema
+from tools.paths import RepoPaths
+
+
+def source(paths, name):
+    if not isinstance(name, str) or not re.fullmatch(r"[a-z]\w*\.[a-z]\w*", name):
+        raise ValueError("use a generator name of the form topic.slug")
+    return paths.root / "generators" / (name.replace(".", "/") + ".py")
+
+
+def load(paths, name):
+    return SimpleNamespace(**runpy.run_path(str(source(paths, name))))
+
+
+def verifier(name, seed, section, draft):
+    return f'''from pathlib import Path
+import sys
+
+root = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(root))
+from verify._check import Checks  # noqa: E402
+from tools.gen import replay  # noqa: E402
+from tools.paths import RepoPaths  # noqa: E402
+
+checks = Checks("{section}.{draft}")
+matches = replay(RepoPaths(root, "{section}"), "{draft}", "{name}", {seed})
+checks.check("prompt, reference and independent solvers", matches)
+checks.finish()
+'''
+
+
+def hashes(paths, rec):
+    spec = rec.meta["generator"]
+    path = source(paths, spec["name"])
+    script = evidence.script_path(paths, rec.meta["verify_script"])
+    seed = spec["seed"]
+    if type(seed) is not int or script.read_text(encoding="utf-8") != verifier(
+        spec["name"], seed, paths.section, rec.path.stem
+    ):
+        raise ValueError("verifier does not match generator identity and seed")
+    return {
+        "labels": q2.sha256_text(json.dumps(rec.meta["labels"], sort_keys=True)),
+        "generator": evidence.digest(path.read_bytes()),
+        "question": q2.sha256_text(rec.text("Question")),
+        "reference_answer": q2.sha256_text(rec.text("Reference Answer")),
+        "verify_script": evidence.digest(script.read_bytes()),
+    }
+
+
+def evaluate(paths, name, module, seed):
+    import sympy as sp
+    from matplotlib.mathtext import MathTextParser
+
+    prompt, params = module.render(seed)
+    errors = evidence.lint_script(source(paths, name), prompt=prompt)
+    errors.extend(i.message for i in schema.check_final_answer(prompt, 1, name))
+    if errors:
+        raise ValueError("; ".join(errors))
+    # Parse each delimited expression using Matplotlib's LaTeX math parser.
+    for match in re.finditer(r"(\$\$|\$)(.+?)\1", prompt, re.S):
+        MathTextParser("path").parse("$" + match[2].strip() + "$")
+    exact = module.solve_symbolic(params)
+    numeric = module.solve_numeric(params)
+    if isinstance(exact, bool):
+        if type(numeric) is not bool or exact != numeric:
+            raise ValueError(f"boolean solvers disagree at seed {seed}")
+        return prompt, str(exact).lower()
+    if isinstance(exact, str):
+        choices = module.META.get("choices", ())
+        if exact not in choices or exact != numeric:
+            raise ValueError(f"categorical solvers disagree or answer outside choices at {seed}")
+        return prompt, exact
+    if paths.section == "q3" and sp.sympify(exact).is_integer is not True:
+        raise ValueError("Q3 needs a discrete answer (integer, boolean or declared choice)")
+    diff = sp.simplify(exact - numeric)
+    if not (abs(diff) < 1e-9):
+        raise ValueError(f"solvers disagree at seed {seed}")
+    return prompt, "$" + sp.latex(sp.sympify(exact)) + "$"
+
+
+def labels(module):
+    return {axis: module.META["axis_" + axis.lower()] for axis in q2.AXES}
+
+
+def replay(paths, draft, name, seed):
+    rec = q2._load(paths, draft)
+    module = load(paths, name)
+    if module.META["target_section"] != paths.section or labels(module) != rec.meta["labels"]:
+        return False
+    for trial in random.Random(seed).sample(range(1 << 31), 20):
+        evaluate(paths, name, module, trial)
+    return evaluate(paths, name, module, seed) == (
+        rec.text("Question"),
+        rec.text("Reference Answer"),
+    )
+
+
+def emit(paths, name, seed):
+    module = load(paths, name)
+    section = module.META["target_section"]
+    if section not in ("q2", "q3"):
+        raise ValueError("target_section must be q2 or q3")
+    paths = RepoPaths(paths.root, section)
+    with q2.allocation_lock(paths):
+        return _emit(paths, name, seed, module, section)
+
+
+def _emit(paths, name, seed, module, section):
+    existing = q2.scan(paths)
+    if any((r.meta.get("generator") or {}).get("name") == name for r in existing.records):
+        raise ValueError("generator already emitted")
+    prompt, answer = evaluate(paths, name, module, seed)
+    draft = q2.next_draft(paths)
+    script = f"verify/{section}/{draft}.py"
+    meta = copy.deepcopy(q2.TEMPLATE_META)
+    meta.update(
+        draft=draft,
+        labels=labels(module),
+        family=module.META.get("family", name),
+        topic=module.META.get("topic", name.split(".")[0]),
+        verify_script=script,
+        reviews={"red_team": "", "blind_second_model": ""},
+        generator={"name": name, "seed": seed},
+    )
+    entry = schema.Entry(meta, q2.TEMPLATE_BODY)
+    path = q2.item_file(paths, draft)
+    rec = q2.Record(path, entry, q2.record_sections(entry, draft)[0])
+    q2._set_section(rec, "Question", prompt)
+    q2._set_section(rec, "Reference Answer", answer)
+    script_path = paths.root / script
+    created = []
+    try:
+        for file, content in [
+            (script_path, verifier(name, seed, section, draft)),
+            (path, schema.serialize_entry(meta, entry.body)),
+        ]:
+            file.parent.mkdir(parents=True, exist_ok=True)
+            with file.open("x", encoding="utf-8", newline="\n") as out:
+                created.append(file)
+                out.write(content)
+        restored = q2._load(paths, draft)
+        if (restored.text("Question"), restored.text("Reference Answer")) != (prompt, answer):
+            raise ValueError("generated Markdown failed round-trip")
+        problems = q2.check_record(paths, restored)
+        if problems:
+            raise ValueError("; ".join(i.message for i in problems))
+        run = evidence.run_scripts(paths, [script])[0]
+        if not run.passed:
+            raise ValueError(run.output)
+    except BaseException:
+        for file in created:
+            file.unlink()
+        raise
+    return path
+
+
+def literal(answer):
+    s = answer.strip()
+    if inline := re.fullmatch(r"\$(.+)\$", s):
+        s = inline[1]
+    box = re.fullmatch(r"\\boxed\{(.+)\}", s)
+    if box:
+        s = box[1]
+    if s.lower() in ("true", "false", "yes", "no"):
+        return "boolean", s.lower() in ("true", "yes")
+    latex = re.fullmatch(r"(-?)\\frac\{(-?\d+)\}\{(\d+)\}", s)
+    if latex:
+        s = "".join(latex.groups()[:2]) + "/" + latex[3]
+    if re.fullmatch(r"[+-]?(?:\d+/\d+|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)", s):
+        try:
+            return "scalar", Fraction(s)
+        except (ValueError, ZeroDivisionError):
+            pass
+    return None
+
+
+def grade(paths, rec):
+    kind = {"B1": "scalar", "B3": "boolean"}.get(rec.meta["labels"]["B"])
+    if paths.section != "q2" or not kind or not rec.meta.get("generator"):
+        raise q2.ActionError("human review required for this item")
+    if hashes(paths, rec) != rec.meta.get("evidence"):
+        raise q2.ActionError("run validate --run-verify --bind-evidence first")
+    reference = literal(rec.text("Reference Answer"))
+    if not reference or reference[0] != kind or reference != literal(rec.text("Model Answer")):
+        raise q2.ActionError("reply is ambiguous or differs from reference; human review required")
+    if "fail" in rec.meta["wellformed"].values():
+        raise q2.ActionError("resolve failed well-formedness checks first")
+    rec.meta["grade"].update(correct=True, method="exact literal match", graded_by="generator")

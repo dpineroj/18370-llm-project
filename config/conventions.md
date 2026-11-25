@@ -73,3 +73,7 @@ Same-family agents are independent contexts, not model diversity.
 Numerical sweeps and falsification provide evidence and counterexamples, not universal
 proofs. A verifier must reject meaningful negative controls. Hashes detect stale inputs;
 they do not establish mathematical correctness or authenticate human review.
+
+## Generated questions
+
+Each generator declares the applicable defaults in its CONVENTIONS dictionary and states each convention explicitly in the rendered question. Every display-math delimiter occupies its own line.

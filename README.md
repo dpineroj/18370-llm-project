@@ -1,7 +1,7 @@
 # 18-370 LLM Project
 
 Team folder
-Question 2 tooling is set up (see `q2/README.md`: `python -m tools q2 --help`). Question 3 is not set up yet.
+Question 2 tooling is set up (see `q2/README.md`: `python -m tools q2 --help`). Q3 uses the same commands under `python -m tools q3`.
 
 ## Evidence gate and generated metadata
 
@@ -169,3 +169,28 @@ A computer reads our `## Final Answer` sections, so:
 
 
 
+
+## Generated Q2 and Q3 candidates
+
+Run `python -m tools q2 next-cell` (or `q3 next-cell`) to select an underrepresented
+four-axis combination, counting pending and accepted work. Use a distinct family for each
+different quantity. See `generators/feedback/static_gain.py` and
+`generators/sampling/blind_horizon.py` for the generator interface. The generator's
+`render(seed)` returns the prompt and the parameters passed to both solvers.
+
+1. Run `python -m tools gen emit topic.slug --seed 0` once per generator. The compiler
+   tests the submitted seed and 20 reproducible trial seeds.
+2. Run `python -m tools q2 validate --run-verify --bind-evidence` or its Q3 equivalent.
+3. Use manual `send` and `record`, or run `python -m tools q2 run-api d001` (or
+   `q3 run-api`) with `OPENAI_API_KEY`. A transport failure with no received response
+   permits one rerun. Inspect the per-item receipt and `logs/api_calls.jsonl`.
+4. Use `packet` for a blind solve. Record the second model's identity and finding in
+   `reviews.blind_second_model`, the adversarial review in `reviews.red_team`, and the
+   individual well-formedness decisions. Q2 `accept --auto-grade` compares only bare
+   scalar or boolean answers. Other replies require a recorded grading decision. Q3
+   requires an incorrect single-shot proxy reply, an independently verified correct
+   discrete answer, and passing reviews.
+5. Run each section's `diversity` command and use its official prompt before submission.
+   `python -m tools build-submission` rebuilds all sections and disclosures, checks the
+   parsed fields, and writes `build/submission_template.md`. Fill team details before
+   submission and resolve missing model versions from original records where available.

@@ -24,6 +24,7 @@ def entry_filename(number: int) -> str:
 @dataclass(frozen=True)
 class RepoPaths:
     root: Path
+    section: str = "q2"
 
     @classmethod
     def default(cls) -> RepoPaths:

@@ -1,0 +1,14 @@
+target: 60
+threshold: 30
+diversity:
+  min_a_labels: 6      # R1
+  max_a_share: 0.25    # R2
+  max_b_share: 0.35    # R3
+  max_c_share: 0.60    # R4
+  min_c3_share: 0.15   # R4
+  min_d_labels: 3      # R5
+  max_dup_share: 0.10  # R6
+  max_cluster: 3       # R6
+
+api_model: gpt-6.2-sol
+api_reasoning_effort: medium

@@ -13,7 +13,7 @@ import typer
 from rich.console import Console
 from rich.text import Text
 
-from tools import evidence, q1, q2, sync
+from tools import api_runner, evidence, gen, q1, q2, q3, submission, sync
 from tools.paths import DEFAULT_ROOT, RepoPaths
 from tools.rasterize import MAX_DPI, MIN_DPI, rasterize_pdf
 
@@ -247,6 +247,10 @@ def _sync_output(ctx: typer.Context, name: str, dry_run: bool) -> None:
     if name == "packet":
         output = paths.root / "cross_model_packet.md"
         text = sync.render_packet(scan, cfg, paths)
+        for section in ("q2", "q3"):
+            for rec in q2.scan(RepoPaths(paths.root, section)).records:
+                if rec.meta.get("status") in ("draft", "sent", "answered"):
+                    text += f"\n## {section.upper()} {rec.path.stem}\n\n{rec.text('Question')}\n"
     elif name == "sync-progress":
         output = paths.root / "q1_progress.md"
         text = sync.render_progress(
@@ -254,7 +258,7 @@ def _sync_output(ctx: typer.Context, name: str, dry_run: bool) -> None:
         )
     else:
         output = paths.build_dir / "model_disclosures.md"
-        text = sync.render_disclosures(scan, cfg)
+        text = submission.disclosures(paths, scan, cfg)
     if dry_run:
         say(text)
     else:
@@ -289,10 +293,11 @@ q2_app = typer.Typer(
     no_args_is_help=True,
 )
 app.add_typer(q2_app, name="q2")
+app.add_typer(q2_app, name="q3", help="Question 3 single-shot baseline challenges.")
 
 
 def _q2_paths(ctx: typer.Context) -> RepoPaths:
-    return ctx.obj
+    return q3.paths_for_proxy(ctx.obj) if ctx.parent.info_name == "q3" else ctx.obj
 
 
 def _q2_config(paths: RepoPaths) -> q2.Q2Config:
@@ -304,7 +309,7 @@ def _q2_config(paths: RepoPaths) -> q2.Q2Config:
 
 @q2_app.command("new")
 def q2_new(ctx: typer.Context, dry_run: DryRun = False) -> None:
-    """Create the next draft record q2/items/dNNN.md and its verify/q2/dNNN.py stub."""
+    """Create the next draft and its verification stub."""
     paths = _q2_paths(ctx)
     path, script = q2.new_record(paths, dry_run=dry_run)
     say(f"{'Would create' if dry_run else 'Created'} {paths.rel(path)} and {paths.rel(script)}")
@@ -331,30 +336,54 @@ def q2_status(ctx: typer.Context) -> None:
 @q2_app.command("validate")
 def q2_validate(
     ctx: typer.Context,
+    bind_evidence: bool = False,
     run_verify: Annotated[
         bool, typer.Option("--run-verify", help="Also run every record's verify script.")
     ] = False,
 ) -> None:
-    """Check every Q2 record; exit 1 on any error."""
+    """Validate this section and optionally run and bind its verifiers."""
     paths = _q2_paths(ctx)
     result = q2.scan(paths)
+    if bind_evidence and not run_verify:
+        fail("--bind-evidence requires --run-verify")
     failed = 0
+    snapshots = {}
+    if bind_evidence:
+        for rec in result.records:
+            if rec.meta.get("generator"):
+                try:
+                    snapshots[rec.meta["verify_script"]] = (rec, gen.hashes(paths, rec))
+                except (ValueError, OSError, KeyError) as exc:
+                    fail(str(exc))
     if run_verify:
         scripts = [
             r.meta["verify_script"]
             for r in result.records
             if r.meta.get("verify_script") and (paths.root / r.meta["verify_script"]).is_file()
         ]
-        for run in evidence.run_scripts(paths, scripts):
+        results = evidence.run_scripts(paths, scripts)
+        for run in results:
             say(f"{'PASS' if run.passed else 'FAIL'} {paths.rel(Path(run.script))}")
             if not run.passed:
                 failed += 1
                 say(run.output)
+        if bind_evidence and not failed:
+            pending = []
+            for rec, original in snapshots.values():
+                fresh = q2._load(paths, rec.path.stem)
+                if original != gen.hashes(paths, fresh):
+                    fail("item changed during verification")
+                fresh.meta["evidence"] = original
+                pending.append(fresh)
+            for fresh in pending:
+                q1.write_entry(fresh.path, fresh.entry)
+    if bind_evidence:
+        result = q2.scan(paths)
     for issue in result.issues:
         say(str(issue), style="red" if issue.is_error else "yellow")
     errors = len(result.errors) + failed
     say(
-        f"Checked {len(result.records)} Q2 record(s): {errors} error(s).",
+        f"Checked {len(result.records)} {paths.section.upper()} record(s): {errors} error(s).",
         style="bold red" if errors else "bold green",
     )
     raise typer.Exit(1 if errors else 0)
@@ -362,7 +391,7 @@ def q2_validate(
 
 @q2_app.command("send")
 def q2_send(ctx: typer.Context, draft: str) -> None:
-    """Freeze a draft's question: write build/q2_prompts/<draft>.txt and record its hash.
+    """Freeze a draft prompt and record its hash.
 
     Paste that file's text, and nothing else, as ONE prompt into a fresh chat
     with no examples and no follow-up turns. Save the full reply to a file.
@@ -394,11 +423,11 @@ def q2_record(
 
 
 @q2_app.command("accept")
-def q2_accept(ctx: typer.Context, draft: str) -> None:
-    """Give a graded-correct, well-formed record its permanent Q2-NNN id."""
+def q2_accept(ctx: typer.Context, draft: str, auto_grade: bool = False) -> None:
+    """Accept a reviewed item and allocate its permanent sequential ID."""
     paths = _q2_paths(ctx)
     try:
-        sid = q2.accept(paths, draft)
+        sid = q2.accept(paths, draft, auto_grade)
     except q2.ActionError as exc:
         fail(str(exc))
     say(f"Accepted {draft} as {sid}.")
@@ -428,12 +457,14 @@ def q2_diversity(
     for axis, counts in detail["counts"].items():
         ordered = sorted(counts.items(), key=lambda kv: (-kv[1], str(kv[0])))
         say(f"Axis {axis}: " + ", ".join(f"{k}={v}" for k, v in ordered))
+    for cell, count in detail["cells"].items():
+        say(f"{' x '.join(map(str, cell))}: {count}")
     for rule in rules:
         say(f"{rule.rule} {'PASS' if rule.passed else 'FAIL'} - {rule.value}",
             style="green" if rule.passed else "red")
     for cluster in detail["clusters"]:
         say(f"near-duplicates: {', '.join(cluster)}", style="yellow")
-    out = paths.build_dir / "q2_diversity_input.md"
+    out = paths.build_dir / f"{paths.section}_diversity_input.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(q2.diversity_input(paths, records).encode("utf-8"))
     say(f"Wrote {paths.rel(out)} (official prompt + {len(records)} questions).")
@@ -441,14 +472,14 @@ def q2_diversity(
 
 @q2_app.command("build")
 def q2_build(ctx: typer.Context, dry_run: DryRun = False) -> None:
-    """Write build/q2_section.md with every accepted pair, in Q2-NNN order."""
+    """Build this section from accepted records in submission order."""
     paths = _q2_paths(ctx)
     result = q2.scan(paths)
     if result.errors:
         for issue in result.errors:
             say(str(issue), style="red")
-        fail("Fix Q2 validation errors before building.")
-    text = q2.render_section(result.accepted())
+        fail(f"Fix {paths.section.upper()} validation errors before building.")
+    text = q2.render_section(result.accepted(), paths.section)
     out = q2.q2_section_file(paths)
     if dry_run:
         say(text)
@@ -456,6 +487,42 @@ def q2_build(ctx: typer.Context, dry_run: DryRun = False) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(text.encode("utf-8"))
     say(f"Wrote {paths.rel(out)} with {len(result.accepted())} pair(s).")
+
+
+gen_app = typer.Typer(no_args_is_help=True)
+app.add_typer(gen_app, name="gen")
+
+
+@gen_app.command("emit")
+def gen_emit(ctx: typer.Context, name: str, seed: int = 0) -> None:
+    """Compile topic.slug into one verified candidate."""
+    try:
+        say(str(gen.emit(ctx.obj, name, seed)))
+    except (ValueError, OSError, KeyError) as exc:
+        fail(str(exc))
+
+
+@q2_app.command("next-cell")
+def next_cell(ctx: typer.Context) -> None:
+    paths = _q2_paths(ctx)
+    records = [r for r in q2.scan(paths).records if r.meta["status"] != "rejected"]
+    say(" ".join(q2.next_cell(records, _q2_config(paths))))
+
+
+@q2_app.command("run-api")
+def run_api(ctx: typer.Context, draft: str) -> None:
+    try:
+        api_runner.run(_q2_paths(ctx), draft)
+    except (q2.ActionError, OSError, ValueError) as exc:
+        fail(str(exc))
+
+
+@app.command("build-submission")
+def build_submission(ctx: typer.Context) -> None:
+    try:
+        say(str(submission.build(*setup(ctx))))
+    except (q1.BuildError, ValueError, OSError) as exc:
+        fail(str(exc))
 
 
 if __name__ == "__main__":

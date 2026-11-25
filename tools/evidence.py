@@ -42,11 +42,15 @@ def hashes(paths: RepoPaths, tier: str, number: int, entry: schema.Entry) -> dic
     }
 
 
-def lint_script(path: Path) -> list[str]:
+def lint_script(path: Path, *, prompt: str | None = None) -> list[str]:
     try:
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
     except (OSError, UnicodeError, SyntaxError) as exc:
         return [f"cannot parse verifier: {exc}"]
+    if prompt is not None:
+        visitor = _NameBindings()
+        visitor.visit(tree)
+        return visitor.generator_errors(tree, prompt)
     calls = [
         n
         for n in ast.walk(tree)
@@ -87,6 +91,27 @@ class _NameBindings(ast.NodeVisitor):
     def bind(self, name: str, line: int) -> None:
         if name not in self.imported:
             self.assigned[name] = min(line, self.assigned.get(name, line))
+
+    def generator_errors(self, tree: ast.Module, prompt: str) -> list[str]:
+        errors = []
+        declarations = [n.value for n in tree.body if isinstance(n, ast.Assign)
+                        and any(isinstance(t, ast.Name) and t.id == "CONVENTIONS"
+                                for t in n.targets)]
+        if len(declarations) != 1 or not isinstance(declarations[0], ast.Dict):
+            errors.append("declare a literal CONVENTIONS dictionary")
+        else:
+            for key in declarations[0].keys:
+                if (not isinstance(key, ast.Constant) or not isinstance(key.value, str)
+                        or not key.value or key.value not in prompt):
+                    errors.append("each CONVENTIONS key must appear explicitly in the prompt")
+        solves = [n for n in tree.body if isinstance(n, ast.FunctionDef)
+                  and n.name == "solve_numeric"]
+        if not any(isinstance(n, ast.ImportFrom) and n.module
+                   and n.module.startswith("verify._lib.") for f in solves for n in ast.walk(f)):
+            errors.append("solve_numeric must import its shared numerical helper from verify._lib")
+        if "config/conventions.md" not in (ast.get_docstring(tree) or ""):
+            errors.append("reference config/conventions.md in the generator docstring")
+        return errors
 
     def bind_target(self, target: ast.AST, line: int) -> None:
         for node in ast.walk(target):
