@@ -280,3 +280,30 @@ def test_reuse_baseline_solved_q3_as_q2(tmp_path):
 def test_reuse_refuses_q2_generator():
     with pytest.raises(ValueError, match="only Q3"):
         gen.reuse(RepoPaths(DEFAULT_ROOT, "q2"), "feedback.static_gain")
+
+
+def test_rounded_decimal_answers():
+    import math
+
+    assert gen.rounded(math.pi, math.pi, 4, 0) == "3.142"
+    assert gen.rounded(0.5, 0.5, 3, 0) == "0.500"
+    assert gen.rounded(12.0, 12.0, 4, 0) == "12.00"
+    with pytest.raises(ValueError, match="disagree"):
+        gen.rounded(1.2341, 1.2342, 4, 0)
+    with pytest.raises(ValueError, match="rounding boundary"):
+        gen.rounded(1.23449, 1.23449, 4, 0)
+    with pytest.raises(ValueError, match="exponent"):
+        gen.rounded(1.2e-7, 1.2e-7, 2, 0)
+
+
+def test_tuple_components():
+    import sympy as sp
+
+    assert gen.exact_component(sp.Rational(3, 2), 1.5, 0) == r"\frac{3}{2}"
+    assert gen.exact_component(sp.sqrt(2), 2**0.5, 0) == r"\sqrt{2}"
+    with pytest.raises(ValueError, match="disagrees"):
+        gen.exact_component(True, False, 0)
+    with pytest.raises(ValueError, match="disagree"):
+        gen.exact_component(sp.Integer(3), 3.1, 0)
+    with pytest.raises(ValueError, match="exact real"):
+        gen.exact_component(sp.Symbol("s"), 0.0, 0)
