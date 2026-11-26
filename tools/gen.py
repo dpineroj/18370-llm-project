@@ -82,6 +82,15 @@ def evaluate(paths, name, module, seed):
         if exact not in choices or exact != numeric:
             raise ValueError(f"categorical solvers disagree or answer outside choices at {seed}")
         return prompt, exact
+    if isinstance(exact, sp.FiniteSet):
+        if not all(isinstance(x, sp.Integer) for x in exact) or exact != numeric:
+            raise ValueError(f"integer-set solvers disagree or contain nonintegers at seed {seed}")
+        return prompt, r"$\{" + ", ".join(map(str, sorted(exact))) + r"\}$"
+    if paths.section == "q3" and module.META["axis_b"] == "B2" and isinstance(exact, sp.Expr):
+        if exact.free_symbols:
+            if sp.simplify(exact - numeric) != 0:
+                raise ValueError(f"symbolic expressions disagree at seed {seed}")
+            return prompt, "$" + sp.latex(exact) + "$"
     if paths.section == "q3" and sp.sympify(exact).is_integer is not True:
         raise ValueError("Q3 needs a discrete answer (integer, boolean or declared choice)")
     diff = sp.simplify(exact - numeric)

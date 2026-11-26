@@ -184,3 +184,48 @@ def test_certified_lifecycle_in_isolation(tmp_path, section, generator):
     with script.open("a", encoding="utf-8", newline="\n") as out:
         out.write("# fixture source mutation\n")
     assert any("stale" in issue.message for issue in q2.scan(paths).errors)
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["transfer.interstage_map", "response.post_impulse_waveform", "frequency.delay_residue_set"],
+)
+def test_direct_answer_rejects_incomplete_reconstruction(name):
+    import sympy as sp
+
+    paths = RepoPaths(DEFAULT_ROOT, "q3")
+    module = gen.load(paths, name)
+    _, answer = gen.evaluate(paths, name, module, 0)
+    if name == "frequency.delay_residue_set":
+        assert answer == r"$\{1, 5, 7, 11\}$"
+        module.solve_numeric = lambda n: sp.FiniteSet(1, 5)
+    else:
+        # This perturbation preserves the DC value or the waveform at t=0,
+        # but the full expression must disagree.
+        correct = module.solve_numeric
+
+        def altered(n):
+            expr = correct(n)
+            return expr + next(iter(expr.free_symbols))
+
+        module.solve_numeric = altered
+    with pytest.raises(ValueError, match="disagree"):
+        gen.evaluate(paths, name, module, 0)
+
+
+def test_q3_expression_requires_b2():
+    paths = RepoPaths(DEFAULT_ROOT, "q3")
+    module = gen.load(paths, "transfer.interstage_map")
+    module.META = {**module.META, "axis_b": "B4"}
+    with pytest.raises(ValueError, match="discrete answer"):
+        gen.evaluate(paths, "transfer.interstage_map", module, 0)
+
+
+def test_integer_set_rejects_nonintegers():
+    import sympy as sp
+
+    paths = RepoPaths(DEFAULT_ROOT, "q3")
+    module = gen.load(paths, "frequency.delay_residue_set")
+    module.solve_symbolic = module.solve_numeric = lambda n: sp.FiniteSet(1, sp.Rational(1, 2))
+    with pytest.raises(ValueError, match="nonintegers"):
+        gen.evaluate(paths, "frequency.delay_residue_set", module, 0)
