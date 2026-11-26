@@ -5,7 +5,7 @@
 # unqualifying pairs guarantees 85%. Top 3 teams by count get a bonus.
 threshold: 60
 # Our working target: a margin over the threshold, all of it accepted pairs only.
-target: 130
+target: 200
 
 # Local estimate of reference/diversity_prompt.md rules R1-R6 (from our own labels).
 # The official check is still the course prompt; run it before every submission.
