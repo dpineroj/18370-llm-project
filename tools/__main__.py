@@ -329,8 +329,10 @@ def q2_status(ctx: typer.Context) -> None:
     accepted = len(result.accepted())
     say(f"Accepted {accepted} / threshold {cfg.threshold} (target {cfg.target}).")
     if result.errors:
-        say(f"{len(result.errors)} validation error(s); run `python -m tools q2 validate`.",
-            style="red")
+        say(
+            f"{len(result.errors)} validation error(s); run `python -m tools q2 validate`.",
+            style="red",
+        )
 
 
 @q2_app.command("validate")
@@ -460,8 +462,10 @@ def q2_diversity(
     for cell, count in detail["cells"].items():
         say(f"{' x '.join(map(str, cell))}: {count}")
     for rule in rules:
-        say(f"{rule.rule} {'PASS' if rule.passed else 'FAIL'} - {rule.value}",
-            style="green" if rule.passed else "red")
+        say(
+            f"{rule.rule} {'PASS' if rule.passed else 'FAIL'} - {rule.value}",
+            style="green" if rule.passed else "red",
+        )
     for cluster in detail["clusters"]:
         say(f"near-duplicates: {', '.join(cluster)}", style="yellow")
     out = paths.build_dir / f"{paths.section}_diversity_input.md"
@@ -498,6 +502,15 @@ def gen_emit(ctx: typer.Context, name: str, seed: int = 0) -> None:
     """Compile topic.slug into one verified candidate."""
     try:
         say(str(gen.emit(ctx.obj, name, seed)))
+    except (ValueError, OSError, KeyError) as exc:
+        fail(str(exc))
+
+
+@gen_app.command("reuse")
+def gen_reuse(ctx: typer.Context, name: str) -> None:
+    """Re-emit a Q3 generator the baseline solved as a fresh Q2 draft."""
+    try:
+        say(str(gen.reuse(ctx.obj, name)))
     except (ValueError, OSError, KeyError) as exc:
         fail(str(exc))
 
