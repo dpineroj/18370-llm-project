@@ -86,6 +86,17 @@ def evaluate(paths, name, module, seed):
         if not all(isinstance(x, sp.Integer) for x in exact) or exact != numeric:
             raise ValueError(f"integer-set solvers disagree or contain nonintegers at seed {seed}")
         return prompt, r"$\{" + ", ".join(map(str, sorted(exact))) + r"\}$"
+    if module.META.get("sig_figs"):
+        return prompt, "$" + rounded(exact, numeric, module.META["sig_figs"], seed) + "$"
+    if isinstance(exact, (tuple, sp.Tuple)):
+        if (
+            not isinstance(numeric, (tuple, sp.Tuple))
+            or len(exact) != len(numeric)
+            or len(exact) < 2
+        ):
+            raise ValueError(f"tuple solvers disagree in length at seed {seed}")
+        parts = [exact_component(a, b, seed) for a, b in zip(exact, numeric, strict=True)]
+        return prompt, "$(" + ", ".join(parts) + ")$"
     if paths.section == "q3" and module.META["axis_b"] == "B2" and isinstance(exact, sp.Expr):
         if exact.free_symbols:
             if sp.simplify(exact - numeric) != 0:
@@ -97,6 +108,52 @@ def evaluate(paths, name, module, seed):
     if not (abs(diff) < 1e-9):
         raise ValueError(f"solvers disagree at seed {seed}")
     return prompt, "$" + sp.latex(sp.sympify(exact)) + "$"
+
+
+def rounded(exact, numeric, sig_figs, seed, margin=0.05):
+    """Render a real answer to sig_figs significant figures, refusing fragile roundings.
+
+    Both solvers must agree to 1e-9 relative, and the value must sit at least
+    `margin` of a last-digit step away from the round-half boundary, so any
+    correct method that keeps a few guard digits lands on the same rounded value.
+    """
+    import math
+
+    import sympy as sp
+
+    if not isinstance(sig_figs, int) or not 2 <= sig_figs <= 6:
+        raise ValueError("sig_figs must be an integer from 2 to 6")
+    a, b = float(sp.N(exact, 30)), float(numeric)
+    if not (math.isfinite(a) and math.isfinite(b)) or a == 0:
+        raise ValueError(f"decimal answer must be finite and nonzero at seed {seed}")
+    if abs(a - b) > 1e-9 * abs(a):
+        raise ValueError(f"decimal solvers disagree at seed {seed}")
+    exponent = math.floor(math.log10(abs(a))) - sig_figs + 1
+    scaled = abs(a) / 10.0**exponent
+    if abs(scaled - math.floor(scaled) - 0.5) < margin:
+        raise ValueError(f"answer too close to a rounding boundary at seed {seed}")
+    text = f"{a:.{sig_figs}g}"
+    if "e" in text:
+        raise ValueError(f"choose units so the answer needs no exponent (seed {seed})")
+    digits = text.lstrip("-").replace(".", "").lstrip("0")
+    if len(digits) < sig_figs:  # restore trailing zeros that %g drops
+        text += ("" if "." in text else ".") + "0" * (sig_figs - len(digits))
+    return text
+
+
+def exact_component(exact, numeric, seed):
+    import sympy as sp
+
+    if isinstance(exact, bool) or isinstance(numeric, bool):
+        if exact is not numeric:
+            raise ValueError(f"tuple boolean component disagrees at seed {seed}")
+        return str(exact).lower()
+    value = sp.nsimplify(exact) if isinstance(exact, float) else sp.sympify(exact)
+    if value.free_symbols or not value.is_real:
+        raise ValueError(f"tuple components must be exact real numbers (seed {seed})")
+    if abs(float(sp.N(value, 30)) - float(numeric)) > 1e-9 * max(1.0, abs(float(numeric))):
+        raise ValueError(f"tuple component solvers disagree at seed {seed}")
+    return sp.latex(value)
 
 
 def labels(module):
