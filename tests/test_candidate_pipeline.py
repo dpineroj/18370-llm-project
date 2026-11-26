@@ -229,3 +229,54 @@ def test_integer_set_rejects_nonintegers():
     module.solve_symbolic = module.solve_numeric = lambda n: sp.FiniteSet(1, sp.Rational(1, 2))
     with pytest.raises(ValueError, match="nonintegers"):
         gen.evaluate(paths, "frequency.delay_residue_set", module, 0)
+
+
+def test_reuse_baseline_solved_q3_as_q2(tmp_path):
+    from typer.testing import CliRunner
+
+    from tools.__main__ import app
+
+    for folder in ("tools", "generators", "verify/_lib"):
+        shutil.copytree(
+            DEFAULT_ROOT / folder, tmp_path / folder, ignore=shutil.ignore_patterns("__pycache__")
+        )
+    shutil.copy(DEFAULT_ROOT / "verify/_check.py", tmp_path / "verify/_check.py")
+    (tmp_path / "config").mkdir()
+    for section in ("q2", "q3"):
+        shutil.copy(DEFAULT_ROOT / f"config/{section}.yaml", tmp_path / f"config/{section}.yaml")
+    runner = CliRunner()
+
+    def invoke(*args, ok=True):
+        result = runner.invoke(app, ["--root", str(tmp_path), *args])
+        assert (result.exit_code == 0) == ok, (result.output, result.exception)
+        return result.output
+
+    name = "sampling.blind_horizon"
+    invoke("gen", "emit", name)
+    q3 = RepoPaths(tmp_path, "q3")
+    # Not yet answered or rejected: reuse is refused.
+    assert "baseline answered correctly" in invoke("gen", "reuse", name, ok=False)
+    rec = q2._load(q3, "d001")
+    rec.meta["status"] = "rejected"
+    rec.meta["grade"].update(correct=True, method="fixture", graded_by="fixture")
+    rec.meta["reviews"] = {"red_team": "fixture review", "blind_second_model": "fixture solve"}
+    rec.meta["wellformed"] = dict.fromkeys(q2.WELLFORMED_KEYS, "pass")
+    write_entry(rec.path, rec.entry)
+
+    invoke("gen", "reuse", name)
+    copy = q2._load(RepoPaths(tmp_path, "q2"), "d001")
+    assert copy.text("Question") == rec.text("Question")
+    assert copy.text("Reference Answer") == rec.text("Reference Answer")
+    assert copy.meta["generator"]["reused_from"] == "q3/d001"
+    assert copy.meta["reviews"] == rec.meta["reviews"]
+    assert copy.meta["wellformed"] == rec.meta["wellformed"]
+    assert copy.meta["status"] == "draft" and copy.meta["solved_by"] == []
+    invoke("q2", "validate", "--run-verify", "--bind-evidence")
+    assert "already emitted" in invoke("gen", "reuse", name, ok=False)
+    # A Q3 generator replayed in Q2 without the reuse marker must not verify.
+    assert not gen.replay(RepoPaths(tmp_path, "q2"), "d001", "feedback.static_gain", 0)
+
+
+def test_reuse_refuses_q2_generator():
+    with pytest.raises(ValueError, match="only Q3"):
+        gen.reuse(RepoPaths(DEFAULT_ROOT, "q2"), "feedback.static_gain")

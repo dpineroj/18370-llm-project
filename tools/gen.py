@@ -106,7 +106,11 @@ def labels(module):
 def replay(paths, draft, name, seed):
     rec = q2._load(paths, draft)
     module = load(paths, name)
-    if module.META["target_section"] != paths.section or labels(module) != rec.meta["labels"]:
+    reused = str((rec.meta.get("generator") or {}).get("reused_from") or "")
+    section_ok = module.META["target_section"] == paths.section or (
+        paths.section == "q2" and module.META["target_section"] == "q3" and reused.startswith("q3/")
+    )
+    if not section_ok or labels(module) != rec.meta["labels"]:
         return False
     for trial in random.Random(seed).sample(range(1 << 31), 20):
         evaluate(paths, name, module, trial)
@@ -126,11 +130,47 @@ def emit(paths, name, seed):
         return _emit(paths, name, seed, module, section)
 
 
-def _emit(paths, name, seed, module, section):
+def reuse(paths, name):
+    """Re-emit a Q3 generator as a fresh Q2 draft after the baseline solved it.
+
+    Only a Q3 record that was sent, answered correctly by the baseline and then
+    rejected qualifies. The Q2 copy must render the identical question, so the
+    recorded red-team review and blind solve (which judged that exact text) carry
+    over; the Q2 answer still needs its own single-shot run.
+    """
+    module = load(paths, name)
+    if module.META["target_section"] != "q3":
+        raise ValueError("only Q3 generators can be reused in Q2")
+    q3_paths = RepoPaths(paths.root, "q3")
+    origin = [
+        r for r in q2.scan(q3_paths).records if (r.meta.get("generator") or {}).get("name") == name
+    ]
+    if len(origin) != 1:
+        raise ValueError("expected exactly one Q3 record for this generator")
+    src = origin[0]
+    if src.meta["status"] != "rejected" or src.meta["grade"].get("correct") is not True:
+        raise ValueError("reuse needs a rejected Q3 record the baseline answered correctly")
+    if not all((src.meta.get("reviews") or {}).get(k) for k in ("red_team", "blind_second_model")):
+        raise ValueError("the Q3 record has no recorded reviews to carry over")
+    q2_paths = RepoPaths(paths.root, "q2")
+    extra = {
+        "reused_from": f"q3/{src.path.stem}",
+        "reviews": dict(src.meta["reviews"]),
+        "wellformed": dict(src.meta["wellformed"]),
+        "question": src.text("Question"),
+        "reference": src.text("Reference Answer"),
+    }
+    with q2.allocation_lock(q2_paths):
+        return _emit(q2_paths, name, src.meta["generator"]["seed"], module, "q2", extra)
+
+
+def _emit(paths, name, seed, module, section, reuse_of=None):
     existing = q2.scan(paths)
     if any((r.meta.get("generator") or {}).get("name") == name for r in existing.records):
         raise ValueError("generator already emitted")
     prompt, answer = evaluate(paths, name, module, seed)
+    if reuse_of and (prompt, answer) != (reuse_of["question"], reuse_of["reference"]):
+        raise ValueError("reused generator no longer renders the reviewed Q3 question")
     draft = q2.next_draft(paths)
     script = f"verify/{section}/{draft}.py"
     meta = copy.deepcopy(q2.TEMPLATE_META)
@@ -143,6 +183,14 @@ def _emit(paths, name, seed, module, section):
         reviews={"red_team": "", "blind_second_model": ""},
         generator={"name": name, "seed": seed},
     )
+    if reuse_of:
+        meta["generator"]["reused_from"] = reuse_of["reused_from"]
+        meta["reviews"] = reuse_of["reviews"]
+        meta["wellformed"] = reuse_of["wellformed"]
+        meta["notes"] = (
+            f"Reused from {reuse_of['reused_from']} (baseline answered correctly); identical "
+            "question text, so its red-team review, blind solve and well-formedness carry over."
+        )
     entry = schema.Entry(meta, q2.TEMPLATE_BODY)
     path = q2.item_file(paths, draft)
     rec = q2.Record(path, entry, q2.record_sections(entry, draft)[0])
