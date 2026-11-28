@@ -1,196 +1,287 @@
-# 18-370 LLM Project
+# 18-370 F26 LLM Project
 
-Team folder
-Question 2 tooling is set up (see `q2/README.md`: `python -m tools q2 --help`). Q3 uses the same commands under `python -m tools q3`.
+Team repository for the 18-370 (Fundamentals of Control) Fall 2026 project,
+"LLMs in the Control Loop." The project has three parts:
 
-## Evidence gate and generated metadata
+| Part | Task | What counts |
+|---|---|---|
+| **Q1: Model as solver** (25 pts) | Answer 147 textbook control problems with AI help | Correct final answers |
+| **Q2: Model as student** (30 pts) | Write our own control questions; record a model's single-shot answer | Well-formed questions with correct recorded answers |
+| **Q3: Model as adversary** (45 pts) | Write control questions a baseline model gets wrong | Well-formed questions the baseline answers incorrectly |
 
-Read `config/conventions.md` for source authority and explicit mathematical defaults.
-Verified answers require a visually `double_checked` source and matching SHA-256
-digests of the problem bytes, parsed Final Answer text and verifier bytes.
-`config/q1.yaml` also locks every file under `reference/`; do not regenerate that
-manifest to conceal a changed course source.
+A malformed question costs a point in Q2 and Q3, so the whole project is built
+around **never submitting something we have not independently checked**.
 
-```powershell
-.\.venv\Scripts\python.exe -m tools validate --run-verify
-.\.venv\Scripts\python.exe -m tools validate --run-verify --bind-evidence
-.\.venv\Scripts\python.exe -m tools packet
-.\.venv\Scripts\python.exe -m tools sync-progress
-.\.venv\Scripts\python.exe -m tools disclosures
-.\.venv\Scripts\python.exe -m tools build
-```
+---
 
-The first command checks current evidence and runs every attached verifier in a
-process pool, with a 60-second subprocess timeout each. After a reviewed content
-change, the second command refreshes hashes only after all runs succeed and the
-inputs remain unchanged. Neither command promotes answers or sets review checks.
-AST lint rejects missing check calls and literal-True stubs; `Checks.finish()`
-rejects zero executed checks. These guards do not certify arbitrary Python logic.
-Verifier subprocess output is explicitly UTF-8, including on Windows consoles
-that otherwise default to a legacy encoding.
-The three hashes do not cover imported dependencies or authenticate review history;
-rerun the scripts after library/environment changes.
+## Status at a glance (Nov 27, 2026)
 
-`packet` selects flagged answers and verified answers with confidence below 0.97
-or figures. It includes only source statements and figure notes. Unknown confidence
-is not guessed. `sync-progress` replaces a delimited generated block and preserves
-other notes; historical counts outside that block are labeled as historical.
-`disclosures` writes `build/model_disclosures.md` from recorded provenance for
-included answers. It does not invent missing metadata or assemble absent Q2/Q3 work.
-These three commands support `--dry-run`. Shared numerical helpers and their scope
-are documented in `verify/_lib/README.md`.
+| Part | Result | Course threshold | Notes |
+|---|---|---|---|
+| **Q1** | 147 / 147 answers verified | 80 | Every answer has two independent solutions, an adversarial review, and a passing verify script. A 33-problem hand-review list and a blind API cross-check are the final safety nets. |
+| **Q2** | **210 accepted pairs** | 60 (85% guaranteed) | 210 of 210 reviewed questions answered correctly by the answering model. Local diversity check passes all six rules. |
+| **Q3** | 0 confirmed successes | 30 | 71 questions tested against our baseline stand-in, which solved all of them. See [Q3](#q3-model-as-adversary) for what we learned and what is next. |
 
-The November 18 review-corrections release and its evidence limitations are
-documented in `config/review_release_2026-11-18.md`. A final independent
-mathematical verification remains separate from passing the executable gates.
+The counts above are our local, verified counts. Official grading also judges
+well-formedness and diversity, which is why every question passed an independent
+review before submission.
 
-## What we have to do
+### Dates
 
-- There are 147 control problems in `reference/problems.pdf`.
-  - 7 easy, 68 medium, 72 hard.
-- We use AI models to solve them.
-- Only the final answer is graded. Each one is either right or wrong.
-- **Our goal: get all 147 right.**
-
-## Dates that matter
-
-| Date | What happens |
+| Date | Event |
 |---|---|
-| **Nov 18** | Checkpoint 1. If we have 80 right answers by then, our Q1 score is multiplied by 1.1 (a 10% boost). |
-| **Dec 4** | Checkpoint 2. Same idea, but only a 5% boost. |
-| **Dec 9** | Final due date. |
+| Nov 18 | Checkpoint 1 (x1.10 bonus on questions submitted then). |
+| **Dec 4** | **Checkpoint 2 (x1.05 bonus).** Q1 and Q2 already exceed their thresholds. |
+| **Dec 9** | Final deadline, 23:59 ET. |
 
-- 80 right answers (and no wrong ones) locks in at least 85% of Q1's points.
-- Wrong answers can cost us points.
-- The team with the most right answers gets a bonus worth one attendance quiz.
-- Turning in at a checkpoint lets us see where we are on the leaderboard.
+---
 
-## Getting set up (do this once)
+## How we work
 
-Git and Python 3.11 or newer.
+Two AI assistants share the work, and a human (the team) makes the decisions:
+
+- **Codex** (OpenAI) built most of the Q2/Q3 pipeline and wrote the first four
+  batches of question generators.
+- **Claude Code** (Anthropic) supervised and reviewed every Codex change, wrote the
+  later generators, ran all reviews, sent every API request, graded every reply,
+  and made the commits.
+- **External models** answered questions: `gpt-6.2-astra` for Q2, and `gpt-6.2-sol`
+  as the Q3 baseline stand-in. Every call is logged with its request and response.
+
+Every model that touched an answer is recorded in its file, and
+`python -m tools disclosures` builds the model list the submission requires.
+
+### The safeguards, used across all three parts
+
+1. **Two independent solutions must agree.** In Q1 that is an analytical solution
+   and a separate numerical one. In Q2/Q3 every question generator carries a
+   symbolic solver and an independent numeric solver that must agree on 20 random
+   variants before a question is created.
+2. **An adversarial review.** A reviewer is told "this contains at least one error;
+   find it," and checks the course's well-formedness criteria (a) to (e).
+3. **A blind second solve.** A separate model solves each Q2/Q3 question from the
+   question text alone, with no access to our answer key.
+4. **Executable verification with tamper detection.** Each answer has a script that
+   prints PASS or FAIL, and its record stores hashes of the inputs. Editing a
+   question, answer or generator afterwards marks the record stale until re-verified.
+5. **No fabrication.** Nothing is marked passed, verified or correct unless the check
+   actually ran. Wrong replies are recorded, never re-rolled or hidden.
+
+---
+
+## Q1: Model as solver
+
+**Goal:** all 147 problems correct (7 easy, 68 medium, 72 hard).
+
+**How each problem was done:**
+
+1. **Transcribe** the problem from a picture of the PDF page (never from the PDF's
+   text layer, which scrambles math), then double-check it against the picture.
+2. **Solve** it with an AI model and record the working.
+3. **Check it a second way**, by a different method (usually Python with `scipy` or
+   `control`), plus an adversarial red-team review.
+4. **Write a verify script** that recomputes the answer and could fail.
+5. **Mark it verified** only when all checks pass and agree.
+
+We follow the 1st edition of Astrom and Murray, *Feedback Systems* (2008), because
+the problem set's figure numbering matches it. Any answer that depends on a
+textbook-specific constant must be checked against the book itself, not against a
+model's memory.
+
+**Result:** 147 of 147 verified, 0 flagged, 0 validation errors.
+
+**Final safety nets:**
+- `config/self_check_list_2026-11-22.md`: 33 problems for a human to re-solve by hand.
+- `config/q1_api_crosscheck_2026-11-27/`: a blind cross-check where `gpt-6.2-astra`
+  solves every problem from the statement alone (no context, no reference to this
+  repository), and a second call compares its final answer with ours. Any
+  disagreement gets a closer look.
+
+---
+
+## Q2: Model as student
+
+**Goal:** as many well-formed question and answer pairs as possible (target 200).
+
+**Pipeline:**
+
+1. **Generate.** Each question comes from a small Python *generator* in
+   `generators/<topic>/`. It renders the question text and contains two
+   independent solvers. A question is only created if both solvers agree across
+   20 variants. Each generator is used once, and every generator is a different
+   *kind* of question, so the set has no near-duplicates.
+2. **Review.** A hostile red-team review against criteria (a) to (e) and a blind
+   solve from the question text alone. Ambiguous, out-of-scope or inconsistent
+   questions are rejected and replaced, never quietly edited.
+3. **Answer once.** The frozen question is sent once to `gpt-6.2-astra` (high
+   reasoning effort) in a fresh request. The reply is stored verbatim in
+   `q2/raw/`, with a receipt in `logs/`.
+4. **Grade and accept.** The reply's final answer is compared with the verified
+   reference answer, and the grader's reasoning is recorded. Correct pairs receive
+   a permanent ID (`Q2-001`, `Q2-002`, ...).
+
+**Result:** 210 accepted pairs. Diversity is checked with the course's own
+diversity prompt (rules R1 to R6): 10 topic labels, top topic 12%, no
+near-duplicate clusters.
+
+**What we learned:** scope matters as much as correctness. Review rejected
+questions that were really signals-and-systems (two-sided transforms, stand-alone
+filters), questions with an ambiguous phrase ("on the root locus at this gain"),
+and context sentences that sat inconsistently with the model. Each was replaced.
+
+---
+
+## Q3: Model as adversary
+
+**Goal:** well-formed control questions that a mid-tier baseline model (the course
+names "Claude Sonnet 5 or ChatGPT Sol, as of the start of the semester," single
+shot, no tools) answers incorrectly.
+
+**What we tried (71 questions, all reviewed for well-formedness):**
+
+| Style | Idea | Tested | Beat the stand-in |
+|---|---|---|---|
+| Single trap | One nonstandard detail that changes the textbook answer | 27 | 0 |
+| Stacked traps | Two independent pitfalls in one question | 16 | 0 |
+| Stated precision | Answers needing root-finding to 3-4 significant figures | 6 | 0 |
+| Multiple deliverables | One setup, three required answers | 4 | 0 |
+| Long exact computation | Routh special cases, residues, block reduction | 2 | 0 |
+| Distractor context | True but unneeded context before the key data | 8 | 0 |
+| Sandwich context | Unneeded context before and after the key data | 8 | 0 |
+
+**Why zero is not the whole story:** our stand-in is today's `gpt-6.2-sol` with
+medium reasoning effort, which is likely stronger than the course's
+semester-start, mid-tier baseline. A question that beats our stand-in should beat
+the real one, but questions our stand-in solved might still beat the real one.
+
+**Nothing was wasted:** every Q3 question the stand-in solved was reused, with
+identical wording, as a Q2 question (`python -m tools gen reuse`).
+
+**What is next:** questions that need graphical reasoning but are fully stated in
+text (for example a Bode plot given as a table of numbers, Nyquist encirclement
+counts, or a block diagram given as a list of connections). The course lists weak
+graphical reasoning as a known model failure. Images are not allowed: the spec
+treats a question that depends on a figure as malformed.
+
+---
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `reference/` | Official course files, kept byte-identical (never edited). |
+| `problems/` | Q1 problem statements, one file each, transcribed from page images. |
+| `q1/` | Q1 answers, one file each, with the final answer, working and checks. |
+| `verify/` | Verify scripts: `verify/<tier>/NN.py` for Q1, `verify/q2/`, `verify/q3/`. |
+| `generators/` | Q2/Q3 question generators, grouped by topic. |
+| `q2/items/`, `q3/items/` | One record per question: question, reference answer, labels, reviews, grade. |
+| `q2/raw/`, `q3/raw/` | Verbatim model replies. |
+| `q2/reviews/` | Batch reports and every red-team and blind-solve report. |
+| `logs/` | API request and response receipts. |
+| `config/` | Settings, conventions, audits and review notes. |
+| `tools/` | The command-line helper (`python -m tools ...`). |
+| `tests/` | Tests for the helper. |
+| `build/` | Generated submission files (never hand-edited). |
+
+Q1 numbering restarts per tier: medium problem 5 is `problems/medium/05.md`, and
+its answer is `q1/medium/05.md`.
+
+---
+
+## Getting started
+
+Requires Git and Python 3.11 or newer.
 
 ```powershell
 git clone https://github.com/dpineroj/18370-llm-project.git
 cd 18370-llm-project
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1               # on a Mac: source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1               # Mac/Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m tools rasterize                   # makes a picture of each PDF page
-pytest                                      # runs the tests; they should all pass
+python -m tools rasterize                   # page pictures of the problem PDF
+pytest                                      # all tests should pass
 ```
 
-If Windows won't run `Activate.ps1`, run this once, then try again:
-`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+If Windows blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
 
-## What's in each folder
+API calls need an OpenAI key in the `OPENAI_API_KEY` environment variable. Never
+commit a key or paste it into a file in this repository.
 
-| Folder | What's inside |
-|---|---|
-| `reference/` | The official course files. |
-| `problems/` | One file per problem. We type each problem in here. |
-| `problems/_pages/` | A picture of each PDF page. Made by `rasterize`. Not on GitHub. |
-| `q1/` | One file per answer. |
-| `verify/` | One Python script per problem that re-checks the answer. |
-| `tools/` | Our helper program. |
-| `tests/` | Tests that make sure the helper program works. |
-| `config/q1.yaml` | Settings. |
-| `build/` | Files the helper program makes.  |
-
-Problem numbers start over at 1 in each level. So medium problem 5 is in
-`problems/medium/05.md`, and its answer is in `q1/medium/05.md`.
-
-## how one problem is done by the model
-
-1. **Type it up.** Opens the page picture in `problems/_pages/`. Types the
-   problem into its file in `problems/`. Writse math in LaTeX, like
-   `$G(s) = \frac{1}{s+1}$`. If the problem has a figure, describes it in words in
-   `figure_notes`. Then sets `transcription_status: transcribed`.
-   - Dosen't copy text out of the PDF. The math comes out scrambled.
-2. **Double-check it.** Looks at the page picture again and compare it to what
-   was typed. If it all matches, set `transcription_status: double_checked`.
-3. **Solve it.** Give the problem to an AI model.
-   - Put the answer in the answer file under `## Final Answer`.
-   - Put the model's work under `## Working`.
-   - Write which model you used in `solved_by`: its name, exact version,
-     effort setting, and any tools it used.
-   - Set `status: drafted`.
-4. **Check it a different way.** Solve it a second time by a different method
-   (for example, redo the math in Python with `scipy` or `control`), and have
-   someone look for an error in the solution on purpose.
-   - Put a script that re-checks the answer in `verify/<tier>/NN.py`. It should
-     print PASS or FAIL. Write its path in `verify_script`.
-   - Write what you did under `## Verification`.
-   - Fill in `verification.method`, and set `verification.agrees` to `true` or `false`.
-   - In `checks`, mark each check `pass`, `fail`, or `n/a` (not done or not needed).
-     Only write `pass` if the check really ran and passed.
-5. **Mark it.** If the check matched, set `status: verified`. If it didn't,
-   set `status: flagged` and write what's wrong in `notes`.
-6. **Run `python -m tools validate`** to catch mistakes.
-
-Only `verified` answers go into what we hand in. `validate` won't accept
-`verified` if any check says `fail`, if `ab_agree`, `deliverables`,
-`conventions` or `red_team` isn't `pass`, or if `verify_script` is empty.
-
-`q1_progress.md` tracks the counts and says where to pick up next.
-
-## Answer statuses
-
-| Status | What it means |
-|---|---|
-| `unsolved` | Not done yet. |
-| `drafted` | We have an answer, but we haven't checked it yet. |
-| `verified` | We checked it a second way, and it matched. |
-| `flagged` | The check didn't match, or something looks off. |
-| `omitted` | We chose to leave it out. |
-
-## The commands
+### Everyday commands
 
 | Command | What it does |
 |---|---|
-| `python -m tools status` | Shows how many problems are done. |
-| `python -m tools validate` | Looks for mistakes in every file. |
-| `python -m tools build` | Makes `build/q1_section.md`, the Question 1 part of what we hand in. |
-| `python -m tools rasterize` | Makes the page pictures. |
-| `python -m tools init` | Makes any missing problem or answer files. It never overwrites anything. |
+| `python -m tools status` | Q1 progress summary. |
+| `python -m tools validate --run-verify` | Checks every Q1 record and runs every verify script. |
+| `python -m tools q2 status` / `q3 status` | Q2/Q3 counts by status. |
+| `python -m tools q2 validate --run-verify` | Checks every Q2 record and runs its verify scripts. |
+| `python -m tools q2 diversity` | Local estimate of the course diversity rules; also writes the official prompt input. |
+| `python -m tools gen emit topic.slug` | Creates a question from a generator (once per generator). |
+| `python -m tools gen reuse topic.slug` | Re-emits a Q3 question the baseline solved as a Q2 question. |
+| `python -m tools q2 run-api dNNN` | Sends one Q2 question once to the answering model. |
+| `python -m tools build-submission` | Rebuilds all sections and disclosures into the submission file. |
+| `python -m tools disclosures` | Builds the list of models used. |
 
-Add `--help` to any command to learn more about it.
+Add `--help` to any command for details.
 
-## Rules for the final answer
+---
 
-A computer reads our `## Final Answer` sections, so:
+## Submission rules we enforce
 
-- Write math in LaTeX. Short math goes between `$` signs. Big math goes
-  between `$$` lines, and each `$$` sits on its own line.
-- No pictures, no links, no web addresses.
-- No `#` headings.
-- Give one clear answer, with units. Don't give two answers to pick from.
+- Only the final answer is graded in Q1, and each answer commits to one result.
+- All math is LaTeX: `$...$` inline, `$$` on its own line for displays.
+- No images, links or headings in submitted answers or questions.
+- Questions must satisfy the course's well-formedness criteria: (a) control content
+  from this course, (b) self-contained, (c) exactly one correct answer, (d) clear
+  about what is asked and in what form, (e) answerable in text.
+- Single-shot only for Q2/Q3: one prompt, one reply, no follow-ups, no re-rolls.
+- Model disclosure is required for every part.
 
-`validate` checks the first three rules for us.
+---
 
+## Technical reference
 
+### Evidence gate
 
+`config/conventions.md` sets source authority and mathematical defaults. A Q1
+answer is `verified` only with a `double_checked` transcription and matching
+SHA-256 digests of the problem text, parsed Final Answer and verify script.
+`config/q1.yaml` also locks every file under `reference/`.
 
-## Generated Q2 and Q3 candidates
+```powershell
+python -m tools validate --run-verify                  # check evidence, run all verifiers
+python -m tools validate --run-verify --bind-evidence  # refresh hashes after a reviewed change
+```
 
-Run `python -m tools q2 next-cell` (or `q3 next-cell`) to select an underrepresented
-four-axis combination, counting pending and accepted work. Use a distinct family for each
-different quantity. See `generators/feedback/static_gain.py` and
-`generators/sampling/blind_horizon.py` for the generator interface. The generator's
-`render(seed)` returns the prompt and the parameters passed to both solvers.
+Verifiers run in a process pool with a 60-second timeout each. Lint rejects
+scripts with no checks or with literal `True` checks. The hashes do not cover
+imported libraries, so re-run the verifiers after environment changes. Shared
+numerical helpers are documented in `verify/_lib/README.md`.
 
-1. Run `python -m tools gen emit topic.slug --seed 0` once per generator. The compiler
-   tests the submitted seed and 20 reproducible trial seeds.
-2. Run `python -m tools q2 validate --run-verify --bind-evidence` or its Q3 equivalent.
-3. Use manual `send` and `record`, or run `python -m tools q2 run-api d001` (or
-   `q3 run-api`) with `OPENAI_API_KEY`. A transport failure with no received response
-   permits one rerun. Inspect the per-item receipt and `logs/api_calls.jsonl`.
-4. Use `packet` for a blind solve. Record the second model's identity and finding in
-   `reviews.blind_second_model`, the adversarial review in `reviews.red_team`, and the
-   individual well-formedness decisions. Q2 `accept --auto-grade` compares only bare
-   scalar or boolean answers. Other replies require a recorded grading decision. Q3
-   requires an incorrect single-shot proxy reply, an independently verified correct
-   discrete answer, and passing reviews.
-5. Run each section's `diversity` command and use its official prompt before submission.
-   `python -m tools build-submission` rebuilds all sections and disclosures, checks the
-   parsed fields, and writes `build/submission_template.md`. Fill team details before
-   submission and resolve missing model versions from original records where available.
+### Q1 answer statuses
+
+| Status | Meaning |
+|---|---|
+| `unsolved` | Not started. |
+| `drafted` | Answered but not yet checked. |
+| `verified` | Checked a second way, and it matched. |
+| `flagged` | A check disagreed or something looks off. |
+| `omitted` | Deliberately left out. |
+
+### Writing a generator
+
+A generator in `generators/<topic>/<slug>.py` defines `META` (labels, target
+section, family), a `CONVENTIONS` dictionary whose keys appear word-for-word in the
+question, `render(seed)`, `solve_symbolic` and `solve_numeric` (which must import
+its numeric helper from `verify._lib`). Decimal answers use `META["sig_figs"]` and
+are refused if the value sits near a rounding boundary; multi-part answers return
+a tuple. See `generators/feedback/static_gain.py` for a minimal example. Never edit
+an emitted generator except for a lint-only fix followed by re-binding evidence;
+otherwise reject the record and write a new generator.
+
+### Further reading
+
+- `q2/README.md`: Q2/Q3 record format and workflow.
+- `q2/reviews/`: batch reports and all review reports.
+- `config/review_release_2026-11-18.md`: the Nov 18 corrections release.
+- `q1_progress.md`: Q1 progress log.
