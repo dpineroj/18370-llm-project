@@ -14,17 +14,20 @@ around **never submitting something we have not independently checked**.
 
 ---
 
-## Status at a glance (Nov 27, 2026)
+## Status at a glance (Nov 30, 2026)
 
 | Part | Result | Course threshold | Notes |
 |---|---|---|---|
-| **Q1** | 147 / 147 answers verified | 80 | Every answer has two independent solutions, an adversarial review, and a passing verify script. A 33-problem hand-review list and a blind API cross-check are the final safety nets. |
-| **Q2** | **210 accepted pairs** | 60 (85% guaranteed) | 210 of 210 reviewed questions answered correctly by the answering model. Local diversity check passes all six rules. |
-| **Q3** | 0 confirmed successes | 30 | 71 questions tested against our baseline stand-in, which solved all of them. See [Q3](#q3-model-as-adversary) for what we learned and what is next. |
+| **Q1** | 147 / 147 marked verified; validation pending | 80 | All 147 scripts passed a rerun with a 180-second limit. Six edited answers currently have stale evidence hashes and line-ending warnings. The additional [blind cross-check](https://github.com/dpineroj/18370-llm-project/blob/q1-correction-review-2026-11-22/config/q1_api_crosscheck_2026-11-27/report.md) saved 67 solver replies and produced zero judge verdicts. |
+| **Q2** | **363 accepted pairs** | 60 (85% guaranteed with all pairs qualifying) | All 363 are selected. The [November 30 audit](https://github.com/dpineroj/18370-llm-project/blob/q1-correction-review-2026-11-22/q2/reviews/diversity_363_2026-11-30.md) passed all six course diversity rules. |
+| **Q3** | **1 accepted; 14 additional candidates in progress** | 30 | Replies are being collected and graded for d102–d115. There are 100 rejected records. The official baseline result is unknown. |
 
-The counts above are our local, verified counts. Official grading also judges
-well-formedness and diversity, which is why every question passed an independent
-review before submission.
+These counts describe the working branch `q1-correction-review-2026-11-22`
+and its local working tree on November 30, including work
+awaiting commit. Answered Q3 candidates still need grading and acceptance.
+Official grading determines correctness, well-formedness and diversity.
+
+The tracked `build/submission_draft.md` is the Q1-only Checkpoint 1 snapshot.
 
 ### Dates
 
@@ -42,11 +45,13 @@ Two AI assistants share the work, and a human (the team) makes the decisions:
 
 - **Codex** (OpenAI) built most of the Q2/Q3 pipeline and wrote the first four
   batches of question generators.
-- **Claude Code** (Anthropic) supervised and reviewed every Codex change, wrote the
-  later generators, ran all reviews, sent every API request, graded every reply,
-  and made the commits.
-- **External models** answered questions: `gpt-6.2-astra` for Q2, and `gpt-6.2-sol`
-  as the Q3 baseline stand-in. Every call is logged with its request and response.
+- **Claude Code** (Anthropic) contributed generators, reviews, API runs and grading.
+- **Codex and Claude Code** both contribute repository changes. Review records and
+  Git history identify individual contributions.
+- **External models** answered questions. Each Q2 record identifies its answering
+  model. Q3 has used `gpt-6.2-sol` as a baseline stand-in, with additional
+  Sonnet receipts appearing in the current batch. Consult each record and receipt
+  for the actual answering model and result.
 
 Every model that touched an answer is recorded in its file, and
 `python -m tools disclosures` builds the model list the submission requires.
@@ -88,41 +93,56 @@ the problem set's figure numbering matches it. Any answer that depends on a
 textbook-specific constant must be checked against the book itself, not against a
 model's memory.
 
-**Result:** 147 of 147 verified, 0 flagged, 0 validation errors.
+All 147 records remain marked verified, with no flagged records. A complete rerun
+passed all 147 verifier scripts using a 180-second per-script timeout after some
+scripts exceeded the normal 60-second limit. Current record validation reports
+six stale evidence hashes and six CRLF warnings following edits to Easy 5, Easy 6,
+Medium 44, Hard 2, Hard 55 and Hard 71. Evidence binding and the final submission
+rebuild remain pending.
+
+The recent local review compared the main results of 67 saved blind replies and
+made corrections to bounds, derivation details and submission wording. Easy 6's
+explicit textbook citation was removed from its Final Answer. Medium 2 still
+states both the literal sign ambiguity and the positive-gain convention.
+
+Fresh API comparison attempts returned `credit_balance_exhausted`. Eight Medium
+problems (13, 38, 51, 53, 58, 66, 67, 68) and all 72 Hard problems still lack fresh
+blind API replies. The existing source-page review covers all 147 and discloses
+prior exposure. Passing local scripts alone does not establish every proof or
+interpretation in the submitted answers.
 
 **Final safety nets:**
 - `config/self_check_list_2026-11-22.md`: 33 problems for a human to re-solve by hand.
-- `config/q1_api_crosscheck_2026-11-27/`: a blind cross-check where `gpt-6.2-astra`
-  solves every problem from the statement alone (no context, no reference to this
-  repository), and a second call compares its final answer with ours. Any
-  disagreement gets a closer look.
+- `config/q1_api_crosscheck_2026-11-27/`: saved blind solver replies and failed
+  request records. The planned second-stage API comparison has no verdicts yet.
 
 ---
 
 ## Q2: Model as student
 
-**Goal:** as many well-formed question and answer pairs as possible (target 200).
+The configured target of 200 has been exceeded. All 363 accepted pairs are selected
+for submission, with 16 rejected records and no pending Q2 questions. Further work
+focuses on question quality and diversity while developing Q3 generators.
 
 **Pipeline:**
 
 1. **Generate.** Each question comes from a small Python *generator* in
    `generators/<topic>/`. It renders the question text and contains two
    independent solvers. A question is only created if both solvers agree across
-   20 variants. Each generator is used once, and every generator is a different
-   *kind* of question, so the set has no near-duplicates.
+   20 variants. Each generator is used once. The course-prompt diversity audit
+   checks the resulting set for near-duplicates.
 2. **Review.** A hostile red-team review against criteria (a) to (e) and a blind
    solve from the question text alone. Ambiguous, out-of-scope or inconsistent
    questions are rejected and replaced, never quietly edited.
-3. **Answer once.** The frozen question is sent once to `gpt-6.2-astra` (high
-   reasoning effort) in a fresh request. The reply is stored verbatim in
+3. **Answer once.** The frozen question is sent once to the answering model in a fresh request. The reply is stored verbatim in
    `q2/raw/`, with a receipt in `logs/`.
 4. **Grade and accept.** The reply's final answer is compared with the verified
    reference answer, and the grader's reasoning is recorded. Correct pairs receive
    a permanent ID (`Q2-001`, `Q2-002`, ...).
 
-**Result:** 210 accepted pairs. Diversity is checked with the course's own
-diversity prompt (rules R1 to R6): 10 topic labels, top topic 12%, no
-near-duplicate clusters.
+The selected 363 pairs span ten topic labels. The two largest labels each cover
+48 questions. The course-prompt audit identified 18 questions in near-duplicate
+clusters and passed all six rules.
 
 **What we learned:** scope matters as much as correctness. Review rejected
 questions that were really signals-and-systems (two-sided transforms, stand-alone
@@ -137,7 +157,7 @@ and context sentences that sat inconsistently with the model. Each was replaced.
 names "Claude Sonnet 5 or ChatGPT Sol, as of the start of the semester," single
 shot, no tools) answers incorrectly.
 
-**What we tried (71 questions, all reviewed for well-formedness):**
+The first 71 reviewed questions produced the following results.
 
 | Style | Idea | Tested | Beat the stand-in |
 |---|---|---|---|
@@ -149,19 +169,19 @@ shot, no tools) answers incorrectly.
 | Distractor context | True but unneeded context before the key data | 8 | 0 |
 | Sandwich context | Unneeded context before and after the key data | 8 | 0 |
 
-**Why zero is not the whole story:** our stand-in is today's `gpt-6.2-sol` with
-medium reasoning effort, which is likely stronger than the course's
-semester-start, mid-tier baseline. A question that beats our stand-in should beat
-the real one, but questions our stand-in solved might still beat the real one.
+The first recorded proxy miss involved cancelling a common sensor drift. The local
+Q3 set now contains one accepted question, with 14 further candidates in progress
+(d102 through d115). Their generators cover hidden modes and cancellations,
+delay margins, Nyquist tables, Routh special cases, signal-flow equations,
+PI pole placement, nonlinear modeling, sensor lag and sampled dynamics.
+The course grades against its own
+baseline. Earlier candidates the stand-in solved can be reused in Q2 with
+identical wording using `python -m tools gen reuse`.
 
-**Nothing was wasted:** every Q3 question the stand-in solved was reused, with
-identical wording, as a Q2 question (`python -m tools gen reuse`).
-
-**What is next:** questions that need graphical reasoning but are fully stated in
-text (for example a Bode plot given as a table of numbers, Nyquist encirclement
-counts, or a block diagram given as a list of connections). The course lists weak
-graphical reasoning as a known model failure. Images are not allowed: the spec
-treats a question that depends on a figure as malformed.
+The immediate work is to finish collecting and grading this batch, verify each
+accepted question, and evaluate diversity before adding it to the submission.
+Text descriptions of Nyquist data and signal-flow connections are already part
+of the current generator work.
 
 ---
 
