@@ -1,0 +1,7 @@
+{
+ "problem": "medium-58",
+ "time": "2026-11-30T17:05:01.919560+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\n(PI anti-windup) Consider $\\dot{y} = u$, with zero initial states and reference steps of magnitude 1, 2, and 3. Define\n\n$$\ne = r - y, \\qquad v = e + x_I, \\qquad u = \\mathrm{sat}_1(v),\n$$\n\nwhere $\\mathrm{sat}_1$ clips its argument to $[-1, 1]$. Compare the ordinary PI integrator $\\dot{x}_I = e$ with back-calculation anti-windup\n\n$$\n\\dot{x}_I = e + (u - v)/T_t, \\qquad T_t = 1.\n$$\n\nSimulate each case over $0 \\le t \\le 20$ and compare output, requested control $v$, applied control $u$, and integrator state. All numerical settings here are part of the exercise.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

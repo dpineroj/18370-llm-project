@@ -1,0 +1,7 @@
+{
+ "problem": "hard-34",
+ "time": "2026-11-30T17:05:03.546666+00:00",
+ "has_figure": "false",
+ "request_text": "(Matrix exponential) Let $\\omega_0 > 0$, $0 \\le \\zeta < 1$, and $\\omega_d = \\omega_0\\sqrt{1 - \\zeta^2}$. Define\n\n$$\nA = \\begin{bmatrix} -\\zeta\\omega_0 & \\omega_d \\\\ -\\omega_d & -\\zeta\\omega_0 \\end{bmatrix}.\n$$\n\nDerive $e^{At}$ explicitly and show that it is $e^{-\\zeta\\omega_0 t}$ times a planar rotation matrix. Verify the result by differentiating it and checking its value at $t = 0$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

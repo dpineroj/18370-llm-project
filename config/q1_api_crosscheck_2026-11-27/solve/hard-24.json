@@ -1,0 +1,7 @@
+{
+ "problem": "hard-24",
+ "time": "2026-11-30T17:05:03.164968+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\nFor $P(s) = (s - 1)/[(s - 2)(s + 1)]$ and $W_1(s) = a/(100s + 1)$, choose a positive $a$ and a proper controller $C$ that internally stabilizes unity negative feedback and gives $\\|W_1 S\\|_\\infty < 1$. Maximizing $a$ is not required. Give a concrete design and sketch the Bode magnitudes of $S$, $W_1$, $CS$. The controller need not be stable in open loop.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

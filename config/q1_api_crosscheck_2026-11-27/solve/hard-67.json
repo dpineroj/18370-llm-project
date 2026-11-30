@@ -1,0 +1,7 @@
+{
+ "problem": "hard-67",
+ "time": "2026-11-30T17:05:05.230868+00:00",
+ "has_figure": "true",
+ "request_text": "(Smith predictor) For a process $P(s) = e^{-s\\tau} P_0(s)$, the Smith predictor is a special version of Figure 12.8a with\n\n$$\nC(s) = \\frac{C_0(s)}{1 + C_0(s)P_0(s)(1 - e^{-s\\tau})}.\n$$\n\nTreat $C_0$ as a given nominal controller for $P_0$. Show that the sensitivity functions are\n\n$$\nS(s) = \\frac{1 + (1 - e^{-s\\tau})P_0(s)C_0(s)}{1 + P_0(s)C_0(s)},\n$$\n\n$$\nT(s) = \\frac{P_0(s)C_0(s)}{1 + P_0(s)C_0(s)} e^{-s\\tau}.\n$$\n\nAssume $P_0$ is stable strictly proper, $C_0$ is a given proper controller, and the relevant interconnections are well posed. This is an algebraic transfer-function identity exercise; no numerical controller design is requested.\n\nThe figure this problem refers to is on the attached page image.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

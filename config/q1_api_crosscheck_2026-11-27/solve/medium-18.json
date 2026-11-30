@@ -1,0 +1,45 @@
+{
+ "problem": "medium-18",
+ "time": "2026-11-28T02:33:01.596677+00:00",
+ "has_figure": "false",
+ "request_text": "(Chain-of-integrators form) Consider the scalar differential equation\n\n$$\ny^{(n)} + a_1 y^{(n-1)} + \\cdots + a_n y = u.\n$$\n\nChoose $x_1 = y$, $x_2 = \\dot{y}$, up to $x_n = y^{(n-1)}$. Derive the state matrices $A, B, C$ for $\\dot{x} = Ax + Bu$, $y = Cx$, and show that they have the chain-of-integrators structure: ones immediately above the diagonal, last row $[-a_n, \\ldots, -a_1]$, and $B = [0, \\ldots, 0, 1]^T$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2XGWs6sCtIecVVVrb26VgdOTeKQ",
+  "object": "chat.completion",
+  "created": 1795833182,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Since \\(x_i=y^{(i-1)}\\), differentiating gives \\(\\dot{x}_i=x_{i+1}\\) for \\(i=1,\\ldots,n-1\\). These equations form the integrator chain and give the ones immediately above the diagonal of \\(A\\).\n\nFor the last state, the differential equation gives\n\\[\n\\dot{x}_n=y^{(n)}=-a_nx_1-a_{n-1}x_2-\\cdots-a_1x_n+u.\n\\]\nThus the last row of \\(A\\) contains the coefficients in reverse order, and \\(u\\) enters only the last state equation. Since \\(y=x_1\\), \\(C\\) selects the first state.\n\n**Final answer:**\n\\[\nA=\n\\begin{bmatrix}\n0 & 1 & 0 & \\cdots & 0\\\\\n0 & 0 & 1 & \\cdots & 0\\\\\n\\vdots & \\vdots & \\ddots & \\ddots & \\vdots\\\\\n0 & 0 & \\cdots & 0 & 1\\\\\n-a_n & -a_{n-1} & \\cdots & -a_2 & -a_1\n\\end{bmatrix},\n\\qquad\nB=\\begin{bmatrix}0\\\\ \\vdots\\\\ 0\\\\ 1\\end{bmatrix},\n\\qquad\nC=\\begin{bmatrix}1 & 0 & \\cdots & 0\\end{bmatrix}.\n\\]",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 179,
+   "completion_tokens": 365,
+   "total_tokens": 544,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 26,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "Since \\(x_i=y^{(i-1)}\\), differentiating gives \\(\\dot{x}_i=x_{i+1}\\) for \\(i=1,\\ldots,n-1\\). These equations form the integrator chain and give the ones immediately above the diagonal of \\(A\\).\n\nFor the last state, the differential equation gives\n\\[\n\\dot{x}_n=y^{(n)}=-a_nx_1-a_{n-1}x_2-\\cdots-a_1x_n+u.\n\\]\nThus the last row of \\(A\\) contains the coefficients in reverse order, and \\(u\\) enters only the last state equation. Since \\(y=x_1\\), \\(C\\) selects the first state.\n\n**Final answer:**\n\\[\nA=\n\\begin{bmatrix}\n0 & 1 & 0 & \\cdots & 0\\\\\n0 & 0 & 1 & \\cdots & 0\\\\\n\\vdots & \\vdots & \\ddots & \\ddots & \\vdots\\\\\n0 & 0 & \\cdots & 0 & 1\\\\\n-a_n & -a_{n-1} & \\cdots & -a_2 & -a_1\n\\end{bmatrix},\n\\qquad\nB=\\begin{bmatrix}0\\\\ \\vdots\\\\ 0\\\\ 1\\end{bmatrix},\n\\qquad\nC=\\begin{bmatrix}1 & 0 & \\cdots & 0\\end{bmatrix}.\n\\]",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

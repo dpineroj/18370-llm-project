@@ -1,0 +1,45 @@
+{
+ "problem": "medium-27",
+ "time": "2026-11-28T02:33:37.187826+00:00",
+ "has_figure": "false",
+ "request_text": "(Routh-Hurwitz criterion) Consider a linear differential equation with characteristic polynomial\n\n$$\n\\lambda(s) = s^2 + a_1 s + a_2 \\quad \\text{or} \\quad \\lambda(s) = s^3 + a_1 s^2 + a_2 s + a_3.\n$$\n\nShow that the system is asymptotically stable if and only if all coefficients $a_i$ are positive and, for the cubic, $a_1 a_2 > a_3$. This is a special case of the Routh-Hurwitz criterion.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2Xpgmb0GJwfyWVTQrjenaEgAAJA",
+  "object": "chat.completion",
+  "created": 1795833217,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "A linear system is asymptotically stable exactly when every root of its characteristic polynomial has strictly negative real part.\n\nFor the **quadratic** \\(s^2+a_1s+a_2\\), the roots have sum \\(-a_1\\) and product \\(a_2\\). If both roots are real, they are both negative exactly when their sum is negative and their product is positive. If they are a nonreal conjugate pair \\(z,\\bar z\\), then \\(a_2=|z|^2>0\\) and \\(\\operatorname{Re}z=-a_1/2\\). Thus in either case stability is equivalent to \\(a_1>0\\) and \\(a_2>0\\).\n\nFor the **cubic**, factor out a real root:\n\\[\n\\lambda(s)=(s+r)(s^2+bs+c).\n\\]\nComparing coefficients gives \\(a_1=r+b\\), \\(a_2=c+rb\\), and \\(a_3=rc\\). The key identity is\n\\[\na_1a_2-a_3=(r+b)(c+rb)-rc=b(c+ra_1).\n\\]\n\nIf the cubic is stable, then its real root \\(-r\\) is negative, so \\(r>0\\), and its quadratic factor is stable, so \\(b,c>0\\). The coefficient formulas now give \\(a_1,a_2,a_3>0\\), and the identity gives \\(a_1a_2>a_3\\).\n\nConversely, suppose \\(a_1,a_2,a_3>0\\) and \\(a_1a_2>a_3\\). Since \\(\\lambda(0)=a_3>0\\) and \\(\\lambda(s)\\to-\\infty\\) as \\(s\\to-\\infty\\), the cubic has a negative real root \\(-r\\). Then \\(r>0\\) and \\(c=a_3/r>0\\). Because \\(c+ra_1>0\\), the identity implies \\(b>0\\). The quadratic factor is therefore stable, and so is the cubic.\n\nHence the necessary and sufficient conditions for asymptotic stability are\n\\[\n\\boxed{\n\\begin{aligned}\n\\text{Quadratic:}&\\quad a_1>0,\\quad a_2>0,\\\\\n\\text{Cubic:}&\\quad a_1>0,\\quad a_2>0,\\quad a_3>0,\\quad a_1a_2>a_3.\n\\end{aligned}}\n\\]",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 144,
+   "completion_tokens": 695,
+   "total_tokens": 839,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 136,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "A linear system is asymptotically stable exactly when every root of its characteristic polynomial has strictly negative real part.\n\nFor the **quadratic** \\(s^2+a_1s+a_2\\), the roots have sum \\(-a_1\\) and product \\(a_2\\). If both roots are real, they are both negative exactly when their sum is negative and their product is positive. If they are a nonreal conjugate pair \\(z,\\bar z\\), then \\(a_2=|z|^2>0\\) and \\(\\operatorname{Re}z=-a_1/2\\). Thus in either case stability is equivalent to \\(a_1>0\\) and \\(a_2>0\\).\n\nFor the **cubic**, factor out a real root:\n\\[\n\\lambda(s)=(s+r)(s^2+bs+c).\n\\]\nComparing coefficients gives \\(a_1=r+b\\), \\(a_2=c+rb\\), and \\(a_3=rc\\). The key identity is\n\\[\na_1a_2-a_3=(r+b)(c+rb)-rc=b(c+ra_1).\n\\]\n\nIf the cubic is stable, then its real root \\(-r\\) is negative, so \\(r>0\\), and its quadratic factor is stable, so \\(b,c>0\\). The coefficient formulas now give \\(a_1,a_2,a_3>0\\), and the identity gives \\(a_1a_2>a_3\\).\n\nConversely, suppose \\(a_1,a_2,a_3>0\\) and \\(a_1a_2>a_3\\). Since \\(\\lambda(0)=a_3>0\\) and \\(\\lambda(s)\\to-\\infty\\) as \\(s\\to-\\infty\\), the cubic has a negative real root \\(-r\\). Then \\(r>0\\) and \\(c=a_3/r>0\\). Because \\(c+ra_1>0\\), the identity implies \\(b>0\\). The quadratic factor is therefore stable, and so is the cubic.\n\nHence the necessary and sufficient conditions for asymptotic stability are\n\\[\n\\boxed{\n\\begin{aligned}\n\\text{Quadratic:}&\\quad a_1>0,\\quad a_2>0,\\\\\n\\text{Cubic:}&\\quad a_1>0,\\quad a_2>0,\\quad a_3>0,\\quad a_1a_2>a_3.\n\\end{aligned}}\n\\]",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

@@ -1,0 +1,7 @@
+{
+ "problem": "hard-63",
+ "time": "2026-11-30T17:05:05.055617+00:00",
+ "has_figure": "false",
+ "request_text": "(Complementary-sensitivity integral) Let $T$ be a real-rational, strictly proper transfer function with poles in the open left half-plane, no zeros on the imaginary axis, and $T(0) = 1$. List its right-half-plane zeros $z_i$ with multiplicity. Prove\n\n$$\n\\int_0^\\infty \\frac{\\log|T(i\\omega)|}{\\omega^2}\\, d\\omega = \\frac{\\pi}{2} T'(0) + \\pi\\sum_i \\mathrm{Re}\\,\\frac{1}{z_i}.\n$$\n\nYou may use Poisson-Jensen factorization or integrate the contributions of individual real roots and conjugate pairs. State the simplified expression when $T'(0) = 0$. Explain why the normalization and derivative term matter.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

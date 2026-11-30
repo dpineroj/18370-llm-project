@@ -1,0 +1,7 @@
+{
+ "problem": "hard-47",
+ "time": "2026-11-30T17:05:04.208254+00:00",
+ "has_figure": "false",
+ "request_text": "(Discrete-time random walk) Let $x[0] = 0$ be known exactly and\n\n$$\nx[k + 1] = x[k] + u[k], \\qquad y[k] = x[k] + v[k],\n$$\n\nwhere $u[k]$ and $v[k]$ are mutually independent Gaussian white-noise sequences with zero mean and variances $Q > 0$ and 1. They are independent of the initial state.\n\n(a) Find the state mean and variance at time $k$.\n\n(b) Derive the scalar Kalman prediction/update equations with initial posterior variance zero, and solve for the steady-state posterior error variance and gain.\n\n(c) Suppose only $u[0]$ has known mean $\\mu \\ne 0$, with the same variance $Q$; all later process noises have zero mean. Incorporate this known one-time mean in the filter and determine how the state mean and error statistics change.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

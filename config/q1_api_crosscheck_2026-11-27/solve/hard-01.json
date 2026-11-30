@@ -1,0 +1,7 @@
+{
+ "problem": "hard-01",
+ "time": "2026-11-30T17:05:02.203145+00:00",
+ "has_figure": "false",
+ "request_text": "Show that $\\|G\\|_1 < \\infty$ for stable, strictly proper $G$, and find an inequality relating $\\|G\\|_\\infty$ and $\\|G\\|_1$.\n\nHere $G$ is a real-rational transfer function; $\\|G\\|_1$ is the L1 norm of its impulse response.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

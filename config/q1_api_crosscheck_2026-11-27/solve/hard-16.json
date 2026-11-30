@@ -1,0 +1,7 @@
+{
+ "problem": "hard-16",
+ "time": "2026-11-30T17:05:02.827011+00:00",
+ "has_figure": "false",
+ "request_text": "(Coprime-factor robustness) Let $N, M, U, V \\in RH_\\infty$ satisfy\n\n$$\nMV + NU = 1, \\qquad P = N/M, \\qquad C = U/V,\n$$\n\nwith a proper well-posed nominal loop. Perturb the plant to\n\n$$\nP_\\Delta = \\frac{N + \\Delta_N}{M + \\Delta_M}, \\qquad \\|\\Delta_N\\|_\\infty, \\|\\Delta_M\\|_\\infty \\le \\gamma,\n$$\n\nwhere the perturbations are stable proper and all interconnections are well posed. Give a positive sufficient upper bound on $\\gamma$ guaranteeing robust internal stability. You may give a conservative bound using $\\|U\\|_\\infty$ and $\\|V\\|_\\infty$. Prove sufficiency using the perturbed Bezout denominator and the small-gain theorem.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

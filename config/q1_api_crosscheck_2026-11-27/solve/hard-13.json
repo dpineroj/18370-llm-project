@@ -1,0 +1,7 @@
+{
+ "problem": "hard-13",
+ "time": "2026-11-30T17:05:02.694878+00:00",
+ "has_figure": "false",
+ "request_text": "For $P(s) = 1/s$ and $C = Q/(1 - PQ)$, characterize which proper $Q$ give internal stability.\n\nUse unity negative feedback and require all four internal transfer functions $S$, $PS$, $CS$, and $T$ to be stable, where $S = 1/(1 + PC)$ and $T = PC/(1 + PC)$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

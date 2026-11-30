@@ -1,0 +1,7 @@
+{
+ "problem": "hard-38",
+ "time": "2026-11-30T17:05:03.800586+00:00",
+ "has_figure": "false",
+ "request_text": "(Integral rejection of constant disturbances) Consider $\\dot{x} = Ax + Bu + Fd$, $y = Cx$, with scalar input/output, constant $d$, and full state available for feedback. Assume $(A, B)$ is stabilizable, $A$ is nonsingular, and $CA^{-1}B \\ne 0$. Introduce the integral state $\\dot{\\eta} = -y$. Show that gains in $u = -Kx + k_I \\eta$ can be chosen to stabilize the augmented system and make $y(t) \\to 0$ for every constant $d$. Show the required stabilizability condition at the origin using the given assumptions. Numerical gains are not required for symbolic $A, B, C$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

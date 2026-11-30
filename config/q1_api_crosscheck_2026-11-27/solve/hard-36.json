@@ -1,0 +1,7 @@
+{
+ "problem": "hard-36",
+ "time": "2026-11-30T17:05:03.677861+00:00",
+ "has_figure": "false",
+ "request_text": "(Nondiagonal Jordan form) Consider a linear system with nondiagonal Jordan form.\n\n(a) Show that if the system has a real eigenvalue $\\lambda = 0$ with a nontrivial Jordan block, an initial condition exists whose solution grows in time.\n\n(b) Extend the argument to complex eigenvalues with $\\mathrm{Re}\\,\\lambda = 0$ using the block Jordan form\n\n$$\nJ_i = \\begin{bmatrix} 0 & \\omega & 1 & 0 \\\\ -\\omega & 0 & 0 & 1 \\\\ 0 & 0 & 0 & \\omega \\\\ 0 & 0 & -\\omega & 0 \\end{bmatrix}.\n$$\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

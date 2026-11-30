@@ -1,0 +1,7 @@
+{
+ "problem": "hard-30",
+ "time": "2026-11-30T17:05:03.426363+00:00",
+ "has_figure": "false",
+ "request_text": "(Discrete-time Lyapunov theorem) Consider $x[k + 1] = f(x[k])$, where $f$ is continuously differentiable near the equilibrium $f(0) = 0$. Suppose a smooth positive-definite function $V$ on a neighborhood of zero has\n\n$$\nV(f(x)) - V(x) < 0 \\quad (x \\ne 0), \\qquad V(0) = 0,\n$$\n\nwhere these conditions hold on a sufficiently small neighborhood on which both arguments are defined. Prove local asymptotic stability of the origin. Use a small compact sublevel set and justify its forward invariance.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

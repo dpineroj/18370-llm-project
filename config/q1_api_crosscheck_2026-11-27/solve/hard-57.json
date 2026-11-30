@@ -1,0 +1,7 @@
+{
+ "problem": "hard-57",
+ "time": "2026-11-30T17:05:04.770836+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\n(Windup protection by conditional integration) Conditional integration updates the integral only when the error is sufficiently small. Consider the PI-controlled system\n\n$$\n\\frac{dx_1}{dt} = u, \\qquad u = \\mathrm{sat}_{u_0}(k_p e + k_i x_2), \\qquad e = r - x_1,\n$$\n\n$$\n\\frac{dx_2}{dt} = e \\quad \\text{if } |e| < e_0, \\qquad \\frac{dx_2}{dt} = 0 \\quad \\text{if } |e| \\ge e_0.\n$$\n\nPlot the phase portrait for $k_p = k_i = u_0 = e_0 = 1$ and discuss the properties. The example illustrates difficulties caused by ad hoc nonlinearities introduced without careful analysis.\n\nTake a constant reference $r$ and plot in error-integrator coordinates $(e, x_2)$. Here $\\mathrm{sat}_{u_0}$ clips its argument to the interval $[-u_0, u_0]$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

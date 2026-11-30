@@ -1,0 +1,7 @@
+{
+ "problem": "hard-02",
+ "time": "2026-11-30T17:05:02.221171+00:00",
+ "has_figure": "false",
+ "request_text": "For $G(s) = (s+2)/(4s+1)$, compute $\\displaystyle\\sup_{\\|u\\|_\\infty = 1} \\|y\\|_\\infty$ and find a maximizing input.\n\nTake $y = G * u$ with zero initial conditions.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

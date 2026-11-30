@@ -1,0 +1,7 @@
+{
+ "problem": "hard-55",
+ "time": "2026-11-30T17:05:04.653030+00:00",
+ "has_figure": "false",
+ "request_text": "(Congestion control in overload conditions) A simplified TCP flow model under overload conditions has loop transfer function\n\n$$\nL(s) = \\frac{k}{s} e^{-s\\tau}.\n$$\n\nThe queue is modeled by an integrator, window control by delay $\\tau$, and the controller is proportional. The delay may change significantly during operation. Show that measuring the delay allows a gain choice giving stability margin $s_m \\ge 0.6$ for all $\\tau$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

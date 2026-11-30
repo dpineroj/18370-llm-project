@@ -1,0 +1,45 @@
+{
+ "problem": "medium-31",
+ "time": "2026-11-28T02:33:58.512228+00:00",
+ "has_figure": "false",
+ "request_text": "(Keynesian economics) Consider the discrete-time macroeconomic model\n\n$$\n\\begin{bmatrix} C[t+1] \\\\ I[t+1] \\end{bmatrix} = \\begin{bmatrix} a & a \\\\ ab - b & ab \\end{bmatrix} [\\, C[t] \\quad I[t] \\,]^T + [\\, a \\quad ab \\,]^T G[t],\n$$\n\n$$\nY[t] = C[t] + I[t] + G[t].\n$$\n\nDetermine the eigenvalues of the dynamics matrix. When do they have magnitude less than 1? Assume equilibrium with constant consumption $C$, investment $I$, and government expenditure $G$. Explore what happens when government expenditure increases by 10%. Use $a = 0.25$ and $b = 0.5$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2YBsofl7sD71lPgsaaNX0Srkwiw",
+  "object": "chat.completion",
+  "created": 1795833239,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "The dynamics matrix has trace \\(a(1+b)\\) and determinant \\(ab\\), so its characteristic polynomial is\n\\[\np(\\lambda)=\\lambda^2-a(1+b)\\lambda+ab.\n\\]\nThus the eigenvalues are\n\\[\n\\lambda_\\pm=\\frac{a(1+b)\\pm\\sqrt{a^2(1+b)^2-4ab}}{2}.\n\\]\nFor real \\(a,b\\), the quadratic stability criterion requires \\(|ab|<1\\), \\(p(1)>0\\), and \\(p(-1)>0\\). Hence both eigenvalues have magnitude less than 1 exactly when\n\\[\n|ab|<1,\\qquad 1-a>0,\\qquad 1+a+2ab>0.\n\\]\nFor nonnegative \\(a,b\\), this reduces to \\(a<1\\) and \\(ab<1\\).\n\nWith \\(a=0.25\\) and \\(b=0.5\\), the eigenvalues are\n\\[\n\\lambda_\\pm=\\frac{3\\pm i\\sqrt{23}}{16},\\qquad |\\lambda_\\pm|=\\frac{1}{\\sqrt{8}}.\n\\]\nThe adjustment to equilibrium is therefore oscillatory and decays over time.\n\nTo see what changes when spending rises, rewrite the state equations as\n\\[\nC[t+1]=aY[t],\\qquad I[t+1]=b\\bigl(C[t+1]-C[t]\\bigr).\n\\]\nAt equilibrium, consumption is constant, so \\(I=0\\). Writing \\(G_0\\) for initial government spending gives \\(C=G_0/3\\) and \\(Y=4G_0/3\\).\n\nNow suppose spending rises permanently to \\(1.1G_0\\) at \\(t=0\\). On impact, \\(C[0]\\) and \\(I[0]\\) are still at their old values, so output rises by \\(0.1G_0\\), or **7.5%** of initial output. One period later, consumption has risen by \\(0.025G_0\\), inducing investment of \\(0.0125G_0\\). Output then slightly overshoots its new equilibrium before converging.\n\n**Final answer:** The eigenvalues are \\((3\\pm i\\sqrt{23})/16\\), both strictly inside the unit circle. After a permanent 10% spending increase, the economy converges to\n\\[\n\\boxed{C_\\infty=\\frac{11}{30}G_0,\\qquad I_\\infty=0,\\qquad Y_\\infty=\\frac{22}{15}G_0.}\n\\]\nConsumption and output each rise **10% in the long run**, while investment responds temporarily and returns to zero.",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 195,
+   "completion_tokens": 1115,
+   "total_tokens": 1310,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 512,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "The dynamics matrix has trace \\(a(1+b)\\) and determinant \\(ab\\), so its characteristic polynomial is\n\\[\np(\\lambda)=\\lambda^2-a(1+b)\\lambda+ab.\n\\]\nThus the eigenvalues are\n\\[\n\\lambda_\\pm=\\frac{a(1+b)\\pm\\sqrt{a^2(1+b)^2-4ab}}{2}.\n\\]\nFor real \\(a,b\\), the quadratic stability criterion requires \\(|ab|<1\\), \\(p(1)>0\\), and \\(p(-1)>0\\). Hence both eigenvalues have magnitude less than 1 exactly when\n\\[\n|ab|<1,\\qquad 1-a>0,\\qquad 1+a+2ab>0.\n\\]\nFor nonnegative \\(a,b\\), this reduces to \\(a<1\\) and \\(ab<1\\).\n\nWith \\(a=0.25\\) and \\(b=0.5\\), the eigenvalues are\n\\[\n\\lambda_\\pm=\\frac{3\\pm i\\sqrt{23}}{16},\\qquad |\\lambda_\\pm|=\\frac{1}{\\sqrt{8}}.\n\\]\nThe adjustment to equilibrium is therefore oscillatory and decays over time.\n\nTo see what changes when spending rises, rewrite the state equations as\n\\[\nC[t+1]=aY[t],\\qquad I[t+1]=b\\bigl(C[t+1]-C[t]\\bigr).\n\\]\nAt equilibrium, consumption is constant, so \\(I=0\\). Writing \\(G_0\\) for initial government spending gives \\(C=G_0/3\\) and \\(Y=4G_0/3\\).\n\nNow suppose spending rises permanently to \\(1.1G_0\\) at \\(t=0\\). On impact, \\(C[0]\\) and \\(I[0]\\) are still at their old values, so output rises by \\(0.1G_0\\), or **7.5%** of initial output. One period later, consumption has risen by \\(0.025G_0\\), inducing investment of \\(0.0125G_0\\). Output then slightly overshoots its new equilibrium before converging.\n\n**Final answer:** The eigenvalues are \\((3\\pm i\\sqrt{23})/16\\), both strictly inside the unit circle. After a permanent 10% spending increase, the economy converges to\n\\[\n\\boxed{C_\\infty=\\frac{11}{30}G_0,\\qquad I_\\infty=0,\\qquad Y_\\infty=\\frac{22}{15}G_0.}\n\\]\nConsumption and output each rise **10% in the long run**, while investment responds temporarily and returns to zero.",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

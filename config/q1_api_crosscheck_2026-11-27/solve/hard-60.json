@@ -1,0 +1,7 @@
+{
+ "problem": "hard-60",
+ "time": "2026-11-30T17:05:04.912773+00:00",
+ "has_figure": "false",
+ "request_text": "Consider the loop transfer function\n\n$$\nL(s) = k\\frac{z - s}{s - p}, \\qquad z, p > 0, \\quad z \\ne p.\n$$\n\nShow that the system is stable for $p/z < k < 1$ or $1 < k < p/z$, and that the largest stability margin is\n\n$$\ns_m = \\frac{|p - z|}{p + z} \\qquad \\text{at} \\quad k = \\frac{2p}{p + z}.\n$$\n\nDetermine the pole-zero ratios giving $s_m = 2/3$.\n\nUse unity negative feedback. The stability margin is $s_m = \\inf_\\omega |1 + L(i\\omega)|$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

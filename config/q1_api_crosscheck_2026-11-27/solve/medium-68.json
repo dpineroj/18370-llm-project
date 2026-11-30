@@ -1,0 +1,7 @@
+{
+ "problem": "medium-68",
+ "time": "2026-11-30T17:05:02.083332+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\n(Polynomial pole placement) Use unity negative feedback with the minimal plant\n\n$$\nP(s) = \\frac{N(s)}{D(s)} = \\frac{(s + 3)(s + 200)}{(s + 1)(s^2 + 10s + 40)(s + 40)}.\n$$\n\nDesign a proper real-rational controller $C(s) = N_c(s)/D_c(s)$ using polynomial coefficient matching, with $D_c$ monic of degree 3 and $N_c$ of degree at most 3. The controller may be unstable in open loop. For each $\\omega_n = 1$ and $\\omega_n = 10$ rad/s, prescribe the dominant pair with damping ratio $\\zeta = 0.7$ and the other five poles at $-10\\omega_n, -12\\omega_n, -14\\omega_n, -16\\omega_n, -18\\omega_n$. Solve\n\n$$\nD D_c + N N_c = F_{\\omega_n},\n$$\n\nwhere\n\n$$\nF_{\\omega_n}(s) = (s^2 + 1.4\\omega_n s + \\omega_n^2) \\prod_{j=0}^{4} (s + (10 + 2j)\\omega_n).\n$$\n\nReport both controllers, verify the full closed-loop characteristic polynomials and internal stability, and compare the dominant responses to unit reference steps from zero initial conditions. Discuss the influence of the plant zero at $s = -3$ on interpreting pole dominance. Numerical linear algebra and simulation are permitted.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

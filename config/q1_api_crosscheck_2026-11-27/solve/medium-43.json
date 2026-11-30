@@ -1,0 +1,45 @@
+{
+ "problem": "medium-43",
+ "time": "2026-11-28T02:35:05.863139+00:00",
+ "has_figure": "false",
+ "request_text": "(Observers using differentiation) Consider the autonomous system $\\dot{x} = Ax$, $y = Cx$ with a single output. Suppose\n\n$$\nW_o = [\\, C^T \\quad (CA)^T \\quad \\cdots \\quad (CA^{n-1})^T \\,]^T\n$$\n\nis invertible. Show that\n\n$$\n\\hat{x} = W_o^{-1} [\\, y \\quad \\dot{y} \\quad \\cdots \\quad y^{(n-1)} \\,]^T\n$$\n\nrecovers the state instantaneously in exact arithmetic. Discuss the practical effect of measurement noise and repeated differentiation.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2ZIs71ZPwaGeVugOQ6rWfHhMOAm",
+  "object": "chat.completion",
+  "created": 1795833308,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Since \\(A\\) and \\(C\\) are constant, differentiating \\(y=Cx\\) gives \\(\\dot y=C\\dot x=CAx\\). More generally, if \\(y^{(k)}=CA^kx\\), then\n\\[\ny^{(k+1)}=CA^k\\dot x=CA^{k+1}x.\n\\]\nThus, by induction and stacking,\n\\[\n\\begin{bmatrix}y(t)\\\\ \\dot y(t)\\\\ \\vdots\\\\ y^{(n-1)}(t)\\end{bmatrix}\n=W_o x(t).\n\\]\nBecause \\(W_o\\) is invertible, the derivative values at time \\(t\\) uniquely determine \\(x(t)\\). Recovery is instantaneous in this algebraic sense: no observer convergence time is needed, provided the derivatives are known exactly.\n\nIf the measured output is \\(y_m=y+\\eta\\), then, whenever the noise derivatives exist, the reconstruction error is\n\\[\n\\hat x-x=W_o^{-1}\n\\begin{bmatrix}\\eta\\\\ \\dot\\eta\\\\ \\vdots\\\\ \\eta^{(n-1)}\\end{bmatrix}.\n\\]\nA noise component of amplitude \\(\\varepsilon\\) and angular frequency \\(\\omega\\) has amplitude \\(\\varepsilon\\omega^k\\) after \\(k\\) differentiations. Repeated differentiation can therefore turn small high-frequency noise into large state errors. In practice, estimating derivatives from filtered samples can reduce noise, at the cost of delay or reduced bandwidth.\n\n**Final answer:** \\(\\boxed{\\hat x(t)=W_o^{-1}[\\,y(t)\\ \\dot y(t)\\ \\cdots\\ y^{(n-1)}(t)\\,]^T=x(t)}\\) for exact, noiseless derivative data; direct differentiation of noisy measurements is generally not robust.",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 158,
+   "completion_tokens": 467,
+   "total_tokens": 625,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 67,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "Since \\(A\\) and \\(C\\) are constant, differentiating \\(y=Cx\\) gives \\(\\dot y=C\\dot x=CAx\\). More generally, if \\(y^{(k)}=CA^kx\\), then\n\\[\ny^{(k+1)}=CA^k\\dot x=CA^{k+1}x.\n\\]\nThus, by induction and stacking,\n\\[\n\\begin{bmatrix}y(t)\\\\ \\dot y(t)\\\\ \\vdots\\\\ y^{(n-1)}(t)\\end{bmatrix}\n=W_o x(t).\n\\]\nBecause \\(W_o\\) is invertible, the derivative values at time \\(t\\) uniquely determine \\(x(t)\\). Recovery is instantaneous in this algebraic sense: no observer convergence time is needed, provided the derivatives are known exactly.\n\nIf the measured output is \\(y_m=y+\\eta\\), then, whenever the noise derivatives exist, the reconstruction error is\n\\[\n\\hat x-x=W_o^{-1}\n\\begin{bmatrix}\\eta\\\\ \\dot\\eta\\\\ \\vdots\\\\ \\eta^{(n-1)}\\end{bmatrix}.\n\\]\nA noise component of amplitude \\(\\varepsilon\\) and angular frequency \\(\\omega\\) has amplitude \\(\\varepsilon\\omega^k\\) after \\(k\\) differentiations. Repeated differentiation can therefore turn small high-frequency noise into large state errors. In practice, estimating derivatives from filtered samples can reduce noise, at the cost of delay or reduced bandwidth.\n\n**Final answer:** \\(\\boxed{\\hat x(t)=W_o^{-1}[\\,y(t)\\ \\dot y(t)\\ \\cdots\\ y^{(n-1)}(t)\\,]^T=x(t)}\\) for exact, noiseless derivative data; direct differentiation of noisy measurements is generally not robust.",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

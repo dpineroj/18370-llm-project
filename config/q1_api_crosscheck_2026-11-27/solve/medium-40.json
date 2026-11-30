@@ -1,0 +1,45 @@
+{
+ "problem": "medium-40",
+ "time": "2026-11-28T02:34:35.763209+00:00",
+ "has_figure": "false",
+ "request_text": "(Observable canonical form) Consider the n-state, continuous-time LTI system $\\dot{x} = Ax + Bu$, $y = Cx + Du$ with a single output, so $C$ has one row. Assume $(A, C)$ is observable, and write\n\n$$\n\\det(sI - A) = s^n + a_1 s^{n-1} + \\cdots + a_n.\n$$\n\nDefine observable canonical form by $C_o = [1, 0, \\ldots, 0]$, first column of $A_o$ equal to $[-a_1, -a_2, \\ldots, -a_n]^T$, ones immediately above the diagonal, and all other entries zero. Show that an invertible transformation $z = Tx$ exists with $TAT^{-1} = A_o$ and $CT^{-1} = C_o$. Explain how $B$ and $D$ transform. Give a construction of $T$ using observability matrices.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2Ym5tzAW5z61wT8brdT5D1pnSH0",
+  "object": "chat.completion",
+  "created": 1795833276,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Let\n\\[\n\\mathcal O=\\begin{bmatrix}C\\\\ CA\\\\ \\vdots\\\\ CA^{n-1}\\end{bmatrix},\n\\qquad\n\\mathcal O_o=\\begin{bmatrix}C_o\\\\ C_oA_o\\\\ \\vdots\\\\ C_oA_o^{n-1}\\end{bmatrix}.\n\\]\nThe matrix \\(\\mathcal O\\) is invertible by observability. Also, for \\(0\\le k<n\\), the row \\(C_oA_o^k\\) has a \\(1\\) in position \\(k+1\\) and zeros to its right: it starts at \\(C_o=e_1^T\\), and the superdiagonal ones shift its rightmost nonzero entry one place to the right at each step. Thus \\(\\mathcal O_o\\) is unit lower triangular and invertible.\n\nDefine \\(T=\\mathcal O_o^{-1}\\mathcal O\\). Then \\(T\\) is invertible, and the first row of \\(\\mathcal O_oT=\\mathcal O\\) gives \\(C_oT=C\\). To show \\(TA=A_oT\\), compare the rows of \\(\\mathcal O_oTA\\) and \\(\\mathcal O_oA_oT\\). Their first \\(n-1\\) rows agree, since both are \\(CA,\\ldots,CA^{n-1}\\). Their last rows agree as well: \\(A_o\\), being the specified companion matrix, has the same characteristic polynomial as \\(A\\), so Cayley\u2013Hamilton gives\n\\[\nC_oA_o^nT\n=-\\sum_{j=1}^n a_j C_oA_o^{n-j}T\n=-\\sum_{j=1}^n a_j CA^{n-j}\n=CA^n.\n\\]\nCancelling \\(\\mathcal O_o\\) now yields \\(TA=A_oT\\).\n\nTherefore, under \\(z=Tx\\), the transformed matrices are\n\\[\n\\boxed{\nT=\\mathcal O_o^{-1}\\mathcal O,\\qquad\nTAT^{-1}=A_o,\\qquad CT^{-1}=C_o,\\qquad\nB_o=TB,\\qquad D_o=D.\n}\n\\]",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 230,
+   "completion_tokens": 684,
+   "total_tokens": 914,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 198,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "Let\n\\[\n\\mathcal O=\\begin{bmatrix}C\\\\ CA\\\\ \\vdots\\\\ CA^{n-1}\\end{bmatrix},\n\\qquad\n\\mathcal O_o=\\begin{bmatrix}C_o\\\\ C_oA_o\\\\ \\vdots\\\\ C_oA_o^{n-1}\\end{bmatrix}.\n\\]\nThe matrix \\(\\mathcal O\\) is invertible by observability. Also, for \\(0\\le k<n\\), the row \\(C_oA_o^k\\) has a \\(1\\) in position \\(k+1\\) and zeros to its right: it starts at \\(C_o=e_1^T\\), and the superdiagonal ones shift its rightmost nonzero entry one place to the right at each step. Thus \\(\\mathcal O_o\\) is unit lower triangular and invertible.\n\nDefine \\(T=\\mathcal O_o^{-1}\\mathcal O\\). Then \\(T\\) is invertible, and the first row of \\(\\mathcal O_oT=\\mathcal O\\) gives \\(C_oT=C\\). To show \\(TA=A_oT\\), compare the rows of \\(\\mathcal O_oTA\\) and \\(\\mathcal O_oA_oT\\). Their first \\(n-1\\) rows agree, since both are \\(CA,\\ldots,CA^{n-1}\\). Their last rows agree as well: \\(A_o\\), being the specified companion matrix, has the same characteristic polynomial as \\(A\\), so Cayley\u2013Hamilton gives\n\\[\nC_oA_o^nT\n=-\\sum_{j=1}^n a_j C_oA_o^{n-j}T\n=-\\sum_{j=1}^n a_j CA^{n-j}\n=CA^n.\n\\]\nCancelling \\(\\mathcal O_o\\) now yields \\(TA=A_oT\\).\n\nTherefore, under \\(z=Tx\\), the transformed matrices are\n\\[\n\\boxed{\nT=\\mathcal O_o^{-1}\\mathcal O,\\qquad\nTAT^{-1}=A_o,\\qquad CT^{-1}=C_o,\\qquad\nB_o=TB,\\qquad D_o=D.\n}\n\\]",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

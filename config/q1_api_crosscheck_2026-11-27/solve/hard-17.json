@@ -1,0 +1,7 @@
+{
+ "problem": "hard-17",
+ "time": "2026-11-30T17:05:02.837479+00:00",
+ "has_figure": "false",
+ "request_text": "Compute a stable, stabilizing controller for\n\n$$\nP(s) = \\frac{(s - 1)(s^2 + s + 1)}{(s - 2)(s - 3)(s + 1)^2}.\n$$\n\nUse unity negative feedback and require the controller to be proper.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

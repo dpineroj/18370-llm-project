@@ -1,0 +1,7 @@
+{
+ "problem": "hard-45",
+ "time": "2026-11-30T17:05:04.103184+00:00",
+ "has_figure": "true",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\n(Observer for Teorell's compartment model) The model in Figure 3.17 has state-space representation $\\dot{x} = Ax + Bu$, with\n\n$$\nA = \\begin{bmatrix} -k_1 & 0 & 0 & 0 & 0 \\\\ k_1 & -k_2 - k_4 & 0 & k_3 & 0 \\\\ 0 & k_4 & 0 & 0 & 0 \\\\ 0 & k_2 & 0 & -k_3 - k_5 & 0 \\\\ 0 & 0 & 0 & k_5 & 0 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix}.\n$$\n\nUse $k_1 = 0.02$, $k_2 = 0.1$, $k_3 = 0.05$, and $k_4 = k_5 = 0.005$. The concentration of a drug active in compartment 5 is measured in the bloodstream (compartment 2). Determine which compartments are observable from that measurement and design an estimator for these concentrations by eigenvalue assignment. Choose eigenvalues $-0.03$, $-0.05$, and $-0.1$. Simulate a pulse-injection input.\n\nUse output $y = x_2$, initial state zero, and input $u(t) = 1$ for $0 \\le t < 10$, with $u(t) = 0$ thereafter. Simulate to $t = 300$. Set the initial estimated observable states to zero. These pulse and initial-state settings specify the simulation task.\n\nThe figure this problem refers to is on the attached page image.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

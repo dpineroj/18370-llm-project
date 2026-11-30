@@ -1,0 +1,45 @@
+{
+ "problem": "medium-19",
+ "time": "2026-11-28T02:33:02.235400+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\n(Discrete-time dynamics) Consider the following discrete-time system:\n\n$$\nx[k+1] = Ax[k] + Bu[k], \\qquad y[k] = Cx[k],\n$$\n\n$$\nx = \\begin{bmatrix} x_1 \\\\ x_2 \\end{bmatrix} \\qquad A = \\begin{bmatrix} a_{11} & a_{12} \\\\ 0 & a_{22} \\end{bmatrix} \\qquad B = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}, \\qquad C = [\\,1 \\quad 0\\,].\n$$\n\nExplore the properties of this system as a function of the parameters, initial conditions, and inputs.\n\n(a) For $a_{12} = 0$ and $u = 0$, give a closed-form expression for the output.\n\n(b) A discrete system is in equilibrium when $x[k+1] = x[k]$ for all $k$. Let $u = r$ be a constant input and compute the equilibrium point. Show that if $|a_{ii}| < 1$ for all $i$, all initial conditions give solutions that converge to the equilibrium point.\n\n(c) Write a computer program to plot the output in response to a unit step input, $u[k] = 1$ for $k \\ge 0$. Use $x[0] = 0$, $a_{11} = 0.5$, $a_{12} = 1$, and $a_{22} = 0.25$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2XHUkfOSCmxSG1CZSjURAlVhf1Z",
+  "object": "chat.completion",
+  "created": 1795833183,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**(a) Uncoupled, unforced output.** When \\(a_{12}=0\\) and \\(u[k]=0\\), the first state satisfies \\(x_1[k+1]=a_{11}x_1[k]\\). Since \\(y[k]=x_1[k]\\),\n\\[\n\\boxed{y[k]=a_{11}^{\\,k}x_1[0],\\qquad k\\ge 0.}\n\\]\nThe output is independent of \\(x_2[0]\\).\n\n**(b) Constant-input equilibrium and convergence.** For \\(u[k]=r\\), an equilibrium \\(x^*\\) satisfies\n\\[\n(1-a_{11})x_1^*=a_{12}x_2^*,\\qquad (1-a_{22})x_2^*=r.\n\\]\nIf neither diagonal entry equals \\(1\\), the unique equilibrium is\n\\[\n\\boxed{x^*=\n\\begin{bmatrix}\n\\dfrac{a_{12}r}{(1-a_{11})(1-a_{22})}\\\\[5pt]\n\\dfrac{r}{1-a_{22}}\n\\end{bmatrix}.}\n\\]\nIn the singular cases, the same two equations describe all equilibria: if \\(a_{22}=1\\), the second equation requires \\(r=0\\) and otherwise places no restriction on \\(x_2^*\\); if \\(a_{11}=1\\), the first requires \\(a_{12}x_2^*=0\\) and leaves \\(x_1^*\\) free.\n\nTo prove convergence, subtract the equilibrium equation from the state update. The error \\(e[k]=x[k]-x^*\\) satisfies \\(e[k]=A^ke[0]\\), where for \\(k\\ge1\\),\n\\[\nA^k=\n\\begin{bmatrix}\na_{11}^k & a_{12}\\displaystyle\\sum_{j=0}^{k-1}a_{11}^{\\,k-1-j}a_{22}^{\\,j}\\\\\n0 & a_{22}^k\n\\end{bmatrix}.\n\\]\nIf \\(\\max(|a_{11}|,|a_{22}|)<1\\), choose \\(q\\) strictly between this maximum and \\(1\\). The diagonal entries tend to zero, and the off-diagonal entry has magnitude at most \\(|a_{12}|kq^{k-1}\\to0\\). Thus \\(A^k\\to0\\), so **every initial state converges to \\(x^*\\)**.\n\n**(c) Unit-step response.** The following Python program computes and plots \\(y[k]\\), including the initial sample \\(y[0]\\).\n\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nA = np.array([[0.5, 1.0], [0.0, 0.25]])\nB = np.array([0.0, 1.0])\nN = 20\nx = np.zeros((N + 1, 2))             # x[0] = [0, 0]\n\nfor k in range(N):\n    x[k + 1] = A @ x[k] + B          # u[k] = 1\n\nplt.stem(np.arange(N + 1), x[:, 0])  # y[k] = x_1[k]\nplt.axhline(8/3, color=\"gray\", linestyle=\"--\", label=\"equilibrium output\")\nplt.xlabel(\"k\")\nplt.ylabel(\"y[k]\")\nplt.legend()\nplt.tight_layout()\nplt.show()\n```\n\n**Final step-response result:** The second state is \\(x_2[k]=\\tfrac43(1-(\\tfrac14)^k)\\). Substituting it into \\(y[k+1]=\\tfrac12 y[k]+x_2[k]\\) gives\n\\[\n\\boxed{y[k]=\\frac83-8\\left(\\frac12\\right)^k\n+\\frac{16}{3}\\left(\\frac14\\right)^k\n\\;\\longrightarrow\\;\\frac83.}\n\\]\nThe first samples are \\(y[0]=0,\\ y[1]=0,\\ y[2]=1\\): the input first changes \\(x_2[1]\\), which then changes \\(x_1[2]\\).",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 362,
+   "completion_tokens": 1239,
+   "total_tokens": 1601,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 320,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "**(a) Uncoupled, unforced output.** When \\(a_{12}=0\\) and \\(u[k]=0\\), the first state satisfies \\(x_1[k+1]=a_{11}x_1[k]\\). Since \\(y[k]=x_1[k]\\),\n\\[\n\\boxed{y[k]=a_{11}^{\\,k}x_1[0],\\qquad k\\ge 0.}\n\\]\nThe output is independent of \\(x_2[0]\\).\n\n**(b) Constant-input equilibrium and convergence.** For \\(u[k]=r\\), an equilibrium \\(x^*\\) satisfies\n\\[\n(1-a_{11})x_1^*=a_{12}x_2^*,\\qquad (1-a_{22})x_2^*=r.\n\\]\nIf neither diagonal entry equals \\(1\\), the unique equilibrium is\n\\[\n\\boxed{x^*=\n\\begin{bmatrix}\n\\dfrac{a_{12}r}{(1-a_{11})(1-a_{22})}\\\\[5pt]\n\\dfrac{r}{1-a_{22}}\n\\end{bmatrix}.}\n\\]\nIn the singular cases, the same two equations describe all equilibria: if \\(a_{22}=1\\), the second equation requires \\(r=0\\) and otherwise places no restriction on \\(x_2^*\\); if \\(a_{11}=1\\), the first requires \\(a_{12}x_2^*=0\\) and leaves \\(x_1^*\\) free.\n\nTo prove convergence, subtract the equilibrium equation from the state update. The error \\(e[k]=x[k]-x^*\\) satisfies \\(e[k]=A^ke[0]\\), where for \\(k\\ge1\\),\n\\[\nA^k=\n\\begin{bmatrix}\na_{11}^k & a_{12}\\displaystyle\\sum_{j=0}^{k-1}a_{11}^{\\,k-1-j}a_{22}^{\\,j}\\\\\n0 & a_{22}^k\n\\end{bmatrix}.\n\\]\nIf \\(\\max(|a_{11}|,|a_{22}|)<1\\), choose \\(q\\) strictly between this maximum and \\(1\\). The diagonal entries tend to zero, and the off-diagonal entry has magnitude at most \\(|a_{12}|kq^{k-1}\\to0\\). Thus \\(A^k\\to0\\), so **every initial state converges to \\(x^*\\)**.\n\n**(c) Unit-step response.** The following Python program computes and plots \\(y[k]\\), including the initial sample \\(y[0]\\).\n\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nA = np.array([[0.5, 1.0], [0.0, 0.25]])\nB = np.array([0.0, 1.0])\nN = 20\nx = np.zeros((N + 1, 2))             # x[0] = [0, 0]\n\nfor k in range(N):\n    x[k + 1] = A @ x[k] + B          # u[k] = 1\n\nplt.stem(np.arange(N + 1), x[:, 0])  # y[k] = x_1[k]\nplt.axhline(8/3, color=\"gray\", linestyle=\"--\", label=\"equilibrium output\")\nplt.xlabel(\"k\")\nplt.ylabel(\"y[k]\")\nplt.legend()\nplt.tight_layout()\nplt.show()\n```\n\n**Final step-response result:** The second state is \\(x_2[k]=\\tfrac43(1-(\\tfrac14)^k)\\). Substituting it into \\(y[k+1]=\\tfrac12 y[k]+x_2[k]\\) gives\n\\[\n\\boxed{y[k]=\\frac83-8\\left(\\frac12\\right)^k\n+\\frac{16}{3}\\left(\\frac14\\right)^k\n\\;\\longrightarrow\\;\\frac83.}\n\\]\nThe first samples are \\(y[0]=0,\\ y[1]=0,\\ y[2]=1\\): the input first changes \\(x_2[1]\\), which then changes \\(x_1[2]\\).",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

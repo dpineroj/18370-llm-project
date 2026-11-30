@@ -1,0 +1,7 @@
+{
+ "problem": "medium-53",
+ "time": "2026-11-30T17:05:01.788160+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\n(Vehicle steering) The transfer functions for the linearized process and its controller based on state feedback and an observer are\n\n$$\nP(s) = \\frac{\\gamma s + 1}{s^2},\n$$\n\n$$\nC(s) = \\frac{s(k_1 l_1 + k_2 l_2) + k_1 l_2}{s^2 + s(\\gamma k_1 + k_2 + l_1) + k_1 + l_2 + k_2 l_1 - \\gamma k_2 l_2}.\n$$\n\nLet $\\gamma = 0.5$, $k_1 = 1$, $k_2 = 0.914$, $l_1 = 2.828$, and $l_2 = 4$. Compute the stability margins numerically.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

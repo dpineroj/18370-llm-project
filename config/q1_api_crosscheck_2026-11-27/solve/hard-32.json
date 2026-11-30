@@ -1,0 +1,7 @@
+{
+ "problem": "hard-32",
+ "time": "2026-11-30T17:05:03.428378+00:00",
+ "has_figure": "false",
+ "request_text": "(Self-activating genetic circuit) A protein activates its own production through positive feedback. The dynamics are\n\n$$\n\\frac{dm}{dt} = \\frac{\\alpha p^2}{1 + k p^2} + \\alpha_0 - \\gamma m, \\qquad \\frac{dp}{dt} = \\beta m - \\delta p,\n$$\n\nfor $p, m \\ge 0$. Find the equilibria and analyze their local stability using Lyapunov analysis.\n\nAssume that all rate constants $\\alpha, \\alpha_0, k, \\gamma, \\beta, \\delta$ are positive.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

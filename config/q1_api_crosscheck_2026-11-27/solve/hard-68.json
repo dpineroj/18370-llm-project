@@ -1,0 +1,7 @@
+{
+ "problem": "hard-68",
+ "time": "2026-11-30T17:05:05.230868+00:00",
+ "has_figure": "false",
+ "request_text": "(Ideal delay compensator) Consider $P(s) = e^{-s}$ and ideal delay compensator $C(s) = 1/(1 - e^{-s})$. Show that\n\n$$\nT(s) = e^{-s}, \\qquad S(s) = 1 - e^{-s},\n$$\n\nand that the closed-loop system is unstable for arbitrarily small changes in delay.\n\nUse unity negative feedback and interpret arbitrarily small changes as the existence of unstable perturbed delays approaching the nominal delay.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

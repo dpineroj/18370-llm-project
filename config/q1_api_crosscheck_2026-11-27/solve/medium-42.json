@@ -1,0 +1,45 @@
+{
+ "problem": "medium-42",
+ "time": "2026-11-28T02:34:52.137044+00:00",
+ "has_figure": "false",
+ "request_text": "(Uniqueness of observers) Let $(A, C)$ be an observable continuous-time system with a single output, and prescribe an n-element multiset of desired observer poles. Prove that the gain $L$ assigning those poles to $A - LC$ is unique. Give a fully specified observable two-output example in which two distinct gains produce the same prescribed observer pole multiset.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2Z2TJayNDzolLbQuES3sM9GRWoL",
+  "object": "chat.completion",
+  "created": 1795833292,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "For a single output, \\(C\\) is a row vector and \\(L\\) is a column vector. Let \\(p_A(s)=\\det(sI-A)\\). By the rank-one determinant identity,\n\\[\n\\det\\!\\bigl(sI-(A-LC)\\bigr)\n=p_A(s)+C\\,\\operatorname{adj}(sI-A)L.\n\\]\nThus the change in characteristic polynomial is linear in \\(L\\) and has degree at most \\(n-1\\).\n\nTo prove uniqueness, suppose \\(L_1,L_2\\) assign the same pole multiset. Their characteristic polynomials agree, so, writing \\(d=L_1-L_2\\), we have\n\\[\nC\\,\\operatorname{adj}(sI-A)d=0.\n\\]\nDividing by \\(p_A(s)\\) and expanding for sufficiently large \\(|s|\\) gives\n\\[\n0=C(sI-A)^{-1}d=\\sum_{k=0}^{\\infty}\\frac{CA^k d}{s^{k+1}}.\n\\]\nHence \\(CA^k d=0\\) for \\(k=0,\\ldots,n-1\\). These equations put \\(d\\) in the kernel of the observability matrix, which has full column rank. Therefore \\(d=0\\), so \\(L_1=L_2\\).\n\nThis also gives existence: the linear map \\(L\\mapsto C\\,\\operatorname{adj}(sI-A)L\\) is injective between two \\(n\\)-dimensional spaces, so it is onto the polynomials of degree at most \\(n-1\\). In particular, it attains \\(p_{\\rm desired}-p_A\\). For real data and a real gain, the desired pole multiset must be closed under complex conjugation.\n\n**Two-output example.** Take \\(n=2\\), \\(A=0_{2\\times2}\\), and \\(C=I_2\\). The pair is observable because \\(C\\) already has rank two. For the prescribed poles \\(\\{-1,-2\\}\\), choose\n\\[\nL_1=\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix},\n\\qquad\nL_2=\\begin{pmatrix}1&1\\\\0&2\\end{pmatrix}.\n\\]\nHere \\(A-L_iC=-L_i\\), and both matrices are upper triangular with diagonal entries \\(-1,-2\\), despite \\(L_1\\ne L_2\\).\n\n**Conclusion:** An observable single-output pair has exactly one gain for each admissible observer pole multiset; with two outputs, the gain need not be unique.",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 97,
+   "completion_tokens": 734,
+   "total_tokens": 831,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 158,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "For a single output, \\(C\\) is a row vector and \\(L\\) is a column vector. Let \\(p_A(s)=\\det(sI-A)\\). By the rank-one determinant identity,\n\\[\n\\det\\!\\bigl(sI-(A-LC)\\bigr)\n=p_A(s)+C\\,\\operatorname{adj}(sI-A)L.\n\\]\nThus the change in characteristic polynomial is linear in \\(L\\) and has degree at most \\(n-1\\).\n\nTo prove uniqueness, suppose \\(L_1,L_2\\) assign the same pole multiset. Their characteristic polynomials agree, so, writing \\(d=L_1-L_2\\), we have\n\\[\nC\\,\\operatorname{adj}(sI-A)d=0.\n\\]\nDividing by \\(p_A(s)\\) and expanding for sufficiently large \\(|s|\\) gives\n\\[\n0=C(sI-A)^{-1}d=\\sum_{k=0}^{\\infty}\\frac{CA^k d}{s^{k+1}}.\n\\]\nHence \\(CA^k d=0\\) for \\(k=0,\\ldots,n-1\\). These equations put \\(d\\) in the kernel of the observability matrix, which has full column rank. Therefore \\(d=0\\), so \\(L_1=L_2\\).\n\nThis also gives existence: the linear map \\(L\\mapsto C\\,\\operatorname{adj}(sI-A)L\\) is injective between two \\(n\\)-dimensional spaces, so it is onto the polynomials of degree at most \\(n-1\\). In particular, it attains \\(p_{\\rm desired}-p_A\\). For real data and a real gain, the desired pole multiset must be closed under complex conjugation.\n\n**Two-output example.** Take \\(n=2\\), \\(A=0_{2\\times2}\\), and \\(C=I_2\\). The pair is observable because \\(C\\) already has rank two. For the prescribed poles \\(\\{-1,-2\\}\\), choose\n\\[\nL_1=\\begin{pmatrix}1&0\\\\0&2\\end{pmatrix},\n\\qquad\nL_2=\\begin{pmatrix}1&1\\\\0&2\\end{pmatrix}.\n\\]\nHere \\(A-L_iC=-L_i\\), and both matrices are upper triangular with diagonal entries \\(-1,-2\\), despite \\(L_1\\ne L_2\\).\n\n**Conclusion:** An observable single-output pair has exactly one gain for each admissible observer pole multiset; with two outputs, the gain need not be unique.",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

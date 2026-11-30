@@ -1,0 +1,7 @@
+{
+ "problem": "hard-22",
+ "time": "2026-11-30T17:05:03.074593+00:00",
+ "has_figure": "false",
+ "request_text": "Let $\\mathcal{S}_c$ be the proper complex-rational functions analytic and bounded on the closed right half-plane. Find the smallest $\\gamma$ for which some $G \\in \\mathcal{S}_c$ satisfies\n\n$$\n\\|G\\|_\\infty \\le \\gamma, \\qquad G(1) = 2, \\qquad G(2) = 10.\n$$\n\nYou may use the Nevanlinna-Pick criterion: interpolation at $s_i$ with values $w_i$ is possible if and only if the Hermitian matrix with entries\n\n$$\n\\Pi_{ij}(\\gamma) = \\frac{\\gamma^2 - w_i \\overline{w_j}}{s_i + \\overline{s_j}}\n$$\n\nis positive semidefinite. Exhibit an extremal rational interpolant or give a constructive formula for one.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

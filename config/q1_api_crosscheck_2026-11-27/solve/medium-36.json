@@ -1,0 +1,45 @@
+{
+ "problem": "medium-36",
+ "time": "2026-11-28T02:34:21.468081+00:00",
+ "has_figure": "false",
+ "request_text": "(Characteristic polynomial of reachable canonical form) Consider $\\dot{z} = Az + Bu$ where $B = [1, 0, \\ldots, 0]^T$, the first row of $A$ is $[-a_1, -a_2, \\ldots, -a_n]$, the entries immediately below its diagonal are 1, and all other entries are 0. Show that\n\n$$\n\\det(sI - A) = s^n + a_1 s^{n-1} + \\cdots + a_n.\n$$\n\nWith zero initial conditions and sufficiently differentiable input, show that the kth state obeys\n\n$$\nz_k^{(n)} + a_1 z_k^{(n-1)} + \\cdots + a_n z_k = u^{(n-k)}, \\qquad 1 \\le k \\le n.\n$$\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2YYZImfFsOhY4TJwpuke7s7UmPN",
+  "object": "chat.completion",
+  "created": 1795833262,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Expand \\(\\det(sI-A)\\) along the first row, which is \\((s+a_1,a_2,\\ldots,a_n)\\). Deleting row \\(1\\) and column \\(j\\) leaves two triangular diagonal blocks: one with \\(j-1\\) diagonal entries equal to \\(-1\\), and one with \\(n-j\\) diagonal entries equal to \\(s\\). Thus the minor has determinant \\((-1)^{j-1}s^{n-j}\\), and the cofactor sign \\((-1)^{1+j}\\) cancels the sign of the minor. The expansion gives\n\\[\n\\det(sI-A)=(s+a_1)s^{n-1}+\\sum_{j=2}^n a_j s^{n-j}.\n\\]\n\nFor the state equation, let \\(D=d/dt\\). Rows \\(2,\\ldots,n\\) give \\(Dz_j=z_{j-1}\\), so \\(z_k=D^{n-k}z_n\\). Substituting this relation into the first row, \\(Dz_1+a_1z_1+\\cdots+a_nz_n=u\\), gives\n\\[\n(D^n+a_1D^{n-1}+\\cdots+a_n)z_n=u.\n\\]\nApply \\(D^{n-k}\\) to both sides. Since it commutes with the constant-coefficient operator on the left, the resulting equation is the desired one for \\(z_k\\). This argument in fact does not require the initial conditions to be zero.\n\nThus the final identities are\n\\[\n\\boxed{\\det(sI-A)=s^n+a_1s^{n-1}+\\cdots+a_n}\n\\]\nand\n\\[\n\\boxed{z_k^{(n)}+a_1z_k^{(n-1)}+\\cdots+a_nz_k=u^{(n-k)},\\qquad 1\\le k\\le n.}\n\\]",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 207,
+   "completion_tokens": 460,
+   "total_tokens": 667,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 39,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "Expand \\(\\det(sI-A)\\) along the first row, which is \\((s+a_1,a_2,\\ldots,a_n)\\). Deleting row \\(1\\) and column \\(j\\) leaves two triangular diagonal blocks: one with \\(j-1\\) diagonal entries equal to \\(-1\\), and one with \\(n-j\\) diagonal entries equal to \\(s\\). Thus the minor has determinant \\((-1)^{j-1}s^{n-j}\\), and the cofactor sign \\((-1)^{1+j}\\) cancels the sign of the minor. The expansion gives\n\\[\n\\det(sI-A)=(s+a_1)s^{n-1}+\\sum_{j=2}^n a_j s^{n-j}.\n\\]\n\nFor the state equation, let \\(D=d/dt\\). Rows \\(2,\\ldots,n\\) give \\(Dz_j=z_{j-1}\\), so \\(z_k=D^{n-k}z_n\\). Substituting this relation into the first row, \\(Dz_1+a_1z_1+\\cdots+a_nz_n=u\\), gives\n\\[\n(D^n+a_1D^{n-1}+\\cdots+a_n)z_n=u.\n\\]\nApply \\(D^{n-k}\\) to both sides. Since it commutes with the constant-coefficient operator on the left, the resulting equation is the desired one for \\(z_k\\). This argument in fact does not require the initial conditions to be zero.\n\nThus the final identities are\n\\[\n\\boxed{\\det(sI-A)=s^n+a_1s^{n-1}+\\cdots+a_n}\n\\]\nand\n\\[\n\\boxed{z_k^{(n)}+a_1z_k^{(n-1)}+\\cdots+a_nz_k=u^{(n-k)},\\qquad 1\\le k\\le n.}\n\\]",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

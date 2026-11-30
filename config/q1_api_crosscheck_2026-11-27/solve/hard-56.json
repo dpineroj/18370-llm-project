@@ -1,0 +1,7 @@
+{
+ "problem": "hard-56",
+ "time": "2026-11-30T17:05:04.755126+00:00",
+ "has_figure": "false",
+ "request_text": "(Pad\u00e9 approximation to a time delay) Let $\\tau > 0$ and\n\n$$\nG_1(s) = e^{-s\\tau}, \\qquad G_2(s) = \\frac{1 - s\\tau/2}{1 + s\\tau/2}.\n$$\n\nCompare their magnitudes and unwrapped phases on the imaginary axis. Show by a Taylor expansion that their low-frequency phases agree to first order, and estimate the first nonzero phase-error term. Locate the pole and zero of $G_2$. Explain the relationship between delay and nonminimum-phase behavior without claiming that minimum phase is a frequency-band property.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

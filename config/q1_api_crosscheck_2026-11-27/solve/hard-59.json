@@ -1,0 +1,7 @@
+{
+ "problem": "hard-59",
+ "time": "2026-11-30T17:05:04.865239+00:00",
+ "has_figure": "false",
+ "request_text": "Consider the lead compensator\n\n$$\nC_n(s) = \\left(\\frac{s\\sqrt[n]{k} + a}{s + a}\\right)^n,\n$$\n\nwith $C(0) = 1$ and $C(\\infty) = k$. Show that the gain needed for phase lead $\\varphi$ is\n\n$$\nk = \\left(1 + 2\\tan^2(\\varphi/n) + 2\\tan(\\varphi/n)\\sqrt{1 + \\tan^2(\\varphi/n)}\\right)^n,\n$$\n\nand that $\\lim_{n \\to \\infty} k = e^{2\\varphi}$.\n\nAssume $a > 0$, $k > 1$, and a positive integer $n$. The requested phase lead is the maximum phase lead.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

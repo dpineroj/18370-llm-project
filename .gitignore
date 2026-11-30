@@ -26,3 +26,7 @@ desktop.ini
 
 # Plots written by verify/<tier>/NN.py for human reference; never submitted
 verify/**/plots/
+
+# Local textbook download and rendered pages from the November Q1 review
+/config/per_problem_review_2026-11-19/am08-source.pdf
+/config/per_problem_review_2026-11-19/pages/

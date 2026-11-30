@@ -1,0 +1,7 @@
+{
+ "problem": "hard-41",
+ "time": "2026-11-30T17:05:03.941945+00:00",
+ "has_figure": "false",
+ "request_text": "(Eigenvalue assignment for an unreachable system) Consider $\\dot{x} = Ax + Bu$, $y = Cx$, with\n\n$$\nA = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}, \\qquad C = [\\, 1 \\quad 0 \\,].\n$$\n\nFor the control law $u = -k_1 x_1 - k_2 x_2 + k_r r$, show that eigenvalues cannot be assigned arbitrarily.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

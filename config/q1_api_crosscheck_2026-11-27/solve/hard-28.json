@@ -1,0 +1,7 @@
+{
+ "problem": "hard-28",
+ "time": "2026-11-30T17:05:03.313627+00:00",
+ "has_figure": "false",
+ "request_text": "(Lyapunov functions) Consider\n\n$$\n\\frac{dx_1}{dt} = -a x_1, \\qquad \\frac{dx_2}{dt} = -b x_1 - c x_2,\n$$\n\nwith $a, b, c > 0$. Investigate whether the following functions are Lyapunov functions, giving any conditions that must hold:\n\n$$\nV_1(x) = \\frac{1}{2} x_1^2 + \\frac{1}{2} x_2^2,\n$$\n\n$$\nV_2(x) = \\frac{1}{2} x_1^2 + \\frac{1}{2}\\left(x_2 + \\frac{b}{c - a} x_1\\right)^2.\n$$\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

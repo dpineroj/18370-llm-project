@@ -1,0 +1,7 @@
+{
+ "problem": "hard-05",
+ "time": "2026-11-30T17:05:02.366132+00:00",
+ "has_figure": "false",
+ "request_text": "Let $P(s) = 1/(10s+1)$ and $C(s) = k > 0$, with feedback equations\n\n$$\ny = P(u+d), \\qquad u = k(r - y - n), \\qquad e = r - y.\n$$\n\nFind the smallest $k > 0$ such that the loop is internally stable, the unit-step reference gives $|e(\\infty)| \\le 0.1$ when $d = n = 0$, and $\\|y\\|_\\infty \\le 0.1$ for every disturbance with $\\|d\\|_2 \\le 1$ when $r = n = 0$. Use zero initial conditions and causal signals on $t \\ge 0$. You may use that the induced L2-to-L-infinity gain of a stable strictly proper SISO transfer function equals the L2 norm of its impulse response.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

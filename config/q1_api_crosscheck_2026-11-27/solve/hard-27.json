@@ -1,0 +1,7 @@
+{
+ "problem": "hard-27",
+ "time": "2026-11-30T17:05:03.291717+00:00",
+ "has_figure": "false",
+ "request_text": "(Least-squares identification) A scalar state satisfies\n\n$$\n\\dot{x}(t) = \\sum_{j=1}^{M} \\alpha_j f_j(x(t)),\n$$\n\nwhere the functions $f_j$ are known and the parameters are constant. At $N > M$ sample times, both $x(t_i)$ and $\\dot{x}(t_i)$ are measured. Define $H_{ij} = f_j(x(t_i))$ and $b_i = \\dot{x}(t_i)$, and assume $H$ has full column rank. Derive the unique least-squares parameter estimate and show that it recovers the parameters from exact data. Explain why having more samples than parameters does not by itself imply identifiability.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

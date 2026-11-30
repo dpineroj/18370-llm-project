@@ -1,0 +1,7 @@
+{
+ "problem": "hard-58",
+ "time": "2026-11-30T17:05:04.802053+00:00",
+ "has_figure": "true",
+ "request_text": "Show that the systems in Figures 11.1 and 11.3 give the same response to command signals if\n\n$$\nF_m C + F_u = CF.\n$$\n\nSet disturbances and measurement noise to zero when comparing command responses, and identify $P = P_1 P_2$ in Figure 11.3.\n\nThe figure this problem refers to is on the attached page image.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

@@ -1,0 +1,7 @@
+{
+ "problem": "hard-35",
+ "time": "2026-11-30T17:05:03.677861+00:00",
+ "has_figure": "false",
+ "request_text": "(Lyapunov function for a linear system) Consider $\\dot{x} = Ax$ with $\\mathrm{Re}\\,\\lambda_j < 0$ for every eigenvalue of $A$. Show that\n\n$$\nP = \\int_0^\\infty e^{A^T \\tau} Q e^{A\\tau}\\, d\\tau\n$$\n\ndefines a Lyapunov function $V(x) = x^T P x$.\n\nAssume $Q = Q^T$ is given and positive definite. Show both positive definiteness of $P$ and strict decay of $V$ along every nonzero trajectory.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

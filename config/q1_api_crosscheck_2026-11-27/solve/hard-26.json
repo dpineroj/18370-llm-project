@@ -1,0 +1,7 @@
+{
+ "problem": "hard-26",
+ "time": "2026-11-30T17:05:03.205135+00:00",
+ "has_figure": "false",
+ "request_text": "Show that\n\n$$\n\\|\\, |W_1 S| + |W_2 T| \\,\\|_\\infty < 1\n$$\n\nimplies\n\n$$\n\\|\\, |W_1 S|^2 + |W_2 T|^2 \\,\\|_\\infty < 1.\n$$\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

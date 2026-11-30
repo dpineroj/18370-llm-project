@@ -1,0 +1,7 @@
+{
+ "problem": "hard-20",
+ "time": "2026-11-30T17:05:02.958515+00:00",
+ "has_figure": "false",
+ "request_text": "Fix a frequency $\\omega$ at which $P(i\\omega)$ is finite and nonzero. In unity negative feedback, let $S = 1/(1 + PC)$ and $0 < \\epsilon = |S(i\\omega)| < 1$. Derive a lower bound for $|C(i\\omega)|$ in terms of $\\epsilon$ and $|P(i\\omega)|$. Show that the bound diverges as $\\epsilon \\to 0$ while the plant and frequency remain fixed.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

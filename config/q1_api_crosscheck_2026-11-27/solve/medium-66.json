@@ -1,0 +1,7 @@
+{
+ "problem": "medium-66",
+ "time": "2026-11-30T17:05:02.065393+00:00",
+ "has_figure": "false",
+ "request_text": "(Stability-margin guarantees) A well-posed unity negative-feedback loop is internally stable and has $M_s = \\|S\\|_\\infty = 2$, where $S = 1/(1 + L)$. Show that every positive gain-crossover phase margin is at least\n\n$$\n2\\arcsin(1/4)\n$$\n\n(in degrees, approximately $28.96^\\circ$). Prove that replacing $L$ by $kL$ preserves internal stability for every $2/3 < k < 2$. You may use the small-gain theorem to test the perturbation of the nominal stable loop. State why the endpoints are excluded from this guarantee.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

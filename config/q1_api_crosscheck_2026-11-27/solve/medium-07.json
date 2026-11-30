@@ -1,0 +1,45 @@
+{
+ "problem": "medium-07",
+ "time": "2026-11-28T02:31:55.069091+00:00",
+ "has_figure": "false",
+ "request_text": "For the following plant and controller, find the phase margin as a function of $\\zeta$ and sketch it:\n\n$$\nP(s) = \\frac{\\omega_n^2}{s(s + 2\\zeta\\omega_n)}, \\qquad C(s) = 1.\n$$\n\nAssume $\\omega_n > 0$, $\\zeta > 0$, and unity negative feedback.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2WB8jrxnEvHZljNlgTUn0pCWpWa",
+  "object": "chat.completion",
+  "created": 1795833115,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Let \\(x=\\omega/\\omega_n\\). The open-loop transfer function is \\(L(j\\omega)=1/[jx(2\\zeta+jx)]\\), so at the gain crossover \\(x_c\\),\n\\[\n|L(j\\omega_c)|=1\n\\quad\\Longleftrightarrow\\quad\nx_c^2(x_c^2+4\\zeta^2)=1.\n\\]\nThe left side increases strictly for \\(x_c>0\\), giving a unique crossover:\n\\[\nx_c^2=\\sqrt{1+4\\zeta^4}-2\\zeta^2.\n\\]\n\nThe integrator contributes \\(-\\pi/2\\) of phase, and the second pole contributes \\(-\\tan^{-1}(x_c/(2\\zeta))\\). Thus the phase margin is\n\\[\n\\phi_m=\\pi+\\angle L(j\\omega_c)\n=\\frac{\\pi}{2}-\\tan^{-1}\\!\\left(\\frac{x_c}{2\\zeta}\\right).\n\\]\nTaking the cosine and using the crossover condition gives\n\\[\n\\cos\\phi_m=\\frac{x_c}{\\sqrt{x_c^2+4\\zeta^2}}=x_c^2.\n\\]\n\nFor the sketch, \\(x_c^2=1/(\\sqrt{1+4\\zeta^4}+2\\zeta^2)\\) decreases from \\(1\\) to \\(0\\). Hence the margin increases from \\(0^\\circ\\) toward a horizontal asymptote at \\(90^\\circ\\), passing through \\(51.8^\\circ\\) at \\(\\zeta=0.5\\) and \\(76.3^\\circ\\) at \\(\\zeta=1\\).\n\n```text\n\u03c6m (deg)\n90 | \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7  asymptote\n   |                   ______________\n75 |              ____/\n   |          ___/\n50 |       __/\n   |     _/\n25 |   _/\n   | _/\n 0 +-------+-------+-------+-------+---- \u03b6\n   0      0.5      1      1.5      2\n```\n\n**Final answer:** The phase margin is independent of \\(\\omega_n\\) and equals\n\\[\n\\boxed{\\displaystyle\n\\phi_m(\\zeta)=\\cos^{-1}\\!\\left(\\sqrt{1+4\\zeta^4}-2\\zeta^2\\right),\n\\qquad \\zeta>0.}\n\\]",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 101,
+   "completion_tokens": 785,
+   "total_tokens": 886,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 231,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "Let \\(x=\\omega/\\omega_n\\). The open-loop transfer function is \\(L(j\\omega)=1/[jx(2\\zeta+jx)]\\), so at the gain crossover \\(x_c\\),\n\\[\n|L(j\\omega_c)|=1\n\\quad\\Longleftrightarrow\\quad\nx_c^2(x_c^2+4\\zeta^2)=1.\n\\]\nThe left side increases strictly for \\(x_c>0\\), giving a unique crossover:\n\\[\nx_c^2=\\sqrt{1+4\\zeta^4}-2\\zeta^2.\n\\]\n\nThe integrator contributes \\(-\\pi/2\\) of phase, and the second pole contributes \\(-\\tan^{-1}(x_c/(2\\zeta))\\). Thus the phase margin is\n\\[\n\\phi_m=\\pi+\\angle L(j\\omega_c)\n=\\frac{\\pi}{2}-\\tan^{-1}\\!\\left(\\frac{x_c}{2\\zeta}\\right).\n\\]\nTaking the cosine and using the crossover condition gives\n\\[\n\\cos\\phi_m=\\frac{x_c}{\\sqrt{x_c^2+4\\zeta^2}}=x_c^2.\n\\]\n\nFor the sketch, \\(x_c^2=1/(\\sqrt{1+4\\zeta^4}+2\\zeta^2)\\) decreases from \\(1\\) to \\(0\\). Hence the margin increases from \\(0^\\circ\\) toward a horizontal asymptote at \\(90^\\circ\\), passing through \\(51.8^\\circ\\) at \\(\\zeta=0.5\\) and \\(76.3^\\circ\\) at \\(\\zeta=1\\).\n\n```text\n\u03c6m (deg)\n90 | \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7 \u00b7  asymptote\n   |                   ______________\n75 |              ____/\n   |          ___/\n50 |       __/\n   |     _/\n25 |   _/\n   | _/\n 0 +-------+-------+-------+-------+---- \u03b6\n   0      0.5      1      1.5      2\n```\n\n**Final answer:** The phase margin is independent of \\(\\omega_n\\) and equals\n\\[\n\\boxed{\\displaystyle\n\\phi_m(\\zeta)=\\cos^{-1}\\!\\left(\\sqrt{1+4\\zeta^4}-2\\zeta^2\\right),\n\\qquad \\zeta>0.}\n\\]",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

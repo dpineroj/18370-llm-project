@@ -1,0 +1,7 @@
+{
+ "problem": "hard-65",
+ "time": "2026-11-30T17:05:05.096398+00:00",
+ "has_figure": "false",
+ "request_text": "(Difference in sensitivity functions) Let $T(P, C)$ be complementary sensitivity for process $P$ and controller $C$. Show that\n\n$$\nT(P_1, C) - T(P_2, C) = \\frac{(P_1 - P_2)C}{(1 + P_1 C)(1 + P_2 C)},\n$$\n\nand derive a similar formula for sensitivity.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

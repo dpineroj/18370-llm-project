@@ -1,0 +1,7 @@
+{
+ "problem": "hard-25",
+ "time": "2026-11-30T17:05:03.203116+00:00",
+ "has_figure": "false",
+ "request_text": "Let $P(s) = 1/(s - 1)$ and\n\n$$\nW_2(s) = \\frac{as}{0.01s + 1}, \\qquad P_\\Delta = P(1 + W_2\\Delta), \\qquad \\|\\Delta\\|_\\infty \\le 1,\n$$\n\nwhere $a > 0$ and $\\Delta$ ranges over stable proper complex-rational transfer functions. Use proper real-rational controllers in unity negative feedback. Determine the supremum of $a$ for which nominal internal stability and $\\|W_2 T\\|_\\infty < 1$ can be achieved. Distinguish a supremum from an attained maximum. Design a controller for at least one smaller positive $a$. You may use $T(1) = 1$ and the maximum-modulus theorem.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

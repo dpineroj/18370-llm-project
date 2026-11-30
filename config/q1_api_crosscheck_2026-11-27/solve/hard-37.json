@@ -1,0 +1,7 @@
+{
+ "problem": "hard-37",
+ "time": "2026-11-30T17:05:03.705621+00:00",
+ "has_figure": "false",
+ "request_text": "(Transcriptional regulation) Consider self-repression, where the protein produced by a gene represses that gene. The model is\n\n$$\n\\frac{dm}{dt} = \\frac{\\alpha}{1 + k p^2} + \\alpha_0 - \\gamma m - u, \\qquad \\frac{dp}{dt} = \\beta m - \\delta p,\n$$\n\nwhere $u$ is a disturbance affecting RNA transcription and $m, p \\ge 0$. Find the equilibrium points. Use the linearized dynamics around each equilibrium to determine local stability and the step response to a disturbance.\n\nAssume all rate constants are positive. Take nominal disturbance $u = 0$ and express the linearized step response for a step perturbation of symbolic amplitude $U$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

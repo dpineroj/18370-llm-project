@@ -1,0 +1,45 @@
+{
+ "problem": "medium-25",
+ "time": "2026-11-28T02:33:33.061048+00:00",
+ "has_figure": "false",
+ "request_text": "(Damped spring-mass system) Consider the dynamics\n\n$$\nm\\ddot{q} + c\\dot{q} + kq = 0.\n$$\n\nA natural candidate for a Lyapunov function is the total energy,\n\n$$\nV = \\frac{1}{2} m\\dot{q}^2 + \\frac{1}{2} kq^2.\n$$\n\nUse the Krasovskii-LaSalle theorem to show that the system is asymptotically stable.\n\nAssume $m, c, k > 0$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2XlhfgWp0RSxUbCAFfA2kFpUGRk",
+  "object": "chat.completion",
+  "created": 1795833213,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Let \\(v=\\dot q\\). The energy \\(V(q,v)=\\tfrac12 mv^2+\\tfrac12 kq^2\\) is positive definite because \\(m,k>0\\). Along solutions,\n\\[\n\\dot V=v(m\\ddot q+kq)=-cv^2\\le 0.\n\\]\nThus the origin is Lyapunov stable, and every sublevel set of \\(V\\) is compact and forward invariant.\n\nSince \\(c>0\\), the set where \\(\\dot V=0\\) is exactly \\(\\{(q,v):v=0\\}\\). For a trajectory to remain in this set, it must also have \\(\\dot v=0\\). But at \\(v=0\\), the equation of motion gives \\(\\dot v=-kq/m\\), which vanishes only at \\(q=0\\). Hence the largest invariant subset of \\(\\{\\dot V=0\\}\\) is the origin.\n\nEvery initial state lies in a compact, forward-invariant energy sublevel set, so the Krasovskii\u2013LaSalle theorem implies that every trajectory converges to the origin. **Therefore, the equilibrium \\((q,\\dot q)=(0,0)\\) is globally asymptotically stable.**",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 136,
+   "completion_tokens": 324,
+   "total_tokens": 460,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 49,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "Let \\(v=\\dot q\\). The energy \\(V(q,v)=\\tfrac12 mv^2+\\tfrac12 kq^2\\) is positive definite because \\(m,k>0\\). Along solutions,\n\\[\n\\dot V=v(m\\ddot q+kq)=-cv^2\\le 0.\n\\]\nThus the origin is Lyapunov stable, and every sublevel set of \\(V\\) is compact and forward invariant.\n\nSince \\(c>0\\), the set where \\(\\dot V=0\\) is exactly \\(\\{(q,v):v=0\\}\\). For a trajectory to remain in this set, it must also have \\(\\dot v=0\\). But at \\(v=0\\), the equation of motion gives \\(\\dot v=-kq/m\\), which vanishes only at \\(q=0\\). Hence the largest invariant subset of \\(\\{\\dot V=0\\}\\) is the origin.\n\nEvery initial state lies in a compact, forward-invariant energy sublevel set, so the Krasovskii\u2013LaSalle theorem implies that every trajectory converges to the origin. **Therefore, the equilibrium \\((q,\\dot q)=(0,0)\\) is globally asymptotically stable.**",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

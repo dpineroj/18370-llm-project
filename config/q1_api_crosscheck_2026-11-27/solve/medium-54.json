@@ -1,0 +1,45 @@
+{
+ "problem": "medium-54",
+ "time": "2026-11-28T02:36:36.697747+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\n(Stability margins for second-order systems) A double-integrator process is controlled by an ideal PD controller\n\n$$\nC(s) = k_d s + k_p, \\qquad k_d = 2\\zeta\\omega_0, \\qquad k_p = \\omega_0^2.\n$$\n\nCalculate and plot the gain, phase, and stability margins as functions of $\\zeta$.\n\nUse unity negative feedback with $P(s) = 1/s^2$, $\\omega_0 > 0$, and $\\zeta > 0$. The stability margin is $s_m = \\inf_\\omega |1 + P(i\\omega) C(i\\omega)|$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2asX8qxyupc2MTmNw2VJd4Z05qW",
+  "object": "chat.completion",
+  "created": 1795833406,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Let \\(x=\\omega/\\omega_0>0\\). The open-loop frequency response is\n\\[\nL(i\\omega)=P(i\\omega)C(i\\omega)=-\\frac{1}{x^2}-i\\frac{2\\zeta}{x}.\n\\]\nThus \\(\\omega_0\\) sets the frequency scale but does not affect any of the three margins.\n\n**Gain margin.** The loop phase is \\(-\\pi+\\arctan(2\\zeta x)\\), which is strictly greater than \\(-\\pi\\) at every positive frequency. There is no phase crossover, so the gain margin is infinite. Equivalently, multiplying the loop gain by any \\(g>0\\) gives the closed-loop characteristic polynomial \\(s^2+2g\\zeta\\omega_0s+g\\omega_0^2\\), which remains stable.\n\n**Phase margin.** At the gain crossover \\(x_c\\), the condition \\(|L|=1\\) gives\n\\[\nx_c^4-4\\zeta^2x_c^2-1=0\n\\quad\\Longrightarrow\\quad\nx_c=\\sqrt{2\\zeta^2+\\sqrt{1+4\\zeta^4}}.\n\\]\nThe phase margin is therefore \\(\\phi_m=\\pi+\\arg L(i\\omega_0x_c)=\\arctan(2\\zeta x_c)\\). It increases from \\(0^\\circ\\) toward \\(90^\\circ\\) as \\(\\zeta\\) increases.\n\n**Stability margin.** With \\(u=1/x^2\\), the squared distance from the Nyquist curve to \\(-1\\) is\n\\[\n|1+L|^2=(1-u)^2+4\\zeta^2u\n       =1+(4\\zeta^2-2)u+u^2.\n\\]\nFor \\(\\zeta<1/\\sqrt2\\), this quadratic is minimized at \\(u=1-2\\zeta^2\\). For \\(\\zeta\\ge1/\\sqrt2\\), its infimum is \\(1\\), approached as \\(u\\to0\\) (\\(\\omega\\to\\infty\\)). Thus the stability margin plateaus even though the phase margin continues to increase.\n\nThe following code plots all three margins, using a labeled level for the infinite gain margin:\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nz = np.linspace(0.001, 3, 1000)\nxc = np.sqrt(2*z**2 + np.sqrt(1 + 4*z**4))\npm = np.degrees(np.arctan(2*z*xc))\nsm = np.ones_like(z)\nlow = z < 1/np.sqrt(2)\nsm[low] = 2*z[low]*np.sqrt(1 - z[low]**2)\n\nfig, ax = plt.subplots(1, 3, figsize=(10, 3), constrained_layout=True)\nax[0].axhline(0, color=\"C0\")\nax[0].set(yticks=[0], yticklabels=[r\"$\\infty$\"], title=\"Gain margin\")\nax[1].plot(z, pm)\nax[1].set(ylim=(0, 90), ylabel=\"degrees\", title=\"Phase margin\")\nax[2].plot(z, sm)\nax[2].axvline(1/np.sqrt(2), ls=\"--\", color=\"gray\", label=r\"$1/\\sqrt{2}$\")\nax[2].set(ylim=(0, 1.05), title=\"Stability margin\")\nax[2].legend()\nfor a in ax:\n    a.set(xlabel=r\"$\\zeta$\", xlim=(0, 3))\n    a.grid(alpha=0.25)\nplt.show()\n```\n\n**Final answer** (phase in radians):\n\\[\n\\boxed{\\begin{aligned}\nG_m(\\zeta)&=\\infty,\\\\[2pt]\n\\phi_m(\\zeta)&=\\arctan\\!\\left(2\\zeta\\sqrt{2\\zeta^2+\\sqrt{1+4\\zeta^4}}\\right),\\\\[2pt]\ns_m(\\zeta)&=\n\\begin{cases}\n2\\zeta\\sqrt{1-\\zeta^2},&0<\\zeta<1/\\sqrt2,\\\\\n1,&\\zeta\\ge 1/\\sqrt2.\n\\end{cases}\n\\end{aligned}}\n\\]",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 175,
+   "completion_tokens": 1422,
+   "total_tokens": 1597,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 449,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "Let \\(x=\\omega/\\omega_0>0\\). The open-loop frequency response is\n\\[\nL(i\\omega)=P(i\\omega)C(i\\omega)=-\\frac{1}{x^2}-i\\frac{2\\zeta}{x}.\n\\]\nThus \\(\\omega_0\\) sets the frequency scale but does not affect any of the three margins.\n\n**Gain margin.** The loop phase is \\(-\\pi+\\arctan(2\\zeta x)\\), which is strictly greater than \\(-\\pi\\) at every positive frequency. There is no phase crossover, so the gain margin is infinite. Equivalently, multiplying the loop gain by any \\(g>0\\) gives the closed-loop characteristic polynomial \\(s^2+2g\\zeta\\omega_0s+g\\omega_0^2\\), which remains stable.\n\n**Phase margin.** At the gain crossover \\(x_c\\), the condition \\(|L|=1\\) gives\n\\[\nx_c^4-4\\zeta^2x_c^2-1=0\n\\quad\\Longrightarrow\\quad\nx_c=\\sqrt{2\\zeta^2+\\sqrt{1+4\\zeta^4}}.\n\\]\nThe phase margin is therefore \\(\\phi_m=\\pi+\\arg L(i\\omega_0x_c)=\\arctan(2\\zeta x_c)\\). It increases from \\(0^\\circ\\) toward \\(90^\\circ\\) as \\(\\zeta\\) increases.\n\n**Stability margin.** With \\(u=1/x^2\\), the squared distance from the Nyquist curve to \\(-1\\) is\n\\[\n|1+L|^2=(1-u)^2+4\\zeta^2u\n       =1+(4\\zeta^2-2)u+u^2.\n\\]\nFor \\(\\zeta<1/\\sqrt2\\), this quadratic is minimized at \\(u=1-2\\zeta^2\\). For \\(\\zeta\\ge1/\\sqrt2\\), its infimum is \\(1\\), approached as \\(u\\to0\\) (\\(\\omega\\to\\infty\\)). Thus the stability margin plateaus even though the phase margin continues to increase.\n\nThe following code plots all three margins, using a labeled level for the infinite gain margin:\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nz = np.linspace(0.001, 3, 1000)\nxc = np.sqrt(2*z**2 + np.sqrt(1 + 4*z**4))\npm = np.degrees(np.arctan(2*z*xc))\nsm = np.ones_like(z)\nlow = z < 1/np.sqrt(2)\nsm[low] = 2*z[low]*np.sqrt(1 - z[low]**2)\n\nfig, ax = plt.subplots(1, 3, figsize=(10, 3), constrained_layout=True)\nax[0].axhline(0, color=\"C0\")\nax[0].set(yticks=[0], yticklabels=[r\"$\\infty$\"], title=\"Gain margin\")\nax[1].plot(z, pm)\nax[1].set(ylim=(0, 90), ylabel=\"degrees\", title=\"Phase margin\")\nax[2].plot(z, sm)\nax[2].axvline(1/np.sqrt(2), ls=\"--\", color=\"gray\", label=r\"$1/\\sqrt{2}$\")\nax[2].set(ylim=(0, 1.05), title=\"Stability margin\")\nax[2].legend()\nfor a in ax:\n    a.set(xlabel=r\"$\\zeta$\", xlim=(0, 3))\n    a.grid(alpha=0.25)\nplt.show()\n```\n\n**Final answer** (phase in radians):\n\\[\n\\boxed{\\begin{aligned}\nG_m(\\zeta)&=\\infty,\\\\[2pt]\n\\phi_m(\\zeta)&=\\arctan\\!\\left(2\\zeta\\sqrt{2\\zeta^2+\\sqrt{1+4\\zeta^4}}\\right),\\\\[2pt]\ns_m(\\zeta)&=\n\\begin{cases}\n2\\zeta\\sqrt{1-\\zeta^2},&0<\\zeta<1/\\sqrt2,\\\\\n1,&\\zeta\\ge 1/\\sqrt2.\n\\end{cases}\n\\end{aligned}}\n\\]",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}
