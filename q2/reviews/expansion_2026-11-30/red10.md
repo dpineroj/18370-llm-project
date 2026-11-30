@@ -1,0 +1,14 @@
+All ten pass. Each is relevant to an undergraduate controls course, supplies enough information for a unique answer, states the deliverable, and can be answered entirely in text.
+
+| ID | Verdict | Concrete reasoning |
+|---|---|---|
+| d328 | PASS | The unreduced reference-to-control map is \(C/(1+PC)=k s(s+1)/[s^2(s+1+k)]\). One pole at zero survives cancellation. For a unit step, \(u(t)\) grows asymptotically as a ramp with slope \(k/(1+k)>0\), so it cannot converge to a finite constant. |
+| d329 | PASS | The ideal differentiator and zero initial conditions fix the impulse convention. For a unit step, \(U(s)=k_d(s+a)/[(1+k_d)s+a]\). Its constant term under polynomial division is \(k_d/(1+k_d)\), the unique coefficient of \(\delta(t)\). |
+| d330 | PASS | Substitution gives \(Y/W=(PF+D)/(1+PK)\). Exact cancellation requires \(PF+D=0\), which uniquely gives \(F=-(s+a)/[(s+b)(s+c)]\), including when some parameters coincide. |
+| d331 | PASS | With \(S=1-T\), the specified disturbance map is \(PS=S/(s-p)\). Internal stability makes \(PS\) finite at \(p>0\), so \(S(p)=0\) and \(T(p)=1\). The stated map supplies exactly the stability condition the argument needs. |
+| d332 | PASS | The numerator and denominator have arguments \(-\arctan(\omega/a)\) and \(+\arctan(\omega/a)\). Continuity and the zero phase at DC select the unique unwrapped phase \(-2\arctan(\omega/a)\). |
+| d333 | PASS | The squared magnitude is \(1/(\omega_n^4 Q)\), where \(Q=(1-x^2)^2+4\zeta^2x^2>0\). Logarithmic differentiation gives the unique slope \(-xQ'/(2Q)=-2x^2(x^2+2\zeta^2-1)/Q\). |
+| d334 | PASS | As \(\omega\) runs from \(-\infty\) to \(+\infty\), \(\tau\omega\) covers the same range in the same direction. Thus \(L(j\tau\omega)\) traces the same oriented curve, and strict properness gives the same limiting point at zero. The signed count is unchanged under either sign convention. |
+| d335 | PASS | The answer is **no**. For every \(\tau\ge0\), the distinct delay \(\tau+2\pi/\omega\) produces the same relative phase modulo \(2\pi\). The requested identifiability verdict is unique even though the delay is ambiguous. |
+| d336 | PASS | The scaled disk has center \(-ka\) and radius \(kr\). Strict exclusion requires \(\lvert ka-1\rvert>kr\), giving \(0<k<1/(a+r)\) or \(k>1/(a-r)\). At either omitted endpoint the closed disk contains \(-1\) on its boundary. |
+| d337 | PASS | For \(k\ge0\), independence makes the largest attainable exponent \(a_+-b_-k\). The bound holds for every initial state exactly when this exponent is at most \(-\rho\), giving \(k\ge(a_++\rho)/b_-\), with equality allowed. |

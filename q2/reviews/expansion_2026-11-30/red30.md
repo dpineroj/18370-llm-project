@@ -1,0 +1,14 @@
+All ten pass. Each states a deliverable, supplies enough information for a unique mathematical answer, and can be solved using text alone. The relay and reset questions are specialized, but each gives the rule needed to solve it.
+
+| ID | Verdict | Concrete reasoning |
+|---|---|---|
+| d348 | PASS | This tests exact sampling with a time-varying actuator signal. The coefficient is \(\int_0^T e^{-a(T-t)}e^{-at}\,dt=Te^{-aT}\). Both the plant dynamics and the input waveform are specified. |
+| d349 | PASS | This tests loss of controllability under sampling. At the full rotation period, \(e^{AT}=I\) and the zero-order-hold input column \(\int_0^T e^{A\tau}B\,d\tau\) vanishes because opposite half-turns cancel. In continuous time, \(B\) and \(AB\) span the plane, so there is no contradiction. |
+| d350 | PASS | This tests how the bilinear map transforms a stability region. Since \(z\ne-1\), the denominator \((x+1)^2+y^2\) is positive. Clearing it gives the requested polynomial inequality \(2(x^2+y^2-1)+\sigma T\big((x+1)^2+y^2\big)<0\). Equivalent polynomial forms describe the same region. |
+| d351 | PASS | This tests two-step prediction with an input delay. Substituting the update twice gives \(x[k+2]=a^2x[k]+ab\,u[k-1]+b\,u[k]\). Since \(b\ne0\), the unique command is \(u[k]=(r[k+2]-a^2x[k]-ab\,u[k-1])/b\). |
+| d352 | PASS | This tests a scalar closed-loop pole. Nonnegative, monotone convergence from every positive initial error requires \(0\le 1-g<1\), hence \(0<g\le1\). The finite-arrival clause includes \(g=1\), while \(g=0\) leaves the error constant. |
+| d353 | PASS | This tests equilibrium of a feedback system with integral action. **No.** The stop fixes \(y\), but \(\dot z=r-y\ne0\), so the controller state keeps changing. That alone rules out equilibrium of the full state. |
+| d354 | PASS | This is a relay-control question with the sliding rule supplied. If \(\lambda\) weights the \(x<0\) mode, zero normal velocity requires \(\lambda a-(1-\lambda)c=0\). Since \(a+c>0\), the weight is unique and the tangential velocity is \(\dot y=(cb+ad)/(a+c)\). |
+| d355 | PASS | This tests a first-order recurrence in a reset controller. For post-reset samples \(p_n\), the state first accumulates \(e_0T\) and then resets, giving \(p_{n+1}=q(p_n+e_0T)\). Since \(\lvert q\rvert<1\), every initial state converges to \(q e_0T/(1-q)\). |
+| d356 | PASS | This tests back-calculation anti-windup. Setting \(\dot z=0\) gives \(z^*=M-k_pe_0+(k_i/k_b)e_0\), uniquely because \(k_b>0\). The implied command \(v^*=M+(k_i/k_b)e_0>M\) is consistent with upper saturation. |
+| d357 | PASS | This tests backlash take-up. With the load fixed, the motor starts at \(y+b\) and first touches the negative flank at \(y-b\), after \(2b\) of reverse travel. The requested interval is \(0\le d<2b\), including reversal and excluding first contact. |

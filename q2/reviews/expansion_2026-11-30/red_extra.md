@@ -1,0 +1,3 @@
+**d261 — PASS.** This is a self-contained control question about observer design with a unique yes/no answer and a text-only justification. The answer is no. For any \(c\ne 0\), two trajectories driven by the same input can differ by the constant error \(e(t)=(c,0,0)\). Their measured velocities agree for all time, so the output injection receives zero residual and the position error persists.
+
+**d367 — PASS.** This is a self-contained control question about actuator-bias estimation. The requested proof and formula can both be given in text. Substituting the consecutive measurements into the state equation gives \(b=y[k+1]-a\,y[k]-u[k]\). Every term on the right is measured or known, so exactly one bias is consistent with the data for any value of \(a\).

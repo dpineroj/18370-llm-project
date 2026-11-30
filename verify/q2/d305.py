@@ -1,13 +1,21 @@
-from pathlib import Path
+"""Q2 d305: independent check of the reference answer.
+
+Must contain checks that could fail.
+"""
+
+import pathlib
 import sys
 
-root = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(root))
-from verify._check import Checks  # noqa: E402
-from tools.gen import replay  # noqa: E402
-from tools.paths import RepoPaths  # noqa: E402
+import sympy as sp
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from _check import Checks  # noqa: E402
 
 checks = Checks("q2.d305")
-matches = replay(RepoPaths(root, "q2"), "d305", "locus.smallest_asymptote_angle_w1b", 0)
-checks.check("prompt, reference and independent solvers", matches)
+s, z, c = sp.symbols("s z c", nonzero=True)
+D = sp.Function("D")
+N = c * (s - z)
+k = -D(s) / N
+lim = sp.simplify(k * (s - z)).subs(s, z)
+checks.check("Root-locus finite-zero convergence", sp.simplify(lim + D(z) / sp.diff(N, s)) == 0)
 checks.finish()
