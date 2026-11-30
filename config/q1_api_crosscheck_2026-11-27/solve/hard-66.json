@@ -1,0 +1,7 @@
+{
+ "problem": "hard-66",
+ "time": "2026-11-30T17:05:05.192632+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\n(Bode's ideal loop) Use the principal branch of\n\n$$\nL(s) = (\\omega_c/s)^n, \\qquad \\omega_c > 0, \\quad 1 < n < 2.\n$$\n\nMake Bode and Nyquist plots, using $\\omega_c = 1$ for numerical illustrations. Derive the phase margin and the distance stability margin $s_m = \\inf_{\\omega > 0}|1 + L(i\\omega)|$. Show that\n\n$$\n\\varphi_m = 180^\\circ - 90^\\circ n, \\qquad s_m = \\sin(\\pi(1 - n/2)).\n$$\n\nState the gain-crossover frequency and explain the geometry of the straight Nyquist ray.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

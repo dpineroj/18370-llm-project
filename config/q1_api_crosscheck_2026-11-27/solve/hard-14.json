@@ -1,0 +1,7 @@
+{
+ "problem": "hard-14",
+ "time": "2026-11-30T17:05:02.710641+00:00",
+ "has_figure": "false",
+ "request_text": "Prove: If $N, M$ are coprime in $\\mathcal{S}$ and $NM^{-1} \\in \\mathcal{S}$, then $M^{-1} \\in \\mathcal{S}$. Does this hold without coprimeness?\n\nHere $\\mathcal{S}$ is the ring of proper real-rational transfer functions with all poles in the open left half-plane; coprime means that $XN + YM = 1$ for some $X, Y \\in \\mathcal{S}$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

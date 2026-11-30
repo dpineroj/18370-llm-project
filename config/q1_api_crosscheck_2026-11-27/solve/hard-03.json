@@ -1,0 +1,7 @@
+{
+ "problem": "hard-03",
+ "time": "2026-11-30T17:05:02.227249+00:00",
+ "has_figure": "false",
+ "request_text": "Let $A : X \\to Y$ be a bounded linear map between nonzero normed vector spaces, and let $y = Au$. Prove\n\n$$\n\\sup_{\\|u\\|_X \\le 1} \\|Au\\|_Y = \\sup_{\\|u\\|_X = 1} \\|Au\\|_Y .\n$$\n\nDo not assume that either supremum is attained.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

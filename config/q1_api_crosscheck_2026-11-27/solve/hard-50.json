@@ -1,0 +1,7 @@
+{
+ "problem": "hard-50",
+ "time": "2026-11-30T17:05:04.356098+00:00",
+ "has_figure": "true",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\n(Operational amplifier) A PI controller can be constructed by replacing resistor $R_2$ with a resistor and capacitor in series, as in Figure 3.10. The transfer function is\n\n$$\nG(s) = -\\left(R_2 + \\frac{1}{Cs}\\right)\\frac{kCs}{(kR_1C + R_2C)s + 1},\n$$\n\nwhere $k$ is amplifier gain, $R_1, R_2$ are compensation resistances, and $C$ is capacitance.\n\n(a) Sketch the Bode plot assuming $k \\gg R_2 > R_1$. Label low-frequency gain and phase, gain-curve slopes, break frequencies, and other key features.\n\n(b) Include amplifier dynamics by replacing $k$ with $H(s) = k/(1 + sT)$. Compute the resulting transfer function and find its poles and zeros for\n\n$$\nR_2/R_1 = 100, \\qquad k = 10^6, \\qquad R_2 C = 1, \\qquad T = 0.01.\n$$\n\n(c) Sketch the Bode plot for (b) using straight-line approximations and compare with the exact plot using MATLAB. Label important features.\n\nTake positive component values and interpret all frequency-response plots with zero initial conditions.\n\nThe figure this problem refers to is on the attached page image.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

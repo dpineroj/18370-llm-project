@@ -1,0 +1,45 @@
+{
+ "problem": "medium-50",
+ "time": "2026-11-28T02:35:54.518380+00:00",
+ "has_figure": "false",
+ "request_text": "(Operational-amplifier stability) Model an amplifier in unity negative feedback by the loop transfer function\n\n$$\nL(s) = \\frac{k a_1 a_2}{s(s + a_1)(s + a_2)}, \\qquad k, a_1, a_2 > 0.\n$$\n\nThis is the negligible-dominant-pole approximation to a three-pole amplifier. Find the range of $k$ for closed-loop stability, the oscillatory stability boundary, and the oscillation frequency there. For a nominal stable gain $k_0$, find the multiplicative upper gain margin. Use the cubic Routh-Hurwitz criterion or Nyquist analysis.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2a5EnUCQLs1r8n9m4gnq6ihoaAi",
+  "object": "chat.completion",
+  "created": 1795833357,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "For unity negative feedback, the characteristic equation \\(1+L(s)=0\\) gives\n\\[\ns^3+(a_1+a_2)s^2+a_1a_2s+k a_1a_2=0.\n\\]\nAll coefficients are positive, so the cubic Routh\u2013Hurwitz criterion requires only that\n\\[\n(a_1+a_2)a_1a_2>k a_1a_2,\n\\]\nor \\(k<a_1+a_2\\).\n\nAt \\(k=a_1+a_2\\), the characteristic polynomial factors as\n\\[\n(s+a_1+a_2)(s^2+a_1a_2).\n\\]\nThus the third pole remains negative while the pair \\(s=\\pm j\\sqrt{a_1a_2}\\) lies on the imaginary axis. The multiplicative upper gain margin is the factor that takes the nominal gain \\(k_0\\) to this boundary.\n\n**Final answer:**\n\\[\n\\boxed{\n\\begin{aligned}\n\\text{Asymptotic stability:}\\quad &0<k<a_1+a_2,\\\\\n\\text{Oscillatory boundary:}\\quad &k_{\\mathrm{crit}}=a_1+a_2,\\\\\n\\text{Oscillation frequency:}\\quad &\\omega_{\\mathrm{osc}}=\\sqrt{a_1a_2}\\ \\mathrm{rad/s},\\\\\n\\text{Upper gain margin (factor):}\\quad &\\frac{k_{\\mathrm{crit}}}{k_0}=\\frac{a_1+a_2}{k_0}.\n\\end{aligned}}\n\\]",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 160,
+   "completion_tokens": 403,
+   "total_tokens": 563,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 46,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "For unity negative feedback, the characteristic equation \\(1+L(s)=0\\) gives\n\\[\ns^3+(a_1+a_2)s^2+a_1a_2s+k a_1a_2=0.\n\\]\nAll coefficients are positive, so the cubic Routh\u2013Hurwitz criterion requires only that\n\\[\n(a_1+a_2)a_1a_2>k a_1a_2,\n\\]\nor \\(k<a_1+a_2\\).\n\nAt \\(k=a_1+a_2\\), the characteristic polynomial factors as\n\\[\n(s+a_1+a_2)(s^2+a_1a_2).\n\\]\nThus the third pole remains negative while the pair \\(s=\\pm j\\sqrt{a_1a_2}\\) lies on the imaginary axis. The multiplicative upper gain margin is the factor that takes the nominal gain \\(k_0\\) to this boundary.\n\n**Final answer:**\n\\[\n\\boxed{\n\\begin{aligned}\n\\text{Asymptotic stability:}\\quad &0<k<a_1+a_2,\\\\\n\\text{Oscillatory boundary:}\\quad &k_{\\mathrm{crit}}=a_1+a_2,\\\\\n\\text{Oscillation frequency:}\\quad &\\omega_{\\mathrm{osc}}=\\sqrt{a_1a_2}\\ \\mathrm{rad/s},\\\\\n\\text{Upper gain margin (factor):}\\quad &\\frac{k_{\\mathrm{crit}}}{k_0}=\\frac{a_1+a_2}{k_0}.\n\\end{aligned}}\n\\]",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

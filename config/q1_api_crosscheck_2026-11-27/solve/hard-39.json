@@ -1,0 +1,7 @@
+{
+ "problem": "hard-39",
+ "time": "2026-11-30T17:05:03.800586+00:00",
+ "has_figure": "false",
+ "request_text": "(Rear-steered bicycle) Consider the model\n\n$$\nJ\\frac{d^2\\varphi}{dt^2} - \\frac{D v_0}{b}\\frac{d\\delta}{dt} = mgh\\sin\\varphi + \\frac{m v_0^2 h}{b}\\delta.\n$$\n\nHere $\\varphi$ is lean angle, $\\delta$ steering angle, and $v_0$ forward velocity. The physical constants satisfy $J \\approx mh^2$ and $D = mah$, with $a$ the longitudinal center-of-mass offset. A rear-wheel-steered model is obtained by replacing $v_0$ with $-v_0$. Using $\\sin\\varphi \\approx \\varphi$, determine when the system is reachable and explain the cases in which it is not.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

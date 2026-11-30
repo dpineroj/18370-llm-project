@@ -1,0 +1,7 @@
+{
+ "problem": "hard-19",
+ "time": "2026-11-30T17:05:02.942088+00:00",
+ "has_figure": "false",
+ "request_text": "Let $P$ and a nonzero weight $W_1$ be fixed stable proper transfer functions with finite H-infinity norms. Let a proper controller internally stabilize unity negative feedback, and define\n\n$$\nS = \\frac{1}{1 + PC}, \\qquad \\epsilon = \\|W_1 S\\|_\\infty, \\qquad \\delta = \\|CS\\|_\\infty.\n$$\n\nUsing $S + PCS = 1$, derive an inequality involving $\\epsilon$, $\\delta$, $\\|W_1\\|_\\infty$, and $\\|W_1 P\\|_\\infty$. Show that $\\epsilon$ and $\\delta$ cannot both tend to zero with $P$, $W_1$ fixed.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

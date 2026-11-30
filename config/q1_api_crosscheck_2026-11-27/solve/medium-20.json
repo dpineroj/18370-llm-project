@@ -1,0 +1,45 @@
+{
+ "problem": "medium-20",
+ "time": "2026-11-28T02:33:05.078742+00:00",
+ "has_figure": "false",
+ "request_text": "(Keynesian economics) Consider\n\n$$\nY[k] = C[k] + I[k] + G[k], \\qquad C[k+1] = aY[k], \\qquad I[k+1] = b(C[k+1] - C[k]),\n$$\n\nwhere $Y, C, I, G$ denote GNP, consumption, investment, and government expenditure. Assume $0 < a < 1$ and a constant equilibrium expenditure $G_e$. Derive the equilibrium relation\n\n$$\nY_e = \\frac{I_e + G_e}{1 - a}\n$$\n\nand the state model with state $[C[k], I[k]]^T$. Identify the equilibrium value of $I_e$. Show that for $a = 0.75$ the equilibrium increase in GNP is four times a permanent increase in government expenditure. Derive the state matrices explicitly in terms of $a, b$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2XJlJZP1iGPhOqcD6kg9p0UZgk1",
+  "object": "chat.completion",
+  "created": 1795833185,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "At equilibrium, consumption is constant, so the investment equation gives \\(I_e=b(C_e-C_e)=0\\). Since \\(C_e=aY_e\\), the GNP identity becomes\n\\[\nY_e=aY_e+I_e+G_e\n\\quad\\Longrightarrow\\quad\nY_e=\\frac{I_e+G_e}{1-a}=\\frac{G_e}{1-a}.\n\\]\nThus a permanent expenditure increase \\(\\Delta G\\) raises **equilibrium** GNP by \\(\\Delta Y_e=\\Delta G/(1-a)\\). For \\(a=0.75\\), the multiplier is \\(1/(1-0.75)=4\\).\n\nFor the state model, substitute the GNP identity into the consumption equation, then use the investment equation:\n\\[\n\\begin{aligned}\nC[k+1]&=aC[k]+aI[k]+aG[k],\\\\\nI[k+1]&=b\\bigl(C[k+1]-C[k]\\bigr)\n       =b(a-1)C[k]+abI[k]+abG[k].\n\\end{aligned}\n\\]\n\n**Final answer.** With \\(x[k]=[C[k],I[k]]^T\\) and input \\(G[k]\\), the state and output equations are\n\\[\n\\boxed{\n\\begin{aligned}\nx[k+1]&=\n\\begin{bmatrix}a&a\\\\ b(a-1)&ab\\end{bmatrix}x[k]\n+\\begin{bmatrix}a\\\\ ab\\end{bmatrix}G[k],\\\\\nY[k]&=\\begin{bmatrix}1&1\\end{bmatrix}x[k]+G[k].\n\\end{aligned}}\n\\]\nThe equilibrium results are \\(\\boxed{I_e=0,\\quad Y_e=G_e/(1-a),\\quad \\Delta Y_e=4\\Delta G\\ \\text{for }a=0.75.}\\)",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 211,
+   "completion_tokens": 529,
+   "total_tokens": 740,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 110,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "At equilibrium, consumption is constant, so the investment equation gives \\(I_e=b(C_e-C_e)=0\\). Since \\(C_e=aY_e\\), the GNP identity becomes\n\\[\nY_e=aY_e+I_e+G_e\n\\quad\\Longrightarrow\\quad\nY_e=\\frac{I_e+G_e}{1-a}=\\frac{G_e}{1-a}.\n\\]\nThus a permanent expenditure increase \\(\\Delta G\\) raises **equilibrium** GNP by \\(\\Delta Y_e=\\Delta G/(1-a)\\). For \\(a=0.75\\), the multiplier is \\(1/(1-0.75)=4\\).\n\nFor the state model, substitute the GNP identity into the consumption equation, then use the investment equation:\n\\[\n\\begin{aligned}\nC[k+1]&=aC[k]+aI[k]+aG[k],\\\\\nI[k+1]&=b\\bigl(C[k+1]-C[k]\\bigr)\n       =b(a-1)C[k]+abI[k]+abG[k].\n\\end{aligned}\n\\]\n\n**Final answer.** With \\(x[k]=[C[k],I[k]]^T\\) and input \\(G[k]\\), the state and output equations are\n\\[\n\\boxed{\n\\begin{aligned}\nx[k+1]&=\n\\begin{bmatrix}a&a\\\\ b(a-1)&ab\\end{bmatrix}x[k]\n+\\begin{bmatrix}a\\\\ ab\\end{bmatrix}G[k],\\\\\nY[k]&=\\begin{bmatrix}1&1\\end{bmatrix}x[k]+G[k].\n\\end{aligned}}\n\\]\nThe equilibrium results are \\(\\boxed{I_e=0,\\quad Y_e=G_e/(1-a),\\quad \\Delta Y_e=4\\Delta G\\ \\text{for }a=0.75.}\\)",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

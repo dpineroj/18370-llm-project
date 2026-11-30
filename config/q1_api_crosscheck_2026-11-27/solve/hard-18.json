@@ -1,0 +1,7 @@
+{
+ "problem": "hard-18",
+ "time": "2026-11-30T17:05:02.933889+00:00",
+ "has_figure": "false",
+ "request_text": "True or false: For every minimal, strictly proper real-rational plant $P$ that admits internal stabilization and for every $\\delta > 1$, there is a proper internally stabilizing unity-feedback controller with $\\|T\\|_\\infty < \\delta$, where $T = PC/(1 + PC)$. Give a proof or a concrete counterexample. In constructing a counterexample, you may use that a stable $T$ with a positive real zero $z$ and interpolation value $T(p) = 1$ at a distinct positive real $p$ satisfies $\\|T\\|_\\infty \\ge (p + z)/|p - z|$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

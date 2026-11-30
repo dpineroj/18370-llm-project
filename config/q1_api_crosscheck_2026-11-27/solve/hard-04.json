@@ -1,0 +1,7 @@
+{
+ "problem": "hard-04",
+ "time": "2026-11-30T17:05:02.312645+00:00",
+ "has_figure": "false",
+ "request_text": "Show that the 2-norm for transfer functions is not submultiplicative.\n\nFor a stable, strictly proper transfer function, its 2-norm is the L2 norm of its impulse response.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

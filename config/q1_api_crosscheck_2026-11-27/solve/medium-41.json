@@ -1,0 +1,45 @@
+{
+ "problem": "medium-41",
+ "time": "2026-11-28T02:34:37.704629+00:00",
+ "has_figure": "false",
+ "request_text": "(Integral action through disturbance estimation) Consider\n\n$$\n\\dot{x} = Ax + B(u + u_0), \\qquad y = Cx, \\qquad \\dot{u}_0 = 0,\n$$\n\nwith scalar input and output, and unknown constant $u_0$. Assume $(A, B)$ is stabilizable and the augmented pair\n\n$$\nA_a = \\begin{bmatrix} A & B \\\\ 0 & 0 \\end{bmatrix}, \\qquad C_a = [\\, C \\quad 0 \\,]\n$$\n\nis detectable. There is no direct feedthrough in this exercise ($D = 0$). Design an asymptotically convergent observer for $(x, u_0)$ and a control law using the estimated state and disturbance to regulate $x$ to zero. Show how the controller estimates and compensates the constant input offset and contains an integral mode. Gains may be given through pole-assignment equations rather than numerical values.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2YoBEKq3VFgfwFTuFt0nFbSmhVB",
+  "object": "chat.completion",
+  "created": 1795833278,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Choose \\(K\\) so that \\(A-BK\\) is Hurwitz, and choose \\(L_a=\\begin{bmatrix}L_x\\\\ \\ell\\end{bmatrix}\\) so that \\(A_a-L_aC_a\\) is Hurwitz. Such gains exist by stabilizability and detectability, respectively. Use the observer and control law\n\\[\n\\boxed{\n\\begin{aligned}\n\\dot{\\hat x} &= A\\hat x+B(u+\\hat u_0)+L_x(y-C\\hat x),\\\\\n\\dot{\\hat u}_0 &= \\ell(y-C\\hat x),\\\\\nu &= -K\\hat x-\\hat u_0 .\n\\end{aligned}}\n\\]\n\nTo verify regulation, define \\(e_x=x-\\hat x\\) and \\(e_0=u_0-\\hat u_0\\). Since \\(\\dot u_0=0\\), the estimation error satisfies\n\\[\n\\frac{d}{dt}\\begin{bmatrix}e_x\\\\e_0\\end{bmatrix}\n=(A_a-L_aC_a)\\begin{bmatrix}e_x\\\\e_0\\end{bmatrix},\n\\]\nso both errors decay exponentially. The plant then satisfies\n\\[\n\\dot x=(A-BK)x+B(Ke_x+e_0).\n\\]\nThis is a Hurwitz system driven by an exponentially decaying input, hence \\(x(t)\\to0\\).\n\nThe **integral mode** is the disturbance estimate:\n\\[\n\\hat u_0(t)=\\hat u_0(0)+\\ell\\int_0^t\\bigl(y(\\tau)-C\\hat x(\\tau)\\bigr)\\,d\\tau .\n\\]\nHere \\(\\ell\\ne0\\), since otherwise \\(A_a-L_aC_a\\) would have a zero last row and could not be Hurwitz. Moreover, substituting the control law into the observer gives \\(\\dot{\\hat x}=(A-BK-L_xC)\\hat x+L_xy\\), independent of \\(\\hat u_0\\). Thus the controller contains an integrator driven by the **output prediction error**, and its integral state enters the control with a minus sign.\n\n**Final result:** \\(\\hat u_0(t)\\to u_0\\), \\(x(t)\\to0\\), and \\(u(t)\\to -u_0\\): the controller learns and cancels the constant input offset.",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 225,
+   "completion_tokens": 1163,
+   "total_tokens": 1388,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 631,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "Choose \\(K\\) so that \\(A-BK\\) is Hurwitz, and choose \\(L_a=\\begin{bmatrix}L_x\\\\ \\ell\\end{bmatrix}\\) so that \\(A_a-L_aC_a\\) is Hurwitz. Such gains exist by stabilizability and detectability, respectively. Use the observer and control law\n\\[\n\\boxed{\n\\begin{aligned}\n\\dot{\\hat x} &= A\\hat x+B(u+\\hat u_0)+L_x(y-C\\hat x),\\\\\n\\dot{\\hat u}_0 &= \\ell(y-C\\hat x),\\\\\nu &= -K\\hat x-\\hat u_0 .\n\\end{aligned}}\n\\]\n\nTo verify regulation, define \\(e_x=x-\\hat x\\) and \\(e_0=u_0-\\hat u_0\\). Since \\(\\dot u_0=0\\), the estimation error satisfies\n\\[\n\\frac{d}{dt}\\begin{bmatrix}e_x\\\\e_0\\end{bmatrix}\n=(A_a-L_aC_a)\\begin{bmatrix}e_x\\\\e_0\\end{bmatrix},\n\\]\nso both errors decay exponentially. The plant then satisfies\n\\[\n\\dot x=(A-BK)x+B(Ke_x+e_0).\n\\]\nThis is a Hurwitz system driven by an exponentially decaying input, hence \\(x(t)\\to0\\).\n\nThe **integral mode** is the disturbance estimate:\n\\[\n\\hat u_0(t)=\\hat u_0(0)+\\ell\\int_0^t\\bigl(y(\\tau)-C\\hat x(\\tau)\\bigr)\\,d\\tau .\n\\]\nHere \\(\\ell\\ne0\\), since otherwise \\(A_a-L_aC_a\\) would have a zero last row and could not be Hurwitz. Moreover, substituting the control law into the observer gives \\(\\dot{\\hat x}=(A-BK-L_xC)\\hat x+L_xy\\), independent of \\(\\hat u_0\\). Thus the controller contains an integrator driven by the **output prediction error**, and its integral state enters the control with a minus sign.\n\n**Final result:** \\(\\hat u_0(t)\\to u_0\\), \\(x(t)\\to0\\), and \\(u(t)\\to -u_0\\): the controller learns and cancels the constant input offset.",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

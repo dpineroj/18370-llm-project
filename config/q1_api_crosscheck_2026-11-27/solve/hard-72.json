@@ -1,0 +1,7 @@
+{
+ "problem": "hard-72",
+ "time": "2026-11-30T17:05:05.464831+00:00",
+ "has_figure": "false",
+ "request_text": "(Nyquist performance test) Let $P$ be the nominal plant, $C$ the controller, and $L = PC$. Let $\\Delta$ be a proper real-rational additive plant perturbation, so\n\n$$\n\\tilde{P} = P + \\Delta, \\qquad \\tilde{L} = C\\tilde{P} = L + C\\Delta, \\qquad \\tilde{S} = \\frac{1}{1 + \\tilde{L}}.\n$$\n\nAssume the perturbed unity negative-feedback loop is already known to be well posed and internally stable. Let $S_{\\max}(i\\omega) > 0$ be a prescribed real-valued sensitivity bound. Prove that $|\\tilde{S}(i\\omega)| < S_{\\max}(i\\omega)$ for every $\\omega \\ge 0$ is equivalent to\n\n$$\n|1 + L(i\\omega) + C(i\\omega)\\Delta(i\\omega)| > \\frac{1}{S_{\\max}(i\\omega)}.\n$$\n\nDescribe the corresponding forbidden disk around the critical point in the Nyquist plane. Explain why this magnitude condition alone, without a stability or encirclement check, would not prove internal stability.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

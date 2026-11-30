@@ -1,0 +1,7 @@
+{
+ "problem": "hard-71",
+ "time": "2026-11-30T17:05:05.442460+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\nConsider $\\dot{x} = Ax + Bu$, $y = Cx$, with\n\n$$\nA = \\begin{bmatrix} -1 & 0 \\\\ 1 & 0 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} a - 1 \\\\ 1 \\end{bmatrix}, \\qquad C = [\\, 0 \\quad 1 \\,].\n$$\n\nDesign state feedback with\n\n$$\n\\det(sI - A - BK) = s^2 + 2\\zeta_c\\omega_c s + \\omega_c^2,\n$$\n\nand an observer with\n\n$$\n\\det(sI - A - LC) = s^2 + 2\\zeta_o\\omega_o s + \\omega_o^2.\n$$\n\nCombine them using the separation principle to obtain output feedback. Choose $a = 1.5$, $\\omega_c = 5$, $\\zeta_c = 0.6$, $\\omega_o = 10$, and $\\zeta_o = 0.6$. Compute the perturbed-system eigenvalues when process gain increases by 2%. Compute the loop transfer function and sensitivity functions. Can high sensitivity be predicted beforehand?\n\nModel the 2% process-gain increase by replacing $B$ with $1.02B$, while leaving the designed controller unchanged.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

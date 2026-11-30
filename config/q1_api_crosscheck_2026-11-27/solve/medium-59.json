@@ -1,0 +1,44 @@
+{
+ "problem": "medium-59",
+ "time": "2026-11-28T02:47:21.797819+00:00",
+ "has_figure": "true",
+ "request_text": "(Equivalence of Figures 11.1 and 11.2) In Figure 11.1 let the outputs of interest be $z = (\\eta, v)$ and major disturbances $w = (n, d)$. Show that the system can be represented by Figure 11.2 and give the matrix transfer functions $P$ and $C$. Verify that the entries of the closed-loop transfer function $H_{zw}$ are the Gang of Four.\n\nThe figure this problem refers to is on the attached page image.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2lA48NHM7aqMKp6AYjuglzfO1Rs",
+  "object": "chat.completion",
+  "created": 1795834044,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Set \\(r=0\\) to find the transfer from \\(w=(n,d)^\\top\\) to \\(z=(\\eta,v)^\\top\\). The reference filter \\(F(s)\\) then drops out. Writing \\(P=P(s)\\) and \\(C=C(s)\\) for the scalar blocks in Figure 11.1, the signal equations are\n\\[\nv=u+d,\\qquad \\eta=Pv,\\qquad y=\\eta+n,\\qquad u=-Cy.\n\\]\n\nThus the process and controller have exactly the interconnection of Figure 11.2:\n\\[\n\\begin{bmatrix}\\eta\\\\ v\\\\ y\\end{bmatrix}\n=\n\\underbrace{\\begin{bmatrix}\n0&P&P\\\\\n0&1&1\\\\\n1&P&P\n\\end{bmatrix}}_{\\mathcal P}\n\\begin{bmatrix}n\\\\ d\\\\ u\\end{bmatrix},\n\\qquad\nu=\\underbrace{[-C]}_{\\mathcal C}\\,y.\n\\]\nHere the feedback minus sign is included in \\(\\mathcal C\\), since Figure 11.2 has no separate subtracting junction.\n\nClosing the loop gives \\(v=d-C(Pv+n)\\), so\n\\[\nv=\\frac{-Cn+d}{1+PC},\\qquad\n\\eta=Pv=\\frac{-PCn+Pd}{1+PC}.\n\\]\nTherefore, with sensitivity \\(S=(1+PC)^{-1}\\) and complementary sensitivity \\(T=PCS\\), the **closed-loop transfer matrix** is\n\\[\n\\boxed{\nH_{zw}\n=\\frac{1}{1+PC}\n\\begin{bmatrix}-PC&P\\\\-C&1\\end{bmatrix}\n=\\begin{bmatrix}-T&PS\\\\-CS&S\\end{bmatrix}.}\n\\]\nIts entries are the Gang of Four: \\(T,PS,CS,S\\), with minus signs in the \\(n\\)-column because measurement noise enters the negative-feedback path.",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 10110,
+   "completion_tokens": 425,
+   "total_tokens": 10535,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "Set \\(r=0\\) to find the transfer from \\(w=(n,d)^\\top\\) to \\(z=(\\eta,v)^\\top\\). The reference filter \\(F(s)\\) then drops out. Writing \\(P=P(s)\\) and \\(C=C(s)\\) for the scalar blocks in Figure 11.1, the signal equations are\n\\[\nv=u+d,\\qquad \\eta=Pv,\\qquad y=\\eta+n,\\qquad u=-Cy.\n\\]\n\nThus the process and controller have exactly the interconnection of Figure 11.2:\n\\[\n\\begin{bmatrix}\\eta\\\\ v\\\\ y\\end{bmatrix}\n=\n\\underbrace{\\begin{bmatrix}\n0&P&P\\\\\n0&1&1\\\\\n1&P&P\n\\end{bmatrix}}_{\\mathcal P}\n\\begin{bmatrix}n\\\\ d\\\\ u\\end{bmatrix},\n\\qquad\nu=\\underbrace{[-C]}_{\\mathcal C}\\,y.\n\\]\nHere the feedback minus sign is included in \\(\\mathcal C\\), since Figure 11.2 has no separate subtracting junction.\n\nClosing the loop gives \\(v=d-C(Pv+n)\\), so\n\\[\nv=\\frac{-Cn+d}{1+PC},\\qquad\n\\eta=Pv=\\frac{-PCn+Pd}{1+PC}.\n\\]\nTherefore, with sensitivity \\(S=(1+PC)^{-1}\\) and complementary sensitivity \\(T=PCS\\), the **closed-loop transfer matrix** is\n\\[\n\\boxed{\nH_{zw}\n=\\frac{1}{1+PC}\n\\begin{bmatrix}-PC&P\\\\-C&1\\end{bmatrix}\n=\\begin{bmatrix}-T&PS\\\\-CS&S\\end{bmatrix}.}\n\\]\nIts entries are the Gang of Four: \\(T,PS,CS,S\\), with minus signs in the \\(n\\)-column because measurement noise enters the negative-feedback path.",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

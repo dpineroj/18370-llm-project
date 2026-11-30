@@ -1,0 +1,45 @@
+{
+ "problem": "medium-30",
+ "time": "2026-11-28T02:33:49.997614+00:00",
+ "has_figure": "false",
+ "request_text": "(Discrete-time systems) Consider\n\n$$\nx[k+1] = Ax[k] + Bu[k], \\qquad y[k] = Cx[k] + Du[k].\n$$\n\n(a) Derive\n\n$$\ny[k] = CA^k x[0] + \\sum_{j=0}^{k-1} CA^{k-1-j} Bu[j] + Du[k].\n$$\n\n(b) Prove that the unforced state converges to zero for every initial state if and only if every eigenvalue of $A$ has magnitude less than 1.\n\n(c) Assume this stability condition and let $u[k] = \\sin(\\omega k)$ with $0 < \\omega < \\pi$. Show that the steady-state output gain $M$ and phase $\\phi$ satisfy\n\n$$\nMe^{i\\phi} = C(e^{i\\omega} I - A)^{-1} B + D.\n$$\n\n(d) For differentiable nonlinear maps $x[k+1] = f(x[k], u[k])$, $y[k] = h(x[k], u[k])$, derive the first-order perturbation model about an equilibrium $(x_e, u_e)$ using the Jacobians $A = f_x$, $B = f_u$, $C = h_x$, and $D = h_u$, evaluated there.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2Y2us71ZCs1XGIu1uHBX4eueufT",
+  "object": "chat.completion",
+  "created": 1795833230,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "**(a) State and output response.** Iterating the state equation gives\n\\[\nx[k]=A^k x[0]+\\sum_{j=0}^{k-1}A^{k-1-j}Bu[j].\n\\]\nIndeed, this holds at \\(k=0\\) with an empty sum. If it holds at \\(k\\), multiplying by \\(A\\) and adding \\(Bu[k]\\) gives the formula at \\(k+1\\), with \\(Bu[k]\\) as the last term of the new sum. Substituting into \\(y[k]=Cx[k]+Du[k]\\) yields\n\\[\ny[k]=CA^k x[0]+\\sum_{j=0}^{k-1}CA^{k-1-j}Bu[j]+Du[k].\n\\]\n\n**(b) Unforced stability.** With \\(u[k]=0\\), the state is \\(x[k]=A^kx[0]\\). If this converges to zero for every initial state, taking \\(x[0]\\) to be each coordinate vector shows that every column of \\(A^k\\) tends to zero. Hence \\(A^k\\to0\\). For any eigenvalue \\(\\lambda\\) and corresponding nonzero eigenvector \\(v\\) (possibly complex), it follows that \\(A^kv=\\lambda^kv\\to0\\), which requires \\(|\\lambda|<1\\).\n\nConversely, suppose every eigenvalue satisfies \\(|\\lambda|<1\\). Consider a Jordan block \\(J=\\lambda I+N\\) of size \\(m\\), where \\(N^m=0\\). If \\(\\lambda=0\\), then \\(J^k=0\\) for \\(k\\ge m\\). Otherwise, for \\(k\\ge m\\),\n\\[\nJ^k=\\sum_{r=0}^{m-1}\\binom{k}{r}\\lambda^{k-r}N^r.\n\\]\nFor each fixed \\(r\\), the binomial coefficient grows at most polynomially in \\(k\\), while \\(|\\lambda|^{k-r}\\) decays exponentially. Thus every block power tends to zero. By similarity, \\(A^k\\to0\\), so \\(x[k]\\to0\\) for every initial state.\n\n**(c) Sinusoidal steady state.** Assume a real system with scalar input and output, and set \\(z=e^{i\\omega}\\). Since \\(|z|=1\\) and every eigenvalue of \\(A\\) lies strictly inside the unit circle, \\(zI-A\\) is invertible. For the complex input \\(z^k\\), seek a particular state \\(qz^k\\). The state equation requires\n\\[\nzq=Aq+B,\\qquad q=(zI-A)^{-1}B.\n\\]\nTaking imaginary parts gives a particular state for the input \\(\\sin(\\omega k)\\). Any difference between the actual state and this particular state evolves by the unforced equation and hence tends to zero by (b). The steady-state output is therefore\n\\[\ny_{\\mathrm{ss}}[k]=\\operatorname{Im}\\!\\left[(Cq+D)e^{i\\omega k}\\right].\n\\]\nWriting \\(Cq+D=Me^{i\\phi}\\) gives \\(y_{\\mathrm{ss}}[k]=M\\sin(\\omega k+\\phi)\\). Thus \\(M=|Cq+D|\\) and \\(\\phi=\\arg(Cq+D)\\) modulo \\(2\\pi\\); if \\(M=0\\), the phase is immaterial.\n\n**(d) First-order perturbation model.** An equilibrium satisfies \\(f(x_e,u_e)=x_e\\). Set \\(y_e=h(x_e,u_e)\\) and define \\(\\delta x[k]=x[k]-x_e\\), \\(\\delta u[k]=u[k]-u_e\\), and \\(\\delta y[k]=y[k]-y_e\\). With \\(\\eta_k=(\\delta x[k],\\delta u[k])\\), differentiability gives\n\\[\n\\begin{aligned}\n\\delta x[k+1]&=A\\delta x[k]+B\\delta u[k]+o(\\|\\eta_k\\|),\\\\\n\\delta y[k]&=C\\delta x[k]+D\\delta u[k]+o(\\|\\eta_k\\|),\n\\end{aligned}\n\\]\nas \\(\\eta_k\\to0\\), where \\(A=f_x,\\ B=f_u,\\ C=h_x,\\ D=h_u\\) are evaluated at \\((x_e,u_e)\\). Dropping the remainders gives the linearized model.\n\n**Final answer.** With \\(\\rho(A)=\\max_{\\lambda\\in\\sigma(A)}|\\lambda|\\), the four results are\n\\[\n\\boxed{\\begin{aligned}\n\\text{(a)}\\quad &y[k]=CA^kx[0]+\\sum_{j=0}^{k-1}CA^{k-1-j}Bu[j]+Du[k],\\\\\n\\text{(b)}\\quad &A^kx[0]\\to0\\ \\text{for every }x[0]\\quad\\Longleftrightarrow\\quad \\rho(A)<1,\\\\\n\\text{(c)}\\quad &Me^{i\\phi}=C(e^{i\\omega}I-A)^{-1}B+D,\\\\\n\\text{(d)}\\quad &\\delta x[k+1]=A\\delta x[k]+B\\delta u[k],\\qquad\n\\delta y[k]=C\\delta x[k]+D\\delta u[k]\\quad\\text{(to first order).}\n\\end{aligned}}\n\\]",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 298,
+   "completion_tokens": 1326,
+   "total_tokens": 1624,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 115,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "**(a) State and output response.** Iterating the state equation gives\n\\[\nx[k]=A^k x[0]+\\sum_{j=0}^{k-1}A^{k-1-j}Bu[j].\n\\]\nIndeed, this holds at \\(k=0\\) with an empty sum. If it holds at \\(k\\), multiplying by \\(A\\) and adding \\(Bu[k]\\) gives the formula at \\(k+1\\), with \\(Bu[k]\\) as the last term of the new sum. Substituting into \\(y[k]=Cx[k]+Du[k]\\) yields\n\\[\ny[k]=CA^k x[0]+\\sum_{j=0}^{k-1}CA^{k-1-j}Bu[j]+Du[k].\n\\]\n\n**(b) Unforced stability.** With \\(u[k]=0\\), the state is \\(x[k]=A^kx[0]\\). If this converges to zero for every initial state, taking \\(x[0]\\) to be each coordinate vector shows that every column of \\(A^k\\) tends to zero. Hence \\(A^k\\to0\\). For any eigenvalue \\(\\lambda\\) and corresponding nonzero eigenvector \\(v\\) (possibly complex), it follows that \\(A^kv=\\lambda^kv\\to0\\), which requires \\(|\\lambda|<1\\).\n\nConversely, suppose every eigenvalue satisfies \\(|\\lambda|<1\\). Consider a Jordan block \\(J=\\lambda I+N\\) of size \\(m\\), where \\(N^m=0\\). If \\(\\lambda=0\\), then \\(J^k=0\\) for \\(k\\ge m\\). Otherwise, for \\(k\\ge m\\),\n\\[\nJ^k=\\sum_{r=0}^{m-1}\\binom{k}{r}\\lambda^{k-r}N^r.\n\\]\nFor each fixed \\(r\\), the binomial coefficient grows at most polynomially in \\(k\\), while \\(|\\lambda|^{k-r}\\) decays exponentially. Thus every block power tends to zero. By similarity, \\(A^k\\to0\\), so \\(x[k]\\to0\\) for every initial state.\n\n**(c) Sinusoidal steady state.** Assume a real system with scalar input and output, and set \\(z=e^{i\\omega}\\). Since \\(|z|=1\\) and every eigenvalue of \\(A\\) lies strictly inside the unit circle, \\(zI-A\\) is invertible. For the complex input \\(z^k\\), seek a particular state \\(qz^k\\). The state equation requires\n\\[\nzq=Aq+B,\\qquad q=(zI-A)^{-1}B.\n\\]\nTaking imaginary parts gives a particular state for the input \\(\\sin(\\omega k)\\). Any difference between the actual state and this particular state evolves by the unforced equation and hence tends to zero by (b). The steady-state output is therefore\n\\[\ny_{\\mathrm{ss}}[k]=\\operatorname{Im}\\!\\left[(Cq+D)e^{i\\omega k}\\right].\n\\]\nWriting \\(Cq+D=Me^{i\\phi}\\) gives \\(y_{\\mathrm{ss}}[k]=M\\sin(\\omega k+\\phi)\\). Thus \\(M=|Cq+D|\\) and \\(\\phi=\\arg(Cq+D)\\) modulo \\(2\\pi\\); if \\(M=0\\), the phase is immaterial.\n\n**(d) First-order perturbation model.** An equilibrium satisfies \\(f(x_e,u_e)=x_e\\). Set \\(y_e=h(x_e,u_e)\\) and define \\(\\delta x[k]=x[k]-x_e\\), \\(\\delta u[k]=u[k]-u_e\\), and \\(\\delta y[k]=y[k]-y_e\\). With \\(\\eta_k=(\\delta x[k],\\delta u[k])\\), differentiability gives\n\\[\n\\begin{aligned}\n\\delta x[k+1]&=A\\delta x[k]+B\\delta u[k]+o(\\|\\eta_k\\|),\\\\\n\\delta y[k]&=C\\delta x[k]+D\\delta u[k]+o(\\|\\eta_k\\|),\n\\end{aligned}\n\\]\nas \\(\\eta_k\\to0\\), where \\(A=f_x,\\ B=f_u,\\ C=h_x,\\ D=h_u\\) are evaluated at \\((x_e,u_e)\\). Dropping the remainders gives the linearized model.\n\n**Final answer.** With \\(\\rho(A)=\\max_{\\lambda\\in\\sigma(A)}|\\lambda|\\), the four results are\n\\[\n\\boxed{\\begin{aligned}\n\\text{(a)}\\quad &y[k]=CA^kx[0]+\\sum_{j=0}^{k-1}CA^{k-1-j}Bu[j]+Du[k],\\\\\n\\text{(b)}\\quad &A^kx[0]\\to0\\ \\text{for every }x[0]\\quad\\Longleftrightarrow\\quad \\rho(A)<1,\\\\\n\\text{(c)}\\quad &Me^{i\\phi}=C(e^{i\\omega}I-A)^{-1}B+D,\\\\\n\\text{(d)}\\quad &\\delta x[k+1]=A\\delta x[k]+B\\delta u[k],\\qquad\n\\delta y[k]=C\\delta x[k]+D\\delta u[k]\\quad\\text{(to first order).}\n\\end{aligned}}\n\\]",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

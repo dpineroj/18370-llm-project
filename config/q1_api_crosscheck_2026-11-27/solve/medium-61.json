@@ -1,0 +1,44 @@
+{
+ "problem": "medium-61",
+ "time": "2026-11-28T02:47:45.911396+00:00",
+ "has_figure": "true",
+ "request_text": "(Sensitivity of feedback and feedforward) For Figure 11.1 let $G_{yr}$ relate the measured signal $y$ to reference $r$. Show that its sensitivities to $F$ and $C$ are\n\n$$\n\\frac{dG_{yr}}{dF} = \\frac{CP}{1 + PC}, \\qquad \\frac{dG_{yr}}{dC} = \\frac{FP}{(1 + PC)^2} = \\frac{G_{yr} S}{C}.\n$$\n\nThe figure this problem refers to is on the attached page image.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2lfSzmdyKJ8CFWaoUztDumB4xFi",
+  "object": "chat.completion",
+  "created": 1795834075,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Set the disturbance \\(d\\) and measurement noise \\(n\\) to zero to isolate the transfer from \\(r\\) to \\(y\\). The negative-feedback junction gives \\(E=FR-Y\\), and the controller and plant give \\(Y=PC\\,E\\). Thus\n\\[\nY=PC(FR-Y)\n\\quad\\Longrightarrow\\quad\nG_{yr}=\\frac{Y}{R}=\\frac{FPC}{1+PC}.\n\\]\n\nSince \\(F\\) appears only as a multiplier, its derivative is \\(PC/(1+PC)\\). For \\(C\\), hold \\(F\\) and \\(P\\) fixed and apply the quotient rule:\n\\[\n\\frac{\\partial G_{yr}}{\\partial C}\n=\\frac{FP(1+PC)-(FPC)P}{(1+PC)^2}\n=\\frac{FP}{(1+PC)^2}.\n\\]\n\nWith the loop sensitivity \\(S=1/(1+PC)\\), the final result is\n\\[\n\\boxed{\\frac{\\partial G_{yr}}{\\partial F}=\\frac{CP}{1+PC},\n\\qquad\n\\frac{\\partial G_{yr}}{\\partial C}\n=\\frac{FP}{(1+PC)^2}\n=\\frac{G_{yr}S}{C}.}\n\\]",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 10129,
+   "completion_tokens": 280,
+   "total_tokens": 10409,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "Set the disturbance \\(d\\) and measurement noise \\(n\\) to zero to isolate the transfer from \\(r\\) to \\(y\\). The negative-feedback junction gives \\(E=FR-Y\\), and the controller and plant give \\(Y=PC\\,E\\). Thus\n\\[\nY=PC(FR-Y)\n\\quad\\Longrightarrow\\quad\nG_{yr}=\\frac{Y}{R}=\\frac{FPC}{1+PC}.\n\\]\n\nSince \\(F\\) appears only as a multiplier, its derivative is \\(PC/(1+PC)\\). For \\(C\\), hold \\(F\\) and \\(P\\) fixed and apply the quotient rule:\n\\[\n\\frac{\\partial G_{yr}}{\\partial C}\n=\\frac{FP(1+PC)-(FPC)P}{(1+PC)^2}\n=\\frac{FP}{(1+PC)^2}.\n\\]\n\nWith the loop sensitivity \\(S=1/(1+PC)\\), the final result is\n\\[\n\\boxed{\\frac{\\partial G_{yr}}{\\partial F}=\\frac{CP}{1+PC},\n\\qquad\n\\frac{\\partial G_{yr}}{\\partial C}\n=\\frac{FP}{(1+PC)^2}\n=\\frac{G_{yr}S}{C}.}\n\\]",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

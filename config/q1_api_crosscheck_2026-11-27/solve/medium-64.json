@@ -1,0 +1,45 @@
+{
+ "problem": "medium-64",
+ "time": "2026-11-28T02:48:25.518483+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\n(Rejecting sinusoidal disturbances) Let $P(s) = 1/s$ and\n\n$$\nC(s) = k_p + \\frac{k_s s}{s^2 + 2\\zeta\\omega_0 s + \\omega_0^2}, \\qquad k_p, k_s, \\zeta, \\omega_0 > 0.\n$$\n\nDerive the controller gain at $\\omega_0$ and show how it grows as $\\zeta$ decreases. Use $u = C(r - y)$ and $y = P(u + d)$. For the numerical comparison take $k_p = k_s = \\omega_0 = 1$, $\\zeta = 0.05$, $r = 0$, $d(t) = \\sin t$, and zero initial conditions. Plot the loop Bode response and simulate to $t = 100$. Compare disturbance attenuation with the PI controller $1 + 1/s$. The denominator and resonance gain must use the same normalization.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2mA6JqEbzCWCfatZ9BVMq5qPNuf",
+  "object": "chat.completion",
+  "created": 1795834106,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "At \\(s=j\\omega_0\\), the terms \\(s^2\\) and \\(\\omega_0^2\\) cancel, so the controller gain is real and positive:\n\\[\nC(j\\omega_0)\n=k_p+\\frac{k_s j\\omega_0}{j\\,2\\zeta\\omega_0^2}\n=k_p+\\frac{k_s}{2\\zeta\\omega_0}.\n\\]\nThus halving \\(\\zeta\\) doubles the resonant contribution to the gain, while leaving \\(k_p\\) unchanged. The factor \\(\\omega_0\\) in this result follows from using the denominator \\(s^2+2\\zeta\\omega_0s+\\omega_0^2\\).\n\nWith \\(r=0\\), the feedback equations give \\(y=P(d-Cy)\\). The loop transfer function is \\(L=PC\\), but the transfer function for the **plant-input disturbance** is\n\\[\nG_d(s)=\\frac{Y(s)}{D(s)}=\\frac{P(s)}{1+L(s)}=\\frac{1}{s+C(s)}.\n\\]\nConsequently,\n\\[\n|G_d(j\\omega_0)|\n=\\frac{1}{\\sqrt{\\bigl(k_p+k_s/(2\\zeta\\omega_0)\\bigr)^2+\\omega_0^2}}.\n\\]\nDecreasing \\(\\zeta\\) therefore reduces the steady-state output amplitude at the target frequency.\n\n### Numerical comparison\n\nFor the given parameters, \\(C(j)=11\\). The following transfer functions give the loop Bode plots and the disturbance simulations, respectively:\n\n| Controller | \\(L(s)=P(s)C(s)\\) | \\(G_d(s)=Y(s)/D(s)\\) |\n|---|---|---|\n| Resonant | \\(\\displaystyle\\frac{s^2+1.1s+1}{s(s^2+0.1s+1)}\\) | \\(\\displaystyle\\frac{s^2+0.1s+1}{s^3+1.1s^2+2.1s+1}\\) |\n| PI | \\(\\displaystyle\\frac{s+1}{s^2}\\) | \\(\\displaystyle\\frac{s}{s^2+s+1}\\) |\n\nAt \\(1\\ \\mathrm{rad/s}\\), the resonant loop has \\(L(j)=-11j\\) (\\(20.83\\ \\mathrm{dB},-90^\\circ\\)), while the PI loop has \\(L(j)=-1-j\\) (\\(3.01\\ \\mathrm{dB},-135^\\circ\\)). Both closed loops are stable. For \\(d(t)=\\sin t\\), their steady-state outputs follow from \\(G_{d,\\mathrm{res}}(j)=1/(11+j)\\) and \\(G_{d,\\mathrm{PI}}(j)=1\\):\n\\[\ny_{\\mathrm{res,ss}}(t)=\\frac{11\\sin t-\\cos t}{122},\n\\qquad\ny_{\\mathrm{PI,ss}}(t)=\\sin t.\n\\]\n\nThe following code plots the loop Bode responses and simulates both outputs from zero initial conditions through \\(t=100\\):\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy import signal\n\n# Each entry is (loop transfer function, disturbance transfer function).\nsystems = {\n    \"Resonant\": (signal.TransferFunction([1, 1.1, 1], [1, 0.1, 1, 0]),\n                 signal.TransferFunction([1, 0.1, 1], [1, 1.1, 2.1, 1])),\n    \"PI\":       (signal.TransferFunction([1, 1], [1, 0, 0]),\n                 signal.TransferFunction([1, 0], [1, 1, 1]))\n}\n\nw = np.logspace(-2, 2, 2001)\nt = np.linspace(0, 100, 10001)\nfig, ax = plt.subplots(3, 1, figsize=(8, 8), constrained_layout=True)\n\nfor name, (L, Gd) in systems.items():\n    _, mag, phase = signal.bode(L, w=w)\n    ax[0].semilogx(w, mag, label=name)\n    ax[1].semilogx(w, phase, label=name)\n    _, y, _ = signal.lsim(Gd, U=np.sin(t), T=t)\n    ax[2].plot(t, y, label=name)\n\nfor a in ax[:2]:\n    a.axvline(1, color=\"gray\", linestyle=\":\", linewidth=1)\nax[0].set_ylabel(\"Loop magnitude (dB)\")\nax[1].set(xlabel=\"Frequency (rad/s)\", ylabel=\"Loop phase (deg)\")\nax[2].set(xlabel=\"Time (s)\", ylabel=\"Output y(t)\", xlim=(0, 100))\nfor a in ax:\n    a.grid(True, which=\"both\", alpha=0.3)\n    a.legend()\nplt.show()\n```\n\n**Final answer:** The controller gain at \\(\\omega_0\\) is \\(k_p+k_s/(2\\zeta\\omega_0)\\). For the specified unit sinusoid, the resonant controller gives a steady-state output amplitude of \\(1/\\sqrt{122}\\approx 0.0905\\), versus \\(1\\) for PI. This is **\\(20.86\\ \\mathrm{dB}\\) more disturbance attenuation** at \\(1\\ \\mathrm{rad/s}\\).",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 242,
+   "completion_tokens": 1836,
+   "total_tokens": 2078,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 627,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "At \\(s=j\\omega_0\\), the terms \\(s^2\\) and \\(\\omega_0^2\\) cancel, so the controller gain is real and positive:\n\\[\nC(j\\omega_0)\n=k_p+\\frac{k_s j\\omega_0}{j\\,2\\zeta\\omega_0^2}\n=k_p+\\frac{k_s}{2\\zeta\\omega_0}.\n\\]\nThus halving \\(\\zeta\\) doubles the resonant contribution to the gain, while leaving \\(k_p\\) unchanged. The factor \\(\\omega_0\\) in this result follows from using the denominator \\(s^2+2\\zeta\\omega_0s+\\omega_0^2\\).\n\nWith \\(r=0\\), the feedback equations give \\(y=P(d-Cy)\\). The loop transfer function is \\(L=PC\\), but the transfer function for the **plant-input disturbance** is\n\\[\nG_d(s)=\\frac{Y(s)}{D(s)}=\\frac{P(s)}{1+L(s)}=\\frac{1}{s+C(s)}.\n\\]\nConsequently,\n\\[\n|G_d(j\\omega_0)|\n=\\frac{1}{\\sqrt{\\bigl(k_p+k_s/(2\\zeta\\omega_0)\\bigr)^2+\\omega_0^2}}.\n\\]\nDecreasing \\(\\zeta\\) therefore reduces the steady-state output amplitude at the target frequency.\n\n### Numerical comparison\n\nFor the given parameters, \\(C(j)=11\\). The following transfer functions give the loop Bode plots and the disturbance simulations, respectively:\n\n| Controller | \\(L(s)=P(s)C(s)\\) | \\(G_d(s)=Y(s)/D(s)\\) |\n|---|---|---|\n| Resonant | \\(\\displaystyle\\frac{s^2+1.1s+1}{s(s^2+0.1s+1)}\\) | \\(\\displaystyle\\frac{s^2+0.1s+1}{s^3+1.1s^2+2.1s+1}\\) |\n| PI | \\(\\displaystyle\\frac{s+1}{s^2}\\) | \\(\\displaystyle\\frac{s}{s^2+s+1}\\) |\n\nAt \\(1\\ \\mathrm{rad/s}\\), the resonant loop has \\(L(j)=-11j\\) (\\(20.83\\ \\mathrm{dB},-90^\\circ\\)), while the PI loop has \\(L(j)=-1-j\\) (\\(3.01\\ \\mathrm{dB},-135^\\circ\\)). Both closed loops are stable. For \\(d(t)=\\sin t\\), their steady-state outputs follow from \\(G_{d,\\mathrm{res}}(j)=1/(11+j)\\) and \\(G_{d,\\mathrm{PI}}(j)=1\\):\n\\[\ny_{\\mathrm{res,ss}}(t)=\\frac{11\\sin t-\\cos t}{122},\n\\qquad\ny_{\\mathrm{PI,ss}}(t)=\\sin t.\n\\]\n\nThe following code plots the loop Bode responses and simulates both outputs from zero initial conditions through \\(t=100\\):\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy import signal\n\n# Each entry is (loop transfer function, disturbance transfer function).\nsystems = {\n    \"Resonant\": (signal.TransferFunction([1, 1.1, 1], [1, 0.1, 1, 0]),\n                 signal.TransferFunction([1, 0.1, 1], [1, 1.1, 2.1, 1])),\n    \"PI\":       (signal.TransferFunction([1, 1], [1, 0, 0]),\n                 signal.TransferFunction([1, 0], [1, 1, 1]))\n}\n\nw = np.logspace(-2, 2, 2001)\nt = np.linspace(0, 100, 10001)\nfig, ax = plt.subplots(3, 1, figsize=(8, 8), constrained_layout=True)\n\nfor name, (L, Gd) in systems.items():\n    _, mag, phase = signal.bode(L, w=w)\n    ax[0].semilogx(w, mag, label=name)\n    ax[1].semilogx(w, phase, label=name)\n    _, y, _ = signal.lsim(Gd, U=np.sin(t), T=t)\n    ax[2].plot(t, y, label=name)\n\nfor a in ax[:2]:\n    a.axvline(1, color=\"gray\", linestyle=\":\", linewidth=1)\nax[0].set_ylabel(\"Loop magnitude (dB)\")\nax[1].set(xlabel=\"Frequency (rad/s)\", ylabel=\"Loop phase (deg)\")\nax[2].set(xlabel=\"Time (s)\", ylabel=\"Output y(t)\", xlim=(0, 100))\nfor a in ax:\n    a.grid(True, which=\"both\", alpha=0.3)\n    a.legend()\nplt.show()\n```\n\n**Final answer:** The controller gain at \\(\\omega_0\\) is \\(k_p+k_s/(2\\zeta\\omega_0)\\). For the specified unit sinusoid, the resonant controller gives a steady-state output amplitude of \\(1/\\sqrt{122}\\approx 0.0905\\), versus \\(1\\) for PI. This is **\\(20.86\\ \\mathrm{dB}\\) more disturbance attenuation** at \\(1\\ \\mathrm{rad/s}\\).",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

@@ -1,0 +1,7 @@
+{
+ "problem": "hard-40",
+ "time": "2026-11-30T17:05:03.849540+00:00",
+ "has_figure": "false",
+ "request_text": "(Non-maintainable equilibria) Consider the normalized pendulum-on-cart model\n\n$$\n\\frac{d^2 x}{dt^2} = u, \\qquad \\frac{d^2\\theta}{dt^2} = -\\theta + u,\n$$\n\nwhere $x$ is cart position and $\\theta$ is pendulum angle. Can a prescribed nonzero angle $\\theta = \\theta_0$ occur as an equilibrium of the full state $(x, \\dot{x}, \\theta, \\dot{\\theta})$ under a constant input? Require constant cart position and zero cart and pendulum velocities. Justify the answer using both equations. A trajectory with continuously accelerating cart motion does not count as an equilibrium in this exercise.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

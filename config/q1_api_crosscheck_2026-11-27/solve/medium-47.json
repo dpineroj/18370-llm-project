@@ -1,0 +1,44 @@
+{
+ "problem": "medium-47",
+ "time": "2026-11-28T02:35:26.121160+00:00",
+ "has_figure": "true",
+ "request_text": "Using block-diagram algebra, show that the transfer functions from $d$ to $y$ and $n$ to $y$ in Figure 8.7 are\n\n$$\nG_{yd} = \\frac{P}{1 + PC}, \\qquad G_{yn} = \\frac{1}{1 + PC}.\n$$\n\nThe figure this problem refers to is on the attached page image.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2ZmZXyB4bHh7CeMBszCel5G1Eta",
+  "object": "chat.completion",
+  "created": 1795833338,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Set the reference \\(R=0\\). The negative feedback then gives \\(E=-Y\\), so the controller output is \\(U=CE=-CY\\).\n\nThe disturbance \\(D\\) is added **before** the plant \\(P\\), while the noise \\(N\\) is added **after** it. Thus\n\\[\nY=P(U+D)+N=P(-CY+D)+N.\n\\]\nCollecting the terms in \\(Y\\) gives\n\\[\n(1+PC)Y=PD+N.\n\\]\n\nSetting \\(N=0\\) for the disturbance response and \\(D=0\\) for the noise response yields\n\\[\n\\boxed{\nG_{yd}=\\left.\\frac{Y}{D}\\right|_{R=N=0}=\\frac{P}{1+PC},\n\\qquad\nG_{yn}=\\left.\\frac{Y}{N}\\right|_{R=D=0}=\\frac{1}{1+PC}.\n}\n\\]",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 10086,
+   "completion_tokens": 208,
+   "total_tokens": 10294,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "Set the reference \\(R=0\\). The negative feedback then gives \\(E=-Y\\), so the controller output is \\(U=CE=-CY\\).\n\nThe disturbance \\(D\\) is added **before** the plant \\(P\\), while the noise \\(N\\) is added **after** it. Thus\n\\[\nY=P(U+D)+N=P(-CY+D)+N.\n\\]\nCollecting the terms in \\(Y\\) gives\n\\[\n(1+PC)Y=PD+N.\n\\]\n\nSetting \\(N=0\\) for the disturbance response and \\(D=0\\) for the noise response yields\n\\[\n\\boxed{\nG_{yd}=\\left.\\frac{Y}{D}\\right|_{R=N=0}=\\frac{P}{1+PC},\n\\qquad\nG_{yn}=\\left.\\frac{Y}{N}\\right|_{R=D=0}=\\frac{1}{1+PC}.\n}\n\\]",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

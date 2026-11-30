@@ -1,0 +1,45 @@
+{
+ "problem": "medium-33",
+ "time": "2026-11-28T02:34:14.881490+00:00",
+ "has_figure": "false",
+ "request_text": "(Double integrator) Consider the double integrator. Find a piecewise-constant control strategy that drives the system from the origin to the state $x = (1, 1)$.\n\nUse the standard state equations $\\dot{x}_1 = x_2$, $\\dot{x}_2 = u$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2YRUcM7rXcpHTUosFqkSh2NZtRg",
+  "object": "chat.completion",
+  "created": 1795833255,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Apply \\(u=1\\) for one second. Starting from the origin, this gives \\(x_2(t)=t\\) and \\(x_1(t)=t^2/2\\), so \\(x(1)=(1/2,1)\\). Then set \\(u=0\\): the velocity stays at \\(1\\), so the system covers the remaining distance \\(1/2\\) in half a second.\n\nThus a piecewise-constant control is\n\\[\n\\boxed{\nu(t)=\n\\begin{cases}\n1, & 0\\le t<1,\\\\\n0, & 1\\le t\\le \\tfrac32,\n\\end{cases}\n\\qquad x\\!\\left(\\tfrac32\\right)=(1,1).\n}\n\\]",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 81,
+   "completion_tokens": 241,
+   "total_tokens": 322,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 65,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "Apply \\(u=1\\) for one second. Starting from the origin, this gives \\(x_2(t)=t\\) and \\(x_1(t)=t^2/2\\), so \\(x(1)=(1/2,1)\\). Then set \\(u=0\\): the velocity stays at \\(1\\), so the system covers the remaining distance \\(1/2\\) in half a second.\n\nThus a piecewise-constant control is\n\\[\n\\boxed{\nu(t)=\n\\begin{cases}\n1, & 0\\le t<1,\\\\\n0, & 1\\le t\\le \\tfrac32,\n\\end{cases}\n\\qquad x\\!\\left(\\tfrac32\\right)=(1,1).\n}\n\\]",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

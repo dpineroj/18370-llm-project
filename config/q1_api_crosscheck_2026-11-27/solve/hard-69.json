@@ -1,0 +1,7 @@
+{
+ "problem": "hard-69",
+ "time": "2026-11-30T17:05:05.303477+00:00",
+ "has_figure": "false",
+ "request_text": "(H-infinity control) Consider\n\n$$\nH(P, C) = \\frac{1}{1 + PC}\\begin{bmatrix} 1 & P \\\\ C & PC \\end{bmatrix}.\n$$\n\nShow that its singular values at each frequency are 0 and\n\n$$\n\\bar{\\sigma}(\\omega) = \\frac{\\sqrt{(1 + |P(i\\omega)|^2)(1 + |C(i\\omega)|^2)}}{|1 + P(i\\omega)C(i\\omega)|},\n$$\n\nso $\\|H(P, C)\\|_\\infty = \\sup_\\omega \\bar{\\sigma}(\\omega)$. Show also that this norm equals $1/d_v(P, -1/C)$, where $d_v$ is the minimum chordal distance between frequency responses. Explain how its reciprocal generalizes the closest distance from the Nyquist plot to the critical point.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

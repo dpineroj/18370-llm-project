@@ -1,0 +1,7 @@
+{
+ "problem": "hard-11",
+ "time": "2026-11-30T17:05:02.617303+00:00",
+ "has_figure": "false",
+ "request_text": "Let $C$ internally stabilize the unity negative-feedback loop for plant $P$. The perturbed plant is\n\n$$\nP_\\Delta = \\frac{P}{1 + \\Delta W_2 P}, \\qquad \\|\\Delta\\|_\\infty \\le 1,\n$$\n\nwhere $\\Delta$ is stable proper and $W_2 P$ is stable strictly proper. Assume all rational interconnections are well posed. With $S = 1/(1 + PC)$, prove that\n\n$$\n\\|W_2 P S\\|_\\infty < 1\n$$\n\nis sufficient for internal stability for every admissible $\\Delta$. Identify the stable nominal transfer function seen by the uncertainty.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

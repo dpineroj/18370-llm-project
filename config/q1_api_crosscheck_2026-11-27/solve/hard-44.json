@@ -1,0 +1,7 @@
+{
+ "problem": "hard-44",
+ "time": "2026-11-30T17:05:04.060072+00:00",
+ "has_figure": "false",
+ "request_text": "(Bicycle observability) Let the input be steering angle $\\delta$, output the measured tilt $y = \\varphi$, and\n\n$$\n\\ddot{\\varphi} = r\\varphi + q\\dot{\\delta} + t\\delta, \\qquad r = mgh/J, \\quad q = D v_0/(Jb), \\quad t = m v_0^2 h/(Jb),\n$$\n\nwith $J, b, m, g, h > 0$. Introduce the proper state realization $x_1 = \\varphi$, $x_2 = \\dot{\\varphi} - q\\delta$. Derive $A, B, C$ and determine whether the two-state realization is observable. Discuss whether zero forward velocity changes observability, and distinguish it from loss of reachability.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

@@ -1,0 +1,7 @@
+{
+ "problem": "medium-13",
+ "time": "2026-11-30T17:05:01.255639+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\nUse the normalized third-order Butterworth low-pass filter\n\n$$\nW_1(s) = \\frac{1}{s^3 + 2s^2 + 2s + 1},\n$$\n\nwhich has unity DC gain and cutoff 1 rad/s. Plot $|W_1(\\sigma + j\\omega)|$ against $\\omega \\ge 0$ for $\\sigma = 0.1$, $1$, and $10$. Label the axes and compare the three curves.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

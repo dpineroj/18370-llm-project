@@ -1,0 +1,7 @@
+{
+ "problem": "hard-61",
+ "time": "2026-11-30T17:05:04.973453+00:00",
+ "has_figure": "false",
+ "request_text": "For a system with a positive real right-half-plane pole $p$ and a distinct positive real right-half-plane zero $z$ (or a time delay $\\tau$), prove the applicable sensitivity bounds for an internally stabilizing controller:\n\n$$\n\\sup_\\omega |S(i\\omega)| \\ge \\frac{p + z}{|p - z|}, \\qquad \\sup_\\omega |T(i\\omega)| \\ge e^{p\\tau}.\n$$\n\nHere $S = 1/(1 + PC)$ and $T = PC/(1 + PC)$. Hint: Use the maximum modulus theorem.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

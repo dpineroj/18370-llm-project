@@ -1,0 +1,7 @@
+{
+ "problem": "hard-21",
+ "time": "2026-11-30T17:05:03.069278+00:00",
+ "has_figure": "false",
+ "request_text": "Solve the model-matching problem\n\n$$\n\\min_{Q \\in RH_\\infty} \\|T_1 - T_2 Q\\|_\\infty, \\qquad T_1(s) = \\frac{s}{s + 10}, \\qquad T_2(s) = \\frac{s - 1}{s^2 + s + 1}.\n$$\n\nHere $RH_\\infty$ consists of proper real-rational transfer functions with poles in the open left half-plane. State the optimal value, exhibit an admissible minimizer, and justify the lower bound using high-frequency behavior.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

@@ -1,0 +1,7 @@
+{
+ "problem": "hard-07",
+ "time": "2026-11-30T17:05:02.440700+00:00",
+ "has_figure": "false",
+ "request_text": "Let $P_\\alpha(s)$ depend continuously on $\\alpha \\in [0, 1]$, with poles moving continuously. True or false: If a controller stabilizes $P_\\alpha$ for every $\\alpha$, then $P_\\alpha$ has the same number of right-half-plane poles for every $\\alpha$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

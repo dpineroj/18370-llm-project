@@ -1,0 +1,45 @@
+{
+ "problem": "medium-65",
+ "time": "2026-11-28T02:49:01.092029+00:00",
+ "has_figure": "false",
+ "request_text": "(Uncertainty descriptions) Let $P_1 = 1/(s + 1)$ and $P_a = 1/(s + a)$, with nonzero real $a$. Define additive, multiplicative, and feedback uncertainty respectively by\n\n$$\nP_a = P_1 + \\Delta_A, \\qquad P_a = P_1(1 + \\Delta_M), \\qquad P_a = \\frac{P_1}{1 + \\Delta_F P_1}.\n$$\n\nAn admissible uncertainty is proper real-rational with poles in the open left half-plane and finite H-infinity norm. A bounded continuous path means a path of such uncertainties continuous in that norm and uniformly bounded along the path. Show that additive and multiplicative descriptions permit a path from $a = 1$ to a given $a > 0$ but not to $a < 0$. Show that the feedback description permits either sign. Plant models on the feedback path need not themselves be stable.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2mnz5AnUALRoF5IQUcmV2a8XEFm",
+  "object": "chat.completion",
+  "created": 1795834145,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Solving the three defining identities for the uncertainties gives\n\\[\n\\Delta_A(a)=\\frac{1-a}{(s+a)(s+1)},\\qquad\n\\Delta_M(a)=\\frac{1-a}{s+a},\\qquad\n\\Delta_F(a)=P_a^{-1}-P_1^{-1}=a-1.\n\\]\n\n**Additive and multiplicative uncertainty.** For \\(a>0\\), take \\(b(t)=1+t(a-1)\\), \\(0\\le t\\le1\\). Then \\(b(t)\\ge m:=\\min\\{1,a\\}>0\\), so \\(\\Delta_A(b(t))\\) and \\(\\Delta_M(b(t))\\) are proper and stable throughout. To see norm continuity, note that for \\(b,c\\ge m\\),\n\\[\n\\|P_b-P_c\\|_\\infty\n=\\left\\|\\frac{c-b}{(s+b)(s+c)}\\right\\|_\\infty\n\\le \\frac{|b-c|}{m^2}.\n\\]\nThus both \\(\\Delta_A(b)=P_b-P_1\\) and \\(\\Delta_M(b)=(1-b)P_b\\) vary continuously in norm. The paths are uniformly bounded by continuity on \\([0,1]\\).\n\nFor \\(a<0\\), both required endpoint uncertainties have an uncancelled pole at \\(s=-a>0\\). The endpoint itself is therefore inadmissible, ruling out any admissible path.\n\n**Feedback uncertainty.** For either sign of \\(a\\), take\n\\[\n\\Delta_F(t)=t(a-1),\\qquad 0\\le t\\le1.\n\\]\nThese are real constants with \\(\\|\\Delta_F(t)\\|_\\infty=t|a-1|\\), so the path is admissible, norm-continuous, and uniformly bounded. Its plant is\n\\[\n\\frac{P_1}{1+\\Delta_F(t)P_1}=\\frac{1}{s+1+t(a-1)}.\n\\]\nFor \\(a<0\\), the plant passes through \\(1/s\\) before its pole enters the right half-plane. This does not violate admissibility: stability is required of the uncertainty, not of the intermediate plant.\n\n**Final answer:** Among nonzero real targets, additive and multiplicative uncertainty admit a bounded continuous path exactly when \\(a>0\\). Feedback uncertainty admits one for either sign of \\(a\\).",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 223,
+   "completion_tokens": 970,
+   "total_tokens": 1193,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 437,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "Solving the three defining identities for the uncertainties gives\n\\[\n\\Delta_A(a)=\\frac{1-a}{(s+a)(s+1)},\\qquad\n\\Delta_M(a)=\\frac{1-a}{s+a},\\qquad\n\\Delta_F(a)=P_a^{-1}-P_1^{-1}=a-1.\n\\]\n\n**Additive and multiplicative uncertainty.** For \\(a>0\\), take \\(b(t)=1+t(a-1)\\), \\(0\\le t\\le1\\). Then \\(b(t)\\ge m:=\\min\\{1,a\\}>0\\), so \\(\\Delta_A(b(t))\\) and \\(\\Delta_M(b(t))\\) are proper and stable throughout. To see norm continuity, note that for \\(b,c\\ge m\\),\n\\[\n\\|P_b-P_c\\|_\\infty\n=\\left\\|\\frac{c-b}{(s+b)(s+c)}\\right\\|_\\infty\n\\le \\frac{|b-c|}{m^2}.\n\\]\nThus both \\(\\Delta_A(b)=P_b-P_1\\) and \\(\\Delta_M(b)=(1-b)P_b\\) vary continuously in norm. The paths are uniformly bounded by continuity on \\([0,1]\\).\n\nFor \\(a<0\\), both required endpoint uncertainties have an uncancelled pole at \\(s=-a>0\\). The endpoint itself is therefore inadmissible, ruling out any admissible path.\n\n**Feedback uncertainty.** For either sign of \\(a\\), take\n\\[\n\\Delta_F(t)=t(a-1),\\qquad 0\\le t\\le1.\n\\]\nThese are real constants with \\(\\|\\Delta_F(t)\\|_\\infty=t|a-1|\\), so the path is admissible, norm-continuous, and uniformly bounded. Its plant is\n\\[\n\\frac{P_1}{1+\\Delta_F(t)P_1}=\\frac{1}{s+1+t(a-1)}.\n\\]\nFor \\(a<0\\), the plant passes through \\(1/s\\) before its pole enters the right half-plane. This does not violate admissibility: stability is required of the uncertainty, not of the intermediate plant.\n\n**Final answer:** Among nonzero real targets, additive and multiplicative uncertainty admit a bounded continuous path exactly when \\(a>0\\). Feedback uncertainty admits one for either sign of \\(a\\).",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

@@ -1,0 +1,45 @@
+{
+ "problem": "medium-26",
+ "time": "2026-11-28T02:33:35.482121+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\n(Root locus diagram) Consider $\\dot{x} = Ax + Bu$, $y = Cx$, with\n\n$$\nA = \\begin{bmatrix} 0 & 1 \\\\ 0 & -3 \\end{bmatrix} \\qquad B = \\begin{bmatrix} -1 \\\\ 4 \\end{bmatrix}, \\qquad C = [\\,1 \\quad 0\\,].\n$$\n\nWith feedback $u = -ky$, derive the eigenvalue loci for $k \\ge 0$. For a numerical plot, use $0 \\le k \\le 12$. Mark parameter values at repeated roots and at crossings of the imaginary axis.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2XoCkglVPivfEcrRuLmPKjwrm4j",
+  "object": "chat.completion",
+  "created": 1795833216,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "The closed-loop matrix is\n\\[\nA-kBC=\\begin{bmatrix}k&1\\\\-4k&-3\\end{bmatrix},\n\\]\nso its characteristic polynomial and eigenvalues are\n\\[\np(\\lambda)=\\lambda^2+(3-k)\\lambda+k,\\qquad\n\\lambda_\\pm(k)=\\frac{k-3\\pm\\sqrt{(k-1)(k-9)}}{2}.\n\\]\nThe discriminant vanishes at \\(k=1\\) and \\(k=9\\), giving repeated roots \\(-1\\) and \\(3\\), respectively.\n\nThe root locus has three parts as \\(k\\) increases:\n- **\\(0\\le k\\le 1\\):** The two roots start at \\(-3\\) and \\(0\\) and move toward each other on the real axis, meeting at \\(-1\\).\n- **\\(1<k<9\\):** The roots form a conjugate pair \\(x\\pm iy\\). Their sum gives \\(2x=k-3\\), and their product gives \\(x^2+y^2=k\\). Eliminating \\(k\\) yields\n  \\[\n  (x-1)^2+y^2=4.\n  \\]\n  Thus the branches trace the upper and lower semicircles from \\(-1\\) to \\(3\\). They cross the imaginary axis from left to right at \\(k=3\\), where \\(\\lambda=\\pm i\\sqrt3\\).\n- **\\(k\\ge9\\):** The roots separate from \\(3\\) along the real axis. One decreases toward \\(1\\), and the other increases without bound. At the plot cutoff \\(k=12\\), they are \\((9\\pm\\sqrt{33})/2\\).\n\nThe following code plots the locus and marks the requested parameter values:\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nk = np.linspace(0, 12, 1201)\nd = np.sqrt((k - 1)*(k - 9) + 0j)\nfor z in ((k - 3 + d)/2, (k - 3 - d)/2):\n    plt.plot(z.real, z.imag, color=\"C0\")\n\nplt.axhline(0, color=\"gray\", lw=0.7)\nplt.axvline(0, color=\"gray\", lw=0.7)\nfor x, y, label in [(0, 0, \"k=0\"), (-1, 0, \"k=1\"),\n                    (0, np.sqrt(3), \"k=3\"), (0, -np.sqrt(3), \"k=3\"),\n                    (3, 0, \"k=9\")]:\n    plt.plot(x, y, \"ko\", ms=4)\n    plt.annotate(label, (x, y), xytext=(5, 5), textcoords=\"offset points\")\nplt.xlabel(\"Re \u03bb\")\nplt.ylabel(\"Im \u03bb\")\nplt.axis(\"equal\")\nplt.show()\n```\n\n**Final answer:** The repeated roots are \\(\\boxed{\\lambda=-1\\text{ at }k=1}\\) and \\(\\boxed{\\lambda=3\\text{ at }k=9}\\). The imaginary-axis crossing is \\(\\boxed{\\lambda=\\pm i\\sqrt3\\text{ at }k=3}\\). The root \\(\\lambda=0\\) at \\(k=0\\) is also on the imaginary axis, but it is a starting point rather than a crossing for \\(k\\ge0\\).",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 171,
+   "completion_tokens": 1092,
+   "total_tokens": 1263,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 332,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "The closed-loop matrix is\n\\[\nA-kBC=\\begin{bmatrix}k&1\\\\-4k&-3\\end{bmatrix},\n\\]\nso its characteristic polynomial and eigenvalues are\n\\[\np(\\lambda)=\\lambda^2+(3-k)\\lambda+k,\\qquad\n\\lambda_\\pm(k)=\\frac{k-3\\pm\\sqrt{(k-1)(k-9)}}{2}.\n\\]\nThe discriminant vanishes at \\(k=1\\) and \\(k=9\\), giving repeated roots \\(-1\\) and \\(3\\), respectively.\n\nThe root locus has three parts as \\(k\\) increases:\n- **\\(0\\le k\\le 1\\):** The two roots start at \\(-3\\) and \\(0\\) and move toward each other on the real axis, meeting at \\(-1\\).\n- **\\(1<k<9\\):** The roots form a conjugate pair \\(x\\pm iy\\). Their sum gives \\(2x=k-3\\), and their product gives \\(x^2+y^2=k\\). Eliminating \\(k\\) yields\n  \\[\n  (x-1)^2+y^2=4.\n  \\]\n  Thus the branches trace the upper and lower semicircles from \\(-1\\) to \\(3\\). They cross the imaginary axis from left to right at \\(k=3\\), where \\(\\lambda=\\pm i\\sqrt3\\).\n- **\\(k\\ge9\\):** The roots separate from \\(3\\) along the real axis. One decreases toward \\(1\\), and the other increases without bound. At the plot cutoff \\(k=12\\), they are \\((9\\pm\\sqrt{33})/2\\).\n\nThe following code plots the locus and marks the requested parameter values:\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nk = np.linspace(0, 12, 1201)\nd = np.sqrt((k - 1)*(k - 9) + 0j)\nfor z in ((k - 3 + d)/2, (k - 3 - d)/2):\n    plt.plot(z.real, z.imag, color=\"C0\")\n\nplt.axhline(0, color=\"gray\", lw=0.7)\nplt.axvline(0, color=\"gray\", lw=0.7)\nfor x, y, label in [(0, 0, \"k=0\"), (-1, 0, \"k=1\"),\n                    (0, np.sqrt(3), \"k=3\"), (0, -np.sqrt(3), \"k=3\"),\n                    (3, 0, \"k=9\")]:\n    plt.plot(x, y, \"ko\", ms=4)\n    plt.annotate(label, (x, y), xytext=(5, 5), textcoords=\"offset points\")\nplt.xlabel(\"Re \u03bb\")\nplt.ylabel(\"Im \u03bb\")\nplt.axis(\"equal\")\nplt.show()\n```\n\n**Final answer:** The repeated roots are \\(\\boxed{\\lambda=-1\\text{ at }k=1}\\) and \\(\\boxed{\\lambda=3\\text{ at }k=9}\\). The imaginary-axis crossing is \\(\\boxed{\\lambda=\\pm i\\sqrt3\\text{ at }k=3}\\). The root \\(\\lambda=0\\) at \\(k=0\\) is also on the imaginary axis, but it is a starting point rather than a crossing for \\(k\\ge0\\).",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

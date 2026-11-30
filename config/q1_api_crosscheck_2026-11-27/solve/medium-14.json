@@ -1,0 +1,45 @@
+{
+ "problem": "medium-14",
+ "time": "2026-11-28T02:32:28.567621+00:00",
+ "has_figure": "false",
+ "request_text": "Let $P(s) = 4(s - 2)/(s + 1)^2$ be controlled in unity negative feedback by a proper controller, with internal stability and $S = 1/(1 + PC)$. Suppose $\\|S\\|_\\infty = 1.5$. Give a strictly positive lower bound on\n\n$$\nm = \\max_{0 \\le \\omega \\le 0.1} |S(j\\omega)|.\n$$\n\nYou may use the interpolation condition $S(2) = 1$ and the Poisson-Jensen inequality for a stable rational $S$:\n\n$$\n\\log|S(a)| \\le \\frac{1}{\\pi} \\int_{-\\infty}^{\\infty} \\frac{a}{a^2 + \\omega^2} \\log|S(j\\omega)|\\, d\\omega, \\qquad a > 0.\n$$\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2Wj3GscofT11j5FMgRx35Be3Zu1",
+  "object": "chat.completion",
+  "created": 1795833149,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "For a real-coefficient feedback system, \\(|S(-j\\omega)|=|S(j\\omega)|\\), so \\(m\\) bounds \\(|S|\\) on the entire band \\([-0.1,0.1]\\). At \\(a=2\\), this band has Poisson weight\n\\[\n\\alpha=\\frac1\\pi\\int_{-0.1}^{0.1}\\frac{2}{4+\\omega^2}\\,d\\omega\n=\\frac{2}{\\pi}\\arctan(0.05).\n\\]\nThe remaining frequencies have weight \\(1-\\alpha\\), and there \\(|S|\\le 1.5\\). Thus \\(S(2)=1\\) and the Poisson\u2013Jensen inequality give\n\\[\n0=\\log|S(2)|\\le \\alpha\\log m+(1-\\alpha)\\log 1.5.\n\\]\n\nSolving for \\(m\\) yields the strictly positive bound\n\\[\n\\boxed{m\\ge 1.5^{-(1-\\alpha)/\\alpha}\n=1.5^{\\,1-\\pi/(2\\arctan(0.05))}\n\\approx 4.36\\times10^{-6}.}\n\\]\n\nIf real coefficients are not assumed, the same argument using only \\([0,0.1]\\) replaces \\(\\alpha\\) by \\(\\alpha/2\\), giving the still-positive bound \\(m\\ge 1.5^{\\,1-\\pi/\\arctan(0.05)}\\).",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 212,
+   "completion_tokens": 655,
+   "total_tokens": 867,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 321,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "For a real-coefficient feedback system, \\(|S(-j\\omega)|=|S(j\\omega)|\\), so \\(m\\) bounds \\(|S|\\) on the entire band \\([-0.1,0.1]\\). At \\(a=2\\), this band has Poisson weight\n\\[\n\\alpha=\\frac1\\pi\\int_{-0.1}^{0.1}\\frac{2}{4+\\omega^2}\\,d\\omega\n=\\frac{2}{\\pi}\\arctan(0.05).\n\\]\nThe remaining frequencies have weight \\(1-\\alpha\\), and there \\(|S|\\le 1.5\\). Thus \\(S(2)=1\\) and the Poisson\u2013Jensen inequality give\n\\[\n0=\\log|S(2)|\\le \\alpha\\log m+(1-\\alpha)\\log 1.5.\n\\]\n\nSolving for \\(m\\) yields the strictly positive bound\n\\[\n\\boxed{m\\ge 1.5^{-(1-\\alpha)/\\alpha}\n=1.5^{\\,1-\\pi/(2\\arctan(0.05))}\n\\approx 4.36\\times10^{-6}.}\n\\]\n\nIf real coefficients are not assumed, the same argument using only \\([0,0.1]\\) replaces \\(\\alpha\\) by \\(\\alpha/2\\), giving the still-positive bound \\(m\\ge 1.5^{\\,1-\\pi/\\arctan(0.05)}\\).",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

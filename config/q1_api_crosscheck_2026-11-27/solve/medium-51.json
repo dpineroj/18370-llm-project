@@ -1,0 +1,7 @@
+{
+ "problem": "medium-51",
+ "time": "2026-11-30T17:05:01.786137+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\n(Atomic force microscope) In tapping mode, cantilever vibrations decay as $\\exp(-\\zeta\\omega_0 t)$, where $\\zeta$ is damping ratio and $\\omega_0$ the undamped natural frequency. Model the cantilever by\n\n$$\nG(s) = \\frac{a}{s + a}, \\qquad a = \\zeta\\omega_0.\n$$\n\nThe averaging process is\n\n$$\ny(t) = \\frac{1}{\\tau} \\int_{t-\\tau}^{t} u(v)\\, dv,\n$$\n\nwhere $\\tau$ is a multiple $n$ of the oscillation period $2\\pi/\\omega_0$. Neglect the much faster piezo-scanner dynamics. The complete model is\n\n$$\nP(s) = \\frac{a(1 - e^{-s\\tau})}{s\\tau(s + a)}.\n$$\n\nIn unity negative feedback with proportional controller $K > 0$, express the Nyquist curve and first stability-boundary gain in terms of the dimensionless product $z = a\\tau$. An implicitly defined phase-crossover root is acceptable. For a numerical Nyquist plot and numerical gain value, use $a = 1$ per second and $\\tau = 1$ second. Identify the first positive phase-crossover frequency. Both the symbolic and specified numerical parts are required.\n\nAssume $a > 0$ and $\\tau > 0$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

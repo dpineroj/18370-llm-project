@@ -1,0 +1,7 @@
+{
+ "problem": "hard-06",
+ "time": "2026-11-30T17:05:02.375822+00:00",
+ "has_figure": "false",
+ "request_text": "In the unity negative-feedback loop $y = P(u+d)$, $u = C(r-y)$, assume $P$ is strictly proper, $C$ proper, both are real-rational, and the interconnection is internally stable. Set $r = 0$ and apply $d(t) = \\sin(\\omega t)$ for $t \\ge 0$, with $\\omega > 0$ and zero initial conditions. Prove that $y(t) \\to 0$ if and only if $P$ has a zero at $s = i\\omega$ or $C$ has a pole there. Interpret zeros and poles using their multiplicities in minimal transfer functions.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

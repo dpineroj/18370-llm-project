@@ -1,0 +1,7 @@
+{
+ "problem": "medium-38",
+ "time": "2026-11-30T17:05:01.596796+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\nConsider the second-order system\n\n$$\n\\frac{d^2 y}{dt^2} + 0.5 \\frac{dy}{dt} + y = a \\frac{du}{dt} + u,\n$$\n\nwith zero initial conditions.\n\n(a) Show that the initial slope of the unit step response is $a$. Discuss what it means when $a < 0$.\n\n(b) Show that there are points on the unit step response invariant with $a$. Discuss qualitatively the effect of $a$ on the solution.\n\n(c) Simulate the system and explore the effect of $a$ on rise time and overshoot.\n\nUse a unit step input for all step-response calculations and simulations.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

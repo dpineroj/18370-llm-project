@@ -1,0 +1,45 @@
+{
+ "problem": "medium-62",
+ "time": "2026-11-28T02:48:01.598842+00:00",
+ "has_figure": "false",
+ "request_text": "(Disturbance attenuation) Set the reference to zero. In the loop $y = P(u + d) + n$, $u = -Cy$, define $y_{ol}$ as the output with the controller disconnected ($u = 0$), and $y_{cl}$ as the output with feedback. For the same zero-state disturbances $d, n$, prove\n\n$$\nY_{cl}(s) = S(s) Y_{ol}(s), \\qquad S = \\frac{1}{1 + PC}.\n$$\n\nAssume nominal internal stability and a well-posed interconnection.\n\nSolve the problem and state your final answer clearly at the end.",
+ "response": {
+  "id": "chatcmpl-Ep2lmDBGdf7NT7SMNfJfXnffQLvwB",
+  "object": "chat.completion",
+  "created": 1795834082,
+  "model": "gpt-6.2-astra",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "With the controller disconnected, \\(U=0\\), so the zero-state output is\n\\[\nY_{ol}=PD+N,\n\\]\nwhere \\(D\\) and \\(N\\) are the Laplace transforms of \\(d\\) and \\(n\\).\n\nWith feedback, \\(U=-CY_{cl}\\). Substituting into the output equation and collecting terms gives\n\\[\nY_{cl}=P(-CY_{cl}+D)+N\n\\quad\\Longrightarrow\\quad\n(1+PC)Y_{cl}=PD+N.\n\\]\nBecause the disturbances are the same in both cases, the right-hand side equals \\(Y_{ol}\\). Applying the well-posed feedback inverse therefore yields\n\\[\n\\boxed{Y_{cl}(s)=S(s)Y_{ol}(s),\\qquad S(s)=\\frac{1}{1+P(s)C(s)}.}\n\\]",
+     "refusal": null,
+     "annotations": []
+    },
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 143,
+   "completion_tokens": 229,
+   "total_tokens": 372,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 29,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+ },
+ "reply": "With the controller disconnected, \\(U=0\\), so the zero-state output is\n\\[\nY_{ol}=PD+N,\n\\]\nwhere \\(D\\) and \\(N\\) are the Laplace transforms of \\(d\\) and \\(n\\).\n\nWith feedback, \\(U=-CY_{cl}\\). Substituting into the output equation and collecting terms gives\n\\[\nY_{cl}=P(-CY_{cl}+D)+N\n\\quad\\Longrightarrow\\quad\n(1+PC)Y_{cl}=PD+N.\n\\]\nBecause the disturbances are the same in both cases, the right-hand side equals \\(Y_{ol}\\). Applying the well-posed feedback inverse therefore yields\n\\[\n\\boxed{Y_{cl}(s)=S(s)Y_{ol}(s),\\qquad S(s)=\\frac{1}{1+P(s)C(s)}.}\n\\]",
+ "finish_reason": "stop",
+ "served_model": "gpt-6.2-astra"
+}

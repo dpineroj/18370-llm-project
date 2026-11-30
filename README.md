@@ -14,17 +14,19 @@ around **never submitting something we have not independently checked**.
 
 ---
 
-## Status at a glance (Nov 27, 2026)
+## Status at a glance (Nov 30, 2026)
 
 | Part | Result | Course threshold | Notes |
 |---|---|---|---|
-| **Q1** | 147 / 147 answers verified | 80 | Every answer has two independent solutions, an adversarial review, and a passing verify script. A 33-problem hand-review list and a blind API cross-check are the final safety nets. |
-| **Q2** | **210 accepted pairs** | 60 (85% guaranteed) | 210 of 210 reviewed questions answered correctly by the answering model. Local diversity check passes all six rules. |
-| **Q3** | 0 confirmed successes | 30 | 71 questions tested against our baseline stand-in, which solved all of them. See [Q3](#q3-model-as-adversary) for what we learned and what is next. |
+| **Q1** | 147 / 147 answers locally verified | 80 | The additional [blind cross-check](config/q1_api_crosscheck_2026-11-27/report.md) saved 67 solver replies and produced zero judge verdicts. |
+| **Q2** | **363 accepted pairs** | 60 (85% guaranteed with all pairs qualifying) | All 363 are selected. The [November 30 audit](q2/reviews/diversity_363_2026-11-30.md) passed all six course diversity rules. |
+| **Q3** | **1 locally accepted question** | 30 | The stand-in missed one question. The repository records 100 rejected candidates. The official baseline result is unknown. |
 
 The counts above are our local, verified counts. Official grading also judges
 well-formedness and diversity, which is why every question passed an independent
 review before submission.
+
+The tracked `build/submission_draft.md` is the Q1-only Checkpoint 1 snapshot.
 
 ### Dates
 
@@ -45,8 +47,8 @@ Two AI assistants share the work, and a human (the team) makes the decisions:
 - **Claude Code** (Anthropic) supervised and reviewed every Codex change, wrote the
   later generators, ran all reviews, sent every API request, graded every reply,
   and made the commits.
-- **External models** answered questions: `gpt-6.2-astra` for Q2, and `gpt-6.2-sol`
-  as the Q3 baseline stand-in. Every call is logged with its request and response.
+- **External models** answered questions. Each Q2 record identifies its answering
+  model. Q3 uses `gpt-6.2-sol` as a baseline stand-in. Every call is logged with its request and response.
 
 Every model that touched an answer is recorded in its file, and
 `python -m tools disclosures` builds the model list the submission requires.
@@ -113,16 +115,15 @@ model's memory.
 2. **Review.** A hostile red-team review against criteria (a) to (e) and a blind
    solve from the question text alone. Ambiguous, out-of-scope or inconsistent
    questions are rejected and replaced, never quietly edited.
-3. **Answer once.** The frozen question is sent once to `gpt-6.2-astra` (high
-   reasoning effort) in a fresh request. The reply is stored verbatim in
+3. **Answer once.** The frozen question is sent once to the answering model in a fresh request. The reply is stored verbatim in
    `q2/raw/`, with a receipt in `logs/`.
 4. **Grade and accept.** The reply's final answer is compared with the verified
    reference answer, and the grader's reasoning is recorded. Correct pairs receive
    a permanent ID (`Q2-001`, `Q2-002`, ...).
 
-**Result:** 210 accepted pairs. Diversity is checked with the course's own
-diversity prompt (rules R1 to R6): 10 topic labels, top topic 12%, no
-near-duplicate clusters.
+The selected 363 pairs span ten topic labels. The two largest labels each cover
+48 questions. The course-prompt audit identified 18 questions in near-duplicate
+clusters and passed all six rules.
 
 **What we learned:** scope matters as much as correctness. Review rejected
 questions that were really signals-and-systems (two-sided transforms, stand-alone
@@ -137,7 +138,7 @@ and context sentences that sat inconsistently with the model. Each was replaced.
 names "Claude Sonnet 5 or ChatGPT Sol, as of the start of the semester," single
 shot, no tools) answers incorrectly.
 
-**What we tried (71 questions, all reviewed for well-formedness):**
+The first 71 reviewed questions produced the following results.
 
 | Style | Idea | Tested | Beat the stand-in |
 |---|---|---|---|
@@ -149,13 +150,10 @@ shot, no tools) answers incorrectly.
 | Distractor context | True but unneeded context before the key data | 8 | 0 |
 | Sandwich context | Unneeded context before and after the key data | 8 | 0 |
 
-**Why zero is not the whole story:** our stand-in is today's `gpt-6.2-sol` with
-medium reasoning effort, which is likely stronger than the course's
-semester-start, mid-tier baseline. A question that beats our stand-in should beat
-the real one, but questions our stand-in solved might still beat the real one.
-
-**Nothing was wasted:** every Q3 question the stand-in solved was reused, with
-identical wording, as a Q2 question (`python -m tools gen reuse`).
+The first recorded proxy miss involved cancelling a common sensor drift. The local
+Q3 set now contains one accepted question. The course grades against its own
+baseline. Earlier candidates the stand-in solved can be reused in Q2 with
+identical wording using `python -m tools gen reuse`.
 
 **What is next:** questions that need graphical reasoning but are fully stated in
 text (for example a Bode plot given as a table of numbers, Nyquist encirclement

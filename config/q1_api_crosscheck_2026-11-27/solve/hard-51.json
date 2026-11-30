@@ -1,0 +1,7 @@
+{
+ "problem": "hard-51",
+ "time": "2026-11-30T17:05:04.365315+00:00",
+ "has_figure": "false",
+ "request_text": "(Kalman decomposition) Show that the transfer function depends only on the reachable and observable subspace. Use\n\n$$\n\\dot{x} = Ax + Bu, \\qquad y = Cx + Du,\n$$\n\nwith states ordered as reachable/observable, reachable/unobservable, unreachable/observable, and unreachable/unobservable, and\n\n$$\nA = \\begin{bmatrix} A_{ro} & 0 & * & 0 \\\\ * & A_{ru} & * & * \\\\ 0 & 0 & A_{uo} & 0 \\\\ 0 & 0 & * & A_{uu} \\end{bmatrix}, \\qquad B = \\begin{bmatrix} B_{ro} \\\\ B_{ru} \\\\ 0 \\\\ 0 \\end{bmatrix}, \\qquad C = [\\, C_{ro} \\quad 0 \\quad C_{uo} \\quad 0 \\,].\n$$\n\nHere $*$ denotes an arbitrary compatible block.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

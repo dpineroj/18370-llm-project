@@ -1,0 +1,7 @@
+{
+ "problem": "hard-46",
+ "time": "2026-11-30T17:05:04.110926+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\n(Motor-drive feedforward) A motor drive has positive parameters $J_1 = 10/9$, $J_2 = 10$, $c = 0.1$, $k = k_I = 1$ and zero load torque. Its equations are\n\n$$\nJ_1\\ddot{\\varphi}_1 + c(\\dot{\\varphi}_1 - \\dot{\\varphi}_2) + k(\\varphi_1 - \\varphi_2) = k_I I,\n$$\n\n$$\nJ_2\\ddot{\\varphi}_2 + c(\\dot{\\varphi}_2 - \\dot{\\varphi}_1) + k(\\varphi_2 - \\varphi_1) = 0.\n$$\n\nFrom zero initial conditions, design a trajectory generator producing desired motor states and feedforward current so that the desired load angle $y_m = \\varphi_2$ satisfies\n\n$$\ny_m^{(3)} + 2.5\\omega_m \\ddot{y}_m + 2.5\\omega_m^2 \\dot{y}_m + \\omega_m^3 y_m = \\omega_m^3 r, \\qquad \\omega_m > 0.\n$$\n\nDerive the transfer function $I_{ff}/r$ and explain why it is proper. For a unit reference step, compare the peak absolute feedforward current over $0 \\le t \\le 100$ at $\\omega_m = 0.5, 1, 2, 5, 10$. State how faster trajectories affect the required current.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

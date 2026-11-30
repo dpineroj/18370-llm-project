@@ -1,0 +1,7 @@
+{
+ "problem": "hard-70",
+ "time": "2026-11-30T17:05:05.356279+00:00",
+ "has_figure": "false",
+ "request_text": "(Chordal separation and closed-loop norm) Let $P, C$ be proper real-rational functions whose unity negative-feedback loop is well posed and internally stable, and define\n\n$$\nH(P, C) = \\frac{1}{1 + PC}\\begin{bmatrix} 1 & P \\\\ C & PC \\end{bmatrix}.\n$$\n\nDefine the minimum pointwise chordal separation between $P$ and $-1/C$ by\n\n$$\nd_{\\min} = \\inf_\\omega \\frac{|P(i\\omega) + 1/C(i\\omega)|}{\\sqrt{(1 + |P(i\\omega)|^2)(1 + |1/C(i\\omega)|^2)}}.\n$$\n\nAt zeros or poles, use continuous limits on the Riemann sphere. Prove $d_{\\min} = 1/\\|H(P, C)\\|_\\infty$. This exercise concerns pointwise chordal separation, not the additional winding-number condition in the v-gap metric.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

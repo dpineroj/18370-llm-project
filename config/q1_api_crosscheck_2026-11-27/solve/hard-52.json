@@ -1,0 +1,7 @@
+{
+ "problem": "hard-52",
+ "time": "2026-11-30T17:05:04.445500+00:00",
+ "has_figure": "true",
+ "request_text": "(Vectored-thrust aircraft) Consider the lateral dynamics described by the block diagram below. Show that the transfer functions from $u_1$ to $\\theta$ and $x$ satisfy\n\n$$\nH_{\\theta u_1}(s) = \\frac{r}{Js^2}, \\qquad H_{x u_1}(s) = \\frac{Js^2 - mgr}{Js^2(ms^2 + cs)}.\n$$\n\nThe figure this problem refers to is on the attached page image.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

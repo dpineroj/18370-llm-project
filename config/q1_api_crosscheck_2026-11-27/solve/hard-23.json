@@ -1,0 +1,7 @@
+{
+ "problem": "hard-23",
+ "time": "2026-11-30T17:05:03.076378+00:00",
+ "has_figure": "false",
+ "request_text": "*Computational exercise: plotting or simulation software may be used.*\n\nFor $P(s) = (s - 1)(s - 2)/(s + 1)^3$ and $W_1(s) = a/(100s + 1)$, choose $a \\ge 1$ and a proper controller $C$ such that unity negative feedback is internally stable and\n\n$$\n\\|W_1 S\\|_\\infty < 1, \\qquad S = 1/(1 + PC).\n$$\n\nYou are free to choose $a$ subject to $a \\ge 1$; maximizing it is not required. A zero controller is therefore not a feasible solution. Give a concrete feasible design, verify the weighted-sensitivity bound, and sketch the Bode magnitudes of $S$, $W_1$, $CS$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

@@ -1,0 +1,7 @@
+{
+ "problem": "hard-10",
+ "time": "2026-11-30T17:05:02.551409+00:00",
+ "has_figure": "false",
+ "request_text": "Let $P, C$ be proper real-rational transfer functions whose nominal unity negative-feedback loop is well posed and internally stable. Suppose\n\n$$\nP_\\Delta = P(1 + W\\Delta_1), \\qquad C_\\Delta = C(1 + V\\Delta_2),\n$$\n\nwhere $W, V$ and both independent uncertainties are stable proper transfer functions, with $\\|\\Delta_i\\|_\\infty \\le 1$. Assume each perturbed interconnection is well posed. Derive and prove a sufficient robust-stability condition in terms of $T = PC/(1 + PC)$, $W$, and $V$. A conservative small-gain bound is acceptable; sharpness is not required.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

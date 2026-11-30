@@ -1,0 +1,7 @@
+{
+ "problem": "hard-12",
+ "time": "2026-11-30T17:05:02.607499+00:00",
+ "has_figure": "false",
+ "request_text": "Compute a coprime factorization over $\\mathcal{S}$ of\n\n$$\nG(s) = \\frac{s^3}{s^2 - s + 1}.\n$$\n\nHere $\\mathcal{S}$ is the ring of proper real-rational transfer functions with all poles in the open left half-plane.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

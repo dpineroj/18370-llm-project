@@ -1,0 +1,7 @@
+{
+ "problem": "hard-64",
+ "time": "2026-11-30T17:05:05.096398+00:00",
+ "has_figure": "false",
+ "request_text": "(Uncertainty paths for a moving zero) Let $P_1 = 1/(s + 1)$ and $P_a = (s + a)/(s + 1)^2$ with nonzero real $a$. Define uncertainties by $P_a = P_1 + \\Delta_A$, $P_a = P_1(1 + \\Delta_M)$, or $P_a = P_1/(1 + \\Delta_F P_1)$. An admissible uncertainty is proper real-rational with poles in the open left half-plane; paths must be continuous and bounded in H-infinity norm. Prove that feedback uncertainty permits a path from $a = 1$ to $a > 0$ but not to $a < 0$, whereas additive and multiplicative uncertainty permit either sign. Plant models along the paths need not be minimum phase.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

@@ -1,0 +1,7 @@
+{
+ "problem": "hard-49",
+ "time": "2026-11-30T17:05:04.301393+00:00",
+ "has_figure": "false",
+ "request_text": "(Solutions corresponding to poles and zeros) Consider\n\n$$\n\\frac{d^n y}{dt^n} + a_1\\frac{d^{n-1} y}{dt^{n-1}} + \\cdots + a_n y = b_1\\frac{d^{n-1} u}{dt^{n-1}} + b_2\\frac{d^{n-2} u}{dt^{n-2}} + \\cdots + b_n u.\n$$\n\n(a) Let $\\lambda$ be a root of $s^n + a_1 s^{n-1} + \\cdots + a_n = 0$. Show that with $u(t) = 0$ the equation has the solution $y(t) = e^{\\lambda t}$.\n\n(b) Let $\\kappa$ be a zero of $b(s) = b_1 s^{n-1} + b_2 s^{n-2} + \\cdots + b_n$. Show that for input $u(t) = e^{\\kappa t}$ there is an identically zero solution for $y$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

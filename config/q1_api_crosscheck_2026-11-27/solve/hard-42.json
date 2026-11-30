@@ -1,0 +1,7 @@
+{
+ "problem": "hard-42",
+ "time": "2026-11-30T17:05:03.941945+00:00",
+ "has_figure": "false",
+ "request_text": "(Cayley-Hamilton theorem) Let $A \\in \\mathbb{R}^{n \\times n}$ have characteristic polynomial\n\n$$\n\\lambda(s) = \\det(sI - A) = s^n + a_1 s^{n-1} + \\cdots + a_{n-1} s + a_n.\n$$\n\nAssuming that $A$ can be diagonalized, show that\n\n$$\n\\lambda(A) = A^n + a_1 A^{n-1} + \\cdots + a_{n-1} A + a_n I = 0.\n$$\n\nUse the result to show that $A^k$, $k \\ge n$, can be rewritten using powers of $A$ of order less than $n$.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

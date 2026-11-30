@@ -1,0 +1,7 @@
+{
+ "problem": "hard-33",
+ "time": "2026-11-30T17:05:03.546666+00:00",
+ "has_figure": "false",
+ "request_text": "(Diagonal and real modal forms) Let $A$ be a real n-by-n matrix with n distinct real eigenvalues and corresponding eigenvectors $v_i$.\n\n(a) Prove that the eigenvectors are linearly independent and form a basis.\n\n(b) Show that $T = [v_1 \\ \\cdots \\ v_n]$ gives $T^{-1} A T = \\mathrm{diag}(\\lambda_1, \\ldots, \\lambda_n)$.\n\n(c) Now suppose instead that the eigenvalues are distinct but some are complex-conjugate pairs. Construct a real change of coordinates with one scalar block per real eigenvalue and a block\n\n$$\n\\begin{bmatrix} \\sigma & \\omega \\\\ -\\omega & \\sigma \\end{bmatrix}\n$$\n\nfor each pair $\\sigma \\pm i\\omega$. Explain why distinctness or diagonalizability is needed.\n\nSolve the problem and state your final answer clearly at the end.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}
