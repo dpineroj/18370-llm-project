@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:04.222242+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "The type-1 loop $L(s)=\\dfrac{20}{s(s+5)}$ has a low-frequency asymptote on its Bode magnitude plot that is a straight line of slope $-20$ dB/decade. At what frequency, in rad/s, does this low-frequency asymptote cross $0$ dB? Give the exact value.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

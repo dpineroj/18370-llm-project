@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:03.958898+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A pure time delay of $0.1$ s has transfer function $e^{-0.1s}$. Give its phase at $10$ rad/s in degrees, taking the value in $(-180,180]$, to 4 significant figures.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

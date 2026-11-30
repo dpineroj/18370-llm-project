@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:00.458947+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A plant $P(s)=\\dfrac{10}{s+1}$ is driven by a unit gain controller acting on $r-2y$, because the sensor in the negative feedback path has gain $2$. For a unit step reference, give the exact steady-state value of $r-y$, the error measured against the true output.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

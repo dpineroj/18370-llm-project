@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:03.230543+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A DC motor has armature resistance $2\\ \\Omega$, armature inductance $0.5$ H and torque constant $0.1$ N m/A, and is driven by a constant $12$ V supply. Its armature equation is $L\\,di/dt=V-Ri-K\\omega$ and its torque is $\\tau=Ki$. With the shaft held at stall ($\\omega=0$), give the steady torque in N m exactly.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

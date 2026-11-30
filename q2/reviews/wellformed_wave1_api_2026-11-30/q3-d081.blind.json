@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:05.696205+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A signal-flow graph has nodes n1 to n6. The input R is applied at node n1 (n1 = R) and the output is Y = n6. Its directed branches, written from -> to: gain, are n1 -> n2: 1; n2 -> n3: $1/(s+1)$; n3 -> n4: $2/s$; n4 -> n5: $1/(s+2)$; n5 -> n6: 4; n6 -> n2: $-1$; n5 -> n3: $-2$; n2 -> n4: 1. Every node other than n1 takes the sum of the signals on its incoming branches. Give $Y(s)/R(s)$ as a single reduced fraction in $s$.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

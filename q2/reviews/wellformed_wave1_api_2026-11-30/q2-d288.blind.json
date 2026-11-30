@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:03.689513+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A digital controller computes $y[k]=0.6\\,y[k-1]+0.2\\,u[k]+0.4\\,u[k-1]$ with zero initial conditions. Give its transfer function $Y(z)/U(z)$ as a single ratio of polynomials in $z$.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

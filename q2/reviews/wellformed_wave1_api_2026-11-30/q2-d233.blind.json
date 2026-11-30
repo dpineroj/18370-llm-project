@@ -1,0 +1,8 @@
+{
+ "time": "2026-11-30T16:36:34.850650+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A system has $\\dot x_1=x_1+u$ and $\\dot x_2=-x_2$, and uses the state feedback $u=-kx_1$ with real $k$. The closed loop is asymptotically stable exactly when $k$ exceeds a threshold. Give that threshold exactly.",
+ "reply": "The threshold is \\(1\\). Substituting \\(u=-kx_1\\) gives closed-loop eigenvalues \\(1-k\\) and \\(-1\\). Both are strictly negative exactly when \\(k>1\\).",
+ "served_model": "gpt-6.2-sol"
+}

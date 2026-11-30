@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:05.188492+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A unity negative feedback loop has $L(s)=\\dfrac{K(s+1)}{s(s+2)}$. True or false: the closed loop is asymptotically stable for every positive gain $K>0$. Answer true or false.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

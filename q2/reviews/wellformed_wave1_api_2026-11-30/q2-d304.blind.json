@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:04.953441+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A unity negative feedback loop has $L(s)=\\dfrac{K}{s(s+2)(s+5)}$. With $K=10$, give the exact sum of the three closed-loop poles.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

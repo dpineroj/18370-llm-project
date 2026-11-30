@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:01.687577+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A control loop contains a pure time delay $e^{-0.1s}$ (time in seconds). Give the phase lag the delay adds at $5$ rad/s, in degrees, to 4 significant figures.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:03.149017+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "For $\\dot x=Ax$ with $A$ having rows $(0,1)$ and $(-2,-3)$, let $P$ be the symmetric solution of the Lyapunov equation $A^TP+PA=-I$. Give the exact value of the entry $P_{11}$ (first row, first column).",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

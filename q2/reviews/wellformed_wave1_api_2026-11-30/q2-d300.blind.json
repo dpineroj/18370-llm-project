@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:04.711725+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A negative gain root locus ($K<0$) has three open-loop poles and no finite zeros. Give the smallest positive angle, in degrees measured from the positive real axis, of its asymptotes.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

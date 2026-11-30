@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:02.071462+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A unity negative feedback loop has DC loop gain $L(0)=4$. Give the DC value of the complementary sensitivity $T=L/(1+L)$ exactly.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

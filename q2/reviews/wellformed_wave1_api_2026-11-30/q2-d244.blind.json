@@ -1,0 +1,8 @@
+{
+ "time": "2026-11-30T16:36:58.724576+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A system $G(s)=\\dfrac{1}{s+2}$ has impulse response $h(t)$. Give the exact value of $\\int_0^\\infty h(t)^2\\,dt$.",
+ "reply": "The impulse response is \\(h(t)=e^{-2t}\\) for \\(t\\ge 0\\). Thus\n\\[\n\\int_0^\\infty h(t)^2\\,dt\n=\\int_0^\\infty e^{-4t}\\,dt\n=\\boxed{\\frac14}.\n\\]",
+ "served_model": "gpt-6.2-sol"
+}

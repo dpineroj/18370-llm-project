@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:02.821405+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "high",
+ "prompt": "You are a hostile reviewer. Assume the exam question below is malformed in at least one way and try hard to find how; conclude there is no defect only after genuinely trying.\n\nWell-formedness criteria for an exam question in an undergraduate feedback-control course\n(Astrom & Murray, Feedback Systems, 1st ed.). A question failing any one costs a point:\n(a) feedback-control content from this course (pure signals/filter/vibration material with no control content fails);\n(b) self-contained: every parameter, transfer function, matrix, initial condition and convention is given, and no premise contradicts another;\n(c) exactly one correct answer, up to equivalent forms and any stated rounding (check alternative readings, endpoints, sign conventions, multiple solutions);\n(d) states clearly what is asked and in what form;\n(e) answerable in text, with no figure, plot or file.\n\nAlso re-derive the reference answer independently.\n\nQUESTION:\nA loop $L(s)=K/s$ with $K>0$ must satisfy the sensitivity specification $|S(j1)|\\leq 0.1$ at $1$ rad/s, where $S=1/(1+L)$. Give the smallest admissible $K$ exactly.\n\nREFERENCE ANSWER:\n$3 \\sqrt{11}$\n\nReply in exactly this format:\na: pass|fail\nb: pass|fail\nc: pass|fail\nd: pass|fail\ne: pass|fail\nreference_correct: yes|no|unsure\nseverity: none|minor|fatal\ndefects: <one paragraph, or none>",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

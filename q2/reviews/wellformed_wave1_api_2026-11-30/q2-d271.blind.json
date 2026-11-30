@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:02.356233+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "The scalar system $\\dot x=-x+x^3$ has the equilibrium $x=0$. Find the largest $r>0$ such that every initial condition with $|x(0)|<r$ gives a solution that tends to zero. Give $r$ exactly.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

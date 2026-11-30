@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:05.427403+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A closed-loop state matrix $A$ has rows $(-1,10)$ and $(0,-2)$. True or false: every eigenvalue of $A$ lies in the open left half-plane, so $\\dot x=Ax$ is asymptotically stable. Answer true or false.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

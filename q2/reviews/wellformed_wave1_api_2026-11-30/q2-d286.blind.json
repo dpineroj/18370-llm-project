@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:03.498699+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "An unforced nonlinear system obeys $\\dot x=x-x^3$. How many equilibria does it have on the real line? Give one integer.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

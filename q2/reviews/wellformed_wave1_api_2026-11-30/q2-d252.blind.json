@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:00.490924+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A continuous closed-loop pole at $s=-2$ is sampled with period $T$, so it maps to $z=e^{sT}$. Choose the sampling period so the discrete pole is $e^{-0.2}$. Give $T$ in seconds exactly.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

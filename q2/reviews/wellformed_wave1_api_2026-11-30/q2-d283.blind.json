@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:03.260034+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A first-order system starting at rest receives a step input. Its output settles at $8$ and passes through $4$ at $t=2$ s. Assuming the first-order form $y(t)=y_\\infty(1-e^{-t/\\tau})$, give the exact time constant $\\tau$ in seconds.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

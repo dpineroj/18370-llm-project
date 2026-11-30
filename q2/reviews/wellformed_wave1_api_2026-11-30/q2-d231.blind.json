@@ -1,0 +1,8 @@
+{
+ "time": "2026-11-30T16:36:27.103287+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "An undamped pendulum obeys $\\ddot\\theta+4\\sin\\theta=0$ in normalized units, with $\\theta$ measured from the hanging position. Linearize about the upright equilibrium $\\theta=\\pi$. Give the positive eigenvalue of the linearized model exactly.",
+ "reply": "The positive eigenvalue is \\(\\boxed{2}\\).\n\nWriting \\(\\theta=\\pi+\\eta\\), we have \\(\\sin(\\pi+\\eta)\\approx-\\eta\\). Thus the linearized equation is \\(\\ddot\\eta-4\\eta=0\\), whose characteristic roots are \\(\\lambda=\\pm2\\).",
+ "served_model": "gpt-6.2-sol"
+}

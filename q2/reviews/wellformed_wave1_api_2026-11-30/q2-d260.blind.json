@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:01.437032+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A stable discrete system has $H(z)=\\dfrac{z+1}{z^2-0.5z}$. Give the exact sum $\\sum_{k=0}^{\\infty}h[k]$ of its impulse response.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

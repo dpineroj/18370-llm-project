@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:00.234869+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A PI controller is written $C(s)=K_p\\left(1+\\dfrac{1}{T_i s}\\right)$ with gain $K_p=2$ and reset time $T_i=0.5$ s. Give the location of its zero in the $s$-plane exactly.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}
