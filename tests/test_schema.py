@@ -228,3 +228,12 @@ def test_invalid_problem_meta_rejected(mutate, expected):
 def test_unparseable_entries_rejected(text, expected):
     with pytest.raises(schema.EntryParseError, match=expected.replace("`", ".")):
         schema.parse_entry(text)
+
+
+def test_math_only_bullet_is_not_a_setext_underline():
+    from tools.schema import check_final_answer
+
+    bullets = "Gains:\n- $K_p = 9$\n- $K_d = 3$"
+    assert not [i for i in check_final_answer(bullets, 1, "x") if "heading" in i.message]
+    underline = "Answer\n---"
+    assert [i for i in check_final_answer(underline, 1, "x") if "heading" in i.message]
