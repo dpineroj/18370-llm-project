@@ -119,6 +119,7 @@ class Q2Config:
     min_d_labels: int
     max_dup_share: float
     max_cluster: int
+    submission_limit: int | None = None
 
 
 def load_config(paths: RepoPaths) -> Q2Config:
@@ -130,6 +131,7 @@ def load_config(paths: RepoPaths) -> Q2Config:
     try:
         d = raw["diversity"]
         return Q2Config(
+            submission_limit=raw.get("submission_limit"),
             threshold=int(raw["threshold"]),
             target=int(raw["target"]),
             max_a_share=float(d["max_a_share"]),
@@ -475,6 +477,14 @@ def diversity(records: list[Record], cfg: Q2Config) -> tuple[list[RuleResult], d
     ]
     cells = Counter(tuple(r.meta["labels"].get(axis) for axis in AXES) for r in records)
     return results, {"counts": counts, "clusters": dup, "cells": cells}
+
+
+def submission_records(paths: RepoPaths, result: Scan) -> list[Record]:
+    records = result.accepted()
+    limit = load_config(paths).submission_limit
+    if limit is not None and (type(limit) is not int or limit < 1):
+        raise ConfigError("submission_limit must be a positive integer")
+    return records[:limit]
 
 
 def diversity_input(paths: RepoPaths, records: list[Record]) -> str:

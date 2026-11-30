@@ -18,7 +18,7 @@ def disclosures(paths, scan, cfg):
         if n != 1:
             records = []
             scoped = RepoPaths(paths.root, f"q{n}")
-            for rec in q2.scan(scoped).accepted():
+            for rec in q2.submission_records(scoped, q2.scan(scoped)):
                 records.extend(rec.meta["solved_by"])
                 shot = rec.meta["single_shot"]
                 records.append({"model": shot["model"], "version": shot["version"]})
@@ -91,7 +91,7 @@ def build(paths, cfg):
             result = q2.scan(scoped)
             if result.errors:
                 raise ValueError("; ".join(i.message for i in result.errors))
-            records = result.accepted()
+            records = q2.submission_records(scoped, result)
             section = q2.render_section(records, scoped.section)
             q2.q2_section_file(scoped).write_text(section, "utf-8", newline="\n")
             body = document[start:end].split("\n### ", 1)[0].rstrip() + "\n\n" + section.rstrip()
