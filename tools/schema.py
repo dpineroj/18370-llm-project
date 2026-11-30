@@ -485,7 +485,13 @@ def check_final_answer(text: str, first_line: int, path: str) -> list[Issue]:
                     line,
                 )
             )
-        elif _SETEXT_UNDERLINE.match(outside) and not previous_blank:
+        elif (
+            _SETEXT_UNDERLINE.match(outside)
+            # A bullet whose text is all inline math ("- $x=1$") reduces to "-" once math
+            # is blanked out; only a line that is dashes/equals in the raw text underlines.
+            and _SETEXT_UNDERLINE.match(raw)
+            and not previous_blank
+        ):
             issues.append(
                 error(
                     path,
