@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:04.713756+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "For the positive gain root locus of $1+\\dfrac{K}{s(s^2+2s+2)}=0$, define the departure angle at the pole $p_0=-1+j$ as the angle of $s-p_0$, measured counterclockwise from the positive real axis in degrees in $(-180,180]$, for locus points $s$ leaving $p_0$ as $K$ increases from zero. Give the exact departure angle.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

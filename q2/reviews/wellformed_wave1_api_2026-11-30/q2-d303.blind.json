@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:04.944235+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A unity negative feedback loop has $L(s)=\\dfrac{K(s-1)}{(s+2)(s+3)}$ with positive gain $K$. Choose $K$ so that a closed-loop pole lies exactly at $s=0$. Give the exact $K$.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:00.234869+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A plant $P(s)=\\dfrac{1}{s+1}$ is controlled by $C(s)=2+\\dfrac{3}{s}$ in unity negative feedback with zero reference. A unit step disturbance enters at the plant input at $t=0$. The output returns to zero. Give the exact value of $\\int_0^\\infty y(t)\\,dt$.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

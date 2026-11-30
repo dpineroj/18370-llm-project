@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:04.928505+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "Consider the negative gain root locus of $1+K\\,\\dfrac{s+1}{s(s+3)}=0$ with $K<0$. True or false: the real point $s=-2$ lies on this negative gain locus. Answer true or false.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

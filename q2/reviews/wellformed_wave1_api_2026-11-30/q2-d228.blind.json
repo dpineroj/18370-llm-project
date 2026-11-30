@@ -1,0 +1,8 @@
+{
+ "time": "2026-11-30T16:36:16.416667+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A damped pendulum obeys $\\ddot\\theta+\\dot\\theta+\\sin\\theta=u$ in normalized units. A constant input holds it at rest at $\\theta=\\pi/6$. Linearize about this equilibrium and write the result as $\\delta\\ddot\\theta+\\delta\\dot\\theta+k\\,\\delta\\theta=\\delta u$. Give $k$ exactly.",
+ "reply": "The equilibrium input is \\(u_0=\\sin(\\pi/6)=\\tfrac12\\). The linear term in \\(\\sin(\\pi/6+\\delta\\theta)\\) is \\(\\cos(\\pi/6)\\,\\delta\\theta\\), so the perturbation equation is\n\\[\n\\delta\\ddot\\theta+\\delta\\dot\\theta+\\frac{\\sqrt3}{2}\\,\\delta\\theta=\\delta u.\n\\]\nThus \\(k=\\boxed{\\frac{\\sqrt3}{2}}\\).",
+ "served_model": "gpt-6.2-sol"
+}

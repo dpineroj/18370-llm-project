@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:02.611520+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A stable system has $\\dot x=Ax+Bu$, $y=Cx$ with $A$ having rows $(-1,0)$ and $(1,-2)$, $B=(1,0)^T$ and $C=(0,1)$. Give its DC gain exactly.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

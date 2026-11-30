@@ -1,0 +1,8 @@
+{
+ "time": "2026-11-30T16:36:16.337256+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "An oven with heat capacity $50$ J/K loses heat to the ambient through a thermal resistance of $0.2$ K/W, so $50\\,\\dot T=q-(T-T_a)/0.2$, where $q$ is the heater power in W and $T_a$ the constant ambient temperature. Choose the constant heater power that holds the oven exactly $30$ K above ambient in steady state. Give $q$ in W as an exact value.",
+ "reply": "At steady state, \\(\\dot T=0\\), so the heater power must equal the heat loss:\n\\[\nq=\\frac{T-T_a}{0.2\\ \\mathrm{K/W}}\n=\\frac{30\\ \\mathrm K}{0.2\\ \\mathrm{K/W}}\n=\\boxed{150\\ \\mathrm W}.\n\\]",
+ "served_model": "gpt-6.2-sol"
+}

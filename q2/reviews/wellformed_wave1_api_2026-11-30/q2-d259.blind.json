@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:01.350266+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A plant $G(s)=\\dfrac{1}{s+1}$ is in the forward path and a sensor $H(s)=\\dfrac{s+5}{s+10}$ is in the negative feedback path. The closed-loop transfer function $G/(1+GH)$ has one finite zero. Give it exactly.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

@@ -1,0 +1,7 @@
+{
+ "time": "2026-11-30T17:05:03.677861+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A static actuator has output $y=u^3$. At the operating point $u_0=2$ its local gain is $dy/du$. A scheduled controller gain $K_c$ in series must make the local loop gain $K_c\\,dy/du$ equal to $6$. Give $K_c$ exactly.",
+ "error": "HTTPError: HTTP Error 429: Too Many Requests"
+}

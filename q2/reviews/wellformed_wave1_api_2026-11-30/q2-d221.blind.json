@@ -1,0 +1,8 @@
+{
+ "time": "2026-11-30T16:36:06.985890+00:00",
+ "model": "gpt-6.2-sol",
+ "effort": "medium",
+ "prompt": "A system $\\dot x=Ax+Bu$ has $A$ with rows $(0,1)$ and $(-2,-3)$ and $B=(1,b)^T$ with real $b$. For which values of $b$ is the pair uncontrollable? Give the complete set of such $b$ in increasing order.",
+ "reply": "The pair is uncontrollable for \\(\\boxed{b=-2,\\,-1}\\), in increasing order.\n\nIndeed, the controllability matrix is\n\\[\n[B\\;\\;AB]=\\begin{pmatrix}1&b\\\\ b&-2-3b\\end{pmatrix},\n\\]\nwhose determinant is \\(-b^2-3b-2=-(b+2)(b+1)\\). The matrix loses rank exactly at these two values.",
+ "served_model": "gpt-6.2-sol"
+}
