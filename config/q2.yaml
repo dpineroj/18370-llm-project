@@ -6,8 +6,8 @@
 threshold: 60
 # Our working target: a margin over the threshold, all of it accepted pairs only.
 target: 200
-# Q2-001 through Q2-235 passed the independent course-prompt audit on Nov 30.
-submission_limit: 235
+# Q2-001 through Q2-363 passed the course-prompt audit; see q2/reviews/diversity_363_2026-11-30.md.
+submission_limit: 363
 
 # Local estimate of reference/diversity_prompt.md rules R1-R6 (from our own labels).
 # The official check is still the course prompt; run it before every submission.

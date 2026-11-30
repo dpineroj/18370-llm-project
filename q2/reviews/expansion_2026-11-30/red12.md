@@ -1,0 +1,16 @@
+All 12 questions are relevant to undergraduate control and can be answered in text with equations. **d370 has a minor ambiguity about uniqueness.** The other 11 are self-contained and have a determinate answer in the requested form.
+
+| ID | Verdict | Red-team finding |
+|---|---|---|
+| d368 | Pass | Differentiation gives \(\frac{d}{dt}(x^TWx)=-y^Ty\). Asymptotic stability makes the terminal quadratic form vanish, so \(\int_0^\infty y^Ty\,dt=x(0)^TWx(0)\). The proof needs no observability assumption. |
+| d369 | Pass | Substitution gives \((1+kP)y=kbP\,r+P\,d\). With \(r=0\), the disturbance transfer is \(P/(1+kP)\), independent of \(b\). Initial rest and well-posedness cover the transfer calculation. |
+| d370 | Minor ambiguity | Exact state representation uniquely fixes \(z(t_0)=S\bar x\). The intended output row is \(CS^{-1}\), uniquely determined if it must give \(Cx\) for **every** physical state. If matching is required only along trajectories from the stated estimate, other rows can work. For example, with \(A=B=0\) and \(\bar x=0\), every row predicts zero thereafter. For a unique-answer item, add “Require the output row to reproduce \(Cx\) for every \(x\).” |
+| d371 | Pass | The identity forces \(F=(s+a)^m/(s+b)^n\), which is proper exactly when \(n\ge m\). Cancellation when \(a=b\) preserves the degree difference. Allowing direct feedthrough settles \(n=m\). |
+| d372 | Pass | **No.** The velocity change across a shrinking interval around the switch equals the integral of the locally bounded force and tends to zero. Exact tracking on both adjacent intervals would require the velocity to have two different one-sided limits. |
+| d373 | Pass | Since \(u[k]=u[k-1]+v[k]\), the stated ordering gives \(A_{\mathrm{aug}}=\begin{bmatrix}A&B\\0&I\end{bmatrix}\) and \(B_{\mathrm{aug}}=\begin{bmatrix}B\\I\end{bmatrix}\). The dimension of \(u\) fixes the identity block. |
+| d374 | Pass | At equilibrium \(e=0\). Holding the plant state fixed and shifting the controller states by \(+\delta\) and \(-\delta\) preserves \(u\) and gives another equilibrium. Starting there disproves attraction to the original equilibrium for arbitrarily small nonzero \(\delta\). |
+| d375 | Pass | A hold of length \(h\) gives \(x_{j+1}=(1-kh)x_j\). The largest absolute multiplier is \(q=\max\{\lvert1-kh_-\rvert,\lvert1-kh_+\rvert\}\), which is below one exactly for \(0<k<2/h_+\). |
+| d376 | Pass | **No.** The family \(b=t,\ a=(u-th)/\sqrt h\), with \(0<t<u/h\), consists entirely of positive pairs producing the measured steady point. |
+| d377 | Pass | Real coefficients give \(L(-j\omega)=\overline{L(j\omega)}\). Hence \(\phi(-\omega)+\phi(\omega)\) is a continuous multiple of \(2\pi\) and is constant on the interval. The DC anchor sets that constant to zero, proving oddness. |
+| d378 | Pass | Exactly \(R\ge D/a\) work. The solution bound \(\lvert e(t)\rvert\le e^{-at}R+(1-e^{-at})D/a\) proves sufficiency, including equality. For \(R<D/a\), starting at \(R\) with \(d=D\) gives a positive outward derivative. |
+| d379 | Pass | For \(K>0\), the branches are \(s_\pm=-a\pm i\sqrt K\). Their right difference quotients at zero are \(\pm i/\sqrt K\), so neither branch has a finite one-sided derivative. |
