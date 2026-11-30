@@ -85,6 +85,33 @@ def test_full_lifecycle_accept_and_build(q2repo, tmp_path):
     assert text.rstrip().endswith("**Topic:**\nTime-domain response")
 
 
+def test_submission_limit_preserves_accepted_ids(q2repo, tmp_path):
+    import yaml
+
+    config = q2repo.root / "config" / "q2.yaml"
+    settings = yaml.safe_load(config.read_text(encoding="utf-8"))
+    settings["submission_limit"] = 1
+    config.write_text(yaml.safe_dump(settings), encoding="utf-8")
+    first = _answered(q2repo, tmp_path)
+    _grade(q2repo, first, True)
+    assert q2.accept(q2repo, first) == "Q2-001"
+
+    q2.new_record(q2repo)
+    _fill(q2repo, "d002")
+    second = q2._load(q2repo, "d002")
+    question = QUESTION.replace("Give one number.", "Give the exact ratio.")
+    q2._set_section(second, "Question", question)
+    write_entry(second.path, second.entry)
+    q2.freeze_prompt(q2repo, "d002")
+    q2.record_response(q2repo, "d002", tmp_path / "reply.md", "Model", "model-1", "2026-11-30")
+    _grade(q2repo, "d002", True)
+    assert q2.accept(q2repo, "d002") == "Q2-002"
+
+    scan = q2.scan(q2repo)
+    assert len(scan.accepted()) == 2
+    assert [r.meta["submission_id"] for r in q2.submission_records(q2repo, scan)] == ["Q2-001"]
+
+
 def test_accept_refuses_incorrect_or_unreviewed(q2repo, tmp_path):
     draft = _answered(q2repo, tmp_path)
     with pytest.raises(q2.ActionError, match="well-formedness"):

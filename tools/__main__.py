@@ -451,8 +451,10 @@ def q2_diversity(
     paths = _q2_paths(ctx)
     cfg = _q2_config(paths)
     result = q2.scan(paths)
-    keep = {"accepted"} | ({"draft", "sent", "answered"} if include_pending else set())
-    records = [r for r in result.records if r.meta.get("status") in keep]
+    records = q2.submission_records(paths, result)
+    if include_pending:
+        pending = {"draft", "sent", "answered"}
+        records.extend(r for r in result.records if r.meta.get("status") in pending)
     if not records:
         fail("no records to check")
     rules, detail = q2.diversity(records, cfg)
@@ -483,14 +485,15 @@ def q2_build(ctx: typer.Context, dry_run: DryRun = False) -> None:
         for issue in result.errors:
             say(str(issue), style="red")
         fail(f"Fix {paths.section.upper()} validation errors before building.")
-    text = q2.render_section(result.accepted(), paths.section)
+    records = q2.submission_records(paths, result)
+    text = q2.render_section(records, paths.section)
     out = q2.q2_section_file(paths)
     if dry_run:
         say(text)
         return
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(text.encode("utf-8"))
-    say(f"Wrote {paths.rel(out)} with {len(result.accepted())} pair(s).")
+    say(f"Wrote {paths.rel(out)} with {len(records)} pair(s).")
 
 
 gen_app = typer.Typer(no_args_is_help=True)
