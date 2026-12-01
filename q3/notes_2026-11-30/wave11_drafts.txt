@@ -1,0 +1,32 @@
+allpass_decision
+Does $G(s)=\dfrac{s-3}{s+3}$ satisfy $|G(j\omega)|=1$ for every real $\omega$ (that is, is it an all-pass transfer function)? Answer true or false.
+---
+fvt_applicability_decision
+For $Y(s)=\dfrac{5}{s(s^{2}+2s-3)}$, does the final value theorem give the correct value of $\lim_{t\to\infty}y(t)$ (that is, does that limit exist and equal $\lim_{s\to0}sY(s)$)? Answer true or false.
+---
+jordan_zero_stability_classification
+Classify the equilibrium $x=0$ of $\dot x_{1}=x_{2}$, $\dot x_{2}=0$ (Lyapunov sense). Answer with exactly one of: asymptotically stable, stable but not asymptotically stable, unstable.
+---
+zero_error_controller_choice
+The plant $P(s)=\dfrac{2}{(s+1)(s+4)}$ is in a unity-feedback loop. Which of the following controllers is the simplest that gives zero steady-state error to a unit step reference (assuming its gains are chosen so the loop is stable)? Answer with exactly one of: P, PD, PI.
+---
+inverse_ztransform_symbolic
+Find the sequence $x[k]$, $k\geq0$, whose z-transform is $X(z)=\dfrac{z}{(z-1)(z-0.5)}$. Give $x[k]$ as an expression in $k$.
+---
+rc_ladder_symbolic
+Two identical RC sections (series resistor $R$, shunt capacitor $C$) are cascaded with no buffer between them, and the output is the voltage across the second capacitor with no load. Give $V_{o}(s)/V_{i}(s)$ as a simplified expression in $s$, $R$ and $C$.
+---
+transmission_zero_blocking_decision
+The stable system $G(s)=\dfrac{s^{2}+4}{(s+1)(s+2)(s+3)}$ is driven by $u(t)=\sin 2t$. Is its steady-state output identically zero? Answer true or false.
+---
+pi_form_conversion_symbolic
+A PI controller is written in parallel form $C(s)=k_{p}+\dfrac{k_{i}}{s}$ and in ideal form $C(s)=K\left(1+\dfrac{1}{T_{i}s}\right)$. Give the ordered pair $(K,T_{i})$ as expressions in $k_{p}$ and $k_{i}$.
+---
+discrete_causality_decision
+Can the discrete-time transfer function $H(z)=\dfrac{z^{2}+1}{z-0.5}$ be implemented by a causal system (one whose output at step $k$ depends only on inputs up to step $k$)? Answer true or false.
+---
+error_class_choice
+A unity-feedback loop with $L(s)=\dfrac{10(s+2)}{s(s+5)}$ is driven by the parabolic reference $r(t)=t^{2}/2$. Is the steady-state tracking error zero, finite and nonzero, or unbounded? Answer with exactly one of: zero, finite nonzero, unbounded.
+---
+bibo_vs_internal_decision
+The system $\dot x_{1}=-x_{1}+x_{2}+u$, $\dot x_{2}=3x_{2}$, $y=x_{1}$ starts at rest. Is the map from $u$ to $y$ BIBO stable? Answer true or false.
