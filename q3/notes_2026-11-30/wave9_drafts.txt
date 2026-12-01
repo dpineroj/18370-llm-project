@@ -1,0 +1,41 @@
+parallel_difference_symbolic
+Two blocks $G_{1}(s)=\dfrac{a}{s+a}$ and $G_{2}(s)=\dfrac{b}{s+b}$ with $a\neq b$ act on the same input, and the output is $G_{1}$'s output minus $G_{2}$'s output. Give the transfer function from input to output as a single simplified rational expression in $s$, $a$ and $b$.
+---
+rate_feedback_symbolic
+A plant $P(s)=\dfrac{K}{s(s+a)}$ is in a negative feedback loop whose feedback path is $H(s)=1+bs$ (position plus rate feedback), with the reference entering the summing junction directly. Give $Y(s)/R(s)$ as a simplified expression in $s$, $K$, $a$ and $b$.
+---
+impulse_decay_bibo_claim
+Claim: every continuous-time LTI system whose impulse response satisfies $h(t)\to0$ as $t\to\infty$ is BIBO stable. Is the claim true or false? Answer true or false.
+---
+cubic_decay_stability_class
+Classify the equilibrium $x=0$ of the scalar system $\dot x=-x^{3}$. Answer with exactly one of: exponentially stable, asymptotically stable but not exponentially stable, stable but not asymptotically stable, unstable.
+---
+relay_describing_function_symbolic
+An ideal relay outputs $+M$ when its input is positive and $-M$ when it is negative. Give its describing function $N(A)$ for a sinusoidal input of amplitude $A$ as an expression in $M$ and $A$.
+---
+system_type_classification
+What is the system type (the number of free integrators in the loop) of the unity-feedback loop with $L(s)=\dfrac{4(s+1)}{s^{2}(s+3)}$? Answer with exactly one of: 0, 1, 2, 3.
+---
+minimal_realization_decision
+The model $\dot x_{1}=-x_{1}+u$, $\dot x_{2}=-2x_{2}+u$, $y=x_{1}-x_{2}$ has two states. Is this realization minimal (both controllable and observable)? Answer true or false.
+---
+tustin_first_order_symbolic
+Discretize $G(s)=\dfrac{a}{s+a}$ with the bilinear (Tustin) substitution $s=\dfrac{2}{T}\,\dfrac{z-1}{z+1}$. Give $G_{d}(z)$ as a simplified rational expression in $z$, $a$ and $T$.
+---
+fir_cancellation_bibo_decision
+Is the discrete-time system $y[k]=y[k-1]+u[k]-u[k-2]$, at rest before $k=0$, BIBO stable? Answer true or false.
+---
+breakaway_gain_symbolic
+For the root locus of $L(s)=\dfrac{K}{s(s+a)}$ with $a>0$ and $K>0$, give the gain $K$ at the breakaway point on the real axis as an expression in $a$.
+---
+schur_matrix_decision
+Is the origin of the discrete-time system $x_{1}[k+1]=0.5x_{1}[k]+x_{2}[k]$, $x_{2}[k+1]=-0.5x_{1}[k]+x_{2}[k]$ asymptotically stable? Answer true or false.
+---
+undershoot_decision
+Does the unit step response of $G(s)=\dfrac{2-s}{(s+1)(s+2)}$ initially move in the direction opposite to its final value? Answer true or false.
+---
+isolated_equilibria_claim
+Claim: a linear system $\dot x=Ax$ can have at most one isolated equilibrium point, whereas a nonlinear system $\dot x=f(x)$ can have several. Is the claim true or false? Answer true or false.
+---
+impulse_area_symbolic
+For $G(s)=\dfrac{b}{(s+a)^{2}}$ with $a>0$, give the area $\int_{0}^{\infty}g(t)\,dt$ under its impulse response as an expression in $a$ and $b$.

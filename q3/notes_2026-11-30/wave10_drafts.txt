@@ -1,0 +1,29 @@
+impulse_area_symbolic
+The system $G(s)=\dfrac{b(s+c)}{(s+a)^{2}}$, with $a>0$, $b>0$ and $c>0$, has impulse response $g(t)$. Give the area $\int_{0}^{\infty}g(t)\,dt$ as an expression in $a$, $b$ and $c$.
+---
+double_integrator_zero_interval
+For the unity-feedback loop $L(s)=\dfrac{K(s+c)}{s^{2}(s+a)}$ with $a>0$, find the set of zero locations $c$ for which the closed loop is stable for every gain $K>0$. Give the open interval as the exact ordered pair (lower end, upper end) in terms of $a$.
+---
+ode_to_tf_symbolic
+A system obeys $\dddot y+a\ddot y+b\dot y=c\dot u-du$ with all initial conditions zero. Give its transfer function $Y(s)/U(s)$ as a simplified rational expression in $s$, $a$, $b$, $c$ and $d$.
+---
+state_feedback_zeros_claim
+Claim: for a single-input single-output system $\dot x=Ax+Bu$, $y=Cx$, the state feedback $u=-Kx+r$ can move the closed-loop poles but leaves the zeros of the transfer function from $r$ to $y$ unchanged. Is the claim true or false? Answer true or false.
+---
+observer_charpoly_symbolic
+For the plant $\dot x_{1}=x_{2}$, $\dot x_{2}=-ax_{1}+u$ with measurement $y=x_{1}$, a full-order observer uses gain $L=(\ell_{1},\ell_{2})^{T}$. Give the characteristic polynomial $\det(sI-A+LC)$ of the estimation-error dynamics as an expression in $s$, $a$, $\ell_{1}$ and $\ell_{2}$.
+---
+lead_effect_claims
+Claim: inserting a lead compensator $C(s)=\dfrac{s+z}{s+p}$ with $0<z<p$ in a loop raises the loop's high-frequency gain relative to its low-frequency gain, which tends to amplify sensor noise. Is the claim true or false? Answer true or false.
+---
+odd_nonlinearity_df_real_claim
+Claim: the describing function of every memoryless, odd, static nonlinearity (such as saturation or a dead zone) is real-valued, so it introduces no phase shift. Is the claim true or false? Answer true or false.
+---
+zoh_zero_preservation_claim
+Claim: the zero-order-hold discretization of every minimum-phase continuous-time plant is minimum phase (all zeros of $G(z)$ strictly inside the unit circle) for every sampling period $T>0$. Is the claim true or false? Answer true or false.
+---
+breakaway_count_classification
+For the root locus of $L(s)=\dfrac{K(s+3)}{s(s+1)}$ with $K>0$, how many distinct breakaway or break-in points lie on the real axis? Answer with exactly one of: 0, 1, 2.
+---
+tf_initial_condition_claim
+Claim: the transfer function $G(s)=Y(s)/U(s)$ of a linear time-invariant system determines its output for any input and any nonzero initial state. Is the claim true or false? Answer true or false.
