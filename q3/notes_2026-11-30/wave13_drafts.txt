@@ -1,0 +1,26 @@
+positive_feedback_symbolic
+The plant $G(s)=\dfrac{K}{s+a}$ is placed in a positive-feedback loop with constant feedback gain $h$ (the summing junction adds $h\,y$ to the reference). Give $Y(s)/R(s)$ as a simplified expression in $s$, $K$, $a$ and $h$.
+---
+peak_time_symbolic
+For the underdamped system $G(s)=\dfrac{\omega_{n}^{2}}{s^{2}+2\zeta\omega_{n}s+\omega_{n}^{2}}$ with $0<\zeta<1$, give the time $t_{p}$ of the first peak of the unit step response as an expression in $\zeta$ and $\omega_{n}$.
+---
+cubic_marginal_decision
+Is the system $\dddot y+\ddot y+\dot y+y=u$ asymptotically stable? Answer true or false.
+---
+first_order_ss_tf_symbolic
+Give the transfer function $Y(s)/U(s)$ of $\dot x=-ax+bu$, $y=cx+du$ as a single simplified rational expression in $s$, $a$, $b$, $c$ and $d$.
+---
+p_gain_step_error_claim
+Claim: in a stable unity-feedback loop around the type-0 plant $P(s)=\dfrac{3}{(s+1)(s+2)}$, a sufficiently large finite proportional gain $k_{p}$ makes the steady-state error to a unit step exactly zero. Is the claim true or false? Answer true or false.
+---
+zoh_first_order_symbolic
+The plant $P(s)=\dfrac{a}{s+a}$ is driven through a zero-order hold and sampled with period $T$. Give the pulse transfer function $P(z)$ as an expression in $z$, $a$ and $T$.
+---
+pendulum_equilibrium_class
+Classify the equilibrium $\theta=\pi$ (pendulum pointing up) of $\ddot\theta+0.5\dot\theta+4\sin\theta=0$. Answer with exactly one of: asymptotically stable, stable but not asymptotically stable, unstable.
+---
+thermal_rc_symbolic
+A body with thermal capacitance $C$ loses heat to the surroundings through thermal resistance $R$ and is heated with power $q(t)$. With $\theta(t)$ the body temperature above ambient, give $\Theta(s)/Q(s)$ as an expression in $s$, $R$ and $C$.
+---
+sampling_period_destabilize_claim
+Claim: if a continuous-time unity-feedback loop with proportional control is stable, then implementing the same proportional gain digitally (sampler plus zero-order hold) keeps the loop stable for every sampling period $T>0$. Is the claim true or false? Answer true or false.
