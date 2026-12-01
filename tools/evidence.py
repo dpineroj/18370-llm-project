@@ -235,7 +235,7 @@ def _run_one(job: tuple[str, str, float]) -> RunResult:
 
 
 def run_scripts(
-    paths: RepoPaths, scripts: list[str], *, timeout: float = 60, workers: int = 4
+    paths: RepoPaths, scripts: list[str], *, timeout: float = 300, workers: int = 4
 ) -> list[RunResult]:
     """Each subprocess gets its own timeout; queue time does not consume it."""
     jobs = [(str(paths.root), str(script_path(paths, s)), timeout) for s in sorted(set(scripts))]

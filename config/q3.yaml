@@ -12,3 +12,8 @@ diversity:
 
 api_model: gpt-6.2-sol
 api_reasoning_effort: medium
+# 2026-11-30 (user decision): Q3 baseline stand-in is Claude Sonnet (claude-sonnet-5-5) run
+# single-shot through `claude -p` with no tools; the OpenAI api_model above is no longer used.
+baseline_versions:
+  - gpt-6.2-sol
+  - claude-sonnet-5-5
