@@ -188,7 +188,8 @@ def normalize_answer(raw: str) -> str:
             continue
         out.append(line)
     collapsed = re.sub(r"\n{3,}", "\n\n", "\n".join(out))
-    return collapsed.strip("\n")
+    # Trailing whitespace is dropped because the record writer strips it from sections.
+    return collapsed.rstrip().strip("\n")
 
 
 # --------------------------------------------------------------------------

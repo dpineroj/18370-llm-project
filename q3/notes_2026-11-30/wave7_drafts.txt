@@ -1,0 +1,47 @@
+locus_rule_claims
+Claim: for the loop $L(s)=\dfrac{K(s+3)}{s(s+1)(s+5)}$ with $K>0$, every branch of the root locus starts (at $K\to 0^{+}$) at a zero of $L(s)$. Is the claim true or false? Answer true or false.
+---
+positive_margins_claim
+Claim: if an open-loop transfer function $L(s)$ has a positive phase margin and a gain margin greater than 1, then the unity negative feedback closed loop is necessarily stable, even when $L(s)$ has poles in the right half-plane. Is the claim true or false? Answer true or false.
+---
+uncontrollable_eigenvalue_claim
+For $\dot x_{1}=-x_{1}+u$, $\dot x_{2}=2x_{2}$, claim: some state feedback $u=-k_{1}x_{1}-k_{2}x_{2}$ makes both closed-loop eigenvalues negative. Is the claim true or false? Answer true or false.
+---
+lead_lag_classification
+Classify $C(s)=\dfrac{s+4}{s+1}$ as a lead compensator or a lag compensator, meaning whether its phase $\angle C(j\omega)$ is positive or negative for all $\omega>0$. Answer with exactly one of: lead, lag.
+---
+backward_euler_symbolic
+The continuous controller $C(s)=\dfrac{2}{s+3}$ is discretized with the backward-Euler substitution $s=\dfrac{z-1}{Tz}$, where $T$ is the sampling period. Give the resulting $C(z)$ as a single simplified rational expression in $z$ and $T$.
+---
+discretization_stability_claims
+Claim: discretizing any stable continuous-time transfer function with the forward-Euler substitution $s=\dfrac{z-1}{T}$ gives a stable discrete-time system for every sampling period $T>0$. Is the claim true or false? Answer true or false.
+---
+cubic_scalar_stability
+Is the equilibrium $x=0$ of the scalar system $\dot x=-2x^{3}$ asymptotically stable? (Note that linearization at $x=0$ gives $\dot{\delta x}=0$.) Answer true or false.
+---
+integrator_crossover_gain
+For the loop $L(s)=\dfrac{K}{s}$, choose the gain $K>0$ so that the gain crossover frequency, where $|L(j\omega)|=1$, is exactly $25$ rad/s. Give $K$ exactly.
+---
+interconnection_stability_claims
+Claim: if $G_{1}(s)$ and $G_{2}(s)$ are both BIBO stable, then the negative feedback interconnection $\dfrac{G_{1}}{1+G_{1}G_{2}}$ is also BIBO stable. Is the claim true or false? Answer true or false.
+---
+proportional_gain_step_error
+The plant $P(s)=\dfrac{4}{(s+2)(s+5)}$ is controlled by a proportional gain $K$ in unity negative feedback. Find the gain $K>0$ for which the steady-state error to a unit step reference is exactly $0.05$. Give $K$ exactly.
+---
+locus_rhp_decision
+For $L(s)=\dfrac{K(s+1)}{s^{2}(s+9)}$ in unity negative feedback, is the closed loop stable for every $K>0$? Answer true or false.
+---
+torsional_tf_symbolic
+A rotor with moment of inertia $J$ is connected to ground by a torsional spring of stiffness $k$ and a rotary damper $b$, and is driven by torque $\tau$. With zero initial conditions, find $\Theta(s)/T(s)$, where $\theta$ is the rotor angle, as a simplified expression in $s$, $J$, $b$, $k$.
+---
+linearization_claim
+Claim: if the Jacobian of $\dot x=f(x)$ at an equilibrium has an eigenvalue with zero real part and all other eigenvalues have negative real parts, then linearization alone proves the equilibrium is asymptotically stable. Is the claim true or false? Answer true or false.
+---
+bode_corner_count
+For $G(s)=\dfrac{100(s+1)(s+20)}{s(s+5)(s^{2}+2s+400)}$, how many corner (break) frequencies appear in its asymptotic Bode magnitude plot, counting each distinct break frequency once? Give a single integer.
+---
+time_constant_from_pole
+A first-order system has its only pole at $s=-0.4$ (time in seconds). What is its time constant in seconds? Give the exact value.
+---
+dc_gain_sign_decision
+Does the system $G(s)=\dfrac{-3(s-2)}{(s+1)(s+4)}$ have a positive DC gain? Answer true or false.

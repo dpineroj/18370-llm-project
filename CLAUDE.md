@@ -90,6 +90,12 @@ Questions 1, 2 and 3 of the 18-370 F26 LLM project. See README.md and q2/README.
 - Run `python -m tools q2 validate --run-verify` after editing Q2 records and
   `q2 diversity` before any submission; the official diversity prompt result
   (build/q2_diversity_input.md) is what counts.
+- Diversity in waves (user decision 2026-11-30): the official prompt re-labels questions and
+  is nondeterministic. Screen new candidates with it before acceptance
+  (`q3/notes_2026-11-30/candidate_diversity.py`, accepted set plus candidates) and do not
+  accept a candidate it places in a near-duplicate cluster. Accepted pairs are kept; the target
+  is about 550 so clustered questions stay under the 10% R6 limit. Keep B1 under 35%.
+- A reply that states a wrong headline answer and corrects itself later is graded incorrect.
 
 ## Quick reference
 

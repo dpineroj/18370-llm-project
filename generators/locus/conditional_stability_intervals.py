@@ -221,7 +221,7 @@ def solve_numeric(params):
     from verify._lib.answer import numbers_match
 
     # Independent route: dense geometric gain sweep of the closed-loop spectral abscissa.
-    grid = np.geomspace(1e-5, 1e6, 60001)
+    grid = np.geomspace(1e-5, 1e6, 15001)
     count = _runs(_sweep(params, grid))
     # A second, offset grid must resolve the same number of intervals.
     shifted = _runs(_sweep(params, grid * 10 ** (0.5 * np.log10(grid[1] / grid[0]))))

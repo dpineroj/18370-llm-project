@@ -1,0 +1,41 @@
+system_class_lti
+Classify the system $\ddot y+3t\,\dot y+2y=u$ as linear time-invariant, linear time-varying, or nonlinear. Answer with exactly one of: linear time-invariant, linear time-varying, nonlinear.
+---
+lossy_integrator_opamp
+An inverting op-amp circuit has input resistor $R_{i}$ and, in the feedback path, a resistor $R_{f}$ in parallel with a capacitor $C$. Treating the op-amp as ideal, find $V_{o}(s)/V_{i}(s)$ as a simplified expression in $s$, $R_{i}$, $R_{f}$ and $C$.
+---
+stability_type_classification
+Classify the system $G(s)=\dfrac{3}{s(s^{2}+4)}$ as asymptotically stable, marginally stable, or unstable, judged by its poles and their multiplicities. Answer with exactly one of: asymptotically stable, marginally stable, unstable.
+---
+damping_class
+Is the unit step response of $G(s)=\dfrac{9}{s^{2}+6s+9}$ underdamped, critically damped, or overdamped? Answer with exactly one of: underdamped, critically damped, overdamped.
+---
+trace_det_claim
+Claim: for every real $3\times3$ matrix $A$ with $\operatorname{tr}A<0$ and $\det A<0$, all eigenvalues of $A$ have negative real part. Is the claim true or false? Answer true or false.
+---
+diagonalizable_decision
+Is the matrix of the system $\dot x_{1}=2x_{1}+x_{2}$, $\dot x_{2}=2x_{2}$ diagonalizable by a similarity transformation (that is, does it have two linearly independent eigenvectors)? Answer true or false.
+---
+pid_term_claims
+Claim: in a PID controller $C(s)=k_{p}+k_{i}/s+k_{d}s$, the derivative term increases the controller gain at high frequencies and therefore amplifies high-frequency measurement noise. Is the claim true or false? Answer true or false.
+---
+zoh_integrator_symbolic
+The plant $P(s)=\dfrac{K}{s}$ is driven through a zero-order hold and its output is sampled every $T$ seconds. Give the pulse transfer function $P(z)$ as an expression in $z$, $K$ and $T$.
+---
+phase_portrait_class
+Classify the equilibrium at the origin of $\dot x_{1}=x_{1}+2x_{2}$, $\dot x_{2}=3x_{1}+2x_{2}$ as a stable node, unstable node, saddle, stable focus, unstable focus, or center. Answer with exactly one of: stable node, unstable node, saddle, stable focus, unstable focus, center.
+---
+unstable_cancellation_claim
+Claim: if a controller $C(s)$ has a zero at $s=+2$ that exactly cancels a plant pole at $s=+2$, and the resulting reference-to-output transfer function $PC/(1+PC)$ has all its poles in the left half-plane, then the feedback loop is internally stable. Is the claim true or false? Answer true or false.
+---
+similarity_claims
+Claim: applying a similarity transformation $z=Tx$ (with $T$ invertible) to a state-space model $\dot x=Ax+Bu$, $y=Cx$ changes the eigenvalues of the state matrix. Is the claim true or false? Answer true or false.
+---
+superposition_ic_claim
+For $\dot x=-x+u$ with initial condition $x(0)=1$, let $x_{1}(t)$ be the response to $u_{1}(t)$ and $x_{2}(t)$ the response to $u_{2}(t)$. Claim: the response to $u_{1}+u_{2}$ (with the same $x(0)=1$) is $x_{1}(t)+x_{2}(t)$. Is the claim true or false? Answer true or false.
+---
+negative_axis_crossing
+Does the Nyquist plot of $L(j\omega)$ for $L(s)=\dfrac{5}{s(s+1)}$ cross the negative real axis at some finite frequency $\omega>0$? Answer true or false.
+---
+settling_comparison
+Two stable systems have dominant closed-loop poles at (A) $s=-2$ and (B) $s=-1\pm 10j$. Using the standard 2% settling-time estimate $4/\sigma$, where $\sigma$ is the distance of the dominant poles from the imaginary axis, which system settles faster? Answer with exactly one of: A, B.
