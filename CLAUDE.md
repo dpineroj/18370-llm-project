@@ -59,6 +59,19 @@ Questions 1, 2 and 3 of the 18-370 F26 LLM project. See README.md and q2/README.
   scripts 5/6 (missed deliverable is the deliverables audit's job, by design).
 - Keep `q1_progress.md` current; it says where to resume after an interruption.
 
+## Question 3 screening order (user decision 2026-11-30)
+
+- Q3 drafts may be sent to the stand-in (`q3 run-api`) right after `gen emit`, before the
+  red-team review and blind solve. Review effort goes to the questions the stand-in misses.
+- Each draft is still sent exactly once and every reply is recorded. Nothing is accepted
+  without the full review: `wellformed.*: pass`, red team and blind solve recorded.
+- A question that fails review after a miss is `rejected`; it is never edited and resent.
+- Baseline stand-in from 2026-11-30 (user decision): Claude Sonnet via `claude -p --model
+  sonnet --tools "" --strict-mcp-config --no-session-persistence` with a neutral system
+  prompt, run outside the repo; no OpenAI API key. Receipts go to `logs/q3-dNNN-sonnet.json`
+  and replies are stored with `q3 record`. Drafts d102-d115 first hit OpenAI HTTP 429 with no
+  reply (receipts `logs/q3-dNNN.json`), so no answer was consumed before the Sonnet send.
+
 ## Question 2 rules (scaffolded 2026-11-22; see q2/README.md, q2/PLAN.md)
 
 - One record per question: `q2/items/dNNN.md` + `verify/q2/dNNN.py`. Draft

@@ -344,8 +344,8 @@ def check_record(paths: RepoPaths, rec: Record) -> list[Issue]:
     sid = m.get("submission_id")
     if status == "accepted":
         if paths.section == "q3":
-            from tools.api_runner import model_id
-            if ss.get("version") != model_id(paths):
+            from tools.api_runner import baseline_versions
+            if ss.get("version") not in baseline_versions(paths):
                 err("recorded proxy version differs from the configured baseline-class model")
         if "reviews" in m or m.get("generator"):
             reviews = m.get("reviews") or {}

@@ -122,6 +122,18 @@ def test_proxy_model_floor(proxy):
         api_runner.model_id(proxy)
 
 
+def test_baseline_versions_include_configured_extras(proxy):
+    cfg = proxy.root / "config/q3.yaml"
+    assert api_runner.baseline_versions(proxy) >= {"gpt-6.2-sol", "claude-sonnet-5-5"}
+    text = cfg.read_text("utf-8")
+    start = text.index("baseline_versions:")
+    cfg.write_text(text[:start] + "baseline_versions: claude-sonnet-5-5\n", "utf-8", newline="\n")
+    with pytest.raises(ValueError, match="list of model version strings"):
+        api_runner.baseline_versions(proxy)
+    cfg.write_text(text[:start], "utf-8", newline="\n")
+    assert api_runner.baseline_versions(proxy) == {"gpt-6.2-sol"}
+
+
 @pytest.mark.parametrize(
     ("section", "generator"), [("q2", "feedback.static_gain"), ("q3", "sampling.blind_horizon")]
 )

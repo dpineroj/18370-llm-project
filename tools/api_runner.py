@@ -25,6 +25,19 @@ def model_id(paths):
     return model
 
 
+def baseline_versions(paths):
+    """Model versions accepted as the single-shot baseline: api_model plus baseline_versions.
+
+    Q3 baselines can also be run outside this API runner (user decision 2026-11-30: Claude
+    Sonnet via `claude -p`), so acceptance checks membership in this configured set.
+    """
+    cfg = yaml.safe_load((paths.root / "config" / f"{paths.section}.yaml").read_text("utf-8"))
+    extra = cfg.get("baseline_versions") or []
+    if not isinstance(extra, list) or not all(isinstance(v, str) and v for v in extra):
+        raise ValueError("baseline_versions must be a list of model version strings")
+    return {model_id(paths), *extra}
+
+
 def served_by(requested, returned):
     """True if the API's reported model is the requested one or its dated snapshot.
 
