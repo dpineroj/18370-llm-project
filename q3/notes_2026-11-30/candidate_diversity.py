@@ -87,6 +87,8 @@ assert out.get("num_turns") == 1 and not out.get("is_error"), out.get("subtype")
 reply = out["result"]
 flagged = set()
 section = reply.split("NEAR-DUPLICATE CLUSTERS", 1)[-1]
+# Stop at the advice section: it cites question numbers that are not cluster members.
+section = section.split("WHAT TO ADD", 1)[0]
 for line in section.splitlines():
     head = re.split(r"\s[-—–]\s|:\s", line.strip(), maxsplit=1)[0]
     ids = [int(x) for x in re.findall(r"\d+", head)]
