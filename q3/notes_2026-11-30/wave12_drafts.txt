@@ -1,0 +1,29 @@
+unit_dc_gain_tf_symbolic
+A transfer function has a single zero at $s=-z$, poles at $s=-p_{1}$ and $s=-p_{2}$ (all of $z,p_{1},p_{2}$ positive), and DC gain $G(0)=1$. Give $G(s)$ as an expression in $s$, $z$, $p_{1}$ and $p_{2}$.
+---
+ramp_response_symbolic
+Give the unit-ramp response $y(t)$, $t\geq0$, of $G(s)=\dfrac{1}{\tau s+1}$ (initially at rest) as an expression in $t$ and $\tau$.
+---
+locus_symmetry_claim
+Claim: for any real-coefficient open-loop transfer function, the root locus for $K>0$ is symmetric about the imaginary axis. Is the claim true or false? Answer true or false.
+---
+bode_gain_phase_claim
+Claim: for a stable minimum-phase transfer function whose Bode magnitude falls at a constant $-40$ dB/decade over several decades around a frequency $\omega_{0}$, the phase at $\omega_{0}$ is close to $-180^{\circ}$. Is the claim true or false? Answer true or false.
+---
+canonical_form_property_claim
+Claim: every single-input state-space model written in controllable canonical form is observable. Is the claim true or false? Answer true or false.
+---
+pd_ramp_error_unchanged_claim
+Claim: replacing the proportional controller $C(s)=k_{p}$ by $C(s)=k_{p}+k_{d}s$ (same $k_{p}$, with $k_{d}>0$) in a stable unity-feedback loop around $P(s)=\dfrac{4}{s(s+2)}$ leaves the steady-state error to a unit ramp unchanged, provided the loop remains stable. Is the claim true or false? Answer true or false.
+---
+s_to_z_mapping_claims
+Claim: under the mapping $z=e^{sT}$, a line of constant damping ratio $\zeta$ (with $0<\zeta<1$) in the s-plane maps to a circle centered at the origin of the z-plane. Is the claim true or false? Answer true or false.
+---
+base_excitation_tf_symbolic
+A mass $m$ rests on a spring $k$ and a damper $c$ in parallel, whose lower ends are attached to a base that moves vertically with displacement $y(t)$. With $x(t)$ the displacement of the mass (measured from equilibrium, gravity balanced), give $X(s)/Y(s)$ as an expression in $s$, $m$, $c$ and $k$.
+---
+force_voltage_analogy_choice
+In the force-voltage analogy between mechanical and electrical systems (force corresponds to voltage and velocity to current), which electrical element corresponds to a mass? Answer with exactly one of: inductor, capacitor, resistor.
+---
+added_zero_overshoot_claim
+Claim: adding a left-half-plane zero at $s=-z$ to the underdamped system $G(s)=\dfrac{\omega_{n}^{2}}{s^{2}+2\zeta\omega_{n}s+\omega_{n}^{2}}$ (and rescaling to keep unit DC gain) always reduces the percent overshoot of the step response. Is the claim true or false? Answer true or false.
