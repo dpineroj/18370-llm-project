@@ -1,0 +1,11 @@
+identified_plant_closed_loop_tau
+A stable first-order plant, initially at rest, has unit step response $y(t)=1-e^{-2t}$. The plant is then placed in a unity negative-feedback loop with no controller (gain 1). What is the time constant of the closed loop, in seconds? Give the exact value.
+---
+identify_first_order_from_phase
+A plant is known to have the form $G(s)=\dfrac{K}{\tau s+1}$. Measurements give a DC gain of 3 and a phase of $-45^{\circ}$ at $\omega=2$ rad/s. Give $G(s)$ as an expression in $s$.
+---
+pd_closed_loop_initial_jump
+The controller $C(s)=k_{p}+k_{d}s$ is placed in unity negative feedback around $P(s)=\dfrac{1}{s+1}$. Give the value $y(0^{+})$ of the closed-loop unit step response just after the step, as an expression in $k_{p}$ and $k_{d}$.
+---
+prefilter_with_sensor_gain_symbolic
+The plant $G(s)=\dfrac{K}{s+a}$ is in a negative-feedback loop whose sensor has constant gain $h$, and the reference passes through a constant prefilter $N$ before the summing junction. Give the value of $N$ that makes the closed-loop DC gain from $r$ to $y$ equal to 1, as an expression in $K$, $a$ and $h$.

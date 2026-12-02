@@ -1,30 +1,30 @@
 {
- "transfer.ic_laplace_symbolic": {
-  "answer42": "$\\frac{1}{s + 2}$",
-  "prompt42": "The system $\\ddot y+3\\dot y+2y=0$ starts from $y(0)=1$, $\\dot y(0)=-2$. Give its Laplace transform $Y(s)$ as a simplified rational expression in $s$.",
+ "design.prefilter_with_sensor_gain_symbolic": {
+  "answer42": "$h + \\frac{a}{K}$",
+  "prompt42": "The plant $G(s)=\\dfrac{K}{s+a}$ (with $K,a>0$) is in a negative-feedback loop whose sensor has constant gain $h>0$, and the reference passes through a constant prefilter $N$ before the summing junction (plant input $=Nr-hy$). Assuming the loop is stable, give the value of $N$ that makes the closed-loop DC gain from $r$ to $y$ equal to 1, as an expression in $K$, $a$ and $h$.",
   "trials": [
-   "$\\frac{s + 8}{\\left(s + 2\\right) \\left(s + 3\\right)}$",
-   "$- \\frac{1}{s + 3}$",
-   "$\\frac{2 s + 5}{s^{2} + 2 s + 5}$",
-   "$\\frac{s + 7}{\\left(s + 1\\right) \\left(s + 3\\right)}$",
-   "$\\frac{2 s + 9}{\\left(s + 1\\right) \\left(s + 3\\right)}$",
-   "$\\frac{s + 5}{s^{2} + 2 s + 5}$",
-   "$- \\frac{s + 1}{s^{2} + 2 s + 5}$",
-   "$- \\frac{s + 7}{\\left(s + 2\\right) \\left(s + 3\\right)}$",
-   "$\\frac{2 \\left(s + 3\\right)}{\\left(s + 1\\right) \\left(s + 2\\right)}$",
-   "$\\frac{s + 5}{\\left(s + 2\\right) \\left(s + 3\\right)}$",
-   "$\\frac{2}{s + 1}$",
-   "$- \\frac{s + 3}{\\left(s + 1\\right) \\left(s + 2\\right)}$",
-   "$\\frac{2 s + 7}{\\left(s + 1\\right) \\left(s + 2\\right)}$",
-   "$\\frac{1}{s + 2}$",
-   "$\\frac{s + 5}{\\left(s + 1\\right) \\left(s + 3\\right)}$",
-   "$- \\frac{1}{s + 3}$",
-   "$- \\frac{1}{s + 1}$",
-   "$\\frac{2 s + 7}{s^{2} + 2 s + 5}$",
-   "$- \\frac{s + 7}{\\left(s + 2\\right) \\left(s + 3\\right)}$",
-   "$\\frac{s + 4}{\\left(s + 1\\right) \\left(s + 3\\right)}$"
+   "$h$",
+   "$h + \\frac{a}{K}$",
+   "$h$",
+   "$h + \\frac{a}{K}$",
+   "$h + \\frac{a}{K}$",
+   "$h$",
+   "$h$",
+   "$h$",
+   "$h + \\frac{a}{K}$",
+   "$h$",
+   "$h + \\frac{a}{K}$",
+   "$h + \\frac{a}{K}$",
+   "$h + \\frac{a}{K}$",
+   "$h$",
+   "$h + \\frac{a}{K}$",
+   "$h$",
+   "$h + \\frac{a}{K}$",
+   "$h$",
+   "$h$",
+   "$h + \\frac{a}{K}$"
   ],
-  "distinct": 18,
-  "secs": 10.9
+  "distinct": 2,
+  "secs": 10.8
  }
 }
