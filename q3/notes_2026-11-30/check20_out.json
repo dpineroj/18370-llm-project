@@ -1,30 +1,30 @@
 {
- "statespace.tf_state_count_claim": {
-  "answer42": "false",
-  "prompt42": "Claim: any two state-space realizations of the same proper rational transfer function have the same number of state variables. Is the claim true or false? Answer true or false.",
+ "sampling.discrete_frequency_response_amplitude": {
+  "answer42": "$0.6786$",
+  "prompt42": "The stable discrete-time system $H(z)=\\dfrac{0.5}{z-0.5}$ is driven by $u[k]=\\cos(\\pi k/4)$ for $k\\geq0$. What is the amplitude of the steady-state output sinusoid? Give 4 significant figures.",
   "trials": [
-   "true",
-   "true",
-   "true",
-   "false",
-   "false",
-   "true",
-   "true",
-   "false",
-   "true",
-   "true",
-   "false",
-   "false",
-   "true",
-   "false",
-   "true",
-   "true",
-   "false",
-   "false",
-   "false",
-   "false"
+   "$0.4241$",
+   "$1.280$",
+   "$0.7559$",
+   "$0.3201$",
+   "$1.091$",
+   "$0.3780$",
+   "$1.512$",
+   "$2.451$",
+   "$0.8944$",
+   "$0.4789$",
+   "$1.357$",
+   "$1.789$",
+   "$1.155$",
+   "$0.6128$",
+   "$0.5455$",
+   "$1.696$",
+   "$2.309$",
+   "$1.155$",
+   "$2.451$",
+   "$0.3904$"
   ],
-  "distinct": 2,
-  "secs": 1.7
+  "distinct": 18,
+  "secs": 12.7
  }
 }
