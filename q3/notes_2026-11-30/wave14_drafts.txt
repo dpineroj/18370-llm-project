@@ -1,0 +1,26 @@
+passive_lead_network_symbolic
+A passive network has a resistor $R_{1}$ in parallel with a capacitor $C$, this combination in series between the input and output nodes, and a resistor $R_{2}$ from the output node to ground. With no load on the output, give $V_{o}(s)/V_{i}(s)$ as a simplified expression in $s$, $R_{1}$, $R_{2}$ and $C$.
+---
+complex_pair_locus_crossing_decision
+Does any branch of the root locus of $L(s)=\dfrac{K}{s^{2}+2s+5}$ enter the right half-plane for some $K>0$? Answer true or false.
+---
+gain_phase_margin_trend_claim
+Claim: for the loop $L(s)=\dfrac{K}{s(s+1)}$, increasing $K>0$ increases the phase margin. Is the claim true or false? Answer true or false.
+---
+observability_velocity_decision
+For the double integrator $\dot x_{1}=x_{2}$, $\dot x_{2}=u$ with only the velocity measured, $y=x_{2}$, is the system observable? Answer true or false.
+---
+fir_poles_at_origin_claim
+Claim: a causal discrete-time LTI system whose transfer function $H(z)$ has all of its poles at $z=0$ has an impulse response that is zero after finitely many samples. Is the claim true or false? Answer true or false.
+---
+linearization_symbolic_sqrt
+The scalar system $\dot x=-x^{2}+u$ is operated at the equilibrium with constant input $u_{0}>0$ and $x_{0}>0$. Give the coefficient $a$ of the linearized model $\delta\dot x=a\,\delta x+\delta u$ as an expression in $u_{0}$.
+---
+cancellation_values_tuple
+For which real values of $a$ does $G(s)=\dfrac{s+a}{(s+1)(s+2)}$ have a pole-zero cancellation? Give all such values as an ordered tuple in increasing order.
+---
+resonance_decision
+Does the magnitude $|G(j\omega)|$ of $G(s)=\dfrac{1}{s^{2}+s+1}$ exceed its DC value $|G(0)|$ at some frequency $\omega>0$ (a resonant peak)? Answer true or false.
+---
+tf_state_count_claim
+Claim: any two state-space realizations of the same transfer function have the same number of state variables. Is the claim true or false? Answer true or false.

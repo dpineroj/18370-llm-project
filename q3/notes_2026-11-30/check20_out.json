@@ -1,7 +1,7 @@
 {
- "design.p_gain_step_error_claim": {
+ "statespace.tf_state_count_claim": {
   "answer42": "false",
-  "prompt42": "Claim: in a unity-feedback loop around the type-0 plant $P(s)=\\dfrac{5}{(s+1)(s+4)}$, a sufficiently large finite proportional gain $k_{p}$ (keeping the loop stable) makes the steady-state error to a unit step exactly zero. Is the claim true or false? Answer true or false.",
+  "prompt42": "Claim: any two state-space realizations of the same proper rational transfer function have the same number of state variables. Is the claim true or false? Answer true or false.",
   "trials": [
    "true",
    "true",
@@ -25,6 +25,6 @@
    "false"
   ],
   "distinct": 2,
-  "secs": 2.5
+  "secs": 1.7
  }
 }

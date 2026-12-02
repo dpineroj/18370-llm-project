@@ -1,0 +1,32 @@
+repeated_pole_step_symbolic
+Give the unit-step response $y(t)$, $t\geq0$, of $G(s)=\dfrac{1}{(s+a)^{2}}$ with $a>0$ (initially at rest) as an expression in $t$ and $a$.
+---
+wn_scaling_claim
+Claim: for the standard second-order system $\dfrac{\omega_{n}^{2}}{s^{2}+2\zeta\omega_{n}s+\omega_{n}^{2}}$ with fixed $0<\zeta<1$, doubling $\omega_{n}$ halves the percent overshoot of the unit step response. Is the claim true or false? Answer true or false.
+---
+delay_bode_claim
+Claim: inserting a pure time delay $e^{-sT}$ in series with a loop transfer function changes its Bode magnitude plot. Is the claim true or false? Answer true or false.
+---
+observer_error_input_claim
+Claim: for a full-order Luenberger observer $\dot{\hat x}=A\hat x+Bu+L(y-C\hat x)$ of the exactly known plant $\dot x=Ax+Bu$, $y=Cx$, the estimation error $e=x-\hat x$ obeys $\dot e=(A-LC)e$ whatever the input $u(t)$ is. Is the claim true or false? Answer true or false.
+---
+derivative_kick_claim
+Claim: in a PID loop with a step change in the reference, applying the derivative term to the measured output $y$ instead of to the error $e=r-y$ removes the impulse-like spike (derivative kick) in the control signal at the moment of the step. Is the claim true or false? Answer true or false.
+---
+discrete_feedback_symbolic
+A discrete-time plant $P(z)=\dfrac{1}{z-a}$ is in a unity negative-feedback loop with a constant gain $K$. Give the closed-loop transfer function $Y(z)/R(z)$ as an expression in $z$, $a$ and $K$.
+---
+discrete_dc_gain_claim
+Claim: the steady-state output of a stable discrete-time system $H(z)$ to a unit step input equals $H(0)$. Is the claim true or false? Answer true or false.
+---
+lyapunov_derivative_symbolic
+For the system $\dot x_{1}=-x_{1}+x_{2}$, $\dot x_{2}=-x_{1}-x_{2}^{3}$ and the function $V=x_{1}^{2}+x_{2}^{2}$, give $\dot V$ along trajectories as a simplified expression in $x_{1}$ and $x_{2}$.
+---
+motor_constant_claim
+Claim: for an ideal permanent-magnet DC motor with all quantities in SI units, the torque constant $K_{t}$ (in N·m/A) and the back-EMF constant $K_{b}$ (in V·s/rad) are numerically equal. Is the claim true or false? Answer true or false.
+---
+sensitivity_symbolic
+For the unity-feedback loop $L(s)=\dfrac{K}{s(s+a)}$, give the sensitivity function $S(s)=\dfrac{1}{1+L(s)}$ as a simplified rational expression in $s$, $K$ and $a$.
+---
+nyquist_circle_decision
+Is the Nyquist plot of $G(j\omega)$, $-\infty<\omega<\infty$, for $G(s)=\dfrac{2}{s+1}$ a circle in the complex plane? Answer true or false.
