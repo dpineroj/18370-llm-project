@@ -34,7 +34,8 @@ from tools.paths import RepoPaths
 from tools.q1 import read_entry, write_entry
 from tools.schema import Entry, Issue
 
-STATUSES = ("draft", "sent", "answered", "accepted", "rejected")
+# withdrawn: was accepted, then removed from the submitted set (e.g. near-duplicate cluster).
+STATUSES = ("draft", "sent", "answered", "accepted", "rejected", "withdrawn")
 SECTIONS = ("Question", "Reference Answer", "Model Answer", "Grading")
 AXES: dict[str, tuple[str, ...]] = {
     "A": tuple(f"A{i}" for i in range(1, 11)),
@@ -304,7 +305,7 @@ def check_record(paths: RepoPaths, rec: Record) -> list[Issue]:
         if ss.get("prompt_sha256") != sha256_text(question):
             err("Question text differs from what was sent (prompt_sha256 mismatch); "
                 "a changed question must be sent again")
-    if status in ("answered", "accepted", "rejected") and ss.get("prompt_sha256"):
+    if status in ("answered", "accepted", "rejected", "withdrawn") and ss.get("prompt_sha256"):
         for k in ("model", "version", "date"):
             if not ss.get(k):
                 err(f"single_shot.{k} is required once a response is recorded")
@@ -695,6 +696,49 @@ def _accept(paths: RepoPaths, draft: str, auto_grade: bool) -> str:
         raise ActionError("cannot accept: " + "; ".join(i.message for i in problems))
     write_entry(rec.path, rec.entry)
     return sid
+
+
+def withdraw(paths: RepoPaths, drafts: list[str], reason: str) -> dict[str, str]:
+    """Withdraw accepted items from the submission and renumber the rest without gaps.
+
+    The record keeps its reply, grade and evidence; it only leaves the submitted set.
+    Returns {draft: new submission_id} for every accepted record whose ID changed.
+    """
+    if not reason.strip():
+        raise ActionError("a withdrawal needs a reason")
+    with allocation_lock(paths):
+        current = scan(paths)
+        if current.errors:
+            raise ActionError("fix validation errors before withdrawing: "
+                              + "; ".join(i.message for i in current.errors[:5]))
+        accepted = current.accepted()
+        by_draft = {r.meta["draft"]: r for r in accepted}
+        missing = [d for d in drafts if d not in by_draft]
+        if missing:
+            raise ActionError(f"not accepted, cannot withdraw: {missing}")
+        out = set(drafts)
+        changed: dict[str, str] = {}
+        pending = []
+        for rec in accepted:
+            draft = rec.meta["draft"]
+            if draft in out:
+                old = rec.meta["submission_id"]
+                rec.meta["status"] = "withdrawn"
+                rec.meta["submission_id"] = None
+                note = f"Withdrawn from submission (was {old}): {reason.strip()}"
+                rec.meta["notes"] = f"{rec.meta.get('notes') or ''} {note}".strip()
+                changed[draft] = "withdrawn"
+            else:
+                pending.append(rec)
+        for i, rec in enumerate(pending, 1):
+            sid = f"{paths.section.upper()}-{i:03d}"
+            if rec.meta["submission_id"] != sid:
+                changed[rec.meta["draft"]] = sid
+                rec.meta["submission_id"] = sid
+        for rec in accepted:
+            if rec.meta["draft"] in changed:
+                write_entry(rec.path, rec.entry)
+        return changed
 
 
 # --------------------------------------------------------------------------

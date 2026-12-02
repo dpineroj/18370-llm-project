@@ -435,6 +435,20 @@ def q2_accept(ctx: typer.Context, draft: str, auto_grade: bool = False) -> None:
     say(f"Accepted {draft} as {sid}.")
 
 
+@q2_app.command("withdraw")
+def q2_withdraw(ctx: typer.Context, drafts: list[str],
+                reason: str = typer.Option(..., help="Why these leave the submission.")) -> None:
+    """Withdraw accepted items from the submission and renumber the rest without gaps."""
+    paths = _q2_paths(ctx)
+    try:
+        changed = q2.withdraw(paths, drafts, reason)
+    except q2.ActionError as exc:
+        fail(str(exc))
+    out = sorted(d for d, v in changed.items() if v == "withdrawn")
+    say(f"Withdrew {len(out)}: {', '.join(out)}; renumbered "
+        f"{sum(v != 'withdrawn' for v in changed.values())} others.")
+
+
 @q2_app.command("diversity")
 def q2_diversity(
     ctx: typer.Context,
