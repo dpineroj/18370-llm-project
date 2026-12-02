@@ -112,6 +112,37 @@ def test_submission_limit_preserves_accepted_ids(q2repo, tmp_path):
     assert [r.meta["submission_id"] for r in q2.submission_records(q2repo, scan)] == ["Q2-001"]
 
 
+def test_withdraw_renumbers_without_gaps(q2repo, tmp_path):
+    (tmp_path / "reply.md").write_text("So $\\zeta = 0.5$.", encoding="utf-8")
+    for i, ending in enumerate(("Give one number.", "Give the exact ratio.", "Give a decimal."), 1):
+        draft = f"d{i:03d}"
+        q2.new_record(q2repo)
+        _fill(q2repo, draft)
+        rec = q2._load(q2repo, draft)
+        q2._set_section(rec, "Question", QUESTION.replace("Give one number.", ending))
+        write_entry(rec.path, rec.entry)
+        q2.freeze_prompt(q2repo, draft)
+        q2.record_response(q2repo, draft, tmp_path / "reply.md", "Model", "model-1", "2026-12-02")
+        _grade(q2repo, draft, True)
+        assert q2.accept(q2repo, draft) == f"Q2-{i:03d}"
+
+    with pytest.raises(q2.ActionError):
+        q2.withdraw(q2repo, ["d002"], "  ")
+    with pytest.raises(q2.ActionError):
+        q2.withdraw(q2repo, ["d009"], "near-duplicate")
+    assert q2.withdraw(q2repo, ["d002"], "near-duplicate of Q2-001") == {
+        "d002": "withdrawn", "d003": "Q2-002"}
+
+    scan = q2.scan(q2repo)
+    assert scan.errors == []
+    assert [(r.meta["draft"], r.meta["submission_id"]) for r in scan.accepted()] == [
+        ("d001", "Q2-001"), ("d003", "Q2-002")]
+    gone = q2._load(q2repo, "d002").meta
+    assert gone["status"] == "withdrawn" and gone["submission_id"] is None
+    assert "was Q2-002" in gone["notes"]
+    assert len(q2.submission_records(q2repo, scan)) == 2
+
+
 def test_accept_refuses_incorrect_or_unreviewed(q2repo, tmp_path):
     draft = _answered(q2repo, tmp_path)
     with pytest.raises(q2.ActionError, match="well-formedness"):
