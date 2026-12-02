@@ -1,0 +1,23 @@
+delay_phase_margin_value
+The unity-feedback loop $L(s)=\dfrac{2e^{-0.5s}}{s+1}$ contains a pure time delay. What is its phase margin in degrees? Give 4 significant figures.
+---
+duffing_equilibrium_class
+Classify the equilibrium $x=1$, $\dot x=0$ of $\ddot x+\dot x+x^{3}-x=0$ by linearization. Answer with exactly one of: asymptotically stable, stable but not asymptotically stable, unstable.
+---
+time_varying_decay_class
+Classify the equilibrium $x=0$ of the time-varying system $\dot x=-\dfrac{x}{1+t}$, $t\geq0$. Answer with exactly one of: exponentially stable, asymptotically stable but not exponentially stable, stable but not asymptotically stable, unstable.
+---
+ic_laplace_symbolic
+The system $\ddot y+3\dot y+2y=0$ starts from $y(0)=1$, $\dot y(0)=0$. Give its Laplace transform $Y(s)$ as a simplified rational expression in $s$.
+---
+controller_integrators_needed
+The plant $P(s)=\dfrac{s}{(s+1)(s+2)}$ has a zero at the origin. How many integrators (poles at $s=0$) must a controller $C(s)$ contain so that the unity-feedback loop, if stable, tracks a unit step with zero steady-state error? Answer with exactly one of: 0, 1, 2, 3.
+---
+sensor_delay_error_claim
+Claim: inserting a pure time delay $e^{-sT}$ in the sensor path of a stable unity-feedback loop whose loop transfer function has one free integrator changes its steady-state error to a unit step, provided the loop stays stable. Is the claim true or false? Answer true or false.
+---
+discrete_pole_settling_time
+A sampled closed loop with sampling period $T=0.1$ s has a dominant real pole at $z=0.8$. Mapping it to the s-plane with $z=e^{sT}$ and using the 2% settling-time estimate $4/\sigma$, what settling time in seconds does this give? Give 4 significant figures.
+---
+impulse_mass_damper_final_position
+A mass $m$ moving on a line with viscous damping $b$ and no spring, initially at rest at $x=0$, receives a force impulse of strength $I$ at $t=0$. What is its final position $\lim_{t\to\infty}x(t)$, as an expression in $m$, $b$ and $I$?

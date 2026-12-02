@@ -1,0 +1,38 @@
+ramp_disturbance_pi_offset
+The plant $P(s)=\dfrac{2}{s+3}$ is controlled by $C(s)=1+\dfrac{2}{s}$ in unity negative feedback with $r=0$. A ramp disturbance $d(t)=t$ is added at the plant input. What is the steady-state value of the output $y$? Give the exact value.
+---
+lead_double_integrator_decision
+Is the unity-feedback loop $L(s)=\dfrac{K(s+1)}{s^{2}(s+10)}$ stable for every gain $K>0$? Answer true or false.
+---
+ramp_hold_response_value
+The system $G(s)=\dfrac{1}{s+1}$, initially at rest, is driven by $u(t)=t$ for $0\le t<1$ and $u(t)=1$ for $t\geq1$. Give the exact value of the output $y(2)$.
+---
+ic_plus_step_symbolic
+For $\dot x=-2x+u$, $y=x$, with initial condition $x(0)=3$ and a unit step input $u(t)=1$ for $t\geq0$, give $y(t)$ for $t\geq0$ as an expression in $t$.
+---
+sampling_rate_from_bandwidth
+The closed loop $T(s)=\dfrac{10}{s+10}$ is to be implemented digitally with sampling frequency $\omega_{s}=2\pi/T_{s}$ equal to 20 times its $-3$ dB bandwidth (both in rad/s). What sampling period $T_{s}$ in seconds does this give? Give 4 significant figures.
+---
+feedforward_plus_feedback_symbolic
+A plant $G(s)$ is in a negative-feedback loop with sensor $H(s)$, and in addition the reference is fed forward through $F(s)$ and added directly to the plant output. Give $Y(s)/R(s)$ in terms of $G$, $H$ and $F$.
+---
+delayed_step_response_value
+The system $G(s)=\dfrac{2}{s+2}$, initially at rest, receives a unit step applied at $t=1$ s (that is, $u(t)=1$ for $t\geq1$ and $0$ before). Give the exact value of the output at $t=2$ s.
+---
+filtered_derivative_hf_gain_symbolic
+A PD controller with a filtered derivative, $C(s)=k_{p}+\dfrac{k_{d}s}{\tau s+1}$, is used to limit noise amplification. Give its high-frequency gain $\lim_{\omega\to\infty}|C(j\omega)|$ as an expression in $k_{p}$, $k_{d}$ and $\tau$.
+---
+minimum_phase_from_ode_decision
+Is the system $\ddot y+3\dot y+2y=\dot u-u$ minimum phase (all poles and zeros of its transfer function in the open left half-plane)? Answer true or false.
+---
+multi_input_repeated_eigen_decision
+Is the two-input system $\dot x_{1}=-x_{1}+u_{1}$, $\dot x_{2}=-x_{2}+u_{2}$ controllable? Answer true or false.
+---
+saturated_feedback_equilibrium_class
+Classify the equilibrium $x=0$ of $\dot x=-x+\operatorname{sat}(2x)$, where $\operatorname{sat}(v)=v$ for $|v|\le1$ and $\pm1$ otherwise. Answer with exactly one of: asymptotically stable, stable but not asymptotically stable, unstable.
+---
+state_choice_validity_decision
+For the system $\ddot y+y=u$, is $x=(y,\;2y)$ a valid choice of state vector (one that determines all future behavior given the input)? Answer true or false.
+---
+time_constant_design_step_error
+A proportional controller $k_{p}$ is placed in unity feedback around $P(s)=\dfrac{1}{s+2}$ so that the closed-loop time constant is $0.1$ s. What is the resulting steady-state error to a unit step? Give the exact value.
