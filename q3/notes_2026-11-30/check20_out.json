@@ -1,30 +1,30 @@
 {
- "design.prefilter_with_sensor_gain_symbolic": {
-  "answer42": "$h + \\frac{a}{K}$",
-  "prompt42": "The plant $G(s)=\\dfrac{K}{s+a}$ (with $K,a>0$) is in a negative-feedback loop whose sensor has constant gain $h>0$, and the reference passes through a constant prefilter $N$ before the summing junction (plant input $=Nr-hy$). Assuming the loop is stable, give the value of $N$ that makes the closed-loop DC gain from $r$ to $y$ equal to 1, as an expression in $K$, $a$ and $h$.",
+ "locus.closed_loop_pole_sum_third_pole": {
+  "answer42": "$(-5, 20)$",
+  "prompt42": "For the unity negative-feedback loop with $L(s)=\\dfrac{K}{s(s+3)^{2}}$, one value $K>0$ places two of the closed-loop poles at $s=-\\frac{1}{2}\\pm i\\frac{\\sqrt{15}}{2}$. Give the third closed-loop pole and that value of $K$ as an ordered pair (pole, $K$). Give exact values.",
   "trials": [
-   "$h$",
-   "$h + \\frac{a}{K}$",
-   "$h$",
-   "$h + \\frac{a}{K}$",
-   "$h + \\frac{a}{K}$",
-   "$h$",
-   "$h$",
-   "$h$",
-   "$h + \\frac{a}{K}$",
-   "$h$",
-   "$h + \\frac{a}{K}$",
-   "$h + \\frac{a}{K}$",
-   "$h + \\frac{a}{K}$",
-   "$h$",
-   "$h + \\frac{a}{K}$",
-   "$h$",
-   "$h + \\frac{a}{K}$",
-   "$h$",
-   "$h$",
-   "$h + \\frac{a}{K}$"
+   "$(- \\frac{11}{2}, \\frac{99}{8})$",
+   "$(-5, 20)$",
+   "$(- \\frac{11}{2}, \\frac{99}{8})$",
+   "$(-5, 15)$",
+   "$(-5, 15)$",
+   "$(- \\frac{11}{2}, \\frac{99}{8})$",
+   "$(-5, 20)$",
+   "$(-5, 20)$",
+   "$(-5, 15)$",
+   "$(- \\frac{11}{2}, \\frac{99}{8})$",
+   "$(-5, 15)$",
+   "$(-5, 20)$",
+   "$(-5, 20)$",
+   "$(- \\frac{11}{2}, \\frac{99}{8})$",
+   "$(-5, 15)$",
+   "$(-5, 20)$",
+   "$(-5, 15)$",
+   "$(- \\frac{11}{2}, \\frac{99}{8})$",
+   "$(- \\frac{11}{2}, \\frac{99}{8})$",
+   "$(-5, 15)$"
   ],
-  "distinct": 2,
-  "secs": 10.8
+  "distinct": 3,
+  "secs": 23.2
  }
 }
