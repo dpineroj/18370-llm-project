@@ -1,0 +1,29 @@
+lead_max_phase_placement
+A lead compensator $C(s)=K\dfrac{s+z}{s+p}$ with $0<z<p$ must have pole-to-zero ratio $p/z=9$, and its maximum phase lead must occur at $\omega=3$ rad/s. Give $(z,p)$.
+---
+ss_zeros_with_feedthrough
+The system $\dot{x}=Ax+Bu$, $y=Cx+Du$ has $A$ with rows $(0,1)$ and $(-2,-3)$, $B=(0,1)^{T}$, $C=(10,4)$ and $D=1$. Give the zeros of its transfer function from $u$ to $y$ as an ordered pair $(z_{1},z_{2})$ with $z_{1}<z_{2}$.
+---
+cubic_region_of_attraction
+For the scalar system $\dot{x}=-4x+x^{3}$, give the set of initial conditions $x(0)$ from which $x(t)\to0$ as $t\to\infty$, as an open interval written $(a,b)$.
+---
+sensitivity_peak_guaranteed_margins
+A stable unity-feedback loop has peak sensitivity $M_{s}=\max_{\omega}|1/(1+L(i\omega))|=2$. Using only this value, give the guaranteed lower bounds on its gain margin (as a ratio) and its phase margin (in degrees), as an ordered pair. Give exact values.
+---
+gear_reflected_inertia_time_constant
+A motor with rotor inertia $J_{m}=0.01$ kg m$^{2}$ and viscous friction $b_{m}=0.001$ N m s drives a load with inertia $J_{L}=0.5$ kg m$^{2}$ and friction $b_{L}=0.1$ N m s through an ideal gearbox; the motor turns 10 times for each load turn. What is the time constant, in seconds, of the motor speed response to a step in motor torque?
+---
+cascade_inner_integrator_claim
+The plant is $P(s)=1/s$. An inner loop applies $u=k_{1}(v-y)$ with $k_{1}>0$, and an outer proportional loop sets $v=k_{2}(r-y)$ with $k_{2}>0$. Claim: because the plant contains an integrator, the steady-state error $r-y$ to a unit step reference is zero. Is the claim true or false?
+---
+eigenvector_initial_condition_response
+For $\dot{x}=Ax$ with $A$ having rows $(0,1)$ and $(-2,-3)$ and initial state $x(0)=(1,-2)^{T}$, give $x_{1}(t)$ for $t\geq0$ as an expression in $t$.
+---
+feedback_gain_variation_dc
+A unity negative-feedback loop has a plant with DC gain 99 and a controller with gain 1. The plant's DC gain then drops by 10%. By what percentage does the closed-loop DC gain change? Give the exact value.
+---
+two_loop_signal_flow_tf
+A system obeys $e_{1}=r-H_{1}y_{1}$, $y_{1}=G_{1}e_{1}$, $y_{2}=G_{2}y_{1}$, $e_{3}=y_{2}-H_{2}y$, $y=G_{3}e_{3}$, where all blocks are transfer functions. Give $Y/R$ as an expression in $G_{1},G_{2},G_{3},H_{1},H_{2}$.
+---
+closed_loop_pole_sum_third_pole
+For the unity-feedback loop with $L(s)=\dfrac{K}{s(s+2)(s+4)}$, a value $K>0$ places two closed-loop poles at $s=-\tfrac{1}{2}\pm i\tfrac{\sqrt{11}}{2}$. Give the third closed-loop pole and that $K$, as an ordered pair.
