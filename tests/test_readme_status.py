@@ -84,3 +84,12 @@ def test_update_requires_markers() -> None:
 def test_repo_readme_has_markers() -> None:
     text = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
     assert text.count(rs.START) == 1 and text.count(rs.END) == 1
+
+
+def test_bank_row(tmp_path: Path) -> None:
+    (tmp_path / "q3").mkdir()
+    (tmp_path / rs.BANK).write_text("### Q3-001\n\nx\n\n### Q3-002\n### Q3-00x\n", encoding="utf-8")
+    assert rs.bank_count(tmp_path) == 2
+    block = rs.render(rs.collect(tmp_path, use_git=False), date(2026, 12, 3), 2)
+    assert "| **2** drafted |" in block
+    assert "drafted" not in rs.render(rs.collect(tmp_path, use_git=False), date(2026, 12, 3))
