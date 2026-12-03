@@ -1,0 +1,56 @@
+series_cancellation_structure_choice
+Two first-order blocks are connected in series: the input $u$ drives $G_1(s)=\dfrac{s+1}{s+3}$, whose output drives $G_2(s)=\dfrac{1}{s+1}$, whose output is $y$. The series system is realized with two states, one from a minimal realization of each block. Which statement is true of this two-state realization: (a) controllable and observable, (b) controllable but not observable, (c) observable but not controllable, (d) neither controllable nor observable?
+---
+pi_load_error_integral
+A stable plant $P(s)=\dfrac{1}{(s+1)^{2}}$ is in unity negative feedback with the PI controller $C(s)=k_{p}+\dfrac{k_{i}}{s}$, and the gains make the loop stable. With the reference held at zero, a unit step load disturbance is added at the plant input. Give $\int_{0}^{\infty}e(t)\,dt$, where $e=r-y$, as an expression in $k_{p}$ and $k_{i}$.
+---
+resonant_peak_to_overshoot
+A closed loop has the standard second-order transfer function $\dfrac{\omega_n^{2}}{s^{2}+2\zeta\omega_n s+\omega_n^{2}}$ with $0<\zeta<1/\sqrt{2}$. Its frequency-response resonant peak is $M_r=2/\sqrt{3}$. What is the percent overshoot of its unit step response? Give the exact value.
+---
+smith_predictor_claims
+A Smith predictor is used with a plant $P(s)=G(s)e^{-sT}$ and an exact model of both $G$ and $T$. Claim: the closed-loop characteristic equation is $1+C(s)G(s)=0$, so it contains no delay term. Is the claim true or false?
+---
+measured_disturbance_feedforward
+The output is $y=G(s)u+G_d(s)d$ with $G(s)=\dfrac{1}{s+1}$ and $G_d(s)=\dfrac{2}{s+3}$. The disturbance $d$ is measured, and the plant input is $u=C(s)(r-y)+F(s)d$ for a stabilizing feedback controller $C$. Give the feedforward $F(s)$ that makes $y$ independent of $d$, as an expression in $s$.
+---
+two_mass_antiresonance
+Two masses $m_1$ and $m_2$ slide without friction and are joined by a spring of stiffness $k$. A force $f$ acts on $m_1$, and the output is the position of $m_1$. At what frequency in rad/s do the zeros of the transfer function from $f$ to the position of $m_1$ lie on the imaginary axis? Give an expression in $m_1$, $m_2$ and $k$.
+---
+motor_speed_load_offset
+A DC motor speed loop obeys $J\dot{\omega}+b\omega=K_m u-T_L$, where $T_L$ is a constant load torque. The proportional controller is $u=k_p(r-\omega)$ with a constant reference $r$. Give the steady-state speed error $r-\omega$ as an expression in $J$, $b$, $K_m$, $k_p$, $r$ and $T_L$.
+---
+state_feedback_reference_gain
+The system $\dot{x}=Ax+Bu$, $y=Cx$ has $A=\begin{pmatrix}0&1\\-2&-3\end{pmatrix}$, $B=\begin{pmatrix}0\\1\end{pmatrix}$, $C=\begin{pmatrix}1&0\end{pmatrix}$. The control is $u=-Kx+Nr$ with $K=\begin{pmatrix}4&2\end{pmatrix}$. What value of $N$ gives a closed-loop DC gain of 1 from $r$ to $y$?
+---
+transition_matrix_to_tf
+A two-state system $\dot{x}=Ax+Bu$, $y=x_1$, with $B=\begin{pmatrix}0\\1\end{pmatrix}$, has state transition matrix $e^{At}=\begin{pmatrix}2e^{-t}-e^{-2t}&e^{-t}-e^{-2t}\\-2e^{-t}+2e^{-2t}&-e^{-t}+2e^{-2t}\end{pmatrix}$. Give the transfer function from $u$ to $y$ as an expression in $s$.
+---
+first_order_sensitivity_bound_claim
+For the unity negative-feedback loop with $L(s)=\dfrac{K}{s+a}$, $K>0$, $a>0$, claim: $|S(i\omega)|\leq1$ at every frequency, where $S=1/(1+L)$. Is the claim true or false?
+---
+phase_margin_gain_then_ramp_error
+For the unity negative-feedback loop with $L(s)=\dfrac{K}{s(s+1)}$, $K>0$, choose $K$ so that the phase margin is exactly $45^{\circ}$. What is the resulting steady-state error to a unit ramp reference? Give the exact value.
+---
+bode_asymptote_identification
+A minimum-phase transfer function with positive DC gain has the straight-line Bode magnitude asymptote: flat at 20 dB at low frequency, a break to $-20$ dB/decade at 2 rad/s, and a further break to $-40$ dB/decade at 10 rad/s. Give $G(s)$ as an expression in $s$.
+---
+impulse_response_gain_at_frequency
+A stable LTI system has impulse response $g(t)=e^{-t}-e^{-3t}$ for $t\geq0$. What is the gain $|G(i\omega)|$ of its frequency response at $\omega=\sqrt{3}$ rad/s? Give the exact value.
+---
+linearized_input_loses_control
+The system $\dot{x}_1=x_2$, $\dot{x}_2=-\sin x_1-x_2+u\cos x_1$ is linearized about the equilibrium $x_1=\pi/2$, $x_2=0$ with the corresponding constant input. Is the linearized model controllable? Answer True or False.
+---
+parameter_locus_form
+The closed-loop characteristic polynomial of a system is $s^{3}+4s^{2}+3s+a(s+2)$, where $a\geq0$ is a design parameter. Write the characteristic equation as $1+aL(s)=0$ so that root-locus rules apply to $a$. Give $L(s)$ as an expression in $s$.
+---
+negative_gain_locus_claim
+For the loop $1+KL(s)=0$ with $L(s)=\dfrac{1}{(s+1)(s+2)}$ and $K<0$, claim: the real-axis segment $-2<s<-1$ is part of the root locus. Is the claim true or false?
+---
+sensitivity_spec_minimum_gain
+For the unity negative-feedback loop $L(s)=K/s$ with $K>0$, what is the smallest $K$ for which $|S(i\omega)|\leq0.1$ at $\omega=1$ rad/s, where $S=1/(1+L)$? Give the exact value.
+---
+ode_with_input_derivative_output_matrix
+The ODE $\ddot{y}+3\dot{y}+2y=\dot{u}+4u$ is realized in controllable canonical form with $A=\begin{pmatrix}0&1\\-2&-3\end{pmatrix}$, $B=\begin{pmatrix}0\\1\end{pmatrix}$, $D=0$. Give the output matrix $C$ as a row vector.
+---
+discrete_integrator_ramp_error
+A discrete-time unity-feedback loop has open-loop transfer function $L(z)=\dfrac{K(z+1)}{(z-1)(z-0.5)}$ with sample period $T=0.1$ s, and $K$ makes it stable. Give the steady-state error to the unit ramp $r[k]=kT$ as an expression in $K$.
