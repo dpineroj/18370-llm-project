@@ -1,0 +1,26 @@
+settling_time_gain_claim
+For the unity negative-feedback loop with $L(s)=\dfrac{K}{s(s+4)}$, $K>0$, claim: increasing $K$ always shortens the 2% settling time of the closed-loop step response, as estimated by $4/\sigma$ where $-\sigma$ is the real part of the slowest closed-loop pole. Is the claim true or false?
+---
+impulse_initial_value_and_slope
+The impulse response of $G(s)=\dfrac{2s+5}{(s+1)(s+3)}$ is $g(t)$. Give $g(0^{+})$ and $\dot{g}(0^{+})$ as an ordered pair.
+---
+bandwidth_to_rise_time
+A closed loop behaves as the first-order system $T(s)=\dfrac{1}{\tau s+1}$ and has a $-3$ dB bandwidth of 5 rad/s. What is the 10% to 90% rise time of its unit step response, in seconds? Give the exact value.
+---
+similarity_transform_claims
+Two state-space realizations of the same single-input system are related by $x=Tz$ with $T$ invertible. Claim: the two realizations have the same transfer function and the same eigenvalues, but one can be controllable while the other is not. Is the claim true or false?
+---
+ise_second_order_loop
+For the unity negative-feedback loop with $L(s)=\dfrac{4}{s(s+2)}$ and a unit step reference, give the integral of the squared error $\int_{0}^{\infty}e(t)^{2}\,dt$, where $e=r-y$. Give the exact value.
+---
+pathological_sampling_controllability
+The system $\dot{x}_{1}=x_{2}$, $\dot{x}_{2}=-x_{1}+u$ is sampled with a zero-order hold and sample period $T=\pi$ s. Is the resulting discrete-time system controllable? Answer true or false.
+---
+deadzone_pi_zero_error_claim
+An actuator with a dead zone (zero output for inputs between $-0.5$ and $0.5$) drives a stable first-order plant inside a unity-feedback loop with a PI controller. Claim: if the closed loop settles to a constant equilibrium for a constant reference, the steady-state error at that equilibrium is zero. Is the claim true or false?
+---
+impulse_response_to_damping
+A standard second-order system $\dfrac{\omega_{n}^{2}}{s^{2}+2\zeta\omega_{n}s+\omega_{n}^{2}}$ has an impulse response proportional to $e^{-t}\sin(2t)$. Give $(\zeta,\omega_{n})$ as exact values.
+---
+log_decrement_damping
+A lightly damped mass-spring system released from rest oscillates, and the ratio of each displacement peak to the next peak one period later is $e^{2\pi/\sqrt{3}}$. Assuming a linear second-order model, what is its damping ratio $\zeta$? Give the exact value.
