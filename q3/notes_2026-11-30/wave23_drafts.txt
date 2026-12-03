@@ -1,0 +1,23 @@
+sinusoidal_disturbance_attenuation
+A unity negative-feedback loop has $L(s)=\dfrac{10}{s+1}$. A sinusoidal output disturbance $d(t)=\sin t$ adds directly to the plant output. In steady state, what is the amplitude of the disturbance's effect on the output $y$? Give the exact value.
+---
+delay_margin_first_order
+A unity negative-feedback loop has $L(s)=\dfrac{2e^{-sT}}{s+1}$. What is the largest delay $T$ (in seconds) for which the closed loop remains stable? Give the exact value.
+---
+nonunity_feedback_step_error
+A loop has forward path $G(s)=\dfrac{10}{s+2}$ and feedback path $H(s)=\dfrac{1}{s+1}$, with $e=r-y$ defined from the reference and the output (not the feedback signal). What is the steady-state value of $e$ for a unit step reference? Give the exact value.
+---
+discrete_free_response_sum
+The scalar system $x[k+1]=0.5\,x[k]$ starts from $x[0]=4$. Using the z-transform $X(z)$, give $\sum_{k=0}^{\infty}x[k]$. Give the exact value.
+---
+derivative_kick_claim
+A PID controller acts on the error $e=r-y$, and the reference $r$ is a unit step. Claim: moving the derivative term so that it acts on $-y$ instead of on $e$ removes the impulse in the control signal at $t=0$ without changing the closed-loop poles. Is the claim true or false?
+---
+overshoot_peak_time_to_natural_frequency
+A standard underdamped second-order system has a step-response percent overshoot of $100e^{-\pi/\sqrt{3}}$ percent and a peak time of $\pi/\sqrt{3}$ s. What is its natural frequency $\omega_{n}$ in rad/s? Give the exact value.
+---
+unstable_pole_cancellation_claim
+The plant $P(s)=\dfrac{1}{s-1}$ is controlled in a unity-feedback loop by $C(s)=\dfrac{k(s-1)}{s(s+3)}$, so that $L(s)=\dfrac{k}{s(s+3)}$. Claim: for $k=2$ the loop is internally stable because the closed-loop transfer function from $r$ to $y$ has all poles in the open left half-plane. Is the claim true or false?
+---
+third_order_gain_margin
+A unity negative-feedback loop has $L(s)=\dfrac{2}{(s+1)^{3}}$. What is its gain margin, as a factor (not in dB)? Give the exact value.

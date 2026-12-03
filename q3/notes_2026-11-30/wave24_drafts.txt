@@ -1,0 +1,26 @@
+damping_spec_gain_then_peak_time
+For the unity negative-feedback loop with $L(s)=\dfrac{K}{s(s+4)}$, first choose $K>0$ so that the closed loop has damping ratio $\zeta=1/2$, then give the peak time of its unit step response in seconds. Give the exact value.
+---
+inverted_equilibrium_feedback_threshold
+The system $\ddot{x}=-\sin x-\dot{x}+u$ has an equilibrium at $x=\pi$, $\dot{x}=0$, $u=0$. With the feedback $u=-k(x-\pi)$, the linearization about that equilibrium is asymptotically stable exactly when $k>k^{*}$. Give $k^{*}$.
+---
+zoh_integrator_gain_limit
+The plant $\dot{y}=u$ is controlled through a zero-order hold with sample period $T=0.5$ s by the discrete law $u[k]=-K\,y[k]$. The sampled closed loop is asymptotically stable exactly when $0<K<K_{\max}$. Give $K_{\max}$.
+---
+state_space_gain_at_frequency
+A system has $\dot{x}=Ax+Bu$, $y=x_{1}$, where $A$ has rows $(0,1)$ and $(-2,-3)$ and $B=(0,1)^{T}$. In sinusoidal steady state with $u=\sin t$, what is the amplitude of $y$? Give the exact value.
+---
+lyapunov_quadratic_cost
+For $\dot{x}=Ax$ with $A$ having rows $(0,1)$ and $(-2,-3)$ and $x(0)=(1,0)^{T}$, use the Lyapunov equation $A^{T}P+PA=-I$ to give $\int_{0}^{\infty}x(t)^{T}x(t)\,dt$. Give the exact value.
+---
+deadbeat_state_feedback_gains
+The discrete-time system $x[k+1]=Ax[k]+Bu[k]$ has $A$ with rows $(1,1)$ and $(0,1)$ and $B=(0,1)^{T}$. Find the state-feedback gain $K=(k_{1},k_{2})$ in $u=-Kx$ that places both closed-loop eigenvalues at $z=0$, so that every initial state reaches the origin in at most two steps. Give $(k_{1},k_{2})$.
+---
+output_mean_square_sinusoid
+The input $u(t)=\sin t$ drives the stable system $G(s)=\dfrac{1}{s+1}$. In sinusoidal steady state, what is the time-average of $y(t)^{2}$? Give the exact value.
+---
+cubic_equilibrium_eigenvalues
+The system $\dot{x}=y$, $\dot{y}=-x+x^{3}-y$ has an equilibrium at $(x,y)=(1,0)$. Give the eigenvalues of its linearization there as an ordered pair, smaller first.
+---
+breakaway_point_gain
+For $L(s)=\dfrac{K}{s(s+2)(s+4)}$ with $K>0$, the root locus leaves the real axis at a breakaway point between $0$ and $-2$. What is the gain $K$ at that breakaway point? Give the exact value.
