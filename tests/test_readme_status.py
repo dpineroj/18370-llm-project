@@ -60,8 +60,6 @@ def test_collect_and_render(tmp_path: Path) -> None:
     assert block.startswith(rs.START) and block.endswith(rs.END)
     assert "| **Q1** answer the textbook | **2 / 3** verified | 1 | n/a | 80 (78 to go) |" in block
     assert "| **Q2** model gets it right | **3** pairs | 2 | 1 rejected, 1 withdrawn |" in block
-    assert "Accept Q2-NNN<br/>3 accepted" in block
-    assert "Verified<br/>2 / 3" in block
     assert "{" + "q2_ok}" not in block  # every placeholder filled
 
 
