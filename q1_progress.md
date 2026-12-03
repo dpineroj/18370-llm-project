@@ -14,6 +14,8 @@ Validation: 0 errors, 0 warnings.
 
 # Q1 progress
 
+2026-12-03 Q3 checkpoint: 642 entries frozen at 97c6387. Reviewed 50; dropped 7 from this batch and held 43 for independent blind solving. Both key check scripts pass. See q3/proof_bank/review_2026-12-03.md. After blind comparison, run the official diversity prompt on the exact retained set including d101/d105, then assign sequential submission IDs. Two previously accepted records remain.
+
 2026-11-22 Q2 scaffolding (Claude): tools/q2.py + `python -m tools q2`
 (new/status/validate/send/record/accept/diversity/build), config/q2.yaml,
 q2/README.md workflow, q2/PLAN.md targets (75 accepted). No Q2 items yet.
