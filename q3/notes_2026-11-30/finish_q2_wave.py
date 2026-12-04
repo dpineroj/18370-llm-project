@@ -5,6 +5,7 @@ Each draft argument is dNNN=ok or dNNN=wrong. Only for drafts whose red-team rev
 and whose blind solve agreed with the reference (checked by hand beforehand).
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -26,6 +27,11 @@ for arg in sys.argv[2:]:
     rec = q2._load(paths, draft)
     m = rec.meta
     assert m["status"] == "answered", (draft, m["status"])
+    # Guard (2026-12-03, d604): never summarize a review as "no defect" when it says otherwise.
+    red = (ROOT / review_dir / f"red_{draft}.md").read_text(encoding="utf-8")
+    assert not re.search(r"^\*\*Malformed|^\*\*\(?[a-e]\)?[^*\n]{0,60}: *FAIL", red, re.M), (
+        f"{draft}: red-team review reports a defect; reject instead"
+    )
     m["solved_by"] = [AUTHOR] + [e for e in m["solved_by"] if e != AUTHOR]
     if REVIEWER not in m["solved_by"]:
         m["solved_by"].append(REVIEWER)
