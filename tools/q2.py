@@ -483,6 +483,10 @@ def diversity(records: list[Record], cfg: Q2Config) -> tuple[list[RuleResult], d
 
 def submission_records(paths: RepoPaths, result: Scan) -> list[Record]:
     records = result.accepted()
+    if paths.section == "q3":
+        from tools.q3 import reviewed_records
+
+        records = records + reviewed_records(paths, records)
     limit = load_config(paths).submission_limit
     if limit is not None and (type(limit) is not int or limit < 1):
         raise ConfigError("submission_limit must be a positive integer")
