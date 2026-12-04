@@ -1,0 +1,1 @@
+The plant is $P(s)=1/s$ with output $y$. An inner loop applies $u=k_{1}(v-y)$ with $k_{1}>0$, and an outer PI loop sets $v=k_{2}(r-y)+k_{3}\int_{0}^{t}(r-y)\,d\tau$ with $k_{2},k_{3}>0$; the gains make the closed loop stable. Claim: because the plant contains an integrator, the steady-state error $r-y$ to a unit step reference is zero. Is the claim true or false?

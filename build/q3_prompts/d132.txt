@@ -1,0 +1,1 @@
+A plant $P(s)=\dfrac{3}{s^{2}+2s+4}$ is controlled in unity negative feedback by a controller $C(s)$, and the gains are such that the closed loop is stable. Claim: with $C(s)=k_{p}+k_{i}/s$ and $k_{i}\neq 0$, a constant disturbance added at the plant input causes zero steady-state change in the output. Is the claim true or false? Answer true or false.

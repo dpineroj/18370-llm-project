@@ -1,0 +1,1 @@
+Claim: the describing function of every memoryless, odd, static nonlinearity (such as saturation or a dead zone) is real-valued, so it introduces no phase shift. Here the describing function is the complex ratio of the fundamental component of the output to a sinusoidal input. Is the claim true or false? Answer true or false.
