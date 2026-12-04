@@ -1,0 +1,20 @@
+{
+ "bank_id": "Q3-529",
+ "command": [
+  "C:\\Users\\david\\AppData\\Roaming\\npm\\claude.CMD",
+  "-p",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--no-session-persistence",
+  "--output-format",
+  "json",
+  "--model",
+  "sonnet",
+  "--system-prompt",
+  "You are a helpful assistant."
+ ],
+ "returncode": 0,
+ "stdout": "{\"duration_api_ms\":8420,\"stop_reason\":\"end_turn\",\"session_id\":\"72b6eb99-7534-42b9-b705-3da3cf1ac129\",\"total_cost_usd\":0.016042,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":817,\"cache_read_input_tokens\":0,\"output_tokens\":1277,\"output_tokens_details\":{\"thinking_tokens\":495},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":817,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1277,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":817,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":817},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1277,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":817,\"webSearchRequests\":0,\"costUSD\":0.016042,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":495,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":817,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"**Answer: x₂,₁ − x₂,₂ ∈ [1, 17/13]**\\n\\n**Setup.** Starting from x₀ = 0:\\n- x₁ = B u₀ = (u₀, u₀)ᵀ\\n- x₂ = A x₁ + B u₁ = (2u₀ + u₁, u₀ + u₁)ᵀ\\n\\nSo the measured sum is x₂,₁ + x₂,₂ = 3u₀ + 2u₁ = 5, and the unmeasured difference is x₂,₁ − x₂,₂ = u₀.\\n\\n**Constraints.** The rms bound over the two commands is (u₀² + u₁²)/2 ≤ 1, i.e. u₀² + u₁² ≤ 2. The same-sign condition together with 3u₀ + 2u₁ = 5 > 0 forces u₀, u₁ ≥ 0.\\n\\n**Solving.** Substitute u₁ = (5 − 3u₀)/2 into the rms bound:\\n\\nu₀² + (5 − 3u₀)²/4 ≤ 2 ⟹ 13u₀² − 30u₀ + 17 ≤ 0.\\n\\nThe roots are u₀ = (30 ± 4)/26, which gives u₀ = 1 and u₀ = 17/13. So 1 ≤ u₀ ≤ 17/13.\\n\\nOn this interval u₁ = (5 − 3u₀)/2 runs from 1 down to 7/13, so u₁ ≥ 0 and the same-sign condition holds. Also u₀ ≥ 1 > 0, so both commands are nonnegative throughout.\\n\\n**Both endpoints are feasible.**\\n- u₀ = 1, u₁ = 1: x₂ = (3, 2). The sum is 5 and the difference is 1. The rms is √((1+1)/2) = 1.\\n- u₀ = 17/13, u₁ = 7/13: x₂ = (41/13, 24/13). The sum is 65/13 = 5 and the difference is 17/13. Here u₀² + u₁² = (289 + 49)/169 = 2, so the rms is exactly 1.\\n\\nEvery u₀ in between is feasible too, since the constraint set is convex (a chord of the disk). The attainable interval of the difference is therefore exactly **[1, 17/13]**.\",\"ttft_ms\":4025,\"type\":\"result\",\"duration_ms\":8549,\"uuid\":\"c0326cd8-2975-48e6-bca3-3b3826d6d337\",\"ttft_stream_ms\":791,\"time_to_request_ms\":128,\"first_content_frame_ms\":791,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2027-01-01T18:19:26.665Z\"}\n",
+ "stderr": ""
+}

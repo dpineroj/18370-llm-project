@@ -1,0 +1,20 @@
+{
+ "bank_id": "Q3-552",
+ "command": [
+  "C:\\Users\\david\\AppData\\Roaming\\npm\\claude.CMD",
+  "-p",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--no-session-persistence",
+  "--output-format",
+  "json",
+  "--model",
+  "sonnet",
+  "--system-prompt",
+  "You are a helpful assistant."
+ ],
+ "returncode": 0,
+ "stdout": "{\"duration_api_ms\":8177,\"stop_reason\":\"end_turn\",\"session_id\":\"a26bbb12-1df1-4307-bb46-a6dd8c8cd0a0\",\"total_cost_usd\":0.014226,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":798,\"cache_read_input_tokens\":0,\"output_tokens\":1103,\"output_tokens_details\":{\"thinking_tokens\":391},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":798,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1103,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":798,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":798},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1103,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":798,\"webSearchRequests\":0,\"costUSD\":0.014226,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":391,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":798,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"**Result: the pulse starts at t = 0.5 s (it runs on [0.5, 1.5]), and the largest state is x_max = 1 − e⁻¹ ≈ 0.632, reached at t = 1.5 s.**\\n\\n**Duration.** The input has level 1 on one interval of length h, so its area is h. The log says the area is 1, so h = 1.\\n\\n**Start time.** Let the pulse be on [a, a+1] with 0 ≤ a ≤ 1, so that it fits in the horizon. The terminal state is\\n\\nx(2) = ∫ₐ^{a+1} e^{-(2−s)} ds = e^{-2}(e^{a+1} − e^{a}) = e^{a−2}(e − 1).\\n\\nThe logged value is e^{-1/2} − e^{-3/2} = e^{-3/2}(e − 1). Setting these equal gives e^{a−2} = e^{-3/2}, so a = 1/2.\\n\\nThe map a ↦ x(2) is strictly increasing, so this is the only solution. No centering assumption was used. The result happens to be centered, since the pulse occupies [0.5, 1.5] in a horizon of [0, 2].\\n\\n**Peak state.** The state rises while the input is on and decays afterward, so the maximum is at the pulse end, t = 1.5:\\n\\nx(1.5) = ∫₀.₅^{1.5} e^{-(1.5−s)} ds = 1 − e^{-1} ≈ 0.632.\\n\\n**Could the records come from a pulse touching an end of the window?** No.\\n\\n- If the pulse starts at t = 0 (a = 0), then x(2) = e^{-1} − e^{-2} ≈ 0.233.\\n- If the pulse ends at t = 2 (a = 1), then x(2) = 1 − e^{-1} ≈ 0.632.\\n- The logged terminal value is ≈ 0.383, strictly between these two.\\n\\nBecause x(2) increases strictly with a, any pulse of area 1 that starts at 0 or ends at 2 would give one of the two extreme values. The logged value therefore requires a start strictly inside the interval, a = 0.5.\",\"ttft_ms\":3505,\"type\":\"result\",\"duration_ms\":8339,\"uuid\":\"83f6789d-fba6-4878-b7e3-035e4e2a4609\",\"ttft_stream_ms\":703,\"time_to_request_ms\":160,\"first_content_frame_ms\":703,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2027-01-01T18:19:26.665Z\"}\n",
+ "stderr": ""
+}

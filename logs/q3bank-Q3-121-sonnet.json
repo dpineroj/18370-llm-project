@@ -1,0 +1,20 @@
+{
+ "bank_id": "Q3-121",
+ "command": [
+  "C:\\Users\\david\\AppData\\Roaming\\npm\\claude.CMD",
+  "-p",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--no-session-persistence",
+  "--output-format",
+  "json",
+  "--model",
+  "sonnet",
+  "--system-prompt",
+  "You are a helpful assistant."
+ ],
+ "returncode": 0,
+ "stdout": "{\"duration_api_ms\":3025,\"stop_reason\":\"end_turn\",\"session_id\":\"0f7c93c3-a1ee-4fda-a0f1-4a80653f34db\",\"total_cost_usd\":0.006790000000000001,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":764,\"cache_read_input_tokens\":0,\"output_tokens\":373,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":764,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":373,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":764,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":764},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":373,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":764,\"webSearchRequests\":0,\"costUSD\":0.006790000000000001,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":764,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"**No.** A nonzero state cannot be a fixed point of the unforced update.\\n\\n**Justification.** A fixed point satisfies x = Fx. Applying this repeatedly gives\\n\\nx = Fx = F²x = … = Fⁿx.\\n\\nSince Fⁿ = 0, this means x = Fⁿx = 0. So the only fixed point is x = 0.\\n\\n**Equivalent view via eigenvalues.** A fixed point with x ≠ 0 would be an eigenvector of F with eigenvalue 1, since Fx = 1·x. But Fⁿ = 0 forces every eigenvalue λ to satisfy λⁿ = 0, so all eigenvalues are 0. Eigenvalue 1 is therefore impossible, and F − I is invertible, so (F − I)x = 0 has only the trivial solution.\\n\\n**Further consequence.** For the unforced system, x_k = Fᵏx₀, so x_k = 0 for all k ≥ n regardless of x₀. Every trajectory reaches the origin in at most n steps (deadbeat behavior), and the origin is the only point where the state can remain.\",\"ttft_ms\":3161,\"type\":\"result\",\"duration_ms\":3184,\"uuid\":\"d7674c83-7ac0-4939-80e3-a32f914eb091\",\"ttft_stream_ms\":557,\"time_to_request_ms\":162,\"first_content_frame_ms\":557,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2027-01-01T18:19:26.665Z\"}\n",
+ "stderr": ""
+}
