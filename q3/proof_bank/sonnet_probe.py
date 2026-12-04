@@ -76,14 +76,23 @@ def run(item, rows, work):
             "stdout": proc.stdout,
             "stderr": proc.stderr[-2000:],
         }
+        if proc.returncode and not proc.stdout.strip():
+            # The CLI never started (e.g. mid-run auto-update): no reply exists, nothing sent.
+            return bid, item["submission_id"], "LAUNCH FAILED", "", []
         receipt.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
     out = json.loads(rec["stdout"]) if rec["stdout"].strip().startswith("{") else {}
     reply = (out.get("result") or "").strip()
     models = sorted((out.get("modelUsage") or {}).keys())
     if not reply:
         return bid, item["submission_id"], "NO REPLY", "", models
-    _, jo = call(JUDGE, JUDGE_PROMPT.format(q=q, a=a, r=reply), work)
-    verdict = (jo.get("result") or "JUDGE FAILED").strip().splitlines()[0]
+    vfile = ROOT / "logs" / f"q3bank-{bid}-judge.txt"
+    if vfile.exists():
+        verdict = vfile.read_text(encoding="utf-8").strip()
+    else:
+        _, jo = call(JUDGE, JUDGE_PROMPT.format(q=q, a=a, r=reply), work)
+        verdict = (jo.get("result") or "JUDGE FAILED").strip().splitlines()[0]
+        if verdict != "JUDGE FAILED":
+            vfile.write_text(verdict + "\n", encoding="utf-8", newline="\n")
     return bid, item["submission_id"], verdict, reply, models
 
 
@@ -93,12 +102,30 @@ def main():
     sel = json.loads((ROOT / "q3/proof_bank/submission_selection.json").read_text("utf-8"))
     bank = (ROOT / "q3/all_q3_questions.md").read_text("utf-8")
     rows = {i: (q, a, t) for i, q, a, t in read_fields(bank, 3)}
+    items, title, report = (
+        sel["entries"],
+        "the 42 selected bank entries",
+        "sonnet_probe_2026-12-03.md",
+    )
+    if sys.argv[2:] == ["rest"]:
+        review = (ROOT / "q3/proof_bank/review_2026-12-03.md").read_text("utf-8")
+        drops = set(re.findall(r"^\| (Q3-\d+) \|.*\| drop", review, re.M))
+        chosen = {e["bank_id"] for e in items}
+        items = [{"bank_id": i, "submission_id": "-"} for i in rows if i not in chosen | drops]
+        title, report = f"{len(items)} unselected bank entries", "sonnet_probe_rest_2026-12-03.md"
+
+    def safe(it):
+        try:
+            return run(it, rows, work)
+        except Exception as exc:  # one failure must not stop the batch
+            return it["bank_id"], it["submission_id"], f"ERROR {type(exc).__name__}", "", []
+
     with ThreadPoolExecutor(4) as pool:
-        results = list(pool.map(lambda it: run(it, rows, work), sel["entries"]))
+        results = list(pool.map(safe, items))
     out_dir = ROOT / "q3/proof_bank/sonnet_replies_2026-12-03"
     out_dir.mkdir(exist_ok=True)
     lines = [
-        "# Sonnet stand-in probe of the 42 selected bank entries (2026-12-03)",
+        f"# Sonnet stand-in probe of {title} (2026-12-03)",
         "",
         "Diagnostic only; see q3/proof_bank/sonnet_probe.py. Judge: claude-opus-5-5, tool-free.",
         "",
@@ -113,7 +140,7 @@ def main():
         cell = re.sub(r"\|", "/", verdict)
         lines.append(f"| {bid} | {sid} | {cell} | {', '.join(models)} |")
     lines += ["", f"CHALLENGE: {hits} of {len(results)}"]
-    (ROOT / "q3/proof_bank/sonnet_probe_2026-12-03.md").write_text(
+    (ROOT / "q3/proof_bank" / report).write_text(
         "\n".join(lines) + "\n", encoding="utf-8", newline="\n"
     )
     print(f"CHALLENGE {hits}/{len(results)}")
