@@ -1,0 +1,20 @@
+{
+ "bank_id": "Q3-231",
+ "command": [
+  "C:\\Users\\david\\AppData\\Roaming\\npm\\claude.CMD",
+  "-p",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--no-session-persistence",
+  "--output-format",
+  "json",
+  "--model",
+  "sonnet",
+  "--system-prompt",
+  "You are a helpful assistant."
+ ],
+ "returncode": 0,
+ "stdout": "{\"duration_api_ms\":5794,\"stop_reason\":\"end_turn\",\"session_id\":\"9d5bb10c-e362-4939-a558-57d59f90b654\",\"total_cost_usd\":0.010468,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":806,\"cache_read_input_tokens\":0,\"output_tokens\":724,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":806,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":724,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":806,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":806},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":724,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":806,\"webSearchRequests\":0,\"costUSD\":0.010468,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":806,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"**Answer: No.** If P is strictly proper and C has a finite limit at infinity, then as |s|→∞ (in particular along s = jω, ω→∞):\\n\\n  T(jω) → 0 and S(jω) → 1.\\n\\n**Setup.** P is real-rational and strictly proper, so P(s) → 0 as |s| → ∞. The controller is proper with a finite gain at infinity, so C(∞) = c with |c| < ∞, and C(s) → c.\\n\\n**Proof.**\\n\\n1. The loop product L = PC satisfies L(s) = P(s)C(s) → 0·c = 0 as |s| → ∞. Hence |L(jω)| → 0 as ω → ∞.\\n\\n2. Since L → 0, we have 1 + L → 1. The function 1 + L is continuous and nonzero near infinity, so S = 1/(1+L) is well defined there, and S(jω) → 1/1 = 1.\\n\\n3. Then T = 1 − S → 1 − 1 = 0. Quantitatively, T = L/(1+L), so for |L| ≤ 1/2 we get |T| ≤ |L|/(1−|L|) ≤ 2|L| → 0.\\n\\nSo the pair of limits is S(jω) → 1 and T(jω) → 0. These limits are the only possible ones: a nonzero limit for T would need L to approach a nonzero value (or −1), which contradicts L → 0.\\n\\n**Why a nonzero constant is excluded.** T → t₀ ≠ 0 would require L = T/(1−T) → t₀/(1−t₀) ≠ 0 (with t₀ = 1 corresponding to |L| → ∞). That needs PC to have relative degree zero or negative. Since P has positive relative degree and C is proper with finite C(∞), PC has relative degree ≥ 1. Equivalently, |L| decays at least like 1/ω, and in fact T(jω) = O(1/ω).\\n\\nA nonzero (or infinite) high-frequency limit would require C to be improper or P to be non-strictly proper, both of which are excluded here. This also means T cannot stay near 1 at arbitrarily high frequencies: the loop must roll off.\",\"ttft_ms\":5915,\"type\":\"result\",\"duration_ms\":5929,\"uuid\":\"d629b5f9-4554-44cd-b1f1-84447381b5c8\",\"ttft_stream_ms\":951,\"time_to_request_ms\":135,\"first_content_frame_ms\":951,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2027-01-01T18:19:26.665Z\"}\n",
+ "stderr": ""
+}

@@ -1,0 +1,20 @@
+{
+ "bank_id": "Q3-147",
+ "command": [
+  "C:\\Users\\david\\AppData\\Roaming\\npm\\claude.CMD",
+  "-p",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--no-session-persistence",
+  "--output-format",
+  "json",
+  "--model",
+  "sonnet",
+  "--system-prompt",
+  "You are a helpful assistant."
+ ],
+ "returncode": 0,
+ "stdout": "{\"duration_api_ms\":4625,\"stop_reason\":\"end_turn\",\"session_id\":\"98ce913d-10a9-45da-b065-3789b2806dd8\",\"total_cost_usd\":0.009114,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":715,\"cache_read_input_tokens\":0,\"output_tokens\":625,\"output_tokens_details\":{\"thinking_tokens\":241},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":715,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":625,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":715,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":715},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":625,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":715,\"webSearchRequests\":0,\"costUSD\":0.009114,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":241,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":715,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"**K = z/p = 2/10 = 0.2**\\n\\nAs s → ∞, F(s) → K·(s/z)/(s/p) = K·p/z = 5K. Setting 5K = 1 gives K = 0.2, so\\n\\nF(s) = 0.2·(1 + s/2)/(1 + s/10)\\n\\nProperties of this lead compensator:\\n\\n- **DC gain:** 0.2, or about −14 dB.\\n- **High-frequency gain:** 1, or 0 dB.\\n- **Phase:** φ(ω) = arctan(ω/2) − arctan(ω/10). It is 0 at DC, rises to a maximum, then returns to 0 as ω → ∞. It stays within (0°, 90°), so no unwrapping is needed.\\n- **Maximum phase lead:** it occurs at ω = √(zp) = √20 ≈ 4.47 rad/s. The lead there is arctan((p−z)/(2√(zp))) = arctan(8/8.94) ≈ 41.8°.\\n- **Gain at that frequency:** K·√(p/z) = 0.2·√5 ≈ 0.447, or about −7 dB.\",\"ttft_ms\":2365,\"type\":\"result\",\"duration_ms\":4794,\"uuid\":\"b46389b4-c6f2-42c6-a6ed-ba0f9ea02a81\",\"ttft_stream_ms\":718,\"time_to_request_ms\":169,\"first_content_frame_ms\":718,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2027-01-01T18:19:26.665Z\"}\n",
+ "stderr": ""
+}

@@ -1,0 +1,20 @@
+{
+ "bank_id": "Q3-190",
+ "command": [
+  "C:\\Users\\david\\AppData\\Roaming\\npm\\claude.CMD",
+  "-p",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--no-session-persistence",
+  "--output-format",
+  "json",
+  "--model",
+  "sonnet",
+  "--system-prompt",
+  "You are a helpful assistant."
+ ],
+ "returncode": 0,
+ "stdout": "{\"duration_api_ms\":6022,\"stop_reason\":\"end_turn\",\"session_id\":\"2ee0736a-61ac-4d92-874a-dd1238856240\",\"total_cost_usd\":0.012436,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":828,\"cache_read_input_tokens\":0,\"output_tokens\":912,\"output_tokens_details\":{\"thinking_tokens\":0},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":828,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":912,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":828,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":828},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":912,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":828,\"webSearchRequests\":0,\"costUSD\":0.012436,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":828,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"**Setup.** The exact data satisfy X₊ = [A B] Z. With Z square and invertible, the identification is\\n\\n[A B] = X₊ Z⁻¹.\\n\\nWith the perturbed successor matrix X₊ + E, the estimate is\\n\\n[Â B̂] = (X₊ + E) Z⁻¹ = [A B] + E Z⁻¹.\\n\\n**Error.** The identification error is\\n\\n[Â B̂] − [A B] = E Z⁻¹.\\n\\n**Bound.** By submultiplicativity of the induced 2-norm,\\n\\n‖[Â−A, B̂−B]‖₂ = ‖E Z⁻¹‖₂ ≤ ‖E‖₂ ‖Z⁻¹‖₂ ≤ ε / σ_min(Z),\\n\\nwhere σ_min(Z) is the smallest singular value of Z, since ‖Z⁻¹‖₂ = 1/σ_min(Z).\\n\\n**Sharpness.** The bound is attained. Let Z = UΣVᵀ be an SVD, with u_min and v_min the left and right singular vectors for σ_min. Take\\n\\nE = ε w v_minᵀ... \\n\\nmore precisely, E Z⁻¹ = E V Σ⁻¹ Uᵀ, so choose E = ε q u_minᵀ... let me state it cleanly. Take any unit vector q and set\\n\\nE = ε q u_minᵀ, where u_min is the left singular vector of Z for σ_min.\\n\\nThen ‖E‖₂ = ε, and\\n\\nE Z⁻¹ = ε q u_minᵀ Z⁻¹ = (ε/σ_min) q v_minᵀ,\\n\\nbecause u_minᵀ Z⁻¹ = (1/σ_min) v_minᵀ. Its norm is exactly ε/σ_min(Z). So the worst-case error equals the bound, and it cannot be improved in general.\\n\\n**Result.**\\n\\n$$\\\\sup_{\\\\|E\\\\|_2\\\\le\\\\epsilon}\\\\big\\\\|[\\\\hat A-A\\\\;\\\\;\\\\hat B-B]\\\\big\\\\|_2=\\\\epsilon\\\\,\\\\|Z^{-1}\\\\|_2=\\\\frac{\\\\epsilon}{\\\\sigma_{\\\\min}(Z)}.$$\\n\\nConsequences for the blocks: since each block is a submatrix of [Â−A, B̂−B], we have ‖Â−A‖₂ ≤ ε/σ_min(Z) and ‖B̂−B‖₂ ≤ ε/σ_min(Z). Also, ε/σ_min(Z) = ε‖Z⁻¹‖₂ = ε κ₂(Z)/‖Z‖₂, so a poorly conditioned data matrix (small σ_min) amplifies the measurement error.\",\"ttft_ms\":6136,\"type\":\"result\",\"duration_ms\":6152,\"uuid\":\"4384ecf4-2b14-4b77-b353-46aa550b5616\",\"ttft_stream_ms\":547,\"time_to_request_ms\":128,\"first_content_frame_ms\":548,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2027-01-01T18:19:26.665Z\"}\n",
+ "stderr": ""
+}

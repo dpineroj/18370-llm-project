@@ -1,0 +1,20 @@
+{
+ "bank_id": "Q3-583",
+ "command": [
+  "C:\\Users\\david\\AppData\\Roaming\\npm\\claude.CMD",
+  "-p",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--no-session-persistence",
+  "--output-format",
+  "json",
+  "--model",
+  "sonnet",
+  "--system-prompt",
+  "You are a helpful assistant."
+ ],
+ "returncode": 0,
+ "stdout": "{\"duration_api_ms\":10801,\"stop_reason\":\"end_turn\",\"session_id\":\"75a89ea2-ec94-434a-8a81-e091776d676e\",\"total_cost_usd\":0.018962,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":782,\"cache_read_input_tokens\":0,\"output_tokens\":1583,\"output_tokens_details\":{\"thinking_tokens\":908},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":782,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":1583,\"cache_read_input_tokens\":0,\"cache_creation_input_tokens\":782,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":782},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-sonnet-5-5\":{\"inputTokens\":2,\"outputTokens\":1583,\"cacheReadInputTokens\":0,\"cacheCreationInputTokens\":782,\"webSearchRequests\":0,\"costUSD\":0.018962,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":908,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":782,\"canonicalModel\":\"claude-sonnet-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"completed\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":false,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":null,\"result\":\"**Setup.** The step response is y(t) = ∫₀ᵗ g, so it is nondecreasing iff g(t) ≥ 0 for all t ≥ 0. Put x = e^{-t} ∈ (0,1]. Then\\n\\ng = x(A − Bx + Cx²),\\n\\nso we need A − Bx + Cx² ≥ 0 on (0,1]. Equivalently, B ≤ h(x) := A/x + Cx for all x ∈ (0,1].\\n\\n**Largest B (no DC constraint).** h′(x) = −A/x² + C vanishes at x* = √(A/C).\\n\\n- If A ≤ C, then x* ≤ 1 lies in the range, and min h = h(x*) = 2√(AC).\\n- If A > C, then h is decreasing on (0,1], and min h = h(1) = A + C.\\n\\nSo\\n\\nB_max = 2√(AC) if A ≤ C, and B_max = A + C if A > C.\\n\\n**Unity DC.** The DC gain is ∫₀^∞ g = A − B/2 + C/3 = 1, which gives\\n\\nB = 2(A + C/3 − 1).\\n\\nThis B is admissible iff 0 ≤ B ≤ B_max.\\n\\n- B ≥ 0 requires A + C/3 ≥ 1.\\n- If A ≤ C, B ≤ 2√(AC) requires A + C/3 − √(AC) ≤ 1.\\n- If A > C, B ≤ A + C requires A − C/3 ≤ 2, i.e. A ≤ 2 + C/3.\\n\\n**Necessary and sufficient condition:**\\n\\nA + C/3 ≥ 1, and\\n- either A ≤ C and A + C/3 − √(AC) ≤ 1,\\n- or A > C and A ≤ 2 + C/3.\\n\\nThe two branches agree at A = C, where both reduce to A ≤ 3.\\n\\nIn terms of s = √A and u = √C, the A ≤ C branch reads s² − su + u²/3 ≤ 1, which is the interior of an ellipse.\",\"ttft_ms\":7107,\"type\":\"result\",\"duration_ms\":10929,\"uuid\":\"1976bc95-c88f-4b8d-8933-20192e2e2bbc\",\"ttft_stream_ms\":742,\"time_to_request_ms\":124,\"first_content_frame_ms\":743,\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2027-01-01T18:19:26.665Z\"}\n",
+ "stderr": ""
+}
