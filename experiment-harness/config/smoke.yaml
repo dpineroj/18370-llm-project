@@ -1,0 +1,16 @@
+# A tiny first real run, to check that sign-in, models and grading work before spending more.
+# Merged over default.yaml: anything not listed here keeps its default.
+#
+# One instance with this file makes at most 8 model calls:
+#   compose 1 + gate check 3 (solve, grade the solve, review) + stand-in 2 + grading 2.
+
+n: 2                    # only 2 stand-in replies
+threshold: 2
+max_rounds: 1           # no rewriting rounds
+gate_retries: 0         # no second attempts
+modes: [control_native] # one mode only
+run_control: false      # skip the control condition
+
+roles:
+  standin:
+    transport: direct   # answers in seconds instead of waiting for a batch

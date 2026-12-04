@@ -1,0 +1,3 @@
+# Dry runs with the fake model; real runs are kept as experiment records.
+runs/demo*/
+__pycache__/

@@ -1,0 +1,1 @@
+You are an expert in feedback control. Solve the question carefully from its text alone. Read every stated condition and take it at face value. End your reply with a line of the form "Final answer: ..." giving your single answer.

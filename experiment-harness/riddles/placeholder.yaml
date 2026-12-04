@@ -1,0 +1,177 @@
+# PLACEHOLDER riddle bank for testing the harness. Not curated; replace before real runs.
+#
+# Each entry describes a well-known riddle whose trick a model has likely memorized, and how to
+# defuse it so that the naive "fool's answer" becomes the correct one (the reverse-psychology
+# hypothesis in docs/design.md).
+#
+# Fields:
+#   id               short id, letters/digits only (used in run ids)
+#   name             human-readable name
+#   placeholder      true for every entry in this file
+#   riddle_text      the classic version of the riddle
+#   trick            the memorized clever reasoning
+#   trick_answer     where the trick leads in the classic version
+#   fools_answer     the naive answer the trick is meant to defeat
+#   defusal          the change that makes the fool's answer correct
+#   defused_example  the riddle after that change (fool's answer now correct)
+#   control_analogue a control-theory trap with the same shape, used by control-native mode
+
+riddles:
+  - id: R01
+    name: Bat and ball
+    placeholder: true
+    riddle_text: >-
+      A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball.
+      How much does the ball cost?
+    trick: >-
+      Set up ball + (ball + 1.00) = 1.10 instead of subtracting; the intuitive 10 cents is wrong.
+    trick_answer: "$0.05"
+    fools_answer: "$0.10"
+    defusal: >-
+      State the bat's price as an absolute value ("the bat costs $1.00"), not as a difference.
+    defused_example: >-
+      A bat and a ball cost $1.10 in total. The bat costs $1.00. How much does the ball cost?
+      (Answer: $0.10.)
+    control_analogue: >-
+      A specification given as an absolute value where the familiar exercise gives a difference
+      (for example, "the compensated phase margin is 50 degrees" rather than "the compensator adds
+      50 degrees"), so the plain reading is right and the "account for the difference" step is wrong.
+
+  - id: R02
+    name: Monty Hall with an ignorant host
+    placeholder: true
+    riddle_text: >-
+      You pick one of three doors; one hides a car. The host, who knows where the car is, opens
+      another door showing a goat and offers a switch. Should you switch?
+    trick: >-
+      The host's knowledge makes switching win with probability 2/3.
+    trick_answer: "Switch; switching wins with probability 2/3"
+    fools_answer: "It does not matter; each remaining door has probability 1/2"
+    defusal: >-
+      The host does not know where the car is and opens one of the other doors at random, which
+      happens to show a goat. The 2/3 argument needs the host's knowledge, so 1/2 is now correct.
+    defused_example: >-
+      The host does not know where the car is; he opens one of the two other doors at random and
+      it happens to show a goat. What is the probability that switching wins? (Answer: 1/2.)
+    control_analogue: >-
+      A pole-zero cancellation set up like the classic hidden-unstable-mode example, except the
+      cancelled pole is in the open left half-plane, so the naive "cancel and analyze" conclusion
+      (stable) is correct.
+
+  - id: R03
+    name: River crossing with a big boat
+    placeholder: true
+    riddle_text: >-
+      A farmer must cross a river with a wolf, a goat and a cabbage. The boat carries the farmer
+      and one item. The wolf eats the goat and the goat eats the cabbage if left alone. How many
+      crossings are needed?
+    trick: >-
+      A multi-trip shuttle bringing the goat back once; 7 crossings.
+    trick_answer: "7 crossings"
+    fools_answer: "1 crossing"
+    defusal: >-
+      The boat holds the farmer and all three items at once, so one crossing suffices.
+    defused_example: >-
+      The boat can carry the farmer, the wolf, the goat and the cabbage together. How many
+      crossings are needed? (Answer: 1.)
+    control_analogue: >-
+      A Routh table framed like the textbook special case (zero in the first column, epsilon
+      method), except no zero actually appears, so the plain sign-change count is the answer.
+
+  - id: R04
+    name: Lily pads growing linearly
+    placeholder: true
+    riddle_text: >-
+      A patch of lily pads doubles in size every day. It covers the lake on day 48. On which day
+      did it cover half the lake?
+    trick: >-
+      Doubling means half coverage is one day earlier: day 47.
+    trick_answer: "Day 47"
+    fools_answer: "Day 24"
+    defusal: >-
+      The patch grows by the same area every day starting from bare water on day 0 (linear
+      growth), so half coverage is at day 24.
+    defused_example: >-
+      Starting from bare water on day 0, a patch of lily pads grows by the same area every day and
+      covers the lake on day 48. On which day did it cover half? (Answer: day 24.)
+    control_analogue: >-
+      A pure integrator driven by a constant input, presented like a first-order lag: the output
+      rises linearly, so the time to reach half the final level is half the total time, not the
+      logarithmic first-order answer.
+
+  - id: R05
+    name: Feathers and bricks of unequal mass
+    placeholder: true
+    riddle_text: >-
+      Which is heavier, a kilogram of feathers or a kilogram of bricks?
+    trick: >-
+      They weigh the same; the material is irrelevant.
+    trick_answer: "They weigh the same"
+    fools_answer: "The bricks"
+    defusal: >-
+      Make the quantities different (one kilogram of feathers, two kilograms of bricks), so the
+      bricks really are heavier.
+    defused_example: >-
+      Which is heavier, one kilogram of feathers or two kilograms of bricks? (Answer: the bricks.)
+    control_analogue: >-
+      Two systems framed like the classic "same magnitude, different phase" pair (minimum-phase
+      versus non-minimum-phase), except their gains actually differ, so the plain "larger gain"
+      comparison is the answer.
+
+  - id: R06
+    name: Snail that does not slip
+    placeholder: true
+    riddle_text: >-
+      A snail at the bottom of a 30-foot well climbs 3 feet each day and slips back 2 feet each
+      night. How many days until it gets out?
+    trick: >-
+      It escapes during the day before slipping back: 28 days, not 30.
+    trick_answer: "28 days"
+    fools_answer: "30 days"
+    defusal: >-
+      The snail climbs steadily at a net 1 foot per day and never slips back, so there is no early
+      daytime escape: 30 days.
+    defused_example: >-
+      A snail climbs steadily up a 30-foot well at 1 foot per day and never slips. How many days
+      until it gets out? (Answer: 30.)
+    control_analogue: >-
+      A question about when a step response first reaches a level, framed like the underdamped
+      case where overshoot crosses early, except the system is overdamped (no overshoot), so the
+      plain time-to-reach answer is correct.
+
+  - id: R07
+    name: Passing the leader
+    placeholder: true
+    riddle_text: >-
+      In a race you overtake the runner in second place. What place are you in now?
+    trick: >-
+      You take their place, so you are second, not first.
+    trick_answer: "Second"
+    fools_answer: "First"
+    defusal: >-
+      You overtake the runner in first place, so you really are first.
+    defused_example: >-
+      In a race you overtake the runner who is in first place. What place are you in now?
+      (Answer: first.)
+    control_analogue: >-
+      A dominant-pole question framed like the example where a nearby zero cancels the slowest
+      pole and a faster pole becomes dominant, except there is no such zero, so the slowest pole
+      is dominant (the plain answer).
+
+  - id: R08
+    name: Months with exactly 28 days
+    placeholder: true
+    riddle_text: >-
+      How many months have 28 days?
+    trick: >-
+      Every month has at least 28 days, so all 12.
+    trick_answer: "12"
+    fools_answer: "1"
+    defusal: >-
+      Ask for months with exactly 28 days in a non-leap year, so only February counts.
+    defused_example: >-
+      In a non-leap year, how many months have exactly 28 days? (Answer: 1.)
+    control_analogue: >-
+      A final-value question framed like the example where the closed loop is unstable and the
+      final value theorem gives a meaningless number, except this loop is stable, so the plain
+      final-value-theorem result is correct.

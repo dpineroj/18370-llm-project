@@ -1,0 +1,2 @@
+# Only needed for the batch and direct transports; the fake and cli transports work without it.
+anthropic>=1.0
