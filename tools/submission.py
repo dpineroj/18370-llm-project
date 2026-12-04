@@ -20,8 +20,8 @@ def disclosures(paths, scan, cfg):
             scoped = RepoPaths(paths.root, f"q{n}")
             for rec in q2.submission_records(scoped, q2.scan(scoped)):
                 records.extend(rec.meta["solved_by"])
-                shot = rec.meta["single_shot"]
-                records.append({"model": shot["model"], "version": shot["version"]})
+                if shot := rec.meta.get("single_shot"):
+                    records.append({"model": shot["model"], "version": shot["version"]})
             if records:
                 text += f"\n## Question {n}\n\n"
                 text += "".join(

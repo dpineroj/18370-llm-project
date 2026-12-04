@@ -1,0 +1,443 @@
+{
+  "bank_sha256_lf": "374bcc107deb1f217e123ba2dc924f7fe0b2477c5579b94502b9cc8b1db22f0b",
+  "accepted_prefix": [
+    "Q3-001",
+    "Q3-002"
+  ],
+  "models": [
+    {
+      "model": "Codex (bank authoring)",
+      "version": "GPT-6"
+    },
+    {
+      "model": "Codex (red team and key review)",
+      "version": "gpt-6.2-astra"
+    },
+    {
+      "model": "Codex (independent blind solve)",
+      "version": "gpt-6.2-sol"
+    }
+  ],
+  "entries": [
+    {
+      "bank_id": "Q3-072",
+      "submission_id": "Q3-007",
+      "labels": [
+        "A1",
+        "B3",
+        "C2",
+        "D3"
+      ]
+    },
+    {
+      "bank_id": "Q3-089",
+      "submission_id": "Q3-008",
+      "labels": [
+        "A8",
+        "B5",
+        "C2",
+        "D3"
+      ]
+    },
+    {
+      "bank_id": "Q3-105",
+      "submission_id": "Q3-009",
+      "labels": [
+        "A9",
+        "B6",
+        "C2",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-121",
+      "submission_id": "Q3-010",
+      "labels": [
+        "A7",
+        "B3",
+        "C1",
+        "D2"
+      ]
+    },
+    {
+      "bank_id": "Q3-128",
+      "submission_id": "Q3-011",
+      "labels": [
+        "A5",
+        "B1",
+        "C1",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-139",
+      "submission_id": "Q3-012",
+      "labels": [
+        "A6",
+        "B2",
+        "C2",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-147",
+      "submission_id": "Q3-013",
+      "labels": [
+        "A6",
+        "B1",
+        "C1",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-168",
+      "submission_id": "Q3-014",
+      "labels": [
+        "A3",
+        "B5",
+        "C2",
+        "D3"
+      ]
+    },
+    {
+      "bank_id": "Q3-179",
+      "submission_id": "Q3-015",
+      "labels": [
+        "A3",
+        "B4",
+        "C2",
+        "D3"
+      ]
+    },
+    {
+      "bank_id": "Q3-190",
+      "submission_id": "Q3-016",
+      "labels": [
+        "A7",
+        "B2",
+        "C3",
+        "D2"
+      ]
+    },
+    {
+      "bank_id": "Q3-202",
+      "submission_id": "Q3-017",
+      "labels": [
+        "A3",
+        "B1",
+        "C1",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-206",
+      "submission_id": "Q3-018",
+      "labels": [
+        "A3",
+        "B5",
+        "C1",
+        "D3"
+      ]
+    },
+    {
+      "bank_id": "Q3-231",
+      "submission_id": "Q3-019",
+      "labels": [
+        "A6",
+        "B6",
+        "C1",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-235",
+      "submission_id": "Q3-020",
+      "labels": [
+        "A3",
+        "B2",
+        "C2",
+        "D3"
+      ]
+    },
+    {
+      "bank_id": "Q3-262",
+      "submission_id": "Q3-021",
+      "labels": [
+        "A5",
+        "B2",
+        "C2",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-268",
+      "submission_id": "Q3-022",
+      "labels": [
+        "A5",
+        "B2",
+        "C3",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-288",
+      "submission_id": "Q3-023",
+      "labels": [
+        "A1",
+        "B2",
+        "C2",
+        "D3"
+      ]
+    },
+    {
+      "bank_id": "Q3-309",
+      "submission_id": "Q3-024",
+      "labels": [
+        "A3",
+        "B6",
+        "C3",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-315",
+      "submission_id": "Q3-025",
+      "labels": [
+        "A2",
+        "B6",
+        "C2",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-343",
+      "submission_id": "Q3-026",
+      "labels": [
+        "A7",
+        "B4",
+        "C2",
+        "D2"
+      ]
+    },
+    {
+      "bank_id": "Q3-355",
+      "submission_id": "Q3-027",
+      "labels": [
+        "A7",
+        "B2",
+        "C2",
+        "D2"
+      ]
+    },
+    {
+      "bank_id": "Q3-366",
+      "submission_id": "Q3-028",
+      "labels": [
+        "A3",
+        "B3",
+        "C2",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-393",
+      "submission_id": "Q3-029",
+      "labels": [
+        "A4",
+        "B4",
+        "C2",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-442",
+      "submission_id": "Q3-030",
+      "labels": [
+        "A9",
+        "B3",
+        "C2",
+        "D3"
+      ]
+    },
+    {
+      "bank_id": "Q3-445",
+      "submission_id": "Q3-031",
+      "labels": [
+        "A9",
+        "B4",
+        "C2",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-456",
+      "submission_id": "Q3-032",
+      "labels": [
+        "A4",
+        "B3",
+        "C3",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-482",
+      "submission_id": "Q3-033",
+      "labels": [
+        "A1",
+        "B2",
+        "C2",
+        "D3"
+      ]
+    },
+    {
+      "bank_id": "Q3-486",
+      "submission_id": "Q3-034",
+      "labels": [
+        "A2",
+        "B3",
+        "C2",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-488",
+      "submission_id": "Q3-035",
+      "labels": [
+        "A2",
+        "B2",
+        "C3",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-512",
+      "submission_id": "Q3-036",
+      "labels": [
+        "A8",
+        "B4",
+        "C3",
+        "D2"
+      ]
+    },
+    {
+      "bank_id": "Q3-529",
+      "submission_id": "Q3-037",
+      "labels": [
+        "A7",
+        "B4",
+        "C3",
+        "D2"
+      ]
+    },
+    {
+      "bank_id": "Q3-541",
+      "submission_id": "Q3-038",
+      "labels": [
+        "A8",
+        "B4",
+        "C3",
+        "D3"
+      ]
+    },
+    {
+      "bank_id": "Q3-551",
+      "submission_id": "Q3-039",
+      "labels": [
+        "A8",
+        "B5",
+        "C3",
+        "D2"
+      ]
+    },
+    {
+      "bank_id": "Q3-552",
+      "submission_id": "Q3-040",
+      "labels": [
+        "A3",
+        "B1",
+        "C3",
+        "D3"
+      ]
+    },
+    {
+      "bank_id": "Q3-554",
+      "submission_id": "Q3-041",
+      "labels": [
+        "A1",
+        "B4",
+        "C3",
+        "D3"
+      ]
+    },
+    {
+      "bank_id": "Q3-557",
+      "submission_id": "Q3-042",
+      "labels": [
+        "A2",
+        "B4",
+        "C3",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-564",
+      "submission_id": "Q3-043",
+      "labels": [
+        "A9",
+        "B5",
+        "C3",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-583",
+      "submission_id": "Q3-044",
+      "labels": [
+        "A3",
+        "B4",
+        "C3",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-598",
+      "submission_id": "Q3-045",
+      "labels": [
+        "A9",
+        "B4",
+        "C3",
+        "D3"
+      ]
+    },
+    {
+      "bank_id": "Q3-617",
+      "submission_id": "Q3-046",
+      "labels": [
+        "A7",
+        "B4",
+        "C2",
+        "D3"
+      ]
+    },
+    {
+      "bank_id": "Q3-628",
+      "submission_id": "Q3-047",
+      "labels": [
+        "A8",
+        "B4",
+        "C3",
+        "D1"
+      ]
+    },
+    {
+      "bank_id": "Q3-633",
+      "submission_id": "Q3-048",
+      "labels": [
+        "A6",
+        "B5",
+        "C3",
+        "D1"
+      ]
+    }
+  ]
+}
