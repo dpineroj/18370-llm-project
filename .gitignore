@@ -30,3 +30,6 @@ verify/**/plots/
 # Local textbook download and rendered pages from the November Q1 review
 /config/per_problem_review_2026-11-19/am08-source.pdf
 /config/per_problem_review_2026-11-19/pages/
+
+# Send receipts (local paths, session ids); kept on disk, purged from history on master 2026-12-03
+logs/
