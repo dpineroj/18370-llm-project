@@ -27,7 +27,7 @@ _Live counts, last refreshed 2026-12-03._
 |---|---|---|---|---|
 | **Q1** answer the textbook | **147 / 147** verified | 0 | n/a | 80 (met) |
 | **Q2** model gets it right | **545** pairs | 0 | 36 rejected, 35 withdrawn | 60 (met) |
-| **Q3** model gets it wrong | **2** questions | 0 | 124 rejected (mostly baseline-correct) | 30 (28 to go) |
+| **Q3** model gets it wrong | **7** questions | 0 | 124 rejected (mostly baseline-correct) | 30 (23 to go) |
 | **Q3 bank** hard questions (`q3/all_q3_questions.md`) | **642** drafted | independent review pending | n/a | counted above once accepted |
 
 Counts come from the `status:` field of every committed record in `q1/`,
