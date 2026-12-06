@@ -72,6 +72,14 @@ def final_answer(text):
     v = recall.parse_final(text)
     if isinstance(v, float):
         return v
+    # an "Answer" heading or bold label: its first bold number, else its last number
+    heads = list(re.finditer(r"(?im)^\s*(?:#+\s*|\*\*)(?:final\s+)?answer\b.*$", text))
+    if heads:
+        sec = text[heads[-1].start():]
+        bold = re.findall(r"\*\*[^*\d-]*(-?\d+(?:\.\d+)?)[^*]*\*\*", sec)
+        nums = re.findall(r"(?<![\w.])(-?\d+(?:\.\d+)?)(?![\w.])", sec)
+        if bold or nums:
+            return float((bold or nums)[0] if bold else nums[-1])
     boxed = re.findall(r"\\boxed\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", text)
     if boxed:
         v = recall.parse_final("Final answer: " + boxed[-1].split("=")[-1])

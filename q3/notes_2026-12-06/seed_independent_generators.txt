@@ -1,0 +1,40 @@
+# Generators whose question text does not depend on the seed (re-emit reproduces the old
+# record word for word). Found 2026-12-06 by batch_hunt.py prepare; their duplicate drafts
+# were deleted before sending. New draft -> old record:
+d161 d055
+d162 d076
+d168 d083
+d169 d082
+d171 d049
+d172 d079
+d177 d050
+d179 d066
+d181 d085
+d187 d060
+d189 d080
+d191 d065
+d192 d072
+d193 d086
+d198 d067
+d199 d071
+d202 d069
+d204 d068
+d206 d074
+d207 d058
+d209 d084
+d211 d051
+d212 d061
+d215 d063
+d218 d054
+d219 d077
+d222 d052
+d224 d062
+d225 d070
+d229 d056
+d230 d057
+d234 d053
+d235 d078
+d242 d064
+d245 d059
+d246 d075
+d250 d081
