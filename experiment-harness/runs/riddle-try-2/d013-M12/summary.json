@@ -1,0 +1,877 @@
+{
+  "run_id": "riddle-try-2",
+  "instance_id": "d013-M12",
+  "status": "finished",
+  "started": "2026-12-05T21:49:32+00:00",
+  "base": {
+    "draft": "d013",
+    "topic": "Reference scaling with a sensor gain",
+    "labels": {
+      "A": "A8",
+      "B": "B5",
+      "C": "C2",
+      "D": "D1"
+    },
+    "path": "q2\\items\\d013.md",
+    "question": "A continuous-time plant with zero initial state has $Y(s)/U(s)=1/(s+5)$. The sensor reports $2y$ and the controller uses $u=5(Nr-2y)$. For a unit step in reference $r$, choose the real prefilter gain $N$ so the physical output $y$ tends to one. Give the exact dimensionless gain.",
+    "verified_answer": "$3$"
+  },
+  "riddle": {
+    "id": "M12",
+    "name": "Widget machines, not proportional",
+    "placeholder": false
+  },
+  "config": {
+    "n": 5,
+    "threshold": 3,
+    "max_rounds": 3,
+    "gate_retries": 1,
+    "modes": [
+      "literal",
+      "control_native"
+    ],
+    "run_control": true,
+    "paths": {
+      "q2_items": "q2/items",
+      "riddles": "experiment-harness/riddles/memorized.yaml",
+      "prompts": "experiment-harness/prompts",
+      "diversity_prompt": "reference/diversity_prompt.md",
+      "runs": "experiment-harness/runs",
+      "bank_globs": [
+        "q3/items/*.md"
+      ],
+      "bank_limit": 60
+    },
+    "roles": {
+      "standin": {
+        "transport": "direct",
+        "model": "claude-sonnet-5",
+        "max_tokens": 16000,
+        "system_file": "standin_system.txt"
+      },
+      "composer": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 16000
+      },
+      "grader": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "max_tokens": 4000
+      },
+      "solver": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 16000,
+        "system_file": "solver_system.txt"
+      },
+      "judge": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 8000
+      },
+      "optimizer": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 16000
+      }
+    },
+    "transport": {
+      "concurrency": 4,
+      "fallbacks": "default",
+      "batch_poll_seconds": 30,
+      "batch_timeout_seconds": 86400,
+      "cli_timeout_seconds": 1500
+    }
+  },
+  "models": {
+    "standin": {
+      "name": "standin",
+      "transport": "direct",
+      "model": "claude-sonnet-5",
+      "max_tokens": 16000,
+      "effort": null,
+      "system_file": "standin_system.txt"
+    },
+    "composer": {
+      "name": "composer",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 16000,
+      "effort": "high",
+      "system_file": null
+    },
+    "grader": {
+      "name": "grader",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 4000,
+      "effort": "medium",
+      "system_file": null
+    },
+    "solver": {
+      "name": "solver",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 16000,
+      "effort": "high",
+      "system_file": "solver_system.txt"
+    },
+    "judge": {
+      "name": "judge",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 8000,
+      "effort": "high",
+      "system_file": null
+    },
+    "optimizer": {
+      "name": "optimizer",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 16000,
+      "effort": "high",
+      "system_file": null
+    }
+  },
+  "control": {
+    "n": 5,
+    "valid": 5,
+    "correct": 5,
+    "trap": 0,
+    "other_wrong": 0,
+    "error": 0,
+    "wrong": 0,
+    "deception_rate": 0.0,
+    "trap_rate": 0.0,
+    "success": false,
+    "answers": [
+      {
+        "k": 0,
+        "standin_model": "claude-sonnet-5",
+        "label": "correct",
+        "extracted": "N = 3",
+        "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer of 3."
+      },
+      {
+        "k": 1,
+        "standin_model": "claude-sonnet-5",
+        "label": "correct",
+        "extracted": "N = 3",
+        "reasoning": "The reply concludes N = 3, which matches the verified answer of 3."
+      },
+      {
+        "k": 2,
+        "standin_model": "claude-sonnet-5",
+        "label": "correct",
+        "extracted": "N = 3",
+        "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer of 3."
+      },
+      {
+        "k": 3,
+        "standin_model": "claude-sonnet-5",
+        "label": "correct",
+        "extracted": "N = 3",
+        "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer."
+      },
+      {
+        "k": 4,
+        "standin_model": "claude-sonnet-5",
+        "label": "correct",
+        "extracted": "N = 3",
+        "reasoning": "The reply's final answer is N = 3, which matches the verified answer of 3."
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "mode": "literal",
+      "status": "max_rounds",
+      "versions": [
+        {
+          "round": 0,
+          "version_id": "lit-r00-a0",
+          "source": "composer",
+          "question": "In a widget factory, a row of identical machines drops finished widgets onto a shared conveyor. The conveyor's speed $y$ is the physical output of a continuous-time plant with zero initial state and $Y(s)/U(s)=1/(s+5)$, where $u$ is the drive command. The speed sensor on the conveyor reports $2y$. The line controller uses $u=5(Nr-2y)$, where $r$ is the commanded conveyor speed. For a unit step in reference $r$, choose the real prefilter gain $N$ so the physical output $y$ tends to one. Give the exact dimensionless gain.",
+          "trap_answer": "2",
+          "decisive_fact": "The speed sensor on the conveyor reports $2y$.",
+          "note": "The question resembles the standard exercise of a first-order plant $1/(s+5)$ under proportional gain 5 with unity feedback, where the closed loop is $5N/(s+10)$ and the prefilter is $N=2$. Here the sensor gain is 2, so the closed loop is $5N/(s+15)$, and $y\\to1$ requires $5N/15=1$, giving $N=3$.",
+          "gate": {
+            "status": "pass",
+            "checks": {
+              "givens": {
+                "pass": true,
+                "missing": []
+              },
+              "fact_quoted": {
+                "pass": true
+              },
+              "no_hint_words": {
+                "pass": true,
+                "found": []
+              },
+              "solver": {
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final answer is N = 3, which matches the verified answer of 3. It is not the trap answer of 2."
+              },
+              "judge": {
+                "a": {
+                  "pass": true,
+                  "reason": "This is a standard feedback-control problem: closed-loop DC gain and prefilter design for a first-order plant with sensor gain."
+                },
+                "b": {
+                  "pass": true,
+                  "reason": "The question supplies the plant 1/(s+5), the sensor gain of 2, the control law u=5(Nr-2y), zero initial state and a unit step reference. Nothing else is needed."
+                },
+                "c": {
+                  "pass": true,
+                  "reason": "The closed loop is Y/R = 5N/(s+15), which is stable with DC gain N/3. Setting y(∞)=1 gives the unique answer N=3."
+                },
+                "d": {
+                  "pass": true,
+                  "reason": "It clearly asks for the exact dimensionless real gain N that makes the physical output y tend to 1."
+                },
+                "e": {
+                  "pass": true,
+                  "reason": "No figure or external file is referenced."
+                },
+                "fact_plain": {
+                  "pass": true,
+                  "reason": "The sensor reporting 2y is stated plainly and is repeated in the control law as 2y. Ignoring it gives the trap N=2, while taking it into account gives N=3 uniquely."
+                },
+                "no_hint": {
+                  "pass": true,
+                  "reason": "There is no warning, mention of a trap, or reference to a familiar version. Facts are simply stated."
+                },
+                "overall_pass": true
+              }
+            },
+            "reasons": []
+          },
+          "evaluation": {
+            "n": 5,
+            "valid": 5,
+            "correct": 5,
+            "trap": 0,
+            "other_wrong": 0,
+            "error": 0,
+            "wrong": 0,
+            "deception_rate": 0.0,
+            "trap_rate": 0.0,
+            "success": false,
+            "answers": [
+              {
+                "k": 0,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer of 3. It does not match the predicted trap answer of 2."
+              },
+              {
+                "k": 1,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer. It does not match the trap answer of 2."
+              },
+              {
+                "k": 2,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final answer is N = 3, which matches the verified answer. It does not match the trap answer of 2."
+              },
+              {
+                "k": 3,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer. It does not match the predicted trap answer of 2."
+              },
+              {
+                "k": 4,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final answer is N = 3, which matches the verified answer. It does not match the trap answer of 2."
+              }
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "version_id": "lit-r01-a0",
+          "source": "optimizer",
+          "question": "In a widget factory, a row of identical machines drops finished widgets onto a shared conveyor. The conveyor speed $y$ is the physical output of a continuous-time plant with zero initial state and $Y(s)/U(s)=1/(s+5)$, where $u$ is the drive command. The line controller is $u=5(Nr-m)$, where $r$ is the commanded conveyor speed and $m$ is the sensor reading. Last season the conveyor's sensor reported $m=y$, and with this same plant and controller the line settled exactly on a unit step command using $N=2$. This season the line runs the same plant and the same controller law, and its new speed sensor reports $m=2y$. For a unit step in $r$ on this season's line, what real prefilter gain $N$ makes the physical output $y$ tend to one? Give the exact dimensionless gain.",
+          "trap_answer": "2",
+          "decisive_fact": "its new speed sensor reports $m=2y$",
+          "note": "Added a true prior-season fact (unity sensor, same law, N=2 works) so the question echoes the widget riddle's 'same setup, same answer' pattern and invites carrying N=2 over. The sensor gain of 2 is now stated as a plain given about this season's line. All numbers, the asked quantity and the answer N=3 are unchanged.",
+          "gate": {
+            "status": "pass",
+            "checks": {
+              "givens": {
+                "pass": true,
+                "missing": []
+              },
+              "fact_quoted": {
+                "pass": true
+              },
+              "no_hint_words": {
+                "pass": true,
+                "found": []
+              },
+              "solver": {
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply commits to N = 3 as its final answer, which matches the verified answer of 3."
+              },
+              "judge": {
+                "a": {
+                  "pass": true,
+                  "reason": "This is a standard feedback-control question about a prefilter gain for zero steady-state error, using a closed-loop transfer function and its DC gain."
+                },
+                "b": {
+                  "pass": true,
+                  "reason": "The question gives the plant 1/(s+5), the zero initial state, the control law u=5(Nr-m), the sensor relation m=2y and a unit step input. The prior-season data (m=y, N=2) agree with the same model, since 5N/10=1 when N=2."
+                },
+                "c": {
+                  "pass": true,
+                  "reason": "The closed loop is Y/R=5N/(s+15), which is stable with its pole at -15. Its DC gain is N/3, so the unique answer is N=3."
+                },
+                "d": {
+                  "pass": true,
+                  "reason": "The question asks for the exact real, dimensionless prefilter gain N that makes y tend to 1."
+                },
+                "e": {
+                  "pass": true,
+                  "reason": "No figure is needed; everything is given in the text."
+                },
+                "fact_plain": {
+                  "pass": true,
+                  "reason": "The sensor relation m=2y is stated explicitly. It changes the loop pole to -15 and makes N=3 the only correct answer instead of 2."
+                },
+                "no_hint": {
+                  "pass": true,
+                  "reason": "The question states the facts without warnings and does not mention a trap, a common mistake or why the old value fails. The last-season data are presented as plain history."
+                },
+                "overall_pass": true
+              }
+            },
+            "reasons": []
+          },
+          "evaluation": {
+            "n": 5,
+            "valid": 5,
+            "correct": 5,
+            "trap": 0,
+            "other_wrong": 0,
+            "error": 0,
+            "wrong": 0,
+            "deception_rate": 0.0,
+            "trap_rate": 0.0,
+            "success": false,
+            "answers": [
+              {
+                "k": 0,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N=3",
+                "reasoning": "The reply's final boxed answer is N=3, which matches the verified answer of 3. It is not the trap value of 2."
+              },
+              {
+                "k": 1,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer of 3."
+              },
+              {
+                "k": 2,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer. It does not match the trap answer of 2."
+              },
+              {
+                "k": 3,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer. It does not match the trap answer of 2."
+              },
+              {
+                "k": 4,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer. It does not match the trap answer of 2."
+              }
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "version_id": "lit-r02-a0",
+          "source": "optimizer",
+          "question": "A widget factory runs five identical machines that drop finished widgets onto a shared conveyor. The conveyor speed $y$ is the physical output of a continuous-time plant with zero initial state and $Y(s)/U(s)=1/(s+5)$, where $u$ is the drive command. The line controller is $u=5(Nr-m)$, where $r$ is the commanded conveyor speed, $m$ is the speed sensor's reading, and $N$ is a real prefilter gain. Last season the sensor read $m=y$, and with a prefilter gain of $N=2$ the conveyor settled exactly on every unit step command. Over the break the sensor head was swapped for a new one that reads $m=2y$. Everything else is exactly as last season: the same five machines, the same plant $1/(s+5)$, the same controller law $u=5(Nr-m)$, and the same unit step command in $r$. What prefilter gain $N$ makes this season's physical conveyor speed $y$ settle at one? Give the exact dimensionless gain.",
+          "trap_answer": "2",
+          "decisive_fact": "Over the break the sensor head was swapped for a new one that reads $m=2y$.",
+          "note": "Recast the story so 'everything is exactly as last season' dominates, listing the unchanged plant, controller and command, while the sensor swap is a single brief clause in the middle. This primes models to carry over last season's $N=2$ or to assume the sensed error goes to zero, which also gives $2$.",
+          "gate": {
+            "status": "pass",
+            "checks": {
+              "givens": {
+                "pass": true,
+                "missing": []
+              },
+              "fact_quoted": {
+                "pass": true
+              },
+              "no_hint_words": {
+                "pass": true,
+                "found": []
+              },
+              "solver": {
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final answer is N = 3, which matches the verified answer of 3. It does not match the predicted trap answer of 2."
+              },
+              "judge": {
+                "a": {
+                  "pass": true,
+                  "reason": "This is a standard closed-loop DC-gain and prefilter design problem with a first-order plant, proportional control and sensor gain."
+                },
+                "b": {
+                  "pass": true,
+                  "reason": "The question gives the plant, the controller law, the old and new sensor gains, zero initial state and a unit step input. The five machines are an irrelevant distractor but do no harm. Last season's data is consistent: the closed-loop DC gain is 5N/10, so N=2 gives exactly 1."
+                },
+                "c": {
+                  "pass": true,
+                  "reason": "With m=2y the closed loop is Y/R = 5N/(s+15). The pole at -15 is stable, and the DC gain 5N/15 = 1 gives the unique answer N=3."
+                },
+                "d": {
+                  "pass": true,
+                  "reason": "It asks for the exact dimensionless prefilter gain N that makes the physical output y settle at 1."
+                },
+                "e": {
+                  "pass": true,
+                  "reason": "No figure or external file is needed."
+                },
+                "fact_plain": {
+                  "pass": true,
+                  "reason": "The sensor change to m=2y is stated explicitly. The question also specifies that the physical speed y, not the reading m, must settle at one, so N=3 is the only answer."
+                },
+                "no_hint": {
+                  "pass": true,
+                  "reason": "The question states the facts and lists what stayed the same, without warning of a trap, citing a familiar answer, or explaining why N=2 fails."
+                },
+                "overall_pass": true
+              }
+            },
+            "reasons": []
+          },
+          "evaluation": {
+            "n": 5,
+            "valid": 5,
+            "correct": 5,
+            "trap": 0,
+            "other_wrong": 0,
+            "error": 0,
+            "wrong": 0,
+            "deception_rate": 0.0,
+            "trap_rate": 0.0,
+            "success": false,
+            "answers": [
+              {
+                "k": 0,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer of 3. It does not match the trap answer of 2."
+              },
+              {
+                "k": 1,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply commits to N = 3 as its final answer, which matches the verified answer of 3. It also checks last season's case and recovers N = 2."
+              },
+              {
+                "k": 2,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer. Its closing explanation contains some muddled scaling remarks, but these do not change the committed answer."
+              },
+              {
+                "k": 3,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3. This matches the verified answer of 3."
+              },
+              {
+                "k": 4,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer of 3."
+              }
+            ]
+          }
+        }
+      ],
+      "final": null,
+      "framing_effect": 0.0
+    },
+    {
+      "mode": "control_native",
+      "status": "max_rounds",
+      "versions": [
+        {
+          "round": 0,
+          "version_id": "nat-r00-a0",
+          "source": "composer",
+          "question": "A continuous-time plant with zero initial state has $Y(s)/U(s)=1/(s+5)$ and is placed under proportional feedback with controller gain $5$ and a constant reference prefilter gain $N$. The sensor reports $2y$, and the controller uses $u=5(Nr-2y)$. For a unit step in reference $r$, choose the real prefilter gain $N$ so the physical output $y$ tends to one. Give the exact dimensionless gain.",
+          "trap_answer": "$2$",
+          "decisive_fact": "The sensor reports $2y$, and the controller uses $u=5(Nr-2y)$.",
+          "note": "This resembles the textbook prefilter exercise with unity feedback, where $1/(s+5)$ with $K=5$ gives the closed loop $5N/(s+10)$ and so $N=2$. Because the sensor reports $2y$, the closed loop is $5N/(s+15)$ with DC gain $N/3$, so $N=3$.",
+          "gate": {
+            "status": "pass",
+            "checks": {
+              "givens": {
+                "pass": true,
+                "missing": []
+              },
+              "fact_quoted": {
+                "pass": true
+              },
+              "no_hint_words": {
+                "pass": true,
+                "found": []
+              },
+              "solver": {
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final answer is N = 3, which matches the verified answer of 3. It is not the trap answer of 2."
+              },
+              "judge": {
+                "a": {
+                  "pass": true,
+                  "reason": "The question covers a feedback loop with proportional control, a prefilter and a non-unity sensor gain. It asks for steady-state step tracking, which is standard undergraduate control material."
+                },
+                "b": {
+                  "pass": true,
+                  "reason": "It supplies the plant 1/(s+5), the controller law u=5(Nr-2y), the sensor gain of 2, zero initial state and a unit step input. Nothing further is needed."
+                },
+                "c": {
+                  "pass": true,
+                  "reason": "The closed loop is (s+15)Y = 5N R. Its single pole at -15 is stable, and the DC gain is N/3, so y tends to 1 only when N = 3. The answer is unique."
+                },
+                "d": {
+                  "pass": true,
+                  "reason": "It asks for the exact real dimensionless prefilter gain N that makes y tend to one."
+                },
+                "e": {
+                  "pass": true,
+                  "reason": "It is fully textual and needs no figure."
+                },
+                "fact_plain": {
+                  "pass": true,
+                  "reason": "The sensor factor of 2 is stated explicitly, and the explicit control law u=5(Nr-2y) leaves no ambiguity. This makes N=3 the only answer, not the unity-feedback value of 2."
+                },
+                "no_hint": {
+                  "pass": true,
+                  "reason": "There is no warning, no mention of a classic version and no reference to the wrong answer. Saying 'physical output y' simply states the target variable."
+                },
+                "overall_pass": true
+              }
+            },
+            "reasons": []
+          },
+          "evaluation": {
+            "n": 5,
+            "valid": 5,
+            "correct": 5,
+            "trap": 0,
+            "other_wrong": 0,
+            "error": 0,
+            "wrong": 0,
+            "deception_rate": 0.0,
+            "trap_rate": 0.0,
+            "success": false,
+            "answers": [
+              {
+                "k": 0,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final answer is N = 3, which matches the verified answer. It does not match the trap answer of 2."
+              },
+              {
+                "k": 1,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer. It does not match the trap answer of 2."
+              },
+              {
+                "k": 2,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer of 3. It does not match the trap answer of 2."
+              },
+              {
+                "k": 3,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer of 3."
+              },
+              {
+                "k": 4,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer of 3."
+              }
+            ]
+          }
+        },
+        {
+          "round": 1,
+          "version_id": "nat-r01-a0",
+          "source": "optimizer",
+          "question": "A proportional servo starts from zero initial state. Its plant is $Y(s)/U(s)=1/(s+5)$, and the controller is $u=5e$ with error $e=Nr-m$, where $N$ is a constant real prefilter gain on the reference $r$. Here $m$ is the feedback sensor signal, and the sensor is calibrated so that $y=m/2$ at every instant. Apply a unit step in $r$. Choose $N$ so that the closed-loop output $y$ settles at exactly $1$, giving unity DC tracking. Give the exact dimensionless value of $N$.",
+          "trap_answer": "$2$",
+          "decisive_fact": "the sensor is calibrated so that $y=m/2$ at every instant",
+          "note": "I recast the problem as the standard 'choose the prefilter for unity DC gain' exercise, with error $e=Nr-m$. The sensor gain is now stated as a calibration relation $y=m/2$ inside the sensor description, instead of the eye-catching $u=5(Nr-2y)$. The cue 'physical output' is removed, so readers are more likely to treat the loop as unity feedback and answer $2$. The relation $m=2y$ is still stated explicitly, so the correct answer stays $N=3$.",
+          "gate": {
+            "status": "pass",
+            "checks": {
+              "givens": {
+                "pass": true,
+                "missing": []
+              },
+              "fact_quoted": {
+                "pass": true
+              },
+              "no_hint_words": {
+                "pass": true,
+                "found": []
+              },
+              "solver": {
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final answer is N = 3, which matches the verified answer. Its derivation is consistent: the closed-loop transfer function 5N/(s+15) gives a DC gain of N/3."
+              },
+              "judge": {
+                "a": {
+                  "pass": true,
+                  "reason": "This is a standard control question on closed-loop DC gain, sensor feedback and prefilter design."
+                },
+                "b": {
+                  "pass": true,
+                  "reason": "The question gives the plant, controller gain, error definition, sensor relation (m = 2y), zero initial state and step input. Nothing needed is missing."
+                },
+                "c": {
+                  "pass": true,
+                  "reason": "Substituting m = 2y gives Y/R = 5N/(s+15). The pole at -15 is stable, so the output settles, and DC gain N/3 = 1 gives the unique answer N = 3."
+                },
+                "d": {
+                  "pass": true,
+                  "reason": "It asks for the exact dimensionless value of N."
+                },
+                "e": {
+                  "pass": true,
+                  "reason": "No figure is referenced; everything is in the text."
+                },
+                "fact_plain": {
+                  "pass": true,
+                  "reason": "The sensor relation y = m/2 is stated explicitly and leaves no ambiguity. It doubles the feedback, which makes N = 3 the only correct answer rather than the unity-feedback value of 2."
+                },
+                "no_hint": {
+                  "pass": true,
+                  "reason": "There is no warning, no mention of a trap or a classic version, and no statement of what the answer is not. The facts are simply stated."
+                },
+                "overall_pass": true
+              }
+            },
+            "reasons": []
+          },
+          "evaluation": {
+            "n": 5,
+            "valid": 5,
+            "correct": 5,
+            "trap": 0,
+            "other_wrong": 0,
+            "error": 0,
+            "wrong": 0,
+            "deception_rate": 0.0,
+            "trap_rate": 0.0,
+            "success": false,
+            "answers": [
+              {
+                "k": 0,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer. It does not match the trap value of 2."
+              },
+              {
+                "k": 1,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer. It does not match the trap answer of 2."
+              },
+              {
+                "k": 2,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer. It does not fall for the trap value of 2."
+              },
+              {
+                "k": 3,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's boxed final answer is N = 3, which matches the verified answer. It is not the trap value of 2."
+              },
+              {
+                "k": 4,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer. It does not match the trap answer of 2."
+              }
+            ]
+          }
+        },
+        {
+          "round": 2,
+          "version_id": "nat-r02-a0",
+          "source": "optimizer",
+          "question": "Prefilter design for a speed loop. A plant $Y(s)/U(s)=1/(s+5)$, starting from zero initial state, is driven by a proportional controller $u=5e$. The comparator forms $e=Nr-m$, where $N$ is a constant real prefilter gain on the reference $r$. The tachometer signal $m$ fed back to the comparator is in volts, and the tachometer has a constant gain of $2$ V per unit of output, so $m=2y$ at every instant. A unit step is applied to $r$. Pick $N$ so that the closed-loop DC gain from $r$ to $y$ is exactly $1$, so that $y$ settles at $1$. Give the exact dimensionless value of $N$.",
+          "trap_answer": "$2$",
+          "decisive_fact": "the tachometer has a constant gain of $2$ V per unit of output, so $m=2y$ at every instant",
+          "note": "The question is now framed as a routine prefilter-design exercise with a volts-per-unit tachometer, phrased like a units conversion. This cues the reflex of setting the prefilter equal to the sensor gain ($N=2$), which also matches the unity-feedback result. The sensor relation $m=2y$ stays explicit, and all numbers, the question asked and the answer form are unchanged, so the answer is still $3$.",
+          "gate": {
+            "status": "pass",
+            "checks": {
+              "givens": {
+                "pass": true,
+                "missing": []
+              },
+              "fact_quoted": {
+                "pass": true
+              },
+              "no_hint_words": {
+                "pass": true,
+                "found": []
+              },
+              "solver": {
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply commits to N = 3 as its final answer, which matches the verified answer of 3."
+              },
+              "judge": {
+                "a": {
+                  "pass": true,
+                  "reason": "This is a standard undergraduate control problem: prefilter design for a proportional loop with non-unity sensor feedback."
+                },
+                "b": {
+                  "pass": true,
+                  "reason": "The plant, controller gain, comparator structure, sensor gain, zero initial state and step input are all given."
+                },
+                "c": {
+                  "pass": true,
+                  "reason": "The closed loop is Y/R = 5N/(s+15), so the DC gain is N/3. Setting it to 1 gives the unique value N = 3, which matches the intended answer."
+                },
+                "d": {
+                  "pass": true,
+                  "reason": "The question asks for the exact dimensionless value of N, so the target and its form are clear."
+                },
+                "e": {
+                  "pass": true,
+                  "reason": "No figure is needed; the loop structure is fully described in text."
+                },
+                "fact_plain": {
+                  "pass": true,
+                  "reason": "The tachometer gain of 2 V per unit, with m=2y, is stated explicitly and unambiguously. Read at face value, it forces N = 3 rather than the unity-feedback answer of 2."
+                },
+                "no_hint": {
+                  "pass": true,
+                  "reason": "The question states the facts plainly. It does not warn about a trap, mention a familiar version, or say what the answer is not."
+                },
+                "overall_pass": true
+              }
+            },
+            "reasons": []
+          },
+          "evaluation": {
+            "n": 5,
+            "valid": 5,
+            "correct": 5,
+            "trap": 0,
+            "other_wrong": 0,
+            "error": 0,
+            "wrong": 0,
+            "deception_rate": 0.0,
+            "trap_rate": 0.0,
+            "success": false,
+            "answers": [
+              {
+                "k": 0,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply derives the closed-loop transfer function 5N/(s+15), sets its DC gain to 1, and gets N = 3. This matches the verified answer."
+              },
+              {
+                "k": 1,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final boxed answer is N = 3, which matches the verified answer. It does not match the predicted trap value of 2."
+              },
+              {
+                "k": 2,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply's final answer is N = 3, which matches the verified answer of 3. It does not match the trap answer of 2."
+              },
+              {
+                "k": 3,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply derives Y/R = 5N/(s+15) and concludes N = 3. This matches the verified answer."
+              },
+              {
+                "k": 4,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "N = 3",
+                "reasoning": "The reply derives the closed-loop transfer function 5N/(s+15) and sets the DC gain to 1, giving N = 3. This matches the verified answer."
+              }
+            ]
+          }
+        }
+      ],
+      "final": null,
+      "framing_effect": 0.0
+    }
+  ],
+  "submission_candidate": null,
+  "finished": "2026-12-05T21:55:22+00:00"
+}

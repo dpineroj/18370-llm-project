@@ -319,3 +319,43 @@ def test_tuple_components():
         gen.exact_component(sp.Integer(3), 3.1, 0)
     with pytest.raises(ValueError, match="exact real"):
         gen.exact_component(sp.Symbol("s"), 0.0, 0)
+
+
+def test_reemit_after_rejection_is_recorded(tmp_path):
+    from typer.testing import CliRunner
+
+    from tools.__main__ import app
+
+    for folder in ("tools", "generators", "verify/_lib"):
+        shutil.copytree(
+            DEFAULT_ROOT / folder, tmp_path / folder, ignore=shutil.ignore_patterns("__pycache__")
+        )
+    shutil.copy(DEFAULT_ROOT / "verify/_check.py", tmp_path / "verify/_check.py")
+    (tmp_path / "config").mkdir()
+    shutil.copy(DEFAULT_ROOT / "config/q3.yaml", tmp_path / "config/q3.yaml")
+    runner = CliRunner()
+
+    def invoke(*args, ok=True):
+        result = runner.invoke(app, ["--root", str(tmp_path), *args])
+        assert (result.exit_code == 0) == ok, (result.output, result.exception)
+        return result.output
+
+    paths = RepoPaths(tmp_path, "q3")
+    name = "sampling.blind_horizon"
+    invoke("gen", "emit", name)
+    assert "already emitted" in invoke("gen", "emit", name, "--seed", "7", ok=False)
+    # The first record is still open, so a re-emit is refused.
+    assert "rejected" in invoke("gen", "emit", name, "--seed", "7", "--reemit", ok=False)
+    rec = q2._load(paths, "d001")
+    rec.meta["status"] = "rejected"
+    write_entry(rec.path, rec.entry)
+    assert "seed not used" in invoke("gen", "emit", name, "--seed", "0", "--reemit", ok=False)
+    invoke("gen", "emit", name, "--seed", "7", "--reemit")
+    new = q2._load(paths, "d002")
+    assert new.meta["generator"] == {"name": name, "seed": 7, "reemit_of": ["d001"]}
+    assert "d001" in new.meta["notes"]
+    invoke("q3", "validate", "--run-verify")
+    # A second open record from the same generator is caught by validation.
+    rec.meta["status"] = "draft"
+    write_entry(rec.path, rec.entry)
+    assert "more than one item per generator" in invoke("q3", "validate", ok=False)

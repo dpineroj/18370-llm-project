@@ -193,6 +193,7 @@ def test_question_formatting_rules(q2repo):
 
 
 def test_normalize_answer_mechanical_only():
+    assert q2.normalize_answer("- \\[x=1\\]") == "$$\nx=1\n$$"
     raw = "## Step 1\nWe get \\(K>2\\) and\n\\[ s^2+2s+4=0 \\]\n---\nFinal: $$K=3$$ done"
     out = q2.normalize_answer(raw)
     assert out.split("\n")[0] == "**Step 1**"

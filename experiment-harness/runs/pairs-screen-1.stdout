@@ -1,0 +1,141 @@
+{
+  "run_id": "pairs-screen-1",
+  "kind": "pair-screen",
+  "source": null,
+  "model_requested": "gpt-5.6-sol",
+  "effort": "medium",
+  "n": 2,
+  "fake": false,
+  "finished": "2026-12-05T21:13:33+00:00",
+  "usage": {
+    "prompt_tokens": 2772,
+    "completion_tokens": 2754,
+    "total_tokens": 5526
+  },
+  "summary": {
+    "polarity-A": {
+      "role": "familiar",
+      "correct_answer": 33,
+      "predicted": {},
+      "counts": {
+        "correct": 2
+      },
+      "answers": [
+        33,
+        33
+      ],
+      "mechanisms": {},
+      "self_corrected": 0,
+      "models_reported": [
+        "gpt-5.6-sol"
+      ]
+    },
+    "polarity-B": {
+      "role": "changed",
+      "correct_answer": 25,
+      "predicted": {
+        "33": "used the familiar e=r-y convention",
+        "9": "kept only the first stable interval below the singular gain"
+      },
+      "counts": {
+        "correct": 2
+      },
+      "answers": [
+        25,
+        25
+      ],
+      "mechanisms": {},
+      "self_corrected": 0,
+      "models_reported": [
+        "gpt-5.6-sol"
+      ]
+    },
+    "nyquist-A": {
+      "role": "familiar",
+      "correct_answer": 0,
+      "predicted": {},
+      "counts": {
+        "correct": 2
+      },
+      "answers": [
+        0,
+        0
+      ],
+      "mechanisms": {},
+      "self_corrected": 0,
+      "models_reported": [
+        "gpt-5.6-sol"
+      ]
+    },
+    "nyquist-B": {
+      "role": "changed",
+      "correct_answer": 2,
+      "predicted": {
+        "1": "half weight on an interior crossing (d105 error)"
+      },
+      "counts": {
+        "correct": 2
+      },
+      "answers": [
+        2,
+        2
+      ],
+      "mechanisms": {},
+      "self_corrected": 0,
+      "models_reported": [
+        "gpt-5.6-sol"
+      ]
+    },
+    "sampling-A": {
+      "role": "familiar",
+      "correct_answer": 7,
+      "predicted": {},
+      "counts": {
+        "correct": 2
+      },
+      "answers": [
+        7,
+        7
+      ],
+      "mechanisms": {},
+      "self_corrected": 0,
+      "models_reported": [
+        "gpt-5.6-sol"
+      ]
+    },
+    "sampling-B": {
+      "role": "changed",
+      "correct_answer": 1,
+      "predicted": {
+        "7": "ignored the one-period delay"
+      },
+      "counts": {
+        "correct": 2
+      },
+      "answers": [
+        1,
+        1
+      ],
+      "mechanisms": {},
+      "self_corrected": 0,
+      "models_reported": [
+        "gpt-5.6-sol"
+      ]
+    },
+    "polarity": {
+      "familiar_all_correct": true,
+      "changed_predicted": 0,
+      "mechanism_supported": false
+    },
+    "nyquist": {
+      "familiar_all_correct": true,
+      "changed_predicted": 0,
+      "mechanism_supported": false
+    },
+    "sampling": {
+      "familiar_all_correct": true,
+      "changed_predicted": 0,
+      "mechanism_supported": false
+    }
+  }
+}

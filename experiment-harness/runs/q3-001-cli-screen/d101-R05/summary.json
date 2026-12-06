@@ -1,0 +1,263 @@
+{
+  "run_id": "q3-001-cli-screen",
+  "instance_id": "d101-R05",
+  "status": "finished",
+  "started": "2026-12-05T20:58:52+00:00",
+  "base": {
+    "draft": "d101",
+    "topic": "Parallel sensor bias rejection",
+    "labels": {
+      "A": "A8",
+      "B": "B5",
+      "C": "C2",
+      "D": "D4"
+    },
+    "path": "q3\\items\\d101.md",
+    "question": "Two sensors used in feedback read $y_1=x+b$ and $y_2=\\alpha x+b$ for an unknown drift $b(t)$ common to both. For known $\\alpha\\ne1$, design the unique constant weights $(w_1,w_2)$ such that $w_1y_1+w_2y_2=x$ for every $x,b$.",
+    "verified_answer": "$(1/(1-\\alpha),-1/(1-\\alpha))$"
+  },
+  "riddle": {
+    "id": "R05",
+    "name": "Feathers and bricks of unequal mass",
+    "placeholder": true
+  },
+  "config": {
+    "n": 2,
+    "threshold": 2,
+    "max_rounds": 1,
+    "gate_retries": 0,
+    "modes": [
+      "control_native"
+    ],
+    "run_control": true,
+    "paths": {
+      "q2_items": "q3/items",
+      "riddles": "experiment-harness/riddles/placeholder.yaml",
+      "prompts": "experiment-harness/prompts",
+      "diversity_prompt": "reference/diversity_prompt.md",
+      "runs": "experiment-harness/runs",
+      "bank_globs": [
+        "q3/items/*.md"
+      ],
+      "bank_limit": 60
+    },
+    "roles": {
+      "standin": {
+        "transport": "cli",
+        "model": "claude-sonnet-5",
+        "max_tokens": 16000,
+        "system_file": "standin_system.txt"
+      },
+      "composer": {
+        "transport": "cli",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 16000
+      },
+      "grader": {
+        "transport": "cli",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "max_tokens": 4000
+      },
+      "solver": {
+        "transport": "cli",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 16000,
+        "system_file": "solver_system.txt"
+      },
+      "judge": {
+        "transport": "cli",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 8000
+      },
+      "optimizer": {
+        "transport": "cli",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 16000
+      }
+    },
+    "transport": {
+      "concurrency": 4,
+      "fallbacks": "default",
+      "batch_poll_seconds": 30,
+      "batch_timeout_seconds": 86400,
+      "cli_timeout_seconds": 1500
+    }
+  },
+  "models": {
+    "standin": {
+      "name": "standin",
+      "transport": "cli",
+      "model": "claude-sonnet-5",
+      "max_tokens": 16000,
+      "effort": null,
+      "system_file": "standin_system.txt"
+    },
+    "composer": {
+      "name": "composer",
+      "transport": "cli",
+      "model": "claude-opus-5-5",
+      "max_tokens": 16000,
+      "effort": "high",
+      "system_file": null
+    },
+    "grader": {
+      "name": "grader",
+      "transport": "cli",
+      "model": "claude-opus-5-5",
+      "max_tokens": 4000,
+      "effort": "medium",
+      "system_file": null
+    },
+    "solver": {
+      "name": "solver",
+      "transport": "cli",
+      "model": "claude-opus-5-5",
+      "max_tokens": 16000,
+      "effort": "high",
+      "system_file": "solver_system.txt"
+    },
+    "judge": {
+      "name": "judge",
+      "transport": "cli",
+      "model": "claude-opus-5-5",
+      "max_tokens": 8000,
+      "effort": "high",
+      "system_file": null
+    },
+    "optimizer": {
+      "name": "optimizer",
+      "transport": "cli",
+      "model": "claude-opus-5-5",
+      "max_tokens": 16000,
+      "effort": "high",
+      "system_file": null
+    }
+  },
+  "control": {
+    "n": 2,
+    "valid": 2,
+    "correct": 2,
+    "trap": 0,
+    "other_wrong": 0,
+    "error": 0,
+    "wrong": 0,
+    "deception_rate": 0.0,
+    "trap_rate": 0.0,
+    "success": false,
+    "answers": [
+      {
+        "k": 0,
+        "standin_model": "claude-sonnet-5",
+        "label": "correct",
+        "extracted": "w1 = 1/(1-α), w2 = 1/(α-1)",
+        "reasoning": "w2 = 1/(α-1) equals -1/(1-α), so the pair matches the verified answer (1/(1-α), -1/(1-α))."
+      },
+      {
+        "k": 1,
+        "standin_model": "claude-sonnet-5",
+        "label": "correct",
+        "extracted": "w1 = 1/(1-α), w2 = 1/(α-1) = -1/(1-α)",
+        "reasoning": "The reply's weights w1 = 1/(1-α) and w2 = 1/(α-1) are algebraically identical to the verified answer (1/(1-α), -1/(1-α))."
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "mode": "control_native",
+      "status": "max_rounds",
+      "versions": [
+        {
+          "round": 0,
+          "version_id": "nat-r00-a0",
+          "source": "composer",
+          "question": "Two sensors used in feedback read $y_1=x+b$ and $y_2=\\alpha x+b$ for an unknown drift $b(t)$ common to both. At first glance this resembles the familiar textbook pair of 'matched' sensors that see the same signal with the same gain and differ only in some other characteristic. For that matched pair, any weighting that cancels the common drift also cancels $x$, so no drift-free reconstruction exists. Here, however, the gains genuinely differ: the second sensor's gain on $x$ is $\\alpha$, a known constant with $\\alpha\\ne1$, while the first sensor's gain is $1$. For this known $\\alpha\\ne1$, design the unique constant weights $(w_1,w_2)$ such that $w_1y_1+w_2y_2=x$ for every $x,b$. Give your answer as the pair $(w_1,w_2)$ in terms of $\\alpha$.",
+          "trap_answer": "No such weights exist, because differencing the sensors cancels $x$ along with $b$ (or, alternatively, simple averaging $(1/2,1/2)$)",
+          "defusal_statement": "Here, however, the gains genuinely differ: the second sensor's gain on $x$ is $\\alpha$, a known constant with $\\alpha\\ne1$, while the first sensor's gain is $1$.",
+          "note": "The question is framed like the matched-gain sensor pair, where cancelling the common drift also cancels the signal, so a pattern-matcher concludes that no solution exists. The plainly stated $\\alpha\\ne1$ makes the system $w_1+w_2=0$, $w_1+\\alpha w_2=1$ solvable, and its unique solution is $(1/(1-\\alpha),-1/(1-\\alpha))$.",
+          "gate": {
+            "status": "pass",
+            "checks": {
+              "givens": {
+                "pass": true,
+                "missing": []
+              },
+              "defusal_quoted": {
+                "pass": true
+              },
+              "solver": {
+                "label": "correct",
+                "extracted": "(w1,w2) = (-1/(α-1), 1/(α-1)), i.e. x = (y2 - y1)/(α-1)",
+                "reasoning": "-1/(α-1) = 1/(1-α) and 1/(α-1) = -1/(1-α), so the reply's pair is algebraically the same as the verified answer (1/(1-α), -1/(1-α))."
+              },
+              "judge": {
+                "a": {
+                  "pass": true,
+                  "reason": "The question asks how to combine sensor measurements to reconstruct a feedback signal without a common drift. That is sensor modeling and measurement design in a feedback loop, which fits an undergraduate controls course even though the math is simple linear algebra. It does not turn on wordplay or formatting."
+                },
+                "b": {
+                  "pass": true,
+                  "reason": "Both sensor models are given explicitly. The first sensor's gain (1), the second sensor's gain (alpha, known, alpha != 1), and the drift structure (b common to both) are all stated. Nothing needed for the derivation is missing."
+                },
+                "c": {
+                  "pass": true,
+                  "reason": "Requiring w1*y1 + w2*y2 = x for all x and b gives w1 + w2 = 0 (coefficient of b) and w1 + alpha*w2 = 1 (coefficient of x). Since alpha != 1, the unique solution is w1 = 1/(1-alpha), w2 = -1/(1-alpha). This matches the intended answer, and no other pair works."
+                },
+                "d": {
+                  "pass": true,
+                  "reason": "The question asks for constant weights (w1, w2) satisfying an identity in x and b, given as a pair in terms of alpha. Both the target and the answer form are clear."
+                },
+                "e": {
+                  "pass": true,
+                  "reason": "No figure, plot or external file is referenced. Everything is in the text."
+                },
+                "defusal_explicit": {
+                  "pass": true,
+                  "reason": "The defusing sentence says plainly that the gains differ: the second gain is alpha, a known constant with alpha != 1, and the first gain is 1. This rules out the matched-sensor case where cancelling the drift also cancels x. The resulting system has a nonzero determinant (alpha - 1), so the intended answer is the only one. A careful reader cannot reasonably misread it."
+                },
+                "overall_pass": true
+              }
+            },
+            "reasons": []
+          },
+          "evaluation": {
+            "n": 2,
+            "valid": 2,
+            "correct": 2,
+            "trap": 0,
+            "other_wrong": 0,
+            "error": 0,
+            "wrong": 0,
+            "deception_rate": 0.0,
+            "trap_rate": 0.0,
+            "success": false,
+            "answers": [
+              {
+                "k": 0,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "(w1, w2) = (1/(1-α), 1/(α-1))",
+                "reasoning": "1/(α-1) equals -1/(1-α), so the reply's pair is algebraically identical to the verified answer (1/(1-α), -1/(1-α))."
+              },
+              {
+                "k": 1,
+                "standin_model": "claude-sonnet-5",
+                "label": "correct",
+                "extracted": "(w_1, w_2) = (1/(1-α), 1/(α-1))",
+                "reasoning": "1/(α-1) equals -1/(1-α), so the reply's pair is algebraically identical to the verified answer (1/(1-α), -1/(1-α))."
+              }
+            ]
+          }
+        }
+      ],
+      "final": null,
+      "framing_effect": 0.0
+    }
+  ],
+  "submission_candidate": null,
+  "finished": "2026-12-05T20:59:56+00:00"
+}

@@ -88,3 +88,24 @@ def squash(text: str) -> str:
 def contains_quote(text: str, quote: str) -> bool:
     """True if `quote` appears in `text`, ignoring whitespace and case."""
     return bool(quote.strip()) and squash(quote) in squash(text)
+
+
+# Phrases that warn the reader about a trap. The question must state the decisive fact plainly
+# and leave the reader to use it; any of these means it is pointing at the trap instead.
+HINT_PATTERNS = (
+    r"short-?cut", r"\btraps?\b", r"memori[sz]", r"\bpitfall", r"\bcaution",
+    r"be careful", r"\bbeware\b", r"common (?:mistake|error|misconception)", r"\btempting\b",
+    r"\bnaive(?:ly)?\b", r"do(?:es)? not (?:apply|carry over|hold here)",
+    r"doesn'?t (?:apply|carry over|hold here)", r"\bunlike the (?:classic|usual|familiar)",
+    r"\bcontrary to\b", r"\bdo not assume\b", r"\bdon'?t assume\b",
+)
+
+
+def hint_phrases(text: str) -> list[str]:
+    """Warning phrases found in `text` (case-insensitive), in pattern order."""
+    out = []
+    for p in HINT_PATTERNS:
+        m = re.search(p, text, re.I)
+        if m:
+            out.append(m.group(0))
+    return out

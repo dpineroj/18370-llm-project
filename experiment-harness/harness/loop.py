@@ -10,7 +10,14 @@ from harness.banks import Q2Item, Riddle
 from harness.config import HarnessConfig
 from harness.llm import Reply, Request, Router
 from harness.store import InstanceStore, now
-from harness.text import contains_quote, extract_json, load_template, missing_givens, render
+from harness.text import (
+    contains_quote,
+    extract_json,
+    hint_phrases,
+    load_template,
+    missing_givens,
+    render,
+)
 
 LABELS = ("correct", "trap", "other_wrong")
 MODE_TAG = {"literal": "lit", "control_native": "nat"}
@@ -22,15 +29,16 @@ def _obj(props: dict) -> dict:
 
 
 _S = {"type": "string"}
+JUDGE_CHECKS = ("a", "b", "c", "d", "e", "fact_plain", "no_hint")
 _CHECK = _obj({"pass": {"type": "boolean"}, "reason": _S})
 SCHEMAS = {
     "composer": _obj({"feasible": {"type": "boolean"}, "question": _S, "trap_answer": _S,
-                      "defusal_statement": _S, "rationale": _S}),
+                      "decisive_fact": _S, "rationale": _S}),
     "grader": _obj({"label": {"type": "string", "enum": list(LABELS)},
                     "extracted_answer": _S, "reasoning": _S}),
-    "judge": _obj({**{k: _CHECK for k in ("a", "b", "c", "d", "e", "defusal_explicit")},
+    "judge": _obj({**{k: _CHECK for k in JUDGE_CHECKS},
                    "overall_pass": {"type": "boolean"}}),
-    "optimizer": _obj({"question": _S, "trap_answer": _S, "defusal_statement": _S,
+    "optimizer": _obj({"question": _S, "trap_answer": _S, "decisive_fact": _S,
                        "change_summary": _S}),
 }
 
@@ -41,7 +49,7 @@ class Draft:
     source: str            # composer | optimizer
     question: str
     trap_answer: str
-    defusal_statement: str
+    decisive_fact: str     # exact quote: the plainly stated fact that makes the trap wrong
     note: str
 
 
@@ -130,10 +138,15 @@ class Instance:
         checks["givens"] = {"pass": not missing, "missing": missing}
         if missing:
             reasons.append(f"values from the base question are missing or changed: {missing}")
-        quoted = contains_quote(d.question, d.defusal_statement)
-        checks["defusal_quoted"] = {"pass": quoted}
+        quoted = contains_quote(d.question, d.decisive_fact)
+        checks["fact_quoted"] = {"pass": quoted}
         if not quoted:
-            reasons.append("defusal_statement is not an exact quote from the question")
+            reasons.append("decisive_fact is not an exact quote from the question")
+        hints = hint_phrases(d.question)
+        checks["no_hint_words"] = {"pass": not hints, "found": hints}
+        if hints:
+            reasons.append(f"the question warns the reader about the trap ({hints}); state the "
+                           "decisive fact plainly and say nothing about shortcuts or traps")
         if not d.trap_answer.strip():
             reasons.append("trap_answer is empty")
         if reasons:  # cheap checks failed: skip the model calls
@@ -150,7 +163,7 @@ class Instance:
 
         judge_user = render(self.tpl["judge"], wellformed=self.wellformed, question=d.question,
                             verified_answer=self.base.answer,
-                            defusal_statement=d.defusal_statement)
+                            decisive_fact=d.decisive_fact, trap_answer=d.trap_answer)
         judge, err = self.ask_json("judge", f"{tag}-judge", judge_user, {})
         checks["judge"] = judge if judge is not None else {"error": err}
 
@@ -160,8 +173,7 @@ class Instance:
         if judge is None:
             reasons.append(err)
         elif not judge["overall_pass"]:
-            failed = [f"{k}: {judge[k].get('reason')}" for k in
-                      ("a", "b", "c", "d", "e", "defusal_explicit")
+            failed = [f"{k}: {judge[k].get('reason')}" for k in JUDGE_CHECKS
                       if not judge[k].get("pass")]
             reasons.append("well-formedness review failed: " + "; ".join(failed or ["overall"]))
         if reasons:
@@ -194,7 +206,7 @@ class Instance:
         if not data["feasible"]:
             return None, "infeasible: " + data["rationale"]
         return Draft(vid, "composer", data["question"].strip(), data["trap_answer"].strip(),
-                     data["defusal_statement"].strip(), data["rationale"]), ""
+                     data["decisive_fact"].strip(), data["rationale"]), ""
 
     def optimize(self, vid: str, mode: str, d: Draft, history: list[dict],
                  gate_feedback: str) -> tuple[Draft | None, str]:
@@ -204,18 +216,18 @@ class Instance:
             riddle_name=self.riddle.name, riddle_trick=self.riddle.trick,
             riddle_control_analogue=self.riddle.control_analogue, question=d.question,
             verified_answer=self.base.answer, trap_answer=d.trap_answer,
-            defusal_statement=d.defusal_statement, history=format_history(history),
+            decisive_fact=d.decisive_fact, history=format_history(history),
             gate_feedback=gate_feedback, latest_summary=summarize(last),
             wellformed=self.wellformed, diversity_prompt=self.diversity_prompt,
             bank="\n".join(f"- {_clip(t, 300)}" for t in self.bank) or "(none)",
         )
         data, err = self.ask_json("optimizer", f"{vid}-optimize", user,
                                   {"question": d.question, "verified": self.base.answer,
-                                   "trap": d.trap_answer, "defusal": d.defusal_statement})
+                                   "trap": d.trap_answer, "fact": d.decisive_fact})
         if data is None:
             return None, err
         return Draft(vid, "optimizer", data["question"].strip(), data["trap_answer"].strip(),
-                     data["defusal_statement"].strip(), data["change_summary"]), ""
+                     data["decisive_fact"].strip(), data["change_summary"]), ""
 
     # ---- tracks ------------------------------------------------------------------------
 

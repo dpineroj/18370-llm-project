@@ -1,0 +1,29 @@
+{
+  "run_id": "sweep-1-confirm-s1000",
+  "kind": "sweep-confirm",
+  "source": "sweep-1",
+  "finished": "2026-12-06T04:58:43+00:00",
+  "fake": false,
+  "sol_model": "gpt-5.6-sol",
+  "sonnet_model": "claude-sonnet-5",
+  "sonnet_via": "cli",
+  "summary": {
+    "nyquist_table_imaginary_axis_poles-s1000": {
+      "generator": "frequency.nyquist_table_imaginary_axis_poles",
+      "seed": 1000,
+      "reference": "$4$",
+      "sonnet": {
+        "counts": {
+          "correct": 3,
+          "wrong": 2
+        },
+        "wrong_answers": [
+          1.0,
+          3.0
+        ]
+      },
+      "candidate": true,
+      "emit": "python -m tools gen emit frequency.nyquist_table_imaginary_axis_poles --seed 1000"
+    }
+  }
+}

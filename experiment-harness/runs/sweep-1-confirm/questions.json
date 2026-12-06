@@ -1,0 +1,38 @@
+[
+  {
+    "iid": "nyquist_table_imaginary_axis_poles-s1000",
+    "generator": "frequency.nyquist_table_imaginary_axis_poles",
+    "seed": 1000,
+    "question": "A loop with unity negative feedback has the loop transfer function\n$$\nL(s)=\\dfrac{100(s+2)(s+5)(s+8)}{(s^{2}+25)(s-1)(s^{2}+0.3s+2.25)(s^{2}+0.4s+16)(s+0.5)}\n$$\nThe table lists $L(j\\omega)$ at selected frequencies $\\omega>0$, including every frequency $\\omega>0$ at which the locus crosses the negative real axis; entries are rounded to 4 decimal places, and $L(-j\\omega)$ is the complex conjugate of $L(j\\omega)$.\n\n| $\\omega$ (rad/s) | Re $L(j\\omega)$ | Im $L(j\\omega)$ |\n|---|---|---|\n| 0.1300 | -17.2499 | 0.6672 |\n| 0.2000 | -16.6198 | 0.8421 |\n| 0.3000 | -15.5269 | 0.8057 |\n| 0.4400 | -14.0029 | 0.3237 |\n| 0.5058 | -13.3814 | 0.0000 |\n| 0.7100 | -12.0541 | -1.1016 |\n| 1.0000 | -12.3044 | -2.5127 |\n| 1.3286 | -20.5432 | 0.0000 |\n| 1.7000 | -0.6302 | 13.6426 |\n| 2.6000 | -0.0544 | 2.7155 |\n| 3.9000 | 3.3216 | 6.1778 |\n| 6.3000 | -0.0996 | 0.0236 |\n| 7.8172 | -0.0141 | 0.0000 |\n| 9.9000 | -0.0024 | -0.0006 |\n| 16.0000 | -0.0001 | -0.0001 |\n| 23.0000 | 0.0000 | 0.0000 |\n\nUse the Nyquist criterion $Z=N+P$ on the standard Nyquist contour: up the imaginary axis, closed by a large semicircle in the right half-plane, and indented by small semicircles of vanishing radius that pass to the right of each pole on the imaginary axis. Here $P$ is the number of poles of $L(s)$ in the open right half-plane and $N$ is the net number of clockwise encirclements of $-1$ by the image of that contour under $L$. Find $Z$, the number of closed-loop poles (roots of $1+L(s)=0$) in the open right half-plane. Give $Z$ as a single integer.",
+    "reference": "$4$",
+    "ref": 4.0,
+    "sha256": "232194bddbba06ff7931d3309b504ee5018b6925601dde927aad9dc8ab9d9086"
+  },
+  {
+    "iid": "nyquist_table_imaginary_axis_poles-s1001",
+    "generator": "frequency.nyquist_table_imaginary_axis_poles",
+    "seed": 1001,
+    "question": "A loop with unity negative feedback has the loop transfer function\n$$\nL(s)=\\dfrac{10(s+3)(s+4)(s+5)}{(s^{2}+9)(s-1)(s^{2}+0.15s+2.25)(s^{2}+0.2s+25)(s+0.5)}\n$$\nThe table lists $L(j\\omega)$ at selected frequencies $\\omega>0$, including every frequency $\\omega>0$ at which the locus crosses the negative real axis; entries are rounded to 4 decimal places, and $L(-j\\omega)$ is the complex conjugate of $L(j\\omega)$.\n\n| $\\omega$ (rad/s) | Re $L(j\\omega)$ | Im $L(j\\omega)$ |\n|---|---|---|\n| 0.1100 | -2.3198 | 0.0675 |\n| 0.1900 | -2.2310 | 0.0917 |\n| 0.2800 | -2.1036 | 0.0846 |\n| 0.4395 | -1.8732 | 0.0000 |\n| 0.4700 | -1.8338 | -0.0228 |\n| 0.7000 | -1.6203 | -0.2225 |\n| 1.1000 | -1.8128 | -0.6794 |\n| 1.4257 | -5.7104 | 0.0000 |\n| 1.9000 | 0.2934 | 1.2094 |\n| 3.2000 | 0.2949 | -0.7841 |\n| 4.8000 | 0.0863 | -0.1377 |\n| 5.2226 | -0.0896 | 0.0000 |\n| 6.7752 | -0.0031 | 0.0000 |\n| 8.6000 | -0.0005 | -0.0001 |\n| 13.0000 | 0.0000 | 0.0000 |\n| 20.0000 | 0.0000 | 0.0000 |\n\nUse the Nyquist criterion $Z=N+P$ on the standard Nyquist contour: up the imaginary axis, closed by a large semicircle in the right half-plane, and indented by small semicircles of vanishing radius that pass to the right of each pole on the imaginary axis. Here $P$ is the number of poles of $L(s)$ in the open right half-plane and $N$ is the net number of clockwise encirclements of $-1$ by the image of that contour under $L$. Find $Z$, the number of closed-loop poles (roots of $1+L(s)=0$) in the open right half-plane. Give $Z$ as a single integer.",
+    "reference": "$2$",
+    "ref": 2.0,
+    "sha256": "a8dc0e5c19527a89a2d01a7d322e6b710b2b75aa8f36034b73b8cd041d1dbf07"
+  },
+  {
+    "iid": "nyquist_table_imaginary_axis_poles-s1002",
+    "generator": "frequency.nyquist_table_imaginary_axis_poles",
+    "seed": 1002,
+    "question": "A loop with unity negative feedback has the loop transfer function\n$$\nL(s)=\\dfrac{100(s+1)(s+4)(s+5)}{(s^{2}+1)(s-2)(s^{2}+0.15s+2.25)(s^{2}+0.4s+4)(s+0.5)}\n$$\nThe table lists $L(j\\omega)$ at selected frequencies $\\omega>0$, including every frequency $\\omega>0$ at which the locus crosses the negative real axis; entries are rounded to 4 decimal places, and $L(-j\\omega)$ is the complex conjugate of $L(j\\omega)$.\n\n| $\\omega$ (rad/s) | Re $L(j\\omega)$ | Im $L(j\\omega)$ |\n|---|---|---|\n| 0.0910 | -222.4605 | 4.0213 |\n| 0.1400 | -223.0098 | 5.4718 |\n| 0.2000 | -224.5936 | 6.1280 |\n| 0.3000 | -231.2643 | 3.8847 |\n| 0.3644 | -239.7272 | 0.0000 |\n| 0.4900 | -271.4403 | -14.0001 |\n| 0.7300 | -474.3788 | -90.2885 |\n| 1.2000 | 1087.3475 | 413.5781 |\n| 2.0021 | -214.7639 | 0.0000 |\n| 2.1000 | -120.5114 | 50.9343 |\n| 3.2000 | -1.2700 | 1.2337 |\n| 4.8000 | -0.0924 | 0.0277 |\n| 6.0709 | -0.0221 | 0.0000 |\n| 7.6000 | -0.0057 | -0.0015 |\n| 12.0000 | -0.0004 | -0.0003 |\n| 18.0000 | 0.0000 | 0.0000 |\n\nUse the Nyquist criterion $Z=N+P$ on the standard Nyquist contour: up the imaginary axis, closed by a large semicircle in the right half-plane, and indented by small semicircles of vanishing radius that pass to the right of each pole on the imaginary axis. Here $P$ is the number of poles of $L(s)$ in the open right half-plane and $N$ is the net number of clockwise encirclements of $-1$ by the image of that contour under $L$. Find $Z$, the number of closed-loop poles (roots of $1+L(s)=0$) in the open right half-plane. Give $Z$ as a single integer.",
+    "reference": "$4$",
+    "ref": 4.0,
+    "sha256": "26462502d8bc8b3de8823daf6ada2d7175750e490a5880c1d3bffa8ac02db5b0"
+  },
+  {
+    "iid": "nyquist_table_imaginary_axis_poles-s1003",
+    "generator": "frequency.nyquist_table_imaginary_axis_poles",
+    "seed": 1003,
+    "question": "A loop with unity negative feedback has the loop transfer function\n$$\nL(s)=\\dfrac{1(s+2)(s+3)(s+4)}{(s^{2}+1)(s-2)(s^{2}+0.06s+2.25)(s^{2}+0.2s+4)(s+0.5)}\n$$\nThe table lists $L(j\\omega)$ at selected frequencies $\\omega>0$, including every frequency $\\omega>0$ at which the locus crosses the negative real axis; entries are rounded to 4 decimal places, and $L(-j\\omega)$ is the complex conjugate of $L(j\\omega)$.\n\n| $\\omega$ (rad/s) | Re $L(j\\omega)$ | Im $L(j\\omega)$ |\n|---|---|---|\n| 0.1500 | -2.6536 | 0.1751 |\n| 0.2200 | -2.6549 | 0.2245 |\n| 0.3100 | -2.6943 | 0.2476 |\n| 0.4400 | -2.8943 | 0.2010 |\n| 0.5979 | -3.5815 | 0.0000 |\n| 0.6800 | -4.3401 | -0.2117 |\n| 1.1000 | 16.8913 | 5.9611 |\n| 1.7000 | -3.6857 | -4.6682 |\n| 1.9776 | -3.9993 | 0.0000 |\n| 2.6000 | -0.0372 | 0.0906 |\n| 3.7000 | -0.0038 | 0.0032 |\n| 5.3000 | -0.0004 | 0.0001 |\n| 5.9686 | -0.0002 | 0.0000 |\n| 8.1000 | 0.0000 | 0.0000 |\n| 12.0000 | 0.0000 | 0.0000 |\n| 18.0000 | 0.0000 | 0.0000 |\n\nUse the Nyquist criterion $Z=N+P$ on the standard Nyquist contour: up the imaginary axis, closed by a large semicircle in the right half-plane, and indented by small semicircles of vanishing radius that pass to the right of each pole on the imaginary axis. Here $P$ is the number of poles of $L(s)$ in the open right half-plane and $N$ is the net number of clockwise encirclements of $-1$ by the image of that contour under $L$. Find $Z$, the number of closed-loop poles (roots of $1+L(s)=0$) in the open right half-plane. Give $Z$ as a single integer.",
+    "reference": "$4$",
+    "ref": 4.0,
+    "sha256": "8676efea8c8736c2753dab376b69c39f00e5623549cda4806b1ee9ee3ab305d0"
+  }
+]

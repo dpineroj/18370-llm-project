@@ -1,0 +1,16 @@
+# First run with the screened riddle bank (riddles/memorized.yaml): one base question (d013),
+# the three riddles that caught claude-sonnet-5 in the 2026-12-05 screen (M12, M03, M18).
+# Merged over default.yaml. Smaller than the default to keep cost down.
+n: 5                  # stand-in replies per version
+threshold: 3          # 3 of 5 wrong = success
+max_rounds: 3
+gate_retries: 1
+modes: [literal, control_native]
+run_control: true
+
+paths:
+  riddles: experiment-harness/riddles/memorized.yaml
+
+roles:
+  standin:
+    transport: direct   # seconds per reply instead of waiting on a batch

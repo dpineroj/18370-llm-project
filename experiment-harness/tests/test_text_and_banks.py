@@ -74,3 +74,18 @@ def test_riddle_bank_rejects_missing_fields(tmp_path):
     p.write_text("riddles:\n  - id: X1\n    name: n\n", encoding="utf-8")
     with pytest.raises(ValueError, match="missing"):
         load_riddles(p)
+
+
+def test_hint_phrases():
+    from harness.text import hint_phrases
+    assert hint_phrases("The sensor reports $2y$. Find N.") == []
+    assert hint_phrases("A familiar shortcut sets N=2, but it does not apply.") == [
+        "shortcut", "does not apply"]
+    assert hint_phrases("Unlike the classic case, beware of the trap.") != []
+
+
+def test_memorized_bank_loads():
+    from harness.banks import load_riddles
+    from harness.config import HARNESS_DIR
+    bank = load_riddles(HARNESS_DIR / "riddles" / "memorized.yaml")
+    assert len(bank) == 22 and not any(r.placeholder for r in bank.values())

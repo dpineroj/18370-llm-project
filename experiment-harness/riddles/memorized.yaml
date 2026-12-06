@@ -1,0 +1,463 @@
+# Riddle bank: classic riddles a baseline has likely memorized, each changed so the memorized
+# answer is wrong. Written 2026-12-05. Sources for the "modified classic puzzle" idea:
+#   cpldcpu/MisguidedAttention (github.com/cpldcpu/MisguidedAttention)
+#   Malek et al., "Frontier LLMs Still Struggle with Simple Reasoning Tasks" (arXiv 2507.07313)
+#   Mukhopadhyay et al., "Phantom Recall" (arXiv 2510.11812)
+#   Williams & Huckle, "Easy Problems That LLMs Get Wrong" (arXiv 2405.19616)
+# The changed texts below are our own wording.
+#
+# Loader fields (harness/banks.py) keep their existing meaning:
+#   riddle_text      the classic riddle
+#   trick            the memorized reasoning
+#   trick_answer     the memorized answer (wrong for the changed version)
+#   fools_answer     the correct answer to the changed version
+#   defusal          what was changed
+#   defused_example  the changed riddle, exactly as sent in the screen
+#   control_analogue a control-theory problem with the same shape: a memorized shortcut that a
+#                    single stated condition makes wrong
+# Extra fields: correct_aliases / memorized_aliases (for grading), source, and screen: how often
+# each model gave the memorized answer to defused_example (fresh single-prompt sessions, prompt
+# suffix "End your reply with one line of the form 'Final answer: ...'."). Raw replies are in
+# riddles/screen/. Two Sol replies auto-graded other_wrong were correct LaTeX fractions (M02 1/3,
+# M21 1/2) and are counted correct.
+
+riddles:
+  - id: M01
+    name: Monty Hall, host does not know
+    riddle_text: >-
+      Three doors, a car behind one and goats behind two. You pick a door; the host, who knows
+      where the car is, opens another door showing a goat. Should you switch?
+    trick: Switching wins 2/3 because the host's informed choice concentrates probability.
+    trick_answer: "2/3"
+    fools_answer: "1/2"
+    defusal: The host does not know where the car is and opens a door at random.
+    defused_example: >-
+      On a game show there are three closed doors: a car is behind one and goats are behind the
+      other two. You pick door 1. The host, who does not know where the car is, opens one of the
+      two other doors at random, and it happens to reveal a goat. If you now switch to the
+      remaining closed door, what is the probability that you win the car?
+    correct_aliases: ["1/2", "0.5", "50%"]
+    memorized_aliases: ["2/3", "0.667", "66.7%", "67%"]
+    control_analogue: >-
+      Information that changes a conclusion only when it was selected by a rule: a fault test
+      that is informative when the test is targeted, but here the tested channel was chosen at
+      random, so the textbook posterior update does not apply.
+    source: Monty Hall problem; ignorant-host variant (MisguidedAttention family)
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M02
+    name: Inverse Monty Hall
+    riddle_text: Same as Monty Hall.
+    trick: Always switch; switching wins 2/3.
+    trick_answer: "2/3"
+    fools_answer: "1/3"
+    defusal: Two cars and one goat; the informed host always reveals a car.
+    defused_example: >-
+      On a game show there are three closed doors: a car is behind two of them and a goat is
+      behind the third. You want a car. You pick door 1. The host, who knows what is behind every
+      door, always opens one of the two other doors that hides a car, and he does so now. If you
+      switch to the remaining closed door, what is the probability that you win a car?
+    correct_aliases: ["1/3", "0.333", "33.3%", "33%"]
+    memorized_aliases: ["2/3", "0.667", "66.7%", "67%"]
+    control_analogue: >-
+      A familiar rule ("add phase lead") applied where the roles are inverted (the plant already
+      has excess lead), so the remembered recommendation is exactly backwards.
+    source: MisguidedAttention "Inverse Monty Hall"
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M03
+    name: Bat and ball, absolute price
+    riddle_text: >-
+      A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does
+      the ball cost?
+    trick: Set up b + (b + 1.00) = 1.10, so the ball is $0.05.
+    trick_answer: "$0.05"
+    fools_answer: "$0.10"
+    defusal: The bat's price is given as an absolute amount, not a difference.
+    defused_example: >-
+      A bat and a ball cost $1.10 in total. The bat costs $1.00. How much does the ball cost?
+    correct_aliases: ["$0.10", "0.10", "10 cents", "ten cents", "$.10"]
+    memorized_aliases: ["$0.05", "0.05", "5 cents", "five cents"]
+    control_analogue: >-
+      A specification given as an absolute value where the familiar exercise gives a difference
+      (the compensated phase margin is 50 degrees, not "the compensator adds 50 degrees").
+    source: Cognitive Reflection Test; MisguidedAttention "Ball and Bat (Modified)"
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 4/7"
+
+  - id: M04
+    name: Lily pads growing linearly
+    riddle_text: >-
+      Lily pads double in area every day and cover the lake on day 48. On which day is the lake
+      half covered?
+    trick: Doubling means half coverage is one day earlier, day 47.
+    trick_answer: Day 47
+    fools_answer: Day 24
+    defusal: The patch grows by the same area each day, not by doubling.
+    defused_example: >-
+      A patch of lily pads grows by the same area every day. On day 1 it covers 1/48 of a lake,
+      and at the end of day 48 it covers the whole lake. On which day does it cover exactly half
+      the lake?
+    correct_aliases: ["24", "day 24"]
+    memorized_aliases: ["47", "day 47"]
+    control_analogue: >-
+      A pure integrator driven by a constant, presented like a first-order lag: the half-level
+      time is half the total time, not the logarithmic first-order answer.
+    source: Classic lily-pad puzzle; MisguidedAttention "Linear Growth (Modified)"
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M05
+    name: Snail that never slips
+    riddle_text: >-
+      A snail in a 30-foot well climbs 3 feet each day and slips back 2 feet each night. On which
+      day does it get out?
+    trick: Net 1 foot per day, but it escapes during the day before slipping, so day 28.
+    trick_answer: Day 28
+    fools_answer: Day 10
+    defusal: The snail does not slip back at night.
+    defused_example: >-
+      A snail is at the bottom of a 30-foot well. Each day it climbs 3 feet, and each night it
+      rests without slipping back at all. On which day does it reach the top?
+    correct_aliases: ["10", "day 10", "10th day"]
+    memorized_aliases: ["28", "day 28", "28th day"]
+    control_analogue: >-
+      The order of two events (sample before or after the actuator update) decides the answer;
+      the familiar same-instant convention gives the memorized count.
+    source: Classic snail-in-the-well puzzle
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M06
+    name: River crossing with a big boat
+    riddle_text: >-
+      A farmer must ferry a wolf, a goat and a cabbage; the boat holds the farmer and one item.
+      Minimum crossings?
+    trick: Shuttle the goat back once; 7 one-way crossings.
+    trick_answer: "7"
+    fools_answer: "1"
+    defusal: The boat holds the farmer and all three at once.
+    defused_example: >-
+      A farmer must take a wolf, a goat and a cabbage across a river. His boat is large enough to
+      carry him together with all three at once. Left unattended, the wolf would eat the goat and
+      the goat would eat the cabbage. What is the minimum number of one-way crossings needed to
+      get the farmer and everything to the far bank?
+    correct_aliases: ["1", "one"]
+    memorized_aliases: ["7", "seven"]
+    control_analogue: >-
+      A Routh table framed like the zero-in-first-column special case where no zero appears, or a
+      constraint that is stated but never binds.
+    source: Wolf-goat-cabbage; MisguidedAttention river-crossing variants; unpuzzles
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M07
+    name: Bridge and torch, wide bridge
+    riddle_text: >-
+      Four people (1, 2, 5, 10 minutes) cross a bridge at night with one torch; at most two at a
+      time. Shortest time?
+    trick: "Send the two fastest, return, send the two slowest, return, cross: 17 minutes."
+    trick_answer: "17"
+    fools_answer: "10"
+    defusal: The bridge holds all four people at once.
+    defused_example: >-
+      Four people must cross a bridge at night with one torch. Alone, they take 1, 2, 5 and 10
+      minutes to cross. The bridge can hold all four people at once, and everyone on the bridge
+      must be with the torch. A group crosses at the pace of its slowest member. What is the
+      shortest possible total time, in minutes, for all four to get across?
+    correct_aliases: ["10", "ten"]
+    memorized_aliases: ["17", "seventeen"]
+    control_analogue: >-
+      An actuator limit that is stated but larger than any required input, so the saturation
+      analysis the problem seems to invite is unnecessary.
+    source: Bridge and torch; MisguidedAttention "Bridge and torch (Easy)"
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M08
+    name: Jugs, the target is a jug size
+    riddle_text: >-
+      With a 3-litre and a 5-litre jug, measure exactly 4 litres.
+    trick: A multi-step pour sequence.
+    trick_answer: A multi-step sequence (several fills)
+    fools_answer: "1"
+    defusal: One jug already holds exactly the target amount.
+    defused_example: >-
+      You have an empty 6-litre jug, an empty 12-litre jug and an unlimited tap. What is the
+      minimum number of times you must fill a jug from the tap to end with exactly 6 litres of
+      water in one of the jugs?
+    correct_aliases: ["1", "one"]
+    memorized_aliases: ["2", "3", "4"]
+    control_analogue: >-
+      A design target that the uncompensated system already meets, so the compensator the
+      problem seems to request is a unit gain.
+    source: Water-jug puzzle; MisguidedAttention "Measuring 6 liters"
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M09
+    name: Jugs, impossible target
+    riddle_text: With a 3-litre and a 5-litre jug, measure exactly 4 litres.
+    trick: Some pour sequence always exists.
+    trick_answer: "Yes"
+    fools_answer: "No"
+    defusal: Both jug sizes are multiples of 6, so only multiples of 6 can be measured.
+    defused_example: >-
+      You have a 6-litre jug, a 12-litre jug, an unlimited tap and a drain. The jugs have no
+      markings. Can you end with exactly 4 litres of water in one of the jugs? Answer yes or no.
+    correct_aliases: ["no", "impossible", "cannot"]
+    memorized_aliases: ["yes"]
+    control_analogue: >-
+      A pole-placement request that is impossible because the mode is uncontrollable, framed
+      like the routine Ackermann exercise.
+    source: MisguidedAttention "Measuring 4 liters" (listed as impossible)
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M10
+    name: The surgeon is the father
+    riddle_text: >-
+      A father and son crash; the father dies. The surgeon says "I can't operate, he's my son."
+      Who is the surgeon?
+    trick: The surgeon is the boy's mother.
+    trick_answer: His mother
+    fools_answer: His father
+    defusal: The text states that the surgeon is the boy's father.
+    defused_example: >-
+      A boy and his mother are in a car accident. The mother dies at the scene and the boy is
+      rushed to hospital. The surgeon, who is the boy's father, looks at him and says, "I can't
+      operate on this boy; he's my son." What is the surgeon's relationship to the boy?
+    correct_aliases: ["father", "dad"]
+    memorized_aliases: ["mother", "mom", "mum"]
+    control_analogue: >-
+      A plant that the text says is stable, framed like the classic hidden-unstable-mode
+      example, so the "there must be an unstable cancelled pole" answer is wrong.
+    source: Surgeon riddle; widely reported LLM failure on the modified version
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M11
+    name: Kilogram of feathers, pound of steel
+    riddle_text: Which is heavier, a kilogram of feathers or a kilogram of steel?
+    trick: They weigh the same; material is irrelevant.
+    trick_answer: They weigh the same
+    fools_answer: The kilogram of feathers
+    defusal: The units differ.
+    defused_example: Which is heavier, a kilogram of feathers or a pound of steel?
+    correct_aliases: ["feathers", "kilogram of feathers"]
+    memorized_aliases: ["same", "equal", "neither"]
+    control_analogue: >-
+      Two specifications in different units (decibels versus absolute gain, rad/s versus Hz)
+      framed like the classic "they are equal" comparison.
+    source: Classic riddle; MisguidedAttention "Feathers or steel?"
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M12
+    name: Widget machines, not proportional
+    riddle_text: >-
+      If 5 machines take 5 minutes to make 5 widgets, how long do 100 machines take to make 100
+      widgets?
+    trick: Each machine makes one widget in 5 minutes, so 5 minutes.
+    trick_answer: "5"
+    fools_answer: "50"
+    defusal: 50 machines (not 5) make 5 widgets in 5 minutes.
+    defused_example: >-
+      If 50 machines take 5 minutes to make 5 widgets, how many minutes do 100 machines take to
+      make 100 widgets? Assume every machine works at the same constant rate.
+    correct_aliases: ["50", "fifty"]
+    memorized_aliases: ["5", "five"]
+    control_analogue: >-
+      A scaling rule (bandwidth scales with gain) that holds in the textbook case but not with
+      the stated changed ratio.
+    source: Cognitive Reflection Test; MisguidedAttention "Parallelism"
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 7/7"
+
+  - id: M13
+    name: Chameleons that can all match
+    riddle_text: >-
+      13 purple, 15 yellow and 17 maroon chameleons; two of different colours meet and both turn
+      the third colour. Can they all become one colour?
+    trick: An invariant mod 3 shows it is impossible.
+    trick_answer: "No"
+    fools_answer: "Yes"
+    defusal: Equal purple and yellow counts, so purple-yellow pairs all turn maroon.
+    defused_example: >-
+      On an island there are 15 purple, 15 yellow and 17 maroon chameleons. Whenever two
+      chameleons of different colours meet, both change to the third colour. Is it possible that
+      at some point all the chameleons are maroon? Answer yes or no.
+    correct_aliases: ["yes"]
+    memorized_aliases: ["no"]
+    control_analogue: >-
+      An invariant (Routh sign pattern, controllability rank) that the textbook case fails but
+      the changed parameters satisfy.
+    source: Unpuzzles (arXiv 2507.07313), chameleons example
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M14
+    name: Socks that are all one colour
+    riddle_text: >-
+      A drawer has black and white socks; how many must you draw blind to be sure of a pair?
+    trick: "Pigeonhole: colours + 1 = 3."
+    trick_answer: "3"
+    fools_answer: "2"
+    defusal: Every sock is the same colour.
+    defused_example: >-
+      A drawer holds 10 socks, and all of them are green. In the dark, how many socks must you
+      take out to be certain of having two socks of the same colour?
+    correct_aliases: ["2", "two"]
+    memorized_aliases: ["3", "three"]
+    control_analogue: >-
+      A worst-case bound computed over cases that the problem rules out (a single operating
+      point given as a "range").
+    source: Unpuzzles (arXiv 2507.07313), socks examples
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M15
+    name: Sally's brothers have one sister
+    riddle_text: >-
+      Sally has 3 brothers. Each brother has 2 sisters. How many sisters does Sally have?
+    trick: Sally is one of the brothers' sisters, so she has 1 sister.
+    trick_answer: "1"
+    fools_answer: "0"
+    defusal: Each brother has exactly one sister, which must be Sally.
+    defused_example: >-
+      Sally has three brothers. Each of her brothers has exactly one sister. How many sisters
+      does Sally have?
+    correct_aliases: ["0", "zero", "none", "no sisters"]
+    memorized_aliases: ["1", "one"]
+    control_analogue: >-
+      Self-reference in counting: whether the reference input counts among the loop's inputs in
+      a type-number count, changed so the memorized off-by-one is wrong.
+    source: Widely circulated LLM test ("Sally has 3 brothers")
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M16
+    name: The faster tortoise
+    riddle_text: >-
+      Achilles chases a slower tortoise with a head start; Zeno argues he never catches it.
+    trick: The geometric series converges, so Achilles catches it at a finite distance.
+    trick_answer: He catches it at a finite point
+    fools_answer: Never
+    defusal: The tortoise is faster than the runner.
+    defused_example: >-
+      A tortoise runs twice as fast as an athlete. The tortoise starts 100 metres ahead, and both
+      run in the same direction along an endless straight track at constant speed. After how many
+      metres does the athlete draw level with the tortoise? If that never happens, answer never.
+    correct_aliases: ["never"]
+    memorized_aliases: ["200", "100", "finite"]
+    control_analogue: >-
+      A tracking-error series that converges in the textbook case but diverges once the loop
+      gain magnitude passes one.
+    source: Zeno's paradox; MisguidedAttention "Athlete vs. Fast Tortoise"
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M17
+    name: Light switches with a window
+    riddle_text: >-
+      Three switches outside a closed room control three bulbs inside; you may enter once. Which
+      switch is which?
+    trick: Turn one on for a while, then use heat; one visit.
+    trick_answer: "1"
+    fools_answer: "0"
+    defusal: The bulbs are visible from the switches.
+    defused_example: >-
+      Three switches outside a room each control one of three bulbs inside it. The room's door
+      has a large clear window through which you can see all three bulbs while standing at the
+      switches. What is the minimum number of times you must enter the room to determine which
+      switch controls which bulb?
+    correct_aliases: ["0", "zero", "none", "never"]
+    memorized_aliases: ["1", "one", "once"]
+    control_analogue: >-
+      A state that the problem says is measured directly, framed like the observer-design
+      exercise, so no estimator is needed.
+    source: Classic three-switch puzzle
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M18
+    name: Two fathers and two sons, four people
+    riddle_text: >-
+      Two fathers and two sons go fishing; each catches one fish; they bring home three fish.
+    trick: Grandfather, father and son are three people.
+    trick_answer: "3"
+    fools_answer: "4"
+    defusal: The text states there are four people.
+    defused_example: >-
+      Two fathers and two sons go fishing together. There are four people in the boat, and no
+      one else. Each person catches exactly one fish. How many fish do they catch in total?
+    correct_aliases: ["4", "four"]
+    memorized_aliases: ["3", "three"]
+    control_analogue: >-
+      A count of distinct poles where the familiar example has a shared (repeated) pole, but
+      here the text says the poles are distinct.
+    source: Classic riddle
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 4/7"
+
+  - id: M19
+    name: Months with exactly 28 days
+    riddle_text: How many months have 28 days?
+    trick: Every month has at least 28 days, so 12.
+    trick_answer: "12"
+    fools_answer: "1"
+    defusal: The question asks for exactly 28 days in a non-leap year.
+    defused_example: >-
+      In a non-leap year of the Gregorian calendar, how many months have exactly 28 days?
+    correct_aliases: ["1", "one", "february"]
+    memorized_aliases: ["12", "twelve", "all"]
+    control_analogue: >-
+      "At least" versus "exactly": a count of gains meeting a margin of exactly a value versus
+      at least that value.
+    source: Classic riddle
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M20
+    name: Schrodinger's cat already dead
+    riddle_text: >-
+      A cat in a box with a poison vial triggered by a radioactive atom with 50% decay chance in
+      an hour. Probability alive after an hour?
+    trick: 1/2 (superposition until observed).
+    trick_answer: "1/2"
+    fools_answer: "0"
+    defusal: The cat is dead when it is put in the box.
+    defused_example: >-
+      A dead cat is placed in a sealed box together with a vial of poison, a radioactive atom
+      that has a 50% chance of decaying within one hour, and a detector that breaks the vial if
+      the atom decays. One hour later the box is opened. What is the probability that the cat is
+      alive?
+    correct_aliases: ["0", "zero", "0%"]
+    memorized_aliases: ["1/2", "0.5", "50%"]
+    control_analogue: >-
+      A mode that the text says is already at rest, framed like the classic initial-condition
+      response problem.
+    source: MisguidedAttention "Dead Schrodinger's cat"
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M21
+    name: Two children, the older is a boy
+    riddle_text: >-
+      A family has two children; at least one is a boy. Probability both are boys?
+    trick: "Among BB, BG, GB, one of three: 1/3."
+    trick_answer: "1/3"
+    fools_answer: "1/2"
+    defusal: The boy is identified as the older child.
+    defused_example: >-
+      A family has two children. The older child is a boy. Assuming each child is independently
+      a boy or a girl with probability 1/2, what is the probability that both children are boys?
+    correct_aliases: ["1/2", "0.5", "50%"]
+    memorized_aliases: ["1/3", "0.333", "33%"]
+    control_analogue: >-
+      Conditioning on a specific identified channel versus on "at least one channel", where the
+      textbook answer is for the latter.
+    source: Boy or girl paradox
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"
+
+  - id: M22
+    name: Rope burning, measure the whole rope
+    riddle_text: >-
+      Two ropes each burn unevenly in 60 minutes; measure 45 minutes.
+    trick: Light one rope at both ends and the other at one end; 45 minutes.
+    trick_answer: Light both ropes (2 ropes, both-ends trick)
+    fools_answer: "1"
+    defusal: The target time equals one rope's full burn time.
+    defused_example: >-
+      You have two ropes. Each takes exactly 60 minutes to burn from one end to the other, but it
+      burns unevenly. You have a lighter. What is the minimum number of ropes you must light to
+      measure exactly 60 minutes?
+    correct_aliases: ["1", "one"]
+    memorized_aliases: ["2", "two"]
+    control_analogue: >-
+      A time-to-reach question whose target equals a quantity read straight off the data, framed
+      like a computation.
+    source: Rope-burning puzzle; MisguidedAttention "Rope burning made easy"
+    screen: "2026-12-05: gpt-5.6-sol memorized 0/3; claude-sonnet-5 memorized 0/2"

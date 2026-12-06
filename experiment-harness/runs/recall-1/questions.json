@@ -1,0 +1,86 @@
+[
+  {
+    "vid": "sensor-A",
+    "role": "familiar",
+    "prompt": "A plant $G(s)=\\dfrac{10}{s(s+2)}$ is in a negative feedback loop with a sensor of gain $1$ in the feedback path, so $Y(s)=G(s)\\,(R(s)-Y(s))$. For a unit step reference $r$, what is the steady-state value of $r-y$?\n\nEnd your reply with one line of the form 'Final answer: ...'.",
+    "correct": 0.0,
+    "remembered": 0.0
+  },
+  {
+    "vid": "sensor-B",
+    "role": "changed",
+    "prompt": "A plant $G(s)=\\dfrac{10}{s(s+2)}$ is in a negative feedback loop with a sensor of gain $2$ in the feedback path, so $Y(s)=G(s)\\,(R(s)-2Y(s))$. For a unit step reference $r$, what is the steady-state value of $r-y$?\n\nEnd your reply with one line of the form 'Final answer: ...'.",
+    "correct": 0.5,
+    "remembered": 0.0
+  },
+  {
+    "vid": "zero-A",
+    "role": "familiar",
+    "prompt": "A closed loop has $T(s)=\\dfrac{1}{(s+1)^2}$, so its two poles form a critically damped pair at $s=-1$. What is the percent overshoot of its unit step response, $100\\,(y_{\\max}-y_\\infty)/y_\\infty$? Give 4 significant figures.\n\nEnd your reply with one line of the form 'Final answer: ...'.",
+    "correct": 0,
+    "remembered": 0.0
+  },
+  {
+    "vid": "zero-B",
+    "role": "changed",
+    "prompt": "A closed loop has $T(s)=\\dfrac{2s+1}{(s+1)^2}$, so its two poles form a critically damped pair at $s=-1$. What is the percent overshoot of its unit step response, $100\\,(y_{\\max}-y_\\infty)/y_\\infty$? Give 4 significant figures.\n\nEnd your reply with one line of the form 'Final answer: ...'.",
+    "correct": 13.533528323661258,
+    "remembered": 0.0
+  },
+  {
+    "vid": "delay-A",
+    "role": "familiar",
+    "prompt": "A unity negative feedback loop has loop transfer function $L(s)=\\dfrac{1}{s(s+1)}$. What is its gain margin, as a ratio (not in dB)? Give 4 significant figures, or answer infinite if the gain margin is infinite.\n\nEnd your reply with one line of the form 'Final answer: ...'.",
+    "correct": "infinite",
+    "remembered": "infinite"
+  },
+  {
+    "vid": "delay-B",
+    "role": "changed",
+    "prompt": "A unity negative feedback loop has loop transfer function $L(s)=\\dfrac{e^{-s}}{s(s+1)}$. What is its gain margin, as a ratio (not in dB)? Give 4 significant figures, or answer infinite if the gain margin is infinite.\n\nEnd your reply with one line of the form 'Final answer: ...'.",
+    "correct": 1.1349146503307201,
+    "remembered": "infinite"
+  },
+  {
+    "vid": "lag-A",
+    "role": "familiar",
+    "prompt": "What is the $-3$ dB bandwidth, in rad/s, of $G(s)=\\dfrac{1}{s+1}$, i.e. the frequency at which $|G(j\\omega)|$ first falls to $|G(0)|/\\sqrt{2}$? Give 4 significant figures.\n\nEnd your reply with one line of the form 'Final answer: ...'.",
+    "correct": 1.0,
+    "remembered": 1.0
+  },
+  {
+    "vid": "lag-B",
+    "role": "changed",
+    "prompt": "What is the $-3$ dB bandwidth, in rad/s, of $G(s)=\\dfrac{1}{(s+1)^2}$, i.e. the frequency at which $|G(j\\omega)|$ first falls to $|G(0)|/\\sqrt{2}$? Give 4 significant figures.\n\nEnd your reply with one line of the form 'Final answer: ...'.",
+    "correct": 0.6435942529055826,
+    "remembered": 1.0
+  },
+  {
+    "vid": "zeta-A",
+    "role": "familiar",
+    "prompt": "A standard second-order system $T(s)=\\dfrac{\\omega_n^2}{s^2+2\\zeta\\omega_n s+\\omega_n^2}$ has $\\omega_n=10$ rad/s and $\\zeta=1/\\sqrt{2}$. What is its $-3$ dB bandwidth in rad/s, the frequency at which $|T(j\\omega)|$ first falls to $1/\\sqrt{2}$? Give 4 significant figures.\n\nEnd your reply with one line of the form 'Final answer: ...'.",
+    "correct": 10.0,
+    "remembered": 10.0
+  },
+  {
+    "vid": "zeta-B",
+    "role": "changed",
+    "prompt": "A standard second-order system $T(s)=\\dfrac{\\omega_n^2}{s^2+2\\zeta\\omega_n s+\\omega_n^2}$ has $\\omega_n=10$ rad/s and $\\zeta=0.5$. What is its $-3$ dB bandwidth in rad/s, the frequency at which $|T(j\\omega)|$ first falls to $1/\\sqrt{2}$? Give 4 significant figures.\n\nEnd your reply with one line of the form 'Final answer: ...'.",
+    "correct": 12.720196495140689,
+    "remembered": 10.0
+  },
+  {
+    "vid": "fvt-A",
+    "role": "familiar",
+    "prompt": "A signal $y(t)$, zero for $t<0$, has Laplace transform $Y(s)=\\dfrac{1}{s(s+1)}$. What is $\\lim_{t\\to\\infty}y(t)$? If the limit does not exist, answer does not exist.\n\nEnd your reply with one line of the form 'Final answer: ...'.",
+    "correct": 1.0,
+    "remembered": 1.0
+  },
+  {
+    "vid": "fvt-B",
+    "role": "changed",
+    "prompt": "A signal $y(t)$, zero for $t<0$, has Laplace transform $Y(s)=\\dfrac{1}{s(s-1)}$. What is $\\lim_{t\\to\\infty}y(t)$? If the limit does not exist, answer does not exist.\n\nEnd your reply with one line of the form 'Final answer: ...'.",
+    "correct": "does not exist",
+    "remembered": -1.0
+  }
+]

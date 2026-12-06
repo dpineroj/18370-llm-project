@@ -17,3 +17,7 @@ api_reasoning_effort: medium
 baseline_versions:
   - gpt-6.2-sol
   - claude-sonnet-5-5
+  # 2026-12-05 (user decision): new Q3 single-shot sends use Claude Sonnet 5 (claude-sonnet-5),
+  # through the Anthropic API with the same neutral system prompt and no tools
+  # (q3/notes_2026-12-05/sonnet5_api_baseline.py). Earlier records keep their recorded model.
+  - claude-sonnet-5

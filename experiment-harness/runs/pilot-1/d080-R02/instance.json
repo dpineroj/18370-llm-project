@@ -1,0 +1,142 @@
+{
+  "run_id": "pilot-1",
+  "instance_id": "d080-R02",
+  "status": "running",
+  "started": "2026-12-05T20:22:08+00:00",
+  "base": {
+    "draft": "d080",
+    "topic": "Static feasibility under actuator limits",
+    "labels": {
+      "A": "A1",
+      "B": "B4",
+      "C": "C2",
+      "D": "D3"
+    },
+    "path": "q2\\items\\d080.md",
+    "question": "A normalized angle servo obeys $\\ddot q+2\\dot q+6\\sin q=u$ with torque limits $-2\\leq u\\leq2$, inclusive. At a constant commanded angle, zero tracking error requires a static equilibrium. Which integers $m=6\\sin q$ permit such an equilibrium? Give the complete integer set in increasing order.",
+    "verified_answer": "$\\{-2, -1, 0, 1, 2\\}$"
+  },
+  "riddle": {
+    "id": "R02",
+    "name": "Monty Hall with an ignorant host",
+    "placeholder": true
+  },
+  "config": {
+    "n": 10,
+    "threshold": 6,
+    "max_rounds": 5,
+    "gate_retries": 2,
+    "modes": [
+      "literal",
+      "control_native"
+    ],
+    "run_control": true,
+    "paths": {
+      "q2_items": "q2/items",
+      "riddles": "experiment-harness/riddles/placeholder.yaml",
+      "prompts": "experiment-harness/prompts",
+      "diversity_prompt": "reference/diversity_prompt.md",
+      "runs": "experiment-harness/runs",
+      "bank_globs": [
+        "q3/items/*.md"
+      ],
+      "bank_limit": 60
+    },
+    "roles": {
+      "standin": {
+        "transport": "batch",
+        "model": "claude-sonnet-5",
+        "max_tokens": 16000,
+        "system_file": "standin_system.txt"
+      },
+      "composer": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 16000
+      },
+      "grader": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "max_tokens": 4000
+      },
+      "solver": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 16000,
+        "system_file": "solver_system.txt"
+      },
+      "judge": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 8000
+      },
+      "optimizer": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 16000
+      }
+    },
+    "transport": {
+      "concurrency": 4,
+      "fallbacks": "default",
+      "batch_poll_seconds": 30,
+      "batch_timeout_seconds": 86400,
+      "cli_timeout_seconds": 1500
+    }
+  },
+  "models": {
+    "standin": {
+      "name": "standin",
+      "transport": "batch",
+      "model": "claude-sonnet-5",
+      "max_tokens": 16000,
+      "effort": null,
+      "system_file": "standin_system.txt"
+    },
+    "composer": {
+      "name": "composer",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 16000,
+      "effort": "high",
+      "system_file": null
+    },
+    "grader": {
+      "name": "grader",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 4000,
+      "effort": "medium",
+      "system_file": null
+    },
+    "solver": {
+      "name": "solver",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 16000,
+      "effort": "high",
+      "system_file": "solver_system.txt"
+    },
+    "judge": {
+      "name": "judge",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 8000,
+      "effort": "high",
+      "system_file": null
+    },
+    "optimizer": {
+      "name": "optimizer",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 16000,
+      "effort": "high",
+      "system_file": null
+    }
+  }
+}

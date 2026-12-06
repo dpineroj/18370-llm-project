@@ -166,6 +166,8 @@ def normalize_answer(raw: str) -> str:
     * horizontal rules (``---`` lines) are dropped
     """
     text = raw.replace("\r\n", "\n").replace("\r", "\n").strip("\n")
+    # Display blocks start on their own line. Drop the list marker that would be left alone.
+    text = re.sub(r"(?m)^ {0,3}-[ \t]+(?=\\\[)", "", text)
     text = _DISPLAY_BRACKET.sub(lambda m: "\n$$\n" + m.group(1).strip() + "\n$$\n", text)
     text = _INLINE_PAREN.sub(lambda m: "$" + m.group(1).strip() + "$", text)
     out: list[str] = []
@@ -418,10 +420,28 @@ def scan(paths: RepoPaths) -> Scan:
                 f"submission ids must run sequentially without gaps; found {ids}"
             )
         )
-    generators = [r.meta["generator"]["name"] for r in result.records
-                  if isinstance(r.meta.get("generator"), dict) and "name" in r.meta["generator"]]
-    if len(set(generators)) != len(generators):
-        result.issues.append(schema.error(paths.section, "more than one item per generator"))
+    by_generator: dict[str, list] = {}
+    for r in result.records:
+        g = r.meta.get("generator")
+        if isinstance(g, dict) and "name" in g:
+            by_generator.setdefault(g["name"], []).append(r)
+    for recs in by_generator.values():
+        # Several items per generator only as recorded re-emits (gen emit --reemit): one
+        # original, each re-emit names exactly the earlier items, which are all rejected, and at
+        # most one item is still open.
+        if len(recs) < 2:
+            continue
+        status = {r.path.stem: r.meta["status"] for r in recs}
+        ok = sum(not r.meta["generator"].get("reemit_of") for r in recs) == 1
+        ok = ok and sum(s != "rejected" for s in status.values()) <= 1
+        for r in recs:
+            prior = r.meta["generator"].get("reemit_of")
+            if prior:
+                earlier = {s for s in status if s < r.path.stem}
+                ok = ok and set(prior) == earlier and all(
+                    status[s] == "rejected" for s in earlier)
+        if not ok:
+            result.issues.append(schema.error(paths.section, "more than one item per generator"))
     seen: dict[str, str] = {}
     for rec in result.records:
         h = sha256_text(" ".join(rec.text("Question").split()))

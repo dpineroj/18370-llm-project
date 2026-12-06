@@ -515,10 +515,17 @@ app.add_typer(gen_app, name="gen")
 
 
 @gen_app.command("emit")
-def gen_emit(ctx: typer.Context, name: str, seed: int = 0) -> None:
+def gen_emit(
+    ctx: typer.Context,
+    name: str,
+    seed: int = 0,
+    reemit: Annotated[bool, typer.Option(
+        help="New seed for a generator whose every earlier record was rejected; recorded in "
+             "generator.reemit_of.")] = False,
+) -> None:
     """Compile topic.slug into one verified candidate."""
     try:
-        say(str(gen.emit(ctx.obj, name, seed)))
+        say(str(gen.emit(ctx.obj, name, seed, reemit=reemit)))
     except (ValueError, OSError, KeyError) as exc:
         fail(str(exc))
 

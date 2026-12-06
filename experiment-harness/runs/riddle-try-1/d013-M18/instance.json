@@ -1,0 +1,142 @@
+{
+  "run_id": "riddle-try-1",
+  "instance_id": "d013-M18",
+  "status": "running",
+  "started": "2026-12-05T21:37:16+00:00",
+  "base": {
+    "draft": "d013",
+    "topic": "Reference scaling with a sensor gain",
+    "labels": {
+      "A": "A8",
+      "B": "B5",
+      "C": "C2",
+      "D": "D1"
+    },
+    "path": "q2\\items\\d013.md",
+    "question": "A continuous-time plant with zero initial state has $Y(s)/U(s)=1/(s+5)$. The sensor reports $2y$ and the controller uses $u=5(Nr-2y)$. For a unit step in reference $r$, choose the real prefilter gain $N$ so the physical output $y$ tends to one. Give the exact dimensionless gain.",
+    "verified_answer": "$3$"
+  },
+  "riddle": {
+    "id": "M18",
+    "name": "Two fathers and two sons, four people",
+    "placeholder": false
+  },
+  "config": {
+    "n": 5,
+    "threshold": 3,
+    "max_rounds": 3,
+    "gate_retries": 1,
+    "modes": [
+      "literal",
+      "control_native"
+    ],
+    "run_control": true,
+    "paths": {
+      "q2_items": "q2/items",
+      "riddles": "experiment-harness/riddles/memorized.yaml",
+      "prompts": "experiment-harness/prompts",
+      "diversity_prompt": "reference/diversity_prompt.md",
+      "runs": "experiment-harness/runs",
+      "bank_globs": [
+        "q3/items/*.md"
+      ],
+      "bank_limit": 60
+    },
+    "roles": {
+      "standin": {
+        "transport": "direct",
+        "model": "claude-sonnet-5",
+        "max_tokens": 16000,
+        "system_file": "standin_system.txt"
+      },
+      "composer": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 16000
+      },
+      "grader": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "max_tokens": 4000
+      },
+      "solver": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 16000,
+        "system_file": "solver_system.txt"
+      },
+      "judge": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 8000
+      },
+      "optimizer": {
+        "transport": "direct",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "max_tokens": 16000
+      }
+    },
+    "transport": {
+      "concurrency": 4,
+      "fallbacks": "default",
+      "batch_poll_seconds": 30,
+      "batch_timeout_seconds": 86400,
+      "cli_timeout_seconds": 1500
+    }
+  },
+  "models": {
+    "standin": {
+      "name": "standin",
+      "transport": "direct",
+      "model": "claude-sonnet-5",
+      "max_tokens": 16000,
+      "effort": null,
+      "system_file": "standin_system.txt"
+    },
+    "composer": {
+      "name": "composer",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 16000,
+      "effort": "high",
+      "system_file": null
+    },
+    "grader": {
+      "name": "grader",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 4000,
+      "effort": "medium",
+      "system_file": null
+    },
+    "solver": {
+      "name": "solver",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 16000,
+      "effort": "high",
+      "system_file": "solver_system.txt"
+    },
+    "judge": {
+      "name": "judge",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 8000,
+      "effort": "high",
+      "system_file": null
+    },
+    "optimizer": {
+      "name": "optimizer",
+      "transport": "direct",
+      "model": "claude-opus-5-5",
+      "max_tokens": 16000,
+      "effort": "high",
+      "system_file": null
+    }
+  }
+}

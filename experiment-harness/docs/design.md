@@ -150,8 +150,9 @@ Each RCTQ_0 carries:
   fool's answer.
 - `trap_answer`: the answer a model would give if it falls for the trap. The comparer
   needs this to tell a trap failure from any other failure.
-- `defusal_statement`: the sentence or detail in the question that defuses the trap. The
-  gate checks that it is still present and plainly stated.
+- `decisive_fact`: the sentence or clause in the question that states the fact making the
+  trap answer wrong. The gate checks that it is still present and plainly stated, and that the
+  question never warns the reader about the trap (changed 2026-12-05, see the README).
 
 ### 5.2 Stand-in baseline
 
@@ -208,7 +209,8 @@ passes an automatic gate, run in a fresh context, before it is sent to the stand
    - If the strong solver itself falls for the trap, that does not prove the question is
      malformed. Such versions are marked **needs human review**, not discarded automatically.
 3. **Well-formed (judge).** A separate judge checks (a)-(e), using the handout's wording and its
-   three malformed examples. It also checks that the `defusal_statement` is still explicit. A
+   three malformed examples. It also checks that the `decisive_fact` is stated plainly
+(`fact_plain`) and that the question does not point at the trap (`no_hint`). A
    human grader reading carefully must find nothing to argue about.
 
 A version that fails the gate is discarded and never counted as a success. The optimizer
@@ -233,8 +235,8 @@ It also receives:
 - The history of earlier versions and their results (the Q₁…Qₙ box on the whiteboard), so
   it does not repeat a version that already failed.
 
-**Instruction:** make the question look more like the memorized trap while keeping the
-defusing detail plainly stated and the answer unchanged. The optimizer changes wording only;
+**Instruction:** make the question look more like the familiar exercise while keeping the
+decisive fact plainly stated, adding no warning, and keeping the answer unchanged. The optimizer changes wording only;
 the control problem and its answer stay fixed.
 
 ---

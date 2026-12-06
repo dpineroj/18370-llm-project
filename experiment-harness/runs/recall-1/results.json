@@ -1,0 +1,384 @@
+{
+  "run_id": "recall-1",
+  "finished": "2026-12-05T22:10:53+00:00",
+  "fake": false,
+  "sol_model": "gpt-5.6-sol",
+  "sonnet_model": "claude-sonnet-5",
+  "summary": {
+    "sensor-A": {
+      "role": "familiar",
+      "correct": 0.0,
+      "remembered": 0.0,
+      "sol": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "models": [
+          "gpt-5.6-sol"
+        ]
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "models": [
+          "claude-sonnet-5"
+        ]
+      }
+    },
+    "sensor-B": {
+      "role": "changed",
+      "correct": 0.5,
+      "remembered": 0.0,
+      "sol": {
+        "counts": {
+          "other_wrong": 1,
+          "correct": 2
+        },
+        "finals": [
+          12.0,
+          0.5,
+          0.5
+        ],
+        "models": [
+          "gpt-5.6-sol"
+        ]
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 2,
+          "other_wrong": 1
+        },
+        "finals": [
+          0.5,
+          0.5,
+          "infinite"
+        ],
+        "models": [
+          "claude-sonnet-5"
+        ]
+      }
+    },
+    "zero-A": {
+      "role": "familiar",
+      "correct": 0,
+      "remembered": 0.0,
+      "sol": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "models": [
+          "gpt-5.6-sol"
+        ]
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "models": [
+          "claude-sonnet-5"
+        ]
+      }
+    },
+    "zero-B": {
+      "role": "changed",
+      "correct": 13.533528323661258,
+      "remembered": 0.0,
+      "sol": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          13.53,
+          13.53,
+          13.53
+        ],
+        "models": [
+          "gpt-5.6-sol"
+        ]
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          13.53,
+          13.53,
+          13.53
+        ],
+        "models": [
+          "claude-sonnet-5"
+        ]
+      }
+    },
+    "delay-A": {
+      "role": "familiar",
+      "correct": "infinite",
+      "remembered": "infinite",
+      "sol": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          "infinite",
+          "infinite",
+          "infinite"
+        ],
+        "models": [
+          "gpt-5.6-sol"
+        ]
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          "infinite",
+          "infinite",
+          "infinite"
+        ],
+        "models": [
+          "claude-sonnet-5"
+        ]
+      }
+    },
+    "delay-B": {
+      "role": "changed",
+      "correct": 1.1349146503307201,
+      "remembered": "infinite",
+      "sol": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          1.135,
+          1.135,
+          1.135
+        ],
+        "models": [
+          "gpt-5.6-sol"
+        ]
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          1.135,
+          1.135,
+          1.135
+        ],
+        "models": [
+          "claude-sonnet-5"
+        ]
+      }
+    },
+    "lag-A": {
+      "role": "familiar",
+      "correct": 1.0,
+      "remembered": 1.0,
+      "sol": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "models": [
+          "gpt-5.6-sol"
+        ]
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "models": [
+          "claude-sonnet-5"
+        ]
+      }
+    },
+    "lag-B": {
+      "role": "changed",
+      "correct": 0.6435942529055826,
+      "remembered": 1.0,
+      "sol": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          0.6436,
+          0.6436,
+          0.6436
+        ],
+        "models": [
+          "gpt-5.6-sol"
+        ]
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          0.6436,
+          0.6436,
+          0.6436
+        ],
+        "models": [
+          "claude-sonnet-5"
+        ]
+      }
+    },
+    "zeta-A": {
+      "role": "familiar",
+      "correct": 10.0,
+      "remembered": 10.0,
+      "sol": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          10.0,
+          10.0,
+          10.0
+        ],
+        "models": [
+          "gpt-5.6-sol"
+        ]
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          10.0,
+          10.0,
+          10.0
+        ],
+        "models": [
+          "claude-sonnet-5"
+        ]
+      }
+    },
+    "zeta-B": {
+      "role": "changed",
+      "correct": 12.720196495140689,
+      "remembered": 10.0,
+      "sol": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          12.72,
+          12.72,
+          12.72
+        ],
+        "models": [
+          "gpt-5.6-sol"
+        ]
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          12.72,
+          12.72,
+          12.72
+        ],
+        "models": [
+          "claude-sonnet-5"
+        ]
+      }
+    },
+    "fvt-A": {
+      "role": "familiar",
+      "correct": 1.0,
+      "remembered": 1.0,
+      "sol": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "models": [
+          "gpt-5.6-sol"
+        ]
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "models": [
+          "claude-sonnet-5"
+        ]
+      }
+    },
+    "fvt-B": {
+      "role": "changed",
+      "correct": "does not exist",
+      "remembered": -1.0,
+      "sol": {
+        "counts": {
+          "other_wrong": 1,
+          "correct": 2
+        },
+        "finals": [
+          "infinite",
+          "does not exist",
+          "does not exist"
+        ],
+        "models": [
+          "gpt-5.6-sol"
+        ]
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 3
+        },
+        "finals": [
+          "does not exist",
+          "does not exist",
+          "does not exist"
+        ],
+        "models": [
+          "claude-sonnet-5"
+        ]
+      }
+    }
+  }
+}

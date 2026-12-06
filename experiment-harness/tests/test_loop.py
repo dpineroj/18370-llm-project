@@ -74,7 +74,7 @@ def test_optimizer_that_changes_a_value_is_rejected_before_any_standin_call(cfg,
         # replace every digit, so the given values no longer appear
         q = "".join("9" if c.isdigit() else c for c in q) + " 12345"
         return json.dumps({"question": q, "trap_answer": m["trap"],
-                           "defusal_statement": m["defusal"], "change_summary": "bad"})
+                           "decisive_fact": m["fact"], "change_summary": "bad"})
     h = handler_with(standin=lambda r: f"Final answer: {r.meta['verified']}",
                      optimizer=bad_optimizer)
     s = run_one(cfg, "r1", BASE, "R01", fake_handler=h)
@@ -93,7 +93,7 @@ def test_judge_failure_rejects_the_version(cfg):
     def failing_judge(req):
         ok, bad = {"pass": True, "reason": "ok"}, {"pass": False, "reason": "ambiguous"}
         return json.dumps({"a": ok, "b": ok, "c": bad, "d": ok, "e": ok,
-                           "defusal_explicit": ok, "overall_pass": False})
+                           "fact_plain": ok, "no_hint": ok, "overall_pass": False})
     s = run_one(cfg, "r1", BASE, "R01", fake_handler=handler_with(judge=failing_judge))
     for t in s["tracks"]:
         assert t["status"] == "gate_exhausted"
@@ -113,7 +113,7 @@ def test_solver_falling_for_trap_flags_needs_review(cfg):
 
 def test_infeasible_pair_is_recorded_not_forced(cfg):
     h = handler_with(composer=lambda r: json.dumps({
-        "feasible": False, "question": "", "trap_answer": "", "defusal_statement": "",
+        "feasible": False, "question": "", "trap_answer": "", "decisive_fact": "",
         "rationale": "cannot combine"}))
     s = run_one(cfg, "r1", BASE, "R01", fake_handler=h)
     for t in s["tracks"]:
@@ -176,3 +176,17 @@ def test_smoke_config_makes_at_most_eight_calls(tmp_path):
         "paths": {"runs": str(tmp_path), "bank_globs": []}})
     run_one(cfg, "r1", BASE, "R01", fake_handler=demo.handler)
     assert len(calls(tmp_path)) <= 8
+
+
+def test_question_that_warns_about_the_trap_is_rejected(cfg):
+    def warning_composer(req):
+        m = req.meta
+        fact = "The system described here is stable."
+        q = f"{fact} The usual shortcut does not apply here. {m['base_question']}"
+        return json.dumps({"feasible": True, "question": q, "trap_answer": "X",
+                           "decisive_fact": fact, "rationale": "warns"})
+    s = run_one(cfg, "r1", BASE, "R01", fake_handler=handler_with(composer=warning_composer))
+    for t in s["tracks"]:
+        assert t["status"] == "gate_exhausted"
+        assert t["versions"] == []
+        assert "warns the reader" in t["error"]

@@ -1,0 +1,74 @@
+{
+  "run_id": "sweep-1-confirm",
+  "kind": "sweep-confirm",
+  "source": "sweep-1",
+  "finished": "2026-12-06T04:42:01+00:00",
+  "fake": false,
+  "sol_model": "gpt-5.6-sol",
+  "sonnet_model": "claude-sonnet-5",
+  "sonnet_via": "api",
+  "summary": {
+    "nyquist_table_imaginary_axis_poles-s1000": {
+      "generator": "frequency.nyquist_table_imaginary_axis_poles",
+      "seed": 1000,
+      "reference": "$4$",
+      "sonnet": {
+        "counts": {
+          "error": 7,
+          "wrong": 3
+        },
+        "wrong_answers": [
+          3.0,
+          3.0,
+          3.0
+        ]
+      },
+      "candidate": true,
+      "emit": "python -m tools gen emit frequency.nyquist_table_imaginary_axis_poles --seed 1000"
+    },
+    "nyquist_table_imaginary_axis_poles-s1001": {
+      "generator": "frequency.nyquist_table_imaginary_axis_poles",
+      "seed": 1001,
+      "reference": "$2$",
+      "sonnet": {
+        "counts": {
+          "error": 4,
+          "correct": 3,
+          "wrong": 3
+        },
+        "wrong_answers": [
+          1.0,
+          1.0,
+          0.0
+        ]
+      },
+      "candidate": true,
+      "emit": "python -m tools gen emit frequency.nyquist_table_imaginary_axis_poles --seed 1001"
+    },
+    "nyquist_table_imaginary_axis_poles-s1002": {
+      "generator": "frequency.nyquist_table_imaginary_axis_poles",
+      "seed": 1002,
+      "reference": "$4$",
+      "sonnet": {
+        "counts": {
+          "error": 8,
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_table_imaginary_axis_poles-s1003": {
+      "generator": "frequency.nyquist_table_imaginary_axis_poles",
+      "seed": 1003,
+      "reference": "$4$",
+      "sonnet": {
+        "counts": {
+          "error": 10
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    }
+  }
+}

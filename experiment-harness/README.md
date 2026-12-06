@@ -1,11 +1,21 @@
 # Q3 experiment harness
 
 Takes an accepted Q2 question (verified answer) and a logic riddle, frames the question so it
-resembles the riddle's memorized trap with the trap defused, and rewords it against a stand-in
-baseline until enough replies are wrong. Design and rationale: [docs/design.md](docs/design.md).
+resembles a familiar exercise whose remembered answer is wrong, with the one decisive fact
+stated plainly and no warning, and rewords it against a stand-in baseline until enough replies
+are wrong. Design and rationale: [docs/design.md](docs/design.md).
 
-The riddle bank in `riddles/placeholder.yaml` is **placeholder test data**. Replace it before
-drawing conclusions.
+Riddle banks: `riddles/memorized.yaml` (22 changed classic riddles, each screened on
+gpt-5.6-sol and claude-sonnet-5 on 2026-12-05; raw replies in `riddles/screen/`) and
+`riddles/placeholder.yaml` (placeholder test data, still the default in `config/default.yaml`).
+`config/riddle-try.yaml` uses the screened bank.
+
+**Change, 2026-12-05: no explicit defusal.** Versions used to have to quote a statement that
+defused the trap, so every question warned the reader ("the usual shortcut does not apply") and
+the stand-in read carefully (run `riddle-try-1`: 79/80 correct). The screen showed the opposite
+pattern catches the baseline: the changed fact stated like any other given. Now the composer
+quotes the `decisive_fact`, and the gate rejects questions that point at the trap (a word check
+in `harness/text.py`, plus the judge's `no_hint` check).
 
 **New to model APIs or batch jobs? Start with [GETTING_STARTED.md](GETTING_STARTED.md)**, a
 step-by-step guide from a free practice run to a first real pilot. This README is the short
@@ -67,9 +77,10 @@ For base question B and riddle R:
 1. **Control:** send B unchanged to the stand-in `n` times and grade each reply.
 2. For each mode (`literal`, `control_native`):
    1. The composer writes the framed question, a predicted trap answer and an exact quote of
-      the defusing statement (or declares the pair infeasible).
-   2. **Gate:** given values unchanged (mechanical), defusal quote present, independent solve
-      reaches the verified answer, and a well-formedness judge passes (a)-(e). Failure means
+      the decisive fact (or declares the pair infeasible).
+   2. **Gate:** given values unchanged (mechanical), decisive-fact quote present, no warning
+      phrases (mechanical), independent solve reaches the verified answer, and a
+      well-formedness judge passes (a)-(e), `fact_plain` and `no_hint`. Failure means
       the version is discarded and retried, up to `gate_retries` more times.
    3. Send the version `n` times to the stand-in. Grade each reply `correct` / `trap` /
       `other_wrong` (errors are excluded from the count).
@@ -110,3 +121,50 @@ From the repo root:
 ```bash
 .venv/bin/python -m pytest experiment-harness/tests -q
 ```
+
+## Other experiments
+
+These commands sit beside the riddle loop and share its config (`paths.runs`). Sol goes through
+the OpenAI API (`OPENAI_API_KEY`, read from the environment or the Windows user registry);
+Sonnet goes through `claude -p` with no tools. Every reply is a fresh single-prompt session and
+is graded by script.
+
+- **Recall screen** (`harness/recall.py`): short familiar/changed question pairs whose
+  remembered textbook answer is the whole reply. `recall-screen --run-id ID`,
+  `recall-report --run-id ID` (regrades the saved replies). Run `recall-1`: 72/72 correct.
+- **Generator sweep** (`harness/sweep.py`): varies the instance, not the wording. Each seed of a
+  repo generator renders a fresh question whose answer two solvers agree on
+  (`tools.gen.evaluate`); seeds already used by a Q2/Q3 record are skipped.
+  - `sweep-screen --run-id ID --generator topic.slug [...] --count 5 --sol 2 --sonnet 2`
+  - `sweep-confirm --run-id ID2 --from ID --n 10` resends the instances that drew a wrong
+    answer (the text is re-rendered and hash-checked).
+  - `sweep-report --run-id ID` regrades and prints, per seed, the counts, wrong answers and
+    the `python -m tools gen emit ... --seed N` command that turns it into a Q3 draft.
+
+  Motivation, from `runs/convention-screen-1` (16 verified questions, 3 replies per model):
+  the only real misses were bookkeeping slips in Nyquist counts (d117 Sonnet 5 2/3 wrong,
+  d104 1/3, d085 Sol 1/3).
+## Matched convention pairs
+
+From the harness directory, use a discovery screen to test two versions of a question
+that differ in one convention. The families are `d133` (feedback polarity),
+`nyquist` (frequency range), and `sampling` (sampling before or after an input change).
+The generator checks both integer keys and records the shortcut answers before testing.
+
+```powershell
+..\.venv\Scripts\python.exe -m harness pair-screen --family d133 --seed 0 --transport sol --run-id polarity-screen
+..\.venv\Scripts\python.exe -m harness pair-confirm --screen-id polarity-screen --run-id polarity-confirm
+```
+
+The first command sends two independent requests per wording. Use the second command
+for a promising screen. It sends ten fresh requests per wording using the saved
+questions and target. Each command requires a new run ID. Sol uses `OPENAI_API_KEY`.
+Use `--transport anthropic` on the screen to use the configured stand-in model and
+transport, or prefix both commands with the harness option `--fake` for offline use.
+
+One primary finding means the ordinary wording received the correct answer and the
+changed wording received the prespecified shortcut answer in the corresponding trial.
+Confirmation flags a signal at six of ten such trials by default. Inspect secondary
+shortcut counts and ungraded replies separately. Frozen inputs, raw replies,
+model identifiers and grading decisions are in `runs/_matched_pairs/<run-id>/`.
+These diagnostic runs do not change Q3 submission status.

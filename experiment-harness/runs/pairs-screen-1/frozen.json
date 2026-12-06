@@ -1,0 +1,89 @@
+{
+  "families": [
+    {
+      "fid": "polarity",
+      "shortcut": "assume negative feedback e=r-y and a single stable gain interval",
+      "second_route": {
+        "polarity-A": 33,
+        "polarity-B": 25
+      },
+      "variants": [
+        {
+          "vid": "polarity-A",
+          "role": "familiar",
+          "question": "A continuous-time plant obeys $\\dot x=-17x+u$ and $y=x+u/16$. The controller uses $e=r-y$, $u=Ke$, and $r=0$. Its dial offers every integer gain from $0$ through $32$ inclusive. A setting is admissible if each initial state determines a unique instantaneous control input and every initial state decays to zero. How many dial settings are admissible? Give one integer.",
+          "correct": 33,
+          "predicted": {},
+          "sha256": "fc5249e8cf5816a82a5371acbd6ca218224a4288260990579ce4c032ae9a527e"
+        },
+        {
+          "vid": "polarity-B",
+          "role": "changed",
+          "question": "A continuous-time plant obeys $\\dot x=-17x+u$ and $y=x+u/16$. The controller uses $e=y-r$, $u=Ke$, and $r=0$. Its dial offers every integer gain from $0$ through $32$ inclusive. A setting is admissible if each initial state determines a unique instantaneous control input and every initial state decays to zero. How many dial settings are admissible? Give one integer.",
+          "correct": 25,
+          "predicted": {
+            "33": "used the familiar e=r-y convention",
+            "9": "kept only the first stable interval below the singular gain"
+          },
+          "sha256": "9b0324d2fb373473e2d8787ffe42bed3a686f4be868fb73f4bde87a5bfb97f96"
+        }
+      ]
+    },
+    {
+      "fid": "nyquist",
+      "shortcut": "weight 1/2 on every negative-axis crossing",
+      "second_route": {
+        "nyquist-A": 0,
+        "nyquist-B": 2
+      },
+      "variants": [
+        {
+          "vid": "nyquist-A",
+          "role": "familiar",
+          "question": "A loop with unity negative feedback has the loop transfer function\n$$\nL(s)=\\dfrac{8}{(s-1)(s+2)(s+3)}\n$$\nThe table lists $L(j\\omega)$ at selected frequencies, including every frequency $\\omega\\ge 0$ at which the locus meets the negative real axis; entries are rounded to 4 decimal places, and $L(-j\\omega)$ is the complex conjugate of $L(j\\omega)$.\n\n| $\\omega$ (rad/s) | Re $L(j\\omega)$ | Im $L(j\\omega)$ |\n|---|---|---|\n| 0.0000 | -1.3333 | 0.0000 |\n| 0.2500 | -1.2782 | -0.0479 |\n| 0.5000 | -1.1396 | -0.0610 |\n| 0.7500 | -0.9682 | -0.0385 |\n| 1.0000 | -0.8000 | 0.0000 |\n| 1.5000 | -0.5251 | 0.0656 |\n| 2.0000 | -0.3385 | 0.0923 |\n| 3.0000 | -0.1436 | 0.0821 |\n| 5.0000 | -0.0331 | 0.0374 |\n| 10.0000 | -0.0028 | 0.0069 |\n\nUse the Nyquist criterion $Z=N+P$, where $P$ is the number of poles of $L(s)$ in the open right half-plane and $N$ is the net number of clockwise encirclements of $-1$ by $L(j\\omega)$ as $\\omega$ increases from $-\\infty$ to $+\\infty$. Find $Z$, the number of closed-loop poles (roots of $1+L(s)=0$) in the open right half-plane. Give $Z$ as a single integer.",
+          "correct": 0,
+          "predicted": {},
+          "sha256": "d8fc1385aa35d676cd65fc83b37b4a555a737efbc6799006f47b4b135f380311"
+        },
+        {
+          "vid": "nyquist-B",
+          "role": "changed",
+          "question": "A loop with unity negative feedback has the loop transfer function\n$$\nL(s)=\\dfrac{12}{(s-1)(s+2)(s+3)}\n$$\nThe table lists $L(j\\omega)$ at selected frequencies, including every frequency $\\omega\\ge 0$ at which the locus meets the negative real axis; entries are rounded to 4 decimal places, and $L(-j\\omega)$ is the complex conjugate of $L(j\\omega)$.\n\n| $\\omega$ (rad/s) | Re $L(j\\omega)$ | Im $L(j\\omega)$ |\n|---|---|---|\n| 0.0000 | -2.0000 | 0.0000 |\n| 0.2500 | -1.9173 | -0.0719 |\n| 0.5000 | -1.7094 | -0.0916 |\n| 0.7500 | -1.4522 | -0.0578 |\n| 1.0000 | -1.2000 | 0.0000 |\n| 1.5000 | -0.7877 | 0.0985 |\n| 2.0000 | -0.5077 | 0.1385 |\n| 3.0000 | -0.2154 | 0.1231 |\n| 5.0000 | -0.0496 | 0.0562 |\n| 10.0000 | -0.0043 | 0.0104 |\n\nUse the Nyquist criterion $Z=N+P$, where $P$ is the number of poles of $L(s)$ in the open right half-plane and $N$ is the net number of clockwise encirclements of $-1$ by $L(j\\omega)$ as $\\omega$ increases from $-\\infty$ to $+\\infty$. Find $Z$, the number of closed-loop poles (roots of $1+L(s)=0$) in the open right half-plane. Give $Z$ as a single integer.",
+          "correct": 2,
+          "predicted": {
+            "1": "half weight on an interior crossing (d105 error)"
+          },
+          "sha256": "e3388c2d7c066a7a4b9c01a44ebd1ca4a03eb6f0f93a4d69f5e2e7b9b78cd882"
+        }
+      ]
+    },
+    {
+      "fid": "sampling",
+      "shortcut": "treat the controller as acting on the current sample",
+      "second_route": {
+        "sampling-A": 7,
+        "sampling-B": 1
+      },
+      "variants": [
+        {
+          "vid": "sampling-A",
+          "role": "familiar",
+          "question": "A discrete-time plant obeys $x[k+1]=\\tfrac{3}{2}x[k]+\\tfrac{1}{4}u[k]$. At each sampling instant $k$ the controller first reads $x[k]$ and then applies $u[k]=-Kx[k]$ at that same instant, before the plant advances. The gain dial offers every integer $K$ from $0$ through $20$ inclusive. A setting is admissible if, for every initial state $x[0]$, $x[k]$ decays to zero. How many dial settings are admissible? Give one integer.",
+          "correct": 7,
+          "predicted": {},
+          "sha256": "1f6fd7868f453a171aa3f0f3afcb73c534a6c34e6af7e5b5847af46903287ab7"
+        },
+        {
+          "vid": "sampling-B",
+          "role": "changed",
+          "question": "A discrete-time plant obeys $x[k+1]=\\tfrac{3}{2}x[k]+\\tfrac{1}{4}u[k]$. At each sampling instant $k$ the controller first applies the input it finished computing during the previous period, and only then reads $x[k]$; the input computed from that reading, $-Kx[k]$, is applied at instant $k+1$. The gain dial offers every integer $K$ from $0$ through $20$ inclusive. A setting is admissible if, for every initial state $x[0]$ and every initial input $u[0]$, both $x[k]$ and $u[k]$ decay to zero. How many dial settings are admissible? Give one integer.",
+          "correct": 1,
+          "predicted": {
+            "7": "ignored the one-period delay"
+          },
+          "sha256": "3d11eaba6bea18df86665f5c97dd84ea4ec9da00d70d7784db49c5537bfa6f66"
+        }
+      ]
+    }
+  ]
+}

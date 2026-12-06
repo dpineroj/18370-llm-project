@@ -1,0 +1,297 @@
+{
+  "run_id": "sweep-1",
+  "kind": "sweep-screen",
+  "source": null,
+  "finished": "2026-12-05T23:06:22+00:00",
+  "fake": false,
+  "sol_model": "gpt-5.6-sol",
+  "sonnet_model": "claude-sonnet-5",
+  "summary": {
+    "nyquist_table_imaginary_axis_poles-s1000": {
+      "generator": "frequency.nyquist_table_imaginary_axis_poles",
+      "seed": 1000,
+      "reference": "$4$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 1,
+          "wrong": 1
+        },
+        "wrong_answers": [
+          3.0
+        ]
+      },
+      "candidate": true,
+      "emit": "python -m tools gen emit frequency.nyquist_table_imaginary_axis_poles --seed 1000"
+    },
+    "nyquist_table_imaginary_axis_poles-s1001": {
+      "generator": "frequency.nyquist_table_imaginary_axis_poles",
+      "seed": 1001,
+      "reference": "$2$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "wrong": 2
+        },
+        "wrong_answers": [
+          1.0,
+          1.0
+        ]
+      },
+      "candidate": true,
+      "emit": "python -m tools gen emit frequency.nyquist_table_imaginary_axis_poles --seed 1001"
+    },
+    "nyquist_table_imaginary_axis_poles-s1002": {
+      "generator": "frequency.nyquist_table_imaginary_axis_poles",
+      "seed": 1002,
+      "reference": "$4$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 1,
+          "wrong": 1
+        },
+        "wrong_answers": [
+          1.0
+        ]
+      },
+      "candidate": true,
+      "emit": "python -m tools gen emit frequency.nyquist_table_imaginary_axis_poles --seed 1002"
+    },
+    "nyquist_table_imaginary_axis_poles-s1003": {
+      "generator": "frequency.nyquist_table_imaginary_axis_poles",
+      "seed": 1003,
+      "reference": "$4$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "wrong": 1,
+          "correct": 1
+        },
+        "wrong_answers": [
+          3.0
+        ]
+      },
+      "candidate": true,
+      "emit": "python -m tools gen emit frequency.nyquist_table_imaginary_axis_poles --seed 1003"
+    },
+    "nyquist_table_imaginary_axis_poles-s1004": {
+      "generator": "frequency.nyquist_table_imaginary_axis_poles",
+      "seed": 1004,
+      "reference": "$2$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_table_one_rhp_pole-s1000": {
+      "generator": "frequency.nyquist_table_one_rhp_pole",
+      "seed": 1000,
+      "reference": "$2$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "error": 2
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_table_one_rhp_pole-s1001": {
+      "generator": "frequency.nyquist_table_one_rhp_pole",
+      "seed": 1001,
+      "reference": "$2$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "error": 2
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_table_one_rhp_pole-s1002": {
+      "generator": "frequency.nyquist_table_one_rhp_pole",
+      "seed": 1002,
+      "reference": "$2$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "error": 2
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_table_one_rhp_pole-s1003": {
+      "generator": "frequency.nyquist_table_one_rhp_pole",
+      "seed": 1003,
+      "reference": "$2$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "error": 2
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_table_one_rhp_pole-s1004": {
+      "generator": "frequency.nyquist_table_one_rhp_pole",
+      "seed": 1004,
+      "reference": "$2$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "error": 2
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_signed_count_graphical-s1000": {
+      "generator": "frequency.nyquist_signed_count_graphical",
+      "seed": 1000,
+      "reference": "$-1$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "error": 2
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_signed_count_graphical-s1001": {
+      "generator": "frequency.nyquist_signed_count_graphical",
+      "seed": 1001,
+      "reference": "$-1$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "error": 2
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_signed_count_graphical-s1002": {
+      "generator": "frequency.nyquist_signed_count_graphical",
+      "seed": 1002,
+      "reference": "$-1$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "error": 2
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_signed_count_graphical-s1003": {
+      "generator": "frequency.nyquist_signed_count_graphical",
+      "seed": 1003,
+      "reference": "$-1$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "error": 2
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_signed_count_graphical-s1004": {
+      "generator": "frequency.nyquist_signed_count_graphical",
+      "seed": 1004,
+      "reference": "$-1$",
+      "sol": {
+        "counts": {
+          "correct": 2
+        },
+        "wrong_answers": []
+      },
+      "sonnet": {
+        "counts": {
+          "error": 2
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    }
+  }
+}

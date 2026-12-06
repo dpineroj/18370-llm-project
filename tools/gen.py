@@ -177,14 +177,14 @@ def replay(paths, draft, name, seed):
     )
 
 
-def emit(paths, name, seed):
+def emit(paths, name, seed, reemit=False):
     module = load(paths, name)
     section = module.META["target_section"]
     if section not in ("q2", "q3"):
         raise ValueError("target_section must be q2 or q3")
     paths = RepoPaths(paths.root, section)
     with q2.allocation_lock(paths):
-        return _emit(paths, name, seed, module, section)
+        return _emit(paths, name, seed, module, section, reemit=reemit)
 
 
 def reuse(paths, name):
@@ -221,10 +221,21 @@ def reuse(paths, name):
         return _emit(q2_paths, name, src.meta["generator"]["seed"], module, "q2", extra)
 
 
-def _emit(paths, name, seed, module, section, reuse_of=None):
+def _emit(paths, name, seed, module, section, reuse_of=None, reemit=False):
     existing = q2.scan(paths)
-    if any((r.meta.get("generator") or {}).get("name") == name for r in existing.records):
+    earlier = [r for r in existing.records if (r.meta.get("generator") or {}).get("name") == name]
+    if earlier and not reemit:
         raise ValueError("generator already emitted")
+    if reemit:
+        # A fresh seed after every earlier record of this generator was rejected (the baseline
+        # answered it correctly). Recorded in generator.reemit_of so nothing is hidden.
+        if not earlier:
+            raise ValueError("nothing to re-emit: this generator has no record yet")
+        open_ = [r.path.stem for r in earlier if r.meta["status"] != "rejected"]
+        if open_:
+            raise ValueError(f"re-emit needs every earlier record rejected; open: {open_}")
+        if seed in {r.meta["generator"].get("seed") for r in earlier}:
+            raise ValueError("re-emit needs a seed not used by an earlier record")
     prompt, answer = evaluate(paths, name, module, seed)
     if reuse_of and (prompt, answer) != (reuse_of["question"], reuse_of["reference"]):
         raise ValueError("reused generator no longer renders the reviewed Q3 question")
@@ -240,6 +251,14 @@ def _emit(paths, name, seed, module, section, reuse_of=None):
         reviews={"red_team": "", "blind_second_model": ""},
         generator={"name": name, "seed": seed},
     )
+    if reemit:
+        prior = sorted(r.path.stem for r in earlier)
+        meta["generator"]["reemit_of"] = prior
+        meta["notes"] = (
+            f"Re-emitted with seed {seed} after {', '.join(prior)} (same generator) was rejected "
+            "because the baseline answered it correctly. Same question type with new numbers: "
+            "count these as one challenge in diversity review."
+        )
     if reuse_of:
         meta["generator"]["reused_from"] = reuse_of["reused_from"]
         meta["reviews"] = reuse_of["reviews"]

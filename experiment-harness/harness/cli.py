@@ -8,7 +8,7 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
-from harness import demo
+from harness import demo, pairs, recall, sweep
 from harness.banks import load_riddles
 from harness.config import ROLES, load_config
 from harness.orchestrate import check_plan, launch, make_plan, report, run_one, write_plan
@@ -29,6 +29,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--fake", action="store_true",
                     help="use the scripted fake model for every role (no API calls)")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    recall.register(sub)
+    pairs.register(sub)
+    sweep.register(sub)
 
     p = sub.add_parser("plan", help="pick base questions and riddles; write a plan file")
     p.add_argument("--bases", type=int, default=10, help="number of base questions to sample")
@@ -55,6 +58,12 @@ def main(argv: list[str] | None = None) -> int:
 
     a = ap.parse_args(argv)
     cfg = _cfg(a)
+    if a.cmd in pairs.COMMANDS:
+        return pairs.execute(a, cfg, a.fake)
+    if a.cmd in ("recall-screen", "recall-report"):
+        return recall.execute(a, cfg, a.fake)
+    if a.cmd in ("sweep-screen", "sweep-confirm", "sweep-report"):
+        return sweep.execute(a, cfg, a.fake)
 
     if a.cmd == "plan":
         plan = make_plan(cfg, a.bases, a.seed, a.riddle, a.base)
