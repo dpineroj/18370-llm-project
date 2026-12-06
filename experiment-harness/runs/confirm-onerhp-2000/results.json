@@ -1,0 +1,24 @@
+{
+  "run_id": "confirm-onerhp-2000",
+  "kind": "sweep-confirm",
+  "source": "screen-nyquist-2",
+  "finished": "2026-12-06T05:43:50+00:00",
+  "fake": false,
+  "sol_model": "gpt-5.6-sol",
+  "sonnet_model": "claude-sonnet-5",
+  "sonnet_via": "cli",
+  "summary": {
+    "nyquist_table_one_rhp_pole-s2000": {
+      "generator": "frequency.nyquist_table_one_rhp_pole",
+      "seed": 2000,
+      "reference": "$2$",
+      "sonnet": {
+        "counts": {
+          "correct": 4
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    }
+  }
+}

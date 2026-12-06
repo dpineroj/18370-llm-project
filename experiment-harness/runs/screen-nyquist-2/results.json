@@ -1,0 +1,159 @@
+{
+  "run_id": "screen-nyquist-2",
+  "kind": "sweep-screen",
+  "source": null,
+  "finished": "2026-12-06T05:41:50+00:00",
+  "fake": false,
+  "sol_model": "gpt-5.6-sol",
+  "sonnet_model": "claude-sonnet-5",
+  "sonnet_via": "cli",
+  "summary": {
+    "nyquist_table_one_rhp_pole-s2000": {
+      "generator": "frequency.nyquist_table_one_rhp_pole",
+      "seed": 2000,
+      "reference": "$2$",
+      "sonnet": {
+        "counts": {
+          "wrong": 1
+        },
+        "wrong_answers": [
+          0.0
+        ]
+      },
+      "candidate": true,
+      "emit": "python -m tools gen emit frequency.nyquist_table_one_rhp_pole --seed 2000"
+    },
+    "nyquist_table_one_rhp_pole-s2001": {
+      "generator": "frequency.nyquist_table_one_rhp_pole",
+      "seed": 2001,
+      "reference": "$2$",
+      "sonnet": {
+        "counts": {
+          "correct": 1
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_table_one_rhp_pole-s2002": {
+      "generator": "frequency.nyquist_table_one_rhp_pole",
+      "seed": 2002,
+      "reference": "$2$",
+      "sonnet": {
+        "counts": {
+          "correct": 1
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_table_integrator-s2000": {
+      "generator": "frequency.nyquist_table_integrator",
+      "seed": 2000,
+      "reference": "$2$",
+      "sonnet": {
+        "counts": {
+          "correct": 1
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_table_integrator-s2001": {
+      "generator": "frequency.nyquist_table_integrator",
+      "seed": 2001,
+      "reference": "$2$",
+      "sonnet": {
+        "counts": {
+          "correct": 1
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_table_integrator-s2002": {
+      "generator": "frequency.nyquist_table_integrator",
+      "seed": 2002,
+      "reference": "$2$",
+      "sonnet": {
+        "counts": {
+          "correct": 1
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_signed_count_graphical-s2000": {
+      "generator": "frequency.nyquist_signed_count_graphical",
+      "seed": 2000,
+      "reference": "$-1$",
+      "sonnet": {
+        "counts": {
+          "correct": 1
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_signed_count_graphical-s2001": {
+      "generator": "frequency.nyquist_signed_count_graphical",
+      "seed": 2001,
+      "reference": "$-1$",
+      "sonnet": {
+        "counts": {
+          "correct": 1
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_signed_count_graphical-s2002": {
+      "generator": "frequency.nyquist_signed_count_graphical",
+      "seed": 2002,
+      "reference": "$-1$",
+      "sonnet": {
+        "counts": {
+          "correct": 1
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_delay_unstable_count-s2000": {
+      "generator": "frequency.nyquist_delay_unstable_count",
+      "seed": 2000,
+      "reference": "$4$",
+      "sonnet": {
+        "counts": {
+          "correct": 1
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_delay_unstable_count-s2001": {
+      "generator": "frequency.nyquist_delay_unstable_count",
+      "seed": 2001,
+      "reference": "$6$",
+      "sonnet": {
+        "counts": {
+          "correct": 1
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "nyquist_delay_unstable_count-s2002": {
+      "generator": "frequency.nyquist_delay_unstable_count",
+      "seed": 2002,
+      "reference": "$4$",
+      "sonnet": {
+        "counts": {
+          "correct": 1
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    }
+  }
+}

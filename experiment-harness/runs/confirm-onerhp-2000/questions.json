@@ -1,0 +1,11 @@
+[
+  {
+    "iid": "nyquist_table_one_rhp_pole-s2000",
+    "generator": "frequency.nyquist_table_one_rhp_pole",
+    "seed": 2000,
+    "question": "A loop with unity negative feedback has the loop transfer function\n$$\nL(s)=\\dfrac{5(s+3)(s+6)(s+8)}{(s-3)(s^{2}+0.3s+9)(s+0.5)}\n$$\nThe table lists $L(j\\omega)$ at selected frequencies, including every frequency $\\omega>0$ at which the locus crosses the negative real axis; entries are rounded to 4 decimal places, and $L(-j\\omega)$ is the complex conjugate of $L(j\\omega)$.\n\n| $\\omega$ (rad/s) | Re $L(j\\omega)$ | Im $L(j\\omega)$ |\n|---|---|---|\n| 0.0000 | -53.3333 | 0.0000 |\n| 0.6700 | -32.1804 | 10.6276 |\n| 0.9000 | -28.0266 | 7.2406 |\n| 1.4217 | -23.7741 | 0.0000 |\n| 1.5000 | -23.5103 | -0.9882 |\n| 2.1000 | -24.7686 | -8.8000 |\n| 2.8000 | -66.6669 | -17.3307 |\n| 2.8901 | -89.2543 | 0.0000 |\n| 4.0000 | -0.6617 | 11.2448 |\n| 5.6000 | -1.6399 | 2.7230 |\n| 7.6000 | -1.2265 | 0.7487 |\n| 10.0000 | -0.8106 | 0.1178 |\n| 11.1255 | -0.6773 | 0.0000 |\n| 17.0000 | -0.3137 | -0.1673 |\n| 25.0000 | -0.1496 | -0.1600 |\n| 33.0000 | -0.0868 | -0.1341 |\n\nUse the Nyquist criterion $Z=N+P$, where $P$ is the number of poles of $L(s)$ in the open right half-plane and $N$ is the net number of clockwise encirclements of $-1$ by $L(j\\omega)$ as $\\omega$ increases from $-\\infty$ to $+\\infty$. Find $Z$, the number of closed-loop poles (roots of $1+L(s)=0$) in the open right half-plane. Give $Z$ as a single integer.",
+    "reference": "$2$",
+    "ref": 2.0,
+    "sha256": "63eeafb6d40a09655ec9ebe4d383b47117635abdcb167cb8d49e9bf95b5f91c4"
+  }
+]

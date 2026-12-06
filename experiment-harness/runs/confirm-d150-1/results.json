@@ -1,0 +1,42 @@
+{
+  "run_id": "confirm-d150-1",
+  "kind": "sweep-confirm",
+  "source": "screen-q3-drafts-1",
+  "finished": "2026-12-06T05:32:14+00:00",
+  "fake": false,
+  "sol_model": "gpt-5.6-sol",
+  "sonnet_model": "claude-sonnet-5",
+  "sonnet_via": "cli",
+  "summary": {
+    "plant_input_sensitivity_energy-s0": {
+      "generator": "robust.plant_input_sensitivity_energy",
+      "seed": 0,
+      "reference": "$65$",
+      "sonnet": {
+        "counts": {
+          "correct": 4
+        },
+        "wrong_answers": []
+      },
+      "candidate": false
+    },
+    "inverse_relative_center-s0": {
+      "generator": "feedback.inverse_relative_center",
+      "seed": 0,
+      "reference": "$\\frac{12 p}{p + 6}$",
+      "sonnet": {
+        "counts": {
+          "wrong": 4
+        },
+        "wrong_answers": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "candidate": true,
+      "emit": "python -m tools gen emit feedback.inverse_relative_center --seed 0"
+    }
+  }
+}

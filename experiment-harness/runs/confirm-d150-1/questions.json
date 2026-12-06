@@ -1,0 +1,20 @@
+[
+  {
+    "iid": "plant_input_sensitivity_energy-s0",
+    "generator": "robust.plant_input_sensitivity_energy",
+    "seed": 0,
+    "question": "A static two-channel plant reports $y_1=u_1+8u_2$, $y_2=u_2$. A controller has $\\dot x=9y_1$, $x(0)=0$. Disturbances enter at the physical plant input via $u_1=d_1-x$, $u_2=d_2$. Over all nonzero real input pairs of finite energy on $[0,\\infty)$, what is the supremum of $\\int_0^\\infty(u_1^2+u_2^2)\\,dt/\\int_0^\\infty(d_1^2+d_2^2)\\,dt$? Give one integer.",
+    "reference": "$65$",
+    "ref": 65.0,
+    "sha256": "fb09f00ac51d42b84f33eae74e5cde3d77af6ef8ec8cbd48b2df1286439ada5e"
+  },
+  {
+    "iid": "inverse_relative_center-s0",
+    "generator": "feedback.inverse_relative_center",
+    "seed": 0,
+    "question": "Two plants have the form $P_i(s)=a_i/(s+1)$, $a_i>0$. Their measured unity negative feedback DC gains with unit controller are $6/7$ and $p/(1+p)$ where $p>6$. Choose a nominal model $P_0=a_0/(s+1)$ to minimize the larger actual-relative DC error $|(P_0(0)-P_i(0))/P_i(0)|$ over the two plants. Give the unique optimal $a_0$ as an exact function of $p$.",
+    "reference": "$\\frac{12 p}{p + 6}$",
+    "ref": 12.0,
+    "sha256": "9e0cf7e012053764b71c1e69fd9417b52ec31432726dea12af7365d870fc1257"
+  }
+]

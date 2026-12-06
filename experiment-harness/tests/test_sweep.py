@@ -49,3 +49,13 @@ def test_fake_screen_confirm_report(tmp_path, capsys):
     assert main([*args, "sweep-report", "--run-id", "s"]) == 0
     rep = json.loads(capsys.readouterr().out)
     assert rep[row["iid"]]["candidate"] is True and "gen emit" in rep[row["iid"]]["emit"]
+
+
+def test_pin_renders_a_used_seed(tmp_path):
+    it = sweep.pinned(f"{GEN}:42")  # d117's seed: --pin renders it anyway
+    assert it["seed"] == 42 and it["iid"].endswith("-s42") and isinstance(it["ref"], float)
+    (tmp_path / "c.yaml").write_text(f"paths:\n  runs: {tmp_path.as_posix()}\n", "utf-8")
+    assert main(["--config", str(tmp_path / "c.yaml"), "--fake", "sweep-screen", "--run-id",
+                 "p", "--pin", f"{GEN}:42", "--sol", "0", "--sonnet", "1"]) == 0
+    res = json.loads((tmp_path / "p" / "results.json").read_text("utf-8"))
+    assert list(res["summary"]) == [it["iid"]]

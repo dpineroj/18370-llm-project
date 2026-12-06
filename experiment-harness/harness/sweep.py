@@ -88,20 +88,30 @@ def render(name: str, seed: int) -> tuple[str, str]:
     return gen.evaluate(RepoPaths(REPO_ROOT, section), name, module, seed)
 
 
+def instance(name: str, seed: int) -> dict:
+    """One rendered question; ValueError if the seed is inadmissible or the answer unsupported."""
+    prompt, ans = render(name, seed)
+    return {"iid": f"{name.split('.')[-1]}-s{seed}", "generator": name, "seed": seed,
+            "question": prompt, "reference": ans, "ref": reference(ans),
+            "sha256": hashlib.sha256(prompt.encode()).hexdigest()}
+
+
 def instances(name: str, count: int, start: int, max_tries: int = 200) -> list[dict]:
     skip, out, seed = used_seeds(name), [], start
     while len(out) < count and seed < start + max_tries:
         if seed not in skip:
             try:
-                prompt, ans = render(name, seed)
-                out.append({"iid": f"{name.split('.')[-1]}-s{seed}", "generator": name,
-                            "seed": seed, "question": prompt, "reference": ans,
-                            "ref": reference(ans),
-                            "sha256": hashlib.sha256(prompt.encode()).hexdigest()})
+                out.append(instance(name, seed))
             except ValueError:
                 pass  # inadmissible seed or unsupported answer form
         seed += 1
     return out
+
+
+def pinned(spec: str) -> dict:
+    """topic.slug:seed, rendered even if a record already uses it (e.g. an unsent draft)."""
+    name, _, seed = spec.rpartition(":")
+    return instance(name, int(seed))
 
 
 def run(items: list[dict], n_sol: int, n_sonnet: int, run_dir: Path, fake: bool,
@@ -169,7 +179,9 @@ def _via(p) -> None:
 def register(sub) -> None:
     p = sub.add_parser("sweep-screen", help="search generator seeds for baseline failures")
     p.add_argument("--run-id", required=True)
-    p.add_argument("--generator", action="append", required=True, help="topic.slug")
+    p.add_argument("--generator", action="append", default=[], help="topic.slug")
+    p.add_argument("--pin", action="append", default=[],
+                   help="topic.slug:seed, an exact instance (e.g. an unsent draft's seed)")
     p.add_argument("--count", type=int, default=5, help="fresh seeds per generator")
     p.add_argument("--start", type=int, default=1000, help="first seed to try")
     p.add_argument("--sol", type=int, default=2)
@@ -205,6 +217,11 @@ def execute(a, cfg, fake: bool) -> int:
         raise FileExistsError(f"{run_dir} already has calls; use a new run id")
     if a.cmd == "sweep-screen":
         items = [it for g in a.generator for it in instances(g, a.count, a.start)]
+        for spec in a.pin:
+            try:
+                items.append(pinned(spec))
+            except ValueError as e:
+                print(f"skipping {spec}: {e}")
         n_sol, n_sonnet = a.sol, a.sonnet
     else:
         src = runs / a.src

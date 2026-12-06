@@ -1,0 +1,236 @@
+[
+  {
+    "iid": "reversed_error_feedthrough-s0",
+    "generator": "feedback.reversed_error_feedthrough",
+    "seed": 0,
+    "question": "A continuous-time plant obeys $\\dot x=-17x+u$ and $y=x+u/16$. The controller uses $e=y-r$, $u=Ke$, and $r=0$. Its dial offers every integer gain from $0$ through $32$ inclusive. A setting is admissible if each initial state determines a unique instantaneous control input and every initial state decays to zero. How many dial settings are admissible? Give one integer.",
+    "reference": "$25$",
+    "ref": 25.0,
+    "sha256": "9b0324d2fb373473e2d8787ffe42bed3a686f4be868fb73f4bde87a5bfb97f96"
+  },
+  {
+    "iid": "staggered_deadbeat_impulse-s0",
+    "generator": "sampling.staggered_deadbeat_impulse",
+    "seed": 0,
+    "question": "A cart drifts at constant velocity for $8$ seconds between impulses. Immediately before the impulse its state is $(x,v)$. A command $u$ changes velocity instantly to $v+5u$. Position is continuous. A buffered velocity encoder reports the velocity before the impulse, while a predictive position channel reports the exact position after the drift, including the effect of the current command. The controller enforces $u=-k x_{\\mathrm{after}}-h v$ at every impulse. Can finite real gains give a unique command at each step and bring every initial state to rest at the origin within two impulses and their following drifts? Answer feasible or infeasible.",
+    "reference": "infeasible",
+    "ref": "infeasible",
+    "sha256": "227579f51e1674884c12eb3c36a99b61b1ad0a5100fd1c12112fee1746da518c"
+  },
+  {
+    "iid": "nyquist_rhp_indentation-s0",
+    "generator": "frequency.nyquist_rhp_indentation",
+    "seed": 0,
+    "question": "A unity negative-feedback loop has $L(s)=-6/[s(s-5)(s+9)]$. Trace the imaginary axis upward, bypassing the origin on a vanishing semicircle in the open right half-plane, and close on a large right semicircle. Count clockwise image encirclements of $-1$ as positive. How many closed-loop poles lie strictly inside the right half-plane, counted with multiplicity? Give one integer.",
+    "reference": "$1$",
+    "ref": 1.0,
+    "sha256": "5c8c870bafea7e76daa491f523a685d6503df772892cfe3285fddc15e438948f"
+  },
+  {
+    "iid": "signed_bode_feedback_phase-s0",
+    "generator": "frequency.signed_bode_feedback_phase",
+    "seed": 0,
+    "question": "A positive-feedback amplifier has characteristic equation $1-G(s)=0$ with $G(s)=-2((1-s/8)/(1+s/8))^5/(1+s/8)^2$. Write the same equation as $1+L(s)=0$ with $L=-G$. The phase of $L(j\\omega)$ starts at zero degrees at DC and is continued continuously as frequency increases. Give its signed phase in degrees at the positive unity-magnitude crossover as one integer.",
+    "reference": "$-540$",
+    "ref": -540.0,
+    "sha256": "d82aa1b88c9dc4fce8563465bbff7a3d6d43185f11468b9d2d091c181ce65337"
+  },
+  {
+    "iid": "sensitivity_margin_inversion-s0",
+    "generator": "robust.sensitivity_margin_inversion",
+    "seed": 0,
+    "question": "A unity negative-feedback loop has $L(s)=-40s/(s^2+45s+29)$ and $S=1/(1+L)$. Define the stability margin as $m=\\inf_{\\omega\\geq 0}|1+L(j\\omega)|$. What is the exact value of $1/m^2$? Give one integer.",
+    "reference": "$81$",
+    "ref": 81.0,
+    "sha256": "a7e14292a3a1fd27bd9c6aec1b243805e7e88ca70f8b96f0aacb7b494d3e628b"
+  },
+  {
+    "iid": "observer_error_polarity-s0",
+    "generator": "statespace.observer_error_polarity",
+    "seed": 0,
+    "question": "A plant with state $x=(z,v,b)^T$ has $\\dot z=v$, $\\dot v=b$, $\\dot b=0$ and $y=-z+5v$. An observer copies the three plant equations and adds the column $L(y-\\hat y)$ to their right-hand sides in the stated order, using the same sensor equation on its estimate. The error $x-\\hat x$ must have poles $-1,-4,-7$. Give the signed first entry of $L$ as one integer.",
+    "reference": "$-907$",
+    "ref": -907.0,
+    "sha256": "59eccf89075ebdaee1f13d7479af2ba23f358d2bc6c775f0e1e7bde0a53786a0"
+  },
+  {
+    "iid": "state_feedback_prefilter_sign-s0",
+    "generator": "statespace.state_feedback_prefilter_sign",
+    "seed": 0,
+    "question": "A servo obeys $\\dot x=v$, $\\dot v=-9x-v+u$, $y=8x-u$. Apply $u=-k_x x-k_v v+k_r r$. The two closed-loop state poles must be $-5$ and $-8$. For every constant reference the output must converge to that reference. Give the signed reference gain $k_r$ as one integer.",
+    "reference": "$-40$",
+    "ref": -40.0,
+    "sha256": "67df5ccda4eea0092bd08bbd61bc5dd94e36dc9dc767a985bc8b78edda3ae4b0"
+  },
+  {
+    "iid": "care_stabilizing_branch-s0",
+    "generator": "optimal.care_stabilizing_branch",
+    "seed": 0,
+    "question": "A double integrator obeys $\\dot x=v$, $\\dot v=u$. Minimize $J=\\int_0^\\infty (36x^2+32v^2+8xu+u^2)\\,dt$ over stabilizing state feedback, for every initial state. Write the optimal law as $u=-k_x x-k_v v$. Give $k_v$ as one integer.",
+    "reference": "$6$",
+    "ref": 6.0,
+    "sha256": "49352cde161aadf4ef08c3aa13a8df2939a9977c76eb0633705ec7c2aa6e8bb2"
+  },
+  {
+    "iid": "h2_gramian_lyapunov_sign-s0",
+    "generator": "robust.h2_gramian_lyapunov_sign",
+    "seed": 0,
+    "question": "A continuous-time system starts at zero and obeys $\\dot x_1=-25x_1+x_2$, $\\dot x_2=-25x_2+10u$, $y=-50x_1+5x_2$. Define its squared $\\mathcal{H}_2$ norm as the integral of $y(t)^2$ over positive time after a unit impulse in the scalar input. Give this squared norm as one integer.",
+    "reference": "$34$",
+    "ref": 34.0,
+    "sha256": "ac3b9df80536f0f84faf0ec3d7cb3ca1922f398e303e2defee8ce04e8c7613dd"
+  },
+  {
+    "iid": "kalman_minimal_mcmillan-s0",
+    "generator": "statespace.kalman_minimal_mcmillan",
+    "seed": 0,
+    "question": "Four continuous-time states obey $\\dot x_1=-5x_1+u_1$, $\\dot x_2=-5x_2+u_2$, $\\dot x_3=-5x_3+5u_2$, $\\dot x_4=-6x_4+u_1$. Two sensors report $y_1=x_1+x_4$ and $y_2=x_1+6x_2-x_3$. With zero initial state, what is the least number of real states in any continuous-time linear time-invariant realization reproducing both outputs for every pair of inputs? Give one integer.",
+    "reference": "$3$",
+    "ref": 3.0,
+    "sha256": "eedaed1b75909a483612d6e0fac732711cd165988b7421bfbf2a647ad02e8166"
+  },
+  {
+    "iid": "one_sided_log_sensitivity-s0",
+    "generator": "frequency.one_sided_log_sensitivity",
+    "seed": 0,
+    "question": "A unity negative-feedback loop has $L(s)=(229-1s)/[(s-8)(s+23)]$. Set $S(s)=1/(1+L(s))$. Using the natural logarithm and angular frequency, evaluate $(2/\\pi)\\int_0^\\infty \\ln|S(j\\omega)|\\,d\\omega$. Give one integer.",
+    "reference": "$17$",
+    "ref": 17.0,
+    "sha256": "f21a69a7cdb2d259148c3aadfe455eb13fd39021c0934903091da22fc7ba031b"
+  },
+  {
+    "iid": "minimum_phase_from_covariance-s0",
+    "generator": "sampling.minimum_phase_from_covariance",
+    "seed": 0,
+    "question": "A real filter $y[k]=h_0u[k]+h_1u[k-1]+h_2u[k-2]$ is driven by zero-mean unit-variance white noise. It has $h_0>0$ and a causal stable inverse (all zeros of $h_0 z^2+h_1 z+h_2$ lie strictly inside the unit circle). With $r_m=E[y[k]y[k-m]]$, measurements give $(r_0,r_1,r_2)=(6089,76,-156)$. What is the signed coefficient $h_1$? Give one integer.",
+    "reference": "$1$",
+    "ref": 1.0,
+    "sha256": "4ae60d893c7822fec4fb4294db8bbf23b0e43eb8b048982750a7d63b863a16f0"
+  },
+  {
+    "iid": "dual_strobe_alias_observability-s0",
+    "generator": "sampling.dual_strobe_alias_observability",
+    "seed": 0,
+    "question": "A vibration sensor reads $y(t)=A\\cos(\\omega_1 t)+B\\sin(\\omega_1 t)+C\\cos(\\omega_2 t)+D\\sin(\\omega_2 t)$ with four unknown real amplitudes. In radians per second, $\\omega_1=2\\pi(29)/400$ and $\\omega_2=2\\pi(11)/400$. At every integer $k\\geq0$ it records $y(100k)$ and $y(100k+\\ell)$, using the same offset $\\ell$ in seconds every cycle. How many integers $1\\leq\\ell<100$ allow unique recovery of all four amplitudes from the noiseless records? Give one integer.",
+    "reference": "$90$",
+    "ref": 90.0,
+    "sha256": "8c3c29b83dc3121a587f8997c3d9c095a3446b152dc577119dda88d92f77becc"
+  },
+  {
+    "iid": "independent_real_gain_box-s0",
+    "generator": "robust.independent_real_gain_box",
+    "seed": 0,
+    "question": "A continuous-time two-channel servo obeys $\\dot x=-104x+5u-24v$, $\\dot y=-104y+6u+5v$, with $u=d_1 x$ and $v=d_2 y$. The two real calibration errors are constant and vary independently over $[-r,r]$. Find the smallest nonnegative integer $r$ for which some admissible pair gives a closed-loop state pole with nonnegative real part. Give one integer.",
+    "reference": "$8$",
+    "ref": 8.0,
+    "sha256": "ea2b2da8946e8b94c0ddfd31a0d811a7716f0f89dfdc128b834d02f808660479"
+  },
+  {
+    "iid": "prefilter_parabolic_bias-s0",
+    "generator": "feedback.prefilter_parabolic_bias",
+    "seed": 0,
+    "question": "A zero-initial-state servo has $F(s)=5/(s+5)$ and $L(s)=49(1+s)/s^2$. Its signals satisfy $Y=L(FR-Y)$ in the Laplace domain. Starting at $t=0$, apply $r(t)=1225t^2$. The physical tracking error $r-y$ has the asymptote $m t+b+o(1)$ as $t\\to\\infty$. Give the signed intercept $b$ as one integer.",
+    "reference": "$-48$",
+    "ref": -48.0,
+    "sha256": "99ca46f34ec81cc65cc759a9933ab17b6a503f4be603bd6bd82799a8c20ca923"
+  },
+  {
+    "iid": "delayed_noise_innovation-s0",
+    "generator": "sampling.delayed_noise_innovation",
+    "seed": 0,
+    "question": "A sampled disturbance is $y[k]=w[k]+14w[k-1]+45w[k-2]$, where the $w[k]$ are independent, zero-mean, unit-variance random variables for all integer $k$. Before seeing $y[k-1]$ or $y[k]$, predict $y[k]$ using the telemetry available through index $k-2$. Only the output is observed. What is the infimum of the mean squared prediction error over finite linear combinations of available outputs? Give one integer.",
+    "reference": "$2221$",
+    "ref": 2221.0,
+    "sha256": "9cf4423a10d6f85bb57302f14949e4aa4e90cc9531aa46331aaa31eeda935ad5"
+  },
+  {
+    "iid": "delay_restabilization_intervals-s0",
+    "generator": "frequency.delay_restabilization_intervals",
+    "seed": 0,
+    "question": "A unity negative-feedback loop uses the exact transport delay $L_\\tau(s)=\\sqrt{2}s e^{-\\tau s}/(s^2+s+90)$. Vary $\\tau$ continuously over $[0,2\\pi]$ seconds. Call a delay stable when all roots of $s^2+s+90+\\sqrt{2}s e^{-\\tau s}=0$ have strictly negative real part. How many connected intervals of stable delays occur in this range? Count the interval containing zero. Give one integer.",
+    "reference": "$8$",
+    "ref": 8.0,
+    "sha256": "dbaf5e660f709b38d89cdd63661e8d3ac6e84f1721d362c58e66f3e7ca540b1f"
+  },
+  {
+    "iid": "plant_input_sensitivity_energy-s0",
+    "generator": "robust.plant_input_sensitivity_energy",
+    "seed": 0,
+    "question": "A static two-channel plant reports $y_1=u_1+8u_2$, $y_2=u_2$. A controller has $\\dot x=9y_1$, $x(0)=0$. Disturbances enter at the physical plant input via $u_1=d_1-x$, $u_2=d_2$. Over all nonzero real input pairs of finite energy on $[0,\\infty)$, what is the supremum of $\\int_0^\\infty(u_1^2+u_2^2)\\,dt/\\int_0^\\infty(d_1^2+d_2^2)\\,dt$? Give one integer.",
+    "reference": "$65$",
+    "ref": 65.0,
+    "sha256": "fb09f00ac51d42b84f33eae74e5cde3d77af6ef8ec8cbd48b2df1286439ada5e"
+  },
+  {
+    "iid": "clamp_log_indices-s0",
+    "generator": "design.clamp_log_indices",
+    "seed": 0,
+    "question": "A normalized sampled PI valve has rails 0 and 6, initial integral contribution $I[0]=5$, and $v[k]=I[k]+e[k]$. The output clips $v[k]$ to the rails. For strict clipping, freeze $I$ only when the error pushes farther beyond the violated rail; otherwise set $I[k+1]=I[k]+2e[k]$. At equality always integrate. The errors at ticks 0 through 5 are $1,1,-2,-2,2,2$. A logger marks a tick only when its pre-update raw command strictly exceeds the upper rail. Give the set of marked tick indices in increasing order.",
+    "reference": "$\\{1\\}$",
+    "ref": 1.0,
+    "sha256": "e20fae6384e93d58d77db0955e0983a7601e6dda833917083ed947dfc98fa274"
+  },
+  {
+    "iid": "inverse_relative_center-s0",
+    "generator": "feedback.inverse_relative_center",
+    "seed": 0,
+    "question": "Two plants have the form $P_i(s)=a_i/(s+1)$, $a_i>0$. Their measured unity negative feedback DC gains with unit controller are $6/7$ and $p/(1+p)$ where $p>6$. Choose a nominal model $P_0=a_0/(s+1)$ to minimize the larger actual-relative DC error $|(P_0(0)-P_i(0))/P_i(0)|$ over the two plants. Give the unique optimal $a_0$ as an exact function of $p$.",
+    "reference": "$\\frac{12 p}{p + 6}$",
+    "ref": 12.0,
+    "sha256": "9e0cf7e012053764b71c1e69fd9417b52ec31432726dea12af7365d870fc1257"
+  },
+  {
+    "iid": "crane_crossing_distractor-s0",
+    "generator": "locus.crane_crossing_distractor",
+    "seed": 0,
+    "question": "An overhead crane trolley carries a 500 kg load on a 6 m cable; the trolley motor is rated at 3 kW and the site specification requires the load sway to stay below 2 degrees. A notch filter at the pendulum frequency was tried in simulation and later removed. For the present trolley position loop the loop transfer function is $L(s)=\\dfrac{K}{s(s+3)(s+6)}$, time in seconds, $K>0$, in unity negative feedback. The load, cable, motor rating, sway limit and notch filter are not needed. As $K$ increases from zero, two root-locus branches cross the imaginary axis. Report the ordered pair $(a,b)$, where $a$ is the gain at the crossing and $b>0$ is the crossing frequency in rad/s. Give exact values.",
+    "reference": "$(162, 3 \\sqrt{2})$",
+    "ref": 162.0,
+    "sha256": "2875608d38d216d889e336a1641be6466aab2a3b6707007274d95c8ac0c3506c"
+  },
+  {
+    "iid": "conveyor_error_distractor-s0",
+    "generator": "response.conveyor_error_distractor",
+    "seed": 0,
+    "question": "A packaging conveyor carries 40 kg of product on a belt whose rollers have radius 5 cm; the drive motor's thermal time constant is 20 min and its position sensor has a bandwidth of 200 Hz. A PI tuning tried last year gave 12% overshoot and was replaced. In the present design, belt position $y$ (in m) obeys $Y(s)=P(s)\\,[U(s)+D(s)]$ with $P(s)=\\dfrac{4}{s(s+5)}$, time in seconds, and a proportional controller $U=10E$ acts on $E=R-Y$ in unity negative feedback; the disturbance $D$ adds at the plant input. Starting at rest, the reference is the ramp $r(t)=3t$ and the disturbance is a constant $d=0.5$, both applied at $t=0$. The mass, roller, thermal and sensor figures are not needed. Find the steady-state value of $e(t)$. Give it to 3 significant figures.",
+    "reference": "$0.325$",
+    "ref": 0.325,
+    "sha256": "4c813ff8477728ac8ea30131ef04150443185c07a42ac7a2f9fc6672d180ff10"
+  },
+  {
+    "iid": "controller_board_distractor-s0",
+    "generator": "sampling.controller_board_distractor",
+    "seed": 0,
+    "question": "The controller board has a 12-bit ADC, a 168 MHz processor and a watchdog timer, and an older firmware sampled at 100 Hz; the plant's continuous-time model was identified from a chirp test. Using the current sample rate, the discrete loop is a gain $K>0$ in series with $G(z)=\\dfrac{z+0.5}{(z-1)(z-0.5)}$ in unity negative feedback. The ADC, processor, watchdog, old rate and chirp details are not needed. Find the supremum of the gains $K>0$ for which every closed-loop pole lies strictly inside the unit circle. Give the exact value.",
+    "reference": "$1$",
+    "ref": 1.0,
+    "sha256": "8ad392c767094f6dd969951e258791685beb197fad3a18b038b7d6becb2841eb"
+  },
+  {
+    "iid": "delayed_velocity_feedback-s0",
+    "generator": "sampling.delayed_velocity_feedback",
+    "seed": 0,
+    "question": "A normalized sampled speed regulator obeys $v[k+1]=v[k]+u[k]$. Its calibrated sensor gives $y[k]=6v[k]$. The digital firmware applies the old measurement $u[k]=-y[k-1]/6$ with arbitrary initial $v[-1],v[0]$. True or false: every trajectory tends to zero since immediate feedback at this calibrated gain would be deadbeat. Answer true or false.",
+    "reference": "false",
+    "ref": "false",
+    "sha256": "e7aa08fcf9fff2756ab38b9664a8158da7f406c1ea5decd843e6572a891d60ca"
+  },
+  {
+    "iid": "split_hold_transfer-s0",
+    "generator": "sampling.split_hold_transfer",
+    "seed": 0,
+    "question": "A normalized position servo has $\\dot x=u$, sampling period one, zero initial position and zero prehistory. During the first $1/6$ of each tick interval the actuator retains $v[k-1]$; during the remainder it applies the newly computed command $v[k]$. The logger outputs the position at the start of each interval, $y[k]=x(k)$. Give the exact one-sided transfer $Y(z)/V(z)$ as a single rational function in $z$.",
+    "reference": "$\\frac{5 z + 1}{6 z \\left(z - 1\\right)}$",
+    "ref": 0.16666666666666666,
+    "sha256": "b09e5cf51160c74283515cb01448eb4b850038446db4b519dbffd1bc720163f7"
+  },
+  {
+    "iid": "attitude_observer_distractor-s0",
+    "generator": "statespace.attitude_observer_distractor",
+    "seed": 0,
+    "question": "A small satellite carries a reaction wheel with inertia $0.002$ kg m$^2$, a star tracker accurate to 5 arcseconds and a magnetometer used only for detumbling; its bus voltage is 28 V. For single-axis fine pointing, the normalized attitude model is $\\dot x_1=x_2$, $\\dot x_2=u$, with measurement $y=x_1$. An observer $\\dot{\\hat x}=A\\hat x+Bu+L(y-C\\hat x)$ is to be designed with gain $L=(l_1,l_2)^T$ so that the error dynamics have eigenvalues exactly $-4$ and $-5$. The wheel, tracker, magnetometer and bus figures are not needed. Report the ordered pair $(l_1,l_2)$. Give exact values.",
+    "reference": "$(9, 20)$",
+    "ref": 9.0,
+    "sha256": "099bd3cb6f81155dd682d67ef2be4ba2e51e4e5c5624b02080347ffa46969dc9"
+  }
+]
