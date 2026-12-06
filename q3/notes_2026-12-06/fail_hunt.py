@@ -69,17 +69,26 @@ def draft_for(item):
 
 def final_answer(text):
     """The reply's final number, or None when it cannot be read with confidence."""
+    text = text.replace("−", "-")  # Unicode minus sign
     v = recall.parse_final(text)
     if isinstance(v, float):
         return v
-    # an "Answer" heading or bold label: its first bold number, else its last number
-    heads = list(re.finditer(r"(?im)^\s*(?:#+\s*|\*\*)(?:final\s+)?answer\b.*$", text))
+    # an "Answer" heading or bold label: its first bold number, else its boxed value, else
+    # its first number (later numbers are usually commentary)
+    heads = list(re.finditer(r"(?im)^\s*(?:#+\s*|\*\*)(?:final\s+)?(?:answer|result)\b.*$", text))
     if heads:
         sec = text[heads[-1].start():]
         bold = re.findall(r"\*\*[^*\d-]*(-?\d+(?:\.\d+)?)[^*]*\*\*", sec)
+        if bold:
+            return float(bold[0])
+        box = re.findall(r"\\boxed\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", sec)
+        if box:
+            v = recall.parse_final("Final answer: " + box[-1].split("=")[-1])
+            if isinstance(v, float):
+                return v
         nums = re.findall(r"(?<![\w.])(-?\d+(?:\.\d+)?)(?![\w.])", sec)
-        if bold or nums:
-            return float((bold or nums)[0] if bold else nums[-1])
+        if nums:
+            return float(nums[0])
     boxed = re.findall(r"\\boxed\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", text)
     if boxed:
         v = recall.parse_final("Final answer: " + boxed[-1].split("=")[-1])

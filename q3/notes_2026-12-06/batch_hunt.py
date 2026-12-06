@@ -5,7 +5,9 @@
         prompt (`q3 send`), and list the drafts in q3/notes_2026-12-06/batch_drafts.txt
     run [--tries 1] [DRAFT ...]          (ANTHROPIC_API_KEY) submit every try of every listed
         draft (default: batch_drafts.txt) as one batch, wait for it, then collect
-    collect BATCH_ID                     (ANTHROPIC_API_KEY) fetch and record a finished batch
+    collect BATCH_ID                     (ANTHROPIC_API_KEY) fetch a finished batch, store the raw
+        results in logs/q3-batch-<id>-results.jsonl, then process them
+    process BATCH_ID                     (no key) record a batch from its stored raw results
 
 Same protocol as fail_hunt.py (user decision 2026-12-06): each try is the frozen prompt
 build/q3_prompts/dNNN.txt byte for byte as one user message, neutral system prompt, no tools,
@@ -17,6 +19,7 @@ and failed requests are listed for a manual check and left unrecorded.
 
 import importlib.util
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -111,22 +114,54 @@ def run(drafts, tries):
     collect(batch.id, client)
 
 
+class _Obj(dict):
+    """A stored batch result read back with attribute access (as the SDK objects give)."""
+
+    def __getattr__(self, key):
+        v = self.get(key)
+        if isinstance(v, dict):
+            return _Obj(v)
+        if isinstance(v, list):
+            return [_Obj(x) if isinstance(x, dict) else x for x in v]
+        return v
+
+    def to_dict(self):
+        return dict(self)
+
+
 def collect(batch_id, client=None):
+    """Fetch a finished batch, store its raw results, then process them."""
     import anthropic
 
     client = client or anthropic.Anthropic()
+    raw = ROOT / "logs" / f"q3-batch-{batch_id}-results.jsonl"
+    if not raw.exists():
+        rows = [{"custom_id": e.custom_id, "result": e.result.to_dict()}
+                for e in client.messages.batches.results(batch_id)]
+        raw.write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
+    process(batch_id)
+
+
+def process(batch_id):
+    """Record a batch from its stored raw results (no API key needed)."""
+    raw = ROOT / "logs" / f"q3-batch-{batch_id}-results.jsonl"
     tries = {}
-    for entry in client.messages.batches.results(batch_id):
-        d, k = entry.custom_id.rsplit("-t", 1)
-        tries.setdefault(d, {})[int(k)] = entry
+    for line in raw.read_text("utf-8").splitlines():
+        row = json.loads(line)
+        d, k = row["custom_id"].rsplit("-t", 1)
+        tries.setdefault(d, {})[int(k)] = _Obj(custom_id=row["custom_id"],
+                                                result=_Obj(row["result"]))
     manual = []
     for d in sorted(tries):
         rec = fh.q2._load(fh.PATHS, d)
         if rec.meta["status"] != "sent":
             print(f"{d}: status {rec.meta['status']}, already handled")
             continue
-        ref = float(fh.recall.parse_final("Final answer: "
-                                          + rec.text("Reference Answer").strip("$ ")))
+        answer = rec.text("Reference Answer").strip("$ ")
+        ref = fh.recall.parse_final("Final answer: " + answer)
+        bare = re.sub(r"\\(?:d|t)?frac|\\sqrt|\\left|\\right", "", answer)
+        if not isinstance(ref, float) or re.search(r"[A-Za-z^,]", bare):
+            ref = None  # not a single number: replies are saved for a hand check
         receipts, answers, first, wrong = [], [], None, None
         for k in sorted(tries[d]):
             e = tries[d][k]
@@ -141,7 +176,7 @@ def collect(batch_id, client=None):
             text = "".join(b.text for b in msg.content if getattr(b, "type", None) == "text")
             reply = receipt.with_suffix(".md")
             reply.write_text(text, "utf-8")
-            got = fh.final_answer(text)
+            got = fh.final_answer(text) if ref is not None else None
             answers.append(f"{got:g}" if got is not None else "?")
             first = first or reply
             if got is not None and not fh.recall.same(got, ref) and wrong is None:
@@ -154,7 +189,7 @@ def collect(batch_id, client=None):
             print(f"{d}: WRONG {answers} vs {ref:g} -> recorded, needs reviews")
         elif "?" in answers or "error" in answers or first is None:
             manual.append(d)
-            print(f"{d}: {answers} vs {ref:g} -> check by hand, not recorded")
+            print(f"{d}: {answers} vs {ref} -> check by hand, not recorded")
         else:
             fh.finish(d, first, False, f"correct on all {n} tries ({answers})", receipts)
             print(f"{d}: correct {answers} -> rejected")
@@ -172,8 +207,15 @@ def main(argv):
     elif cmd == "run":
         drafts = rest or LIST.read_text("utf-8").split()
         run(drafts, opts.get("tries", 1))
-    elif cmd == "collect":
-        collect(rest[0])
+    elif cmd in ("collect", "process"):
+        if rest:
+            batch_id = rest[0]
+        else:  # the most recent batch manifest in logs/
+            latest = max((ROOT / "logs").glob("q3-batch-msgbatch_*[!s].json"),
+                         key=lambda f: f.stat().st_mtime)
+            batch_id = latest.stem.removeprefix("q3-batch-")
+        print(f"batch {batch_id}")
+        (collect if cmd == "collect" else process)(batch_id)
     else:
         sys.exit(__doc__)
 
