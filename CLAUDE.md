@@ -59,18 +59,19 @@ Questions 1, 2 and 3 of the 18-370 F26 LLM project. See README.md and q2/README.
   scripts 5/6 (missed deliverable is the deliverables audit's job, by design).
 - Keep `q1_progress.md` current; it says where to resume after an interruption.
 
-## Question 3 screening order (user decision 2026-11-30)
+## Question 3 rules (user decision 2026-12-04: bare bones)
 
-- Q3 drafts may be sent to the stand-in (`q3 run-api`) right after `gen emit`, before the
-  red-team review and blind solve. Review effort goes to the questions the stand-in misses.
-- Each draft is still sent exactly once and every reply is recorded. Nothing is accepted
-  without the full review: `wellformed.*: pass`, red team and blind solve recorded.
-- A question that fails review after a miss is `rejected`; it is never edited and resent.
-- Baseline stand-in from 2026-11-30 (user decision): Claude Sonnet via `claude -p --model
-  sonnet --tools "" --strict-mcp-config --no-session-persistence` with a neutral system
-  prompt, run outside the repo; no OpenAI API key. Receipts go to `logs/q3-dNNN-sonnet.json`
-  and replies are stored with `q3 record`. Drafts d102-d115 first hit OpenAI HTTP 429 with no
-  reply (receipts `logs/q3-dNNN.json`), so no answer was consumed before the Sonnet send.
+- `experiment-harness/` runs as designed: it may reword and resend questions to the stand-in
+  as often as its loop calls for. No send-once or no-resend limits apply to Q3.
+- Only the course requirements apply to what is submitted: each question is self-contained,
+  its correct answer is right, and it is not malformed (a malformed question costs -1).
+- Baseline stand-in (user decision 2026-12-06): the course baseline "sits roughly at the level
+  of a mid-tier general-purpose model such as Claude Sonnet 5 or GPT Sol. It is not a frontier
+  system, and it answers single-shot with no tools or web access." Screen with Claude Sonnet 5,
+  extended thinking OFF (Messages API `thinking: {"type": "disabled"}`). Qualify a question when
+  at least 2 of 3 thinking-off tries are wrong; record the thinking-on result where known.
+  Only different control problems count (numbers-only variants count once), so each accepted
+  question needs its own generator.
 
 ## Question 2 rules (scaffolded 2026-11-22; see q2/README.md, q2/PLAN.md)
 
