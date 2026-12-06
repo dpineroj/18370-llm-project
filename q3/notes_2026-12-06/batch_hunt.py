@@ -35,6 +35,16 @@ SYSTEM = "You are a helpful assistant."
 fh.NAME = "Claude Sonnet 5 (Anthropic Message Batches API, no tools, single shot)"
 
 
+def numeric_reference(answer):
+    """The reference answer as a float when it is one plain number, else None."""
+    answer = re.sub(r"^-\s+", "-", answer.strip("$ "))  # "- \frac{7}{6}" keeps its sign
+    ref = fh.recall.parse_final("Final answer: " + answer)
+    bare = re.sub(r"\\(?:d|t)?frac|\\left|\\right", "", answer)
+    if not isinstance(ref, float) or re.search(r"[A-Za-z^,]", bare):
+        return None
+    return ref
+
+
 def prepare(start, limit):
     from tools import gen
 
@@ -47,10 +57,6 @@ def prepare(start, limit):
     for name, recs in sorted(by_gen.items()):
         if len(drafts) >= limit or any(r.meta["status"] != "rejected" for r in recs):
             continue
-        answer = recs[-1].text("Reference Answer").strip("$ ")
-        ref = fh.recall.parse_final("Final answer: " + answer)
-        if not isinstance(ref, float):
-            continue
         module = gen.load(fh.PATHS, name)
         if module.META.get("target_section") != "q3":
             continue
@@ -59,9 +65,11 @@ def prepare(start, limit):
             if seed in used:
                 continue
             try:
-                text, _ = gen.evaluate(fh.PATHS, name, module, seed)
+                text, answer = gen.evaluate(fh.PATHS, name, module, seed)
             except (ValueError, AssertionError):
                 continue
+            if numeric_reference(answer) is None:
+                break  # not one plain number: keep the sweep automatically graded
             if any(" ".join(text.split()) == " ".join(r.text("Question").split()) for r in recs):
                 print(f"{name}: question text ignores the seed; skipped")
                 break
@@ -157,11 +165,7 @@ def process(batch_id):
         if rec.meta["status"] != "sent":
             print(f"{d}: status {rec.meta['status']}, already handled")
             continue
-        answer = rec.text("Reference Answer").strip("$ ")
-        ref = fh.recall.parse_final("Final answer: " + answer)
-        bare = re.sub(r"\\(?:d|t)?frac|\\sqrt|\\left|\\right", "", answer)
-        if not isinstance(ref, float) or re.search(r"[A-Za-z^,]", bare):
-            ref = None  # not a single number: replies are saved for a hand check
+        ref = numeric_reference(rec.text("Reference Answer"))  # None: replies go to a hand check
         receipts, answers, first, wrong = [], [], None, None
         for k in sorted(tries[d]):
             e = tries[d][k]

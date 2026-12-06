@@ -70,6 +70,8 @@ def draft_for(item):
 def final_answer(text):
     """The reply's final number, or None when it cannot be read with confidence."""
     text = text.replace("−", "-")  # Unicode minus sign
+    # a unary minus before a LaTeX command ("- \frac{7}{6}") must keep its sign
+    text = re.sub(r"(?<![\w)}\]])-\s+(?=\\)", "-", text)
     v = recall.parse_final(text)
     if isinstance(v, float):
         return v

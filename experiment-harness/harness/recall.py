@@ -200,9 +200,10 @@ def parse_final(text: str) -> float | str | None:
             return float(nums[0])
     fa = re.sub(r"\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1)/(\2)", fa)
     fa = re.sub(r"\\(?:d|t)?frac\s*(\d)\s*(\d)", r"(\1)/(\2)", fa)
-    m = re.search(r"\(?(-?\d+(?:\.\d+)?)\)?\s*/\s*\(?(-?\d+(?:\.\d+)?)\)?", fa)
-    if m:
-        return float(m.group(1)) / float(m.group(2))
+    m = re.search(r"(-\s*)?\(?(-?\d+(?:\.\d+)?)\)?\s*/\s*\(?(-?\d+(?:\.\d+)?)\)?", fa)
+    if m:  # a minus before "(7)/(6)", as -\frac{7}{6} becomes, keeps its sign
+        value = float(m.group(2)) / float(m.group(3))
+        return -value if m.group(1) else value
     nums = [float(x) for x in _NUM.findall(fa)]
     return nums[0] if nums else None
 
