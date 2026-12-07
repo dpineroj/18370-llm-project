@@ -41,7 +41,7 @@ def reviewed_records(paths, accepted):
             "topic": topic,
             "labels": dict(zip("ABCD", item["labels"], strict=True)),
             "family": bank_id,
-            "solved_by": selection["models"],
+            "solved_by": selection["models"] + item.get("models", []),
         }
         sections = {k: schema.Section(k, v, 0, 0)
                     for k, v in (("Question", question), ("Reference Answer", answer))}

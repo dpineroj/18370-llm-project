@@ -438,6 +438,486 @@
         "C3",
         "D1"
       ]
+    },
+    {
+      "bank_id": "Q3-045",
+      "submission_id": "Q3-063",
+      "labels": [
+        "A3",
+        "B4",
+        "C3",
+        "D1"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-046",
+      "submission_id": "Q3-064",
+      "labels": [
+        "A8",
+        "B5",
+        "C3",
+        "D1"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-291",
+      "submission_id": "Q3-065",
+      "labels": [
+        "A1",
+        "B2",
+        "C2",
+        "D3"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-293",
+      "submission_id": "Q3-066",
+      "labels": [
+        "A2",
+        "B2",
+        "C2",
+        "D3"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-338",
+      "submission_id": "Q3-067",
+      "labels": [
+        "A7",
+        "B2",
+        "C2",
+        "D2"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-364",
+      "submission_id": "Q3-068",
+      "labels": [
+        "A3",
+        "B4",
+        "C3",
+        "D1"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-365",
+      "submission_id": "Q3-069",
+      "labels": [
+        "A3",
+        "B2",
+        "C2",
+        "D1"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-439",
+      "submission_id": "Q3-070",
+      "labels": [
+        "A9",
+        "B4",
+        "C2",
+        "D3"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-518",
+      "submission_id": "Q3-071",
+      "labels": [
+        "A7",
+        "B2",
+        "C3",
+        "D2"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-523",
+      "submission_id": "Q3-072",
+      "labels": [
+        "A1",
+        "B3",
+        "C3",
+        "D3"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-535",
+      "submission_id": "Q3-073",
+      "labels": [
+        "A2",
+        "B2",
+        "C3",
+        "D1"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-537",
+      "submission_id": "Q3-074",
+      "labels": [
+        "A3",
+        "B1",
+        "C3",
+        "D4"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-543",
+      "submission_id": "Q3-075",
+      "labels": [
+        "A6",
+        "B3",
+        "C3",
+        "D1"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-546",
+      "submission_id": "Q3-076",
+      "labels": [
+        "A3",
+        "B1",
+        "C3",
+        "D1"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-600",
+      "submission_id": "Q3-077",
+      "labels": [
+        "A10",
+        "B1",
+        "C3",
+        "D3"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-601",
+      "submission_id": "Q3-078",
+      "labels": [
+        "A10",
+        "B5",
+        "C3",
+        "D3"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-604",
+      "submission_id": "Q3-079",
+      "labels": [
+        "A8",
+        "B5",
+        "C3",
+        "D1"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-608",
+      "submission_id": "Q3-080",
+      "labels": [
+        "A9",
+        "B4",
+        "C2",
+        "D3"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-623",
+      "submission_id": "Q3-081",
+      "labels": [
+        "A9",
+        "B3",
+        "C3",
+        "D4"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "Q3-625",
+      "submission_id": "Q3-082",
+      "labels": [
+        "A3",
+        "B2",
+        "C3",
+        "D4"
+      ],
+      "models": [
+        {
+          "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
+          "version": "claude-opus-5-5"
+        }
+      ]
     }
   ]
 }
