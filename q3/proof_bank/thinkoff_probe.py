@@ -108,7 +108,7 @@ def judge(batch_id):
             return bid, k, "NO REPLY"
         _, jo = sp.call(sp.JUDGE, sp.JUDGE_PROMPT.format(q=q, a=a, r=reply), work)
         verdict = (jo.get("result") or "JUDGE FAILED").strip().splitlines()[0]
-        if verdict != "JUDGE FAILED":
+        if verdict.startswith(("SOLVED", "CHALLENGE")):  # never cache errors or limit notices
             vfile.write_text(verdict + "\n", encoding="utf-8", newline="\n")
         return bid, k, verdict
 
