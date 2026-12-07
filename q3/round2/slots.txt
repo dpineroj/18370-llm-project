@@ -1,0 +1,103 @@
+# One slot per line: AXIS-A | TRAP | task idea. Every slot is a different control problem.
+# TRAP: CASES (answer is a complete family/set; quick answers give one member), BOUND (endpoint or
+# edge-case inclusion decides correctness), DEF (a defined quantity that is easy to misread),
+# SIGN (sign/branch convention decides correctness), EXACT (long exact arithmetic, no shortcut).
+A4 | BOUND | Routh test on a cubic s^3+a s^2+b s+K with given numbers: the exact K set for asymptotic stability, and the K at which the loop is only marginally stable with its oscillation frequency
+A4 | CASES | count the integer pairs (a,K) in a stated small box for which a given parametrized cubic is Hurwitz
+A4 | BOUND | Jury/Schur conditions for a second-order discrete characteristic polynomial with one parameter: exact parameter set, endpoints classified
+A4 | DEF | a loop with an unstable pole-zero cancellation between controller and plant: which of the four Gang-of-Four transfers are unstable, and is the loop internally stable
+A4 | CASES | Routh table whose first column gets a zero (epsilon method) for a specific quintic: number of RHP, LHP and imaginary-axis roots
+A4 | EXACT | Routh array with an entire zero row for a specific polynomial: exact imaginary-axis roots and RHP root count
+A4 | BOUND | scalar delay equation xdot(t)=-a x(t-tau): exact delay range for asymptotic stability at a given a, with the boundary case classified
+A4 | SIGN | positive-feedback loop around a given L(s)=K N/D: exact K range for closed-loop stability
+A4 | CASES | quartic with one parameter whose Hurwitz set is a union of two disjoint intervals: give the full set
+A4 | BOUND | discrete PI control of a sampled integrator: exact kp range for stability at a fixed ki and sample period
+A5 | CASES | all real points where the positive-gain root locus of a given G has breakaway or break-in, with the gain at each (exclude points needing negative gain)
+A5 | SIGN | complementary (K<0) root locus: real-axis segments of a given G
+A5 | BOUND | imaginary-axis crossing gain and frequency of a root locus, and whether the stabilizing K interval is open or closed at each end
+A5 | DEF | root locus of a loop with an exact pole-zero cancellation in C(s)P(s): the closed-loop poles at a stated K, including the cancelled one
+A5 | EXACT | angle of departure from a complex open-loop pole for a given G with several poles and zeros, exact in degrees with arctangents
+A5 | CASES | all real K (positive and negative) at which the closed loop of a given G has a repeated pole
+A5 | BOUND | exact K range for which all closed-loop poles of a given third-order loop are real
+A5 | CASES | relative degree 4 loop under negative K: number of asymptotes, their angles and the centroid
+A5 | EXACT | gain placing the dominant complex poles of a third-order loop at damping ratio exactly 1/sqrt(2), and the third pole
+A5 | BOUND | exact K range for which the closed-loop poles of a type-1 second-order loop have damping ratio at least 0.5
+A6 | DEF | loop with three gain-crossover frequencies: the phase margin as the minimum over all crossovers
+A6 | BOUND | conditionally stable type-1 loop: the lower and upper gain margins (both phase crossovers) and the stable gain interval
+A6 | EXACT | phase margin to 4 significant figures of K e^{-sT}/(s(s+1)) at given K, T
+A6 | CASES | Nyquist count for a loop with an integrator and negative gain (indented contour): closed-loop RHP poles for K in each interval
+A6 | DEF | closed-loop -3 dB bandwidth of a standard second-order T(s) at given zeta, exact, not the crossover frequency
+A6 | SIGN | continuously unwrapped phase (from omega to 0) of a loop with a right-half-plane zero and a delay at a given frequency, in degrees
+A6 | BOUND | zeta values for which a resonant peak of T exists, the peak at a given zeta, and the boundary behaviour
+A6 | CASES | all gain-crossover frequencies of K(s+1)/(s^2(s+10)) at a given K, exactly
+A6 | DEF | delay margin of a loop with two gain crossovers: minimum of phase margin over crossover frequency, exact
+A6 | SIGN | Nyquist analysis of a loop with one RHP open-loop pole and gain of either sign: stable K set
+A6 | EXACT | peak sensitivity magnitude Ms of k/(s(s+1)) at a given k, 4 significant figures
+A6 | CASES | Nyquist from a table of exact L(j omega) samples (continuous time, given P): number of encirclements and closed-loop RHP poles
+A6 | BOUND | stable positive gains read from a Nyquist table with two negative-real-axis crossings
+A6 | DEF | phase margin read from a table where |L| equals 1 exactly at a tabulated frequency, with the phase given in a nonstandard branch
+A7 | CASES | all parameter values making (A,B) uncontrollable for a given 3-state system
+A7 | CASES | all parameter values making (A,C) unobservable for a given 3-state system
+A7 | DEF | controllable versus stabilizable for a 3-state system with a parameter: values where it is stabilizable but not controllable
+A7 | CASES | parameter values for which a given 3x3 A is not diagonalizable
+A7 | EXACT | an exact entry of e^{At} at t=1 for a matrix with a repeated eigenvalue
+A7 | CASES | parameter values where a given state-space model is not minimal, and the minimal order there
+A7 | SIGN | G(s)=C(sI-A)^{-1}B+D exactly for a 2-state model with negative entries and nonzero D
+A7 | BOUND | parameter range for which the Lyapunov solution P of A^T P+PA=-I is positive definite (A depends on the parameter)
+A7 | CASES | set of initial conditions whose free response stays bounded for an A with one unstable mode
+A7 | EXACT | exact zero-input output y(t) for a given 3-state model and initial state
+A7 | SIGN | observer error dynamics A-LC for a given L: eigenvalues and whether the estimate converges
+A8 | BOUND | PI control of a second-order plant: exact ki interval for stability at fixed kp
+A8 | CASES | all PD gains placing a repeated closed-loop pole for 1/(s(s+b)) with b given, and the pole location as a function of the gains
+A8 | DEF | ramp tracking error r-y (not r-Hy) of a type-1 loop with sensor H(s)=1/(tau s+1)
+A8 | SIGN | maximum phase lead and its frequency for a given lead compensator, exact
+A8 | EXACT | gain for velocity constant 10 on a type-1 plant and the resulting phase margin to 4 significant figures
+A8 | CASES | pole placement with integral action for a 2-state plant to (s+2)^3: all gains
+A8 | BOUND | exact proportional gain range for no overshoot of a second-order closed loop (zeta at least 1), equality included
+A8 | DEF | the minimal-order controller that rejects a sinusoidal disturbance at omega0 entering at the plant input for a given plant
+A8 | EXACT | ultimate gain and ultimate period of a given third-order plant under proportional control
+A8 | SIGN | steady-state output for a unit step disturbance at the plant input versus plant output under P control of a given plant
+A8 | CASES | measurable-disturbance feedforward: the exact feedforward transfer and whether it is causal and stable
+A3 | BOUND | the limit of y(t) for a given Y(s) whose closed loop has a right-half-plane pole (final value theorem misuse)
+A3 | DEF | percent overshoot relative to the final value for a second-order system with non-unit DC gain and a zero
+A3 | CASES | all times at which an underdamped step response equals its final value: exact first three
+A3 | EXACT | exact 2 percent settling time (not 4/(zeta omega_n)) of a stated response with real poles
+A3 | SIGN | initial slope and initial undershoot of the step response of a non-minimum-phase system
+A3 | CASES | steady-state error to r=t^2 for given type-1 and type-2 loops: which are finite and their values
+A2 | DEF | block diagram with two loops and a feedforward path: exact Y/R
+A2 | CASES | all values of a for which a pole-zero cancellation occurs in a given parametrized G(s)
+A2 | SIGN | Mason gain of a signal-flow graph with a positive feedback loop and a touching path
+A2 | EXACT | inverse Laplace transform with a repeated complex pole pair, exact
+A2 | BOUND | DC gain of a closed loop whose plant has a zero at the origin and controller an integrator
+A2 | EXACT | steady-state amplitude and phase of the response of a given G to sin(omega t)
+A1 | SIGN | linearization of a pendulum on a cart about the inverted equilibrium: exact A matrix
+A1 | EXACT | linearized time constant of a nonlinear tank at an operating point, 4 significant figures
+A1 | CASES | all equilibria of a given nonlinear system at input u0 and the stability of each
+A1 | DEF | RLC circuit: transfer from source voltage to capacitor current (not voltage), exact
+A1 | BOUND | the range of constant inputs for which a nonlinear plant has an equilibrium, and the boundary case
+A1 | SIGN | two-mass spring-damper system in relative coordinates: exact state matrix
+A1 | CASES | well-posedness of a loop with direct feedthrough: values of D and K making 1+DK=0, and what fails there
+A9 | BOUND | exact sample-period range for which ZOH-sampled P control of an integrator plant is stable
+A9 | EXACT | exact ZOH pulse transfer function of 1/(s(s+1)) at a given sample period
+A9 | CASES | all continuous frequencies in a stated interval that alias to a given sampled sinusoid
+A9 | DEF | discrete steady-state error to a ramp for a given discrete loop (z-domain final value with a double pole at 1)
+A9 | SIGN | a discrete pole on the negative real axis: whether any real first-order continuous system has it as its exact ZOH sample, and the minimal real continuous equivalent order
+A9 | BOUND | Tustin prewarping: the exact matched frequency and the warping of a stated frequency
+A9 | CASES | deadbeat state feedback for a given discrete 2-state system: all gains and the number of steps
+A9 | EXACT | closed-form discrete step response y[k] of a given second-order z transfer function
+A9 | CASES | discrete Nyquist count from a table of exact L(e^{j theta}) samples with one unstable open-loop pole
+A10 | DEF | describing function of an ideal relay with hysteresis: predicted limit-cycle amplitude and frequency for a given plant
+A10 | BOUND | circle criterion: the largest sector [0,k] guaranteed stable for a given plant
+A10 | EXACT | scalar LQR: exact Riccati solution, gain and closed-loop pole
+A10 | CASES | all equilibria of a loop with a saturating actuator and an unstable plant, with stability of each
+A10 | SIGN | robust stability against multiplicative uncertainty: largest uniform bound on |Delta| for a given T
+A10 | EXACT | steady-state Kalman gain and error variance of a scalar discrete system
+A10 | BOUND | Kharitonov test of an interval cubic: decide robust stability
+A10 | DEF | H2 and H-infinity norms of 1/(s+1)^2, exact
+A3 | DEF | 10-90 percent rise time of a first-order lag with a zero, exact
+A2 | CASES | all real a for which a given third-order G(s) has a zero in the right half plane
+A6 | EXACT | exact phase-crossover frequency and gain margin of K/((s+1)(s+2)(s+3)) at given K
+A8 | BOUND | proportional gain range giving steady-state step error below a stated value while stable
+A4 | DEF | BIBO stability versus asymptotic stability of a state-space model with an unobservable unstable mode
+A7 | BOUND | gain range of output feedback u=-ky for which a given 2-state system is stable
+A9 | DEF | settling in samples: exact number of samples for |y[k]-1| to stay below 2 percent for a given discrete step response
