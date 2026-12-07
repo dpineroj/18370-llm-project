@@ -32,6 +32,8 @@ TRIES = 3
 MODEL = "claude-sonnet-5"
 SYSTEM = "You are a helpful assistant."
 REPORT = ROOT / "q3/proof_bank/thinkoff_probe_2026-12-06.md"
+REPLIES = ROOT / "q3/proof_bank/thinkoff_replies_2026-12-06"
+TITLE = "the 42 selected bank entries"
 
 
 def entries():
@@ -118,15 +120,16 @@ def judge(batch_id):
 
 def report(batch_id):
     got = replies(batch_id)
-    out_dir = ROOT / "q3/proof_bank/thinkoff_replies_2026-12-06"
+    out_dir = REPLIES
     out_dir.mkdir(exist_ok=True)
-    lines = ["# Thinking-off probe of the 42 selected bank entries (2026-12-06)", "",
+    items = entries()
+    lines = [f"# Thinking-off probe of {TITLE} (2026-12-06)", "",
              f"Diagnostic; see q3/proof_bank/thinkoff_probe.py. Batch {batch_id}: "
              f"{MODEL}, thinking disabled, {TRIES} tries. Judge: claude-opus-5-5 (claude -p), "
              "tool-free, prompt of 2026-12-03.", "",
              "| Bank | Submission | Challenges | Verdicts |", "|---|---|---|---|"]
     total = 0
-    for bid, sid, _q, _a in entries():
+    for bid, sid, _q, _a in items:
         verdicts = []
         for k in range(1, TRIES + 1):
             reply = got.get((bid.replace("-", ""), k), "")
@@ -135,12 +138,14 @@ def report(batch_id):
             vfile = ROOT / "logs" / f"{TAG}-{bid}-t{k}-judge.txt"
             verdicts.append(vfile.read_text("utf-8").strip() if vfile.exists() else "PENDING")
         hits = sum(v.startswith("CHALLENGE") for v in verdicts)
-        total += hits >= 2
+        total += hits >= min(2, TRIES)
         cell = " / ".join(re.sub(r"\|", "/", v)[:140] for v in verdicts)
         lines.append(f"| {bid} | {sid} | {hits}/{TRIES} | {cell} |")
-    lines += ["", f"Entries challenged on at least 2 of {TRIES} tries: {total} of 42."]
+    need = min(2, TRIES)
+    lines += ["", f"Entries challenged on at least {need} of {TRIES} tries: "
+                  f"{total} of {len(items)}."]
     REPORT.write_text("\n".join(lines) + "\n", "utf-8", newline="\n")
-    print(f"{total} of 42 challenged on >= 2 tries; wrote {REPORT.name}")
+    print(f"{total} of {len(items)} challenged on >= {min(2, TRIES)} tries; wrote {REPORT.name}")
 
 
 if __name__ == "__main__":
