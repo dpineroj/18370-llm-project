@@ -104,7 +104,7 @@ def author():
             return n, "ok"
         return n, "FAILED"
 
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(int(sys.argv[2]) if len(sys.argv) > 2 else 2) as pool:
         for n, status in pool.map(one, enumerate(slots(), 1)):
             print(f"r{n:03d} {status}", flush=True)
 
