@@ -1,0 +1,99 @@
+# Round 4 (2026-12-09). One slot per line: AXIS-A | TRAP | task idea. First the 34 round-3 slots never
+# authored (round 3 stopped at r069), then new slots. Steering from the final diversity check: avoid
+# A3 and A6 (largest topics, Nyquist cluster), prefer tasks that are not "compute one number" (B1 is
+# the largest task type), and keep each slot a different control problem from rounds 2-3.
+A7 | BOUND | parameter range for which the infinite-horizon controllability Gramian of a stated system exists and is positive definite
+A7 | SIGN | modal form of a 2-state system with eigenvectors normalized as stated (first nonzero entry equal to 1): exact transformed B and C
+A7 | EXACT | an entry of e^{At} at t = pi/4 for a 2x2 matrix with complex eigenvalues, exact
+A7 | DEF | observer-based output-feedback controller: exact controller transfer from y to u for stated K and L
+A7 | COUNT | two identical 2-state subsystems driven by the same input: number of uncontrollable modes of the 4-state aggregate and their eigenvalues
+A8 | CHAIN | lead compensator to reach a phase margin of 50 degrees at a stated crossover frequency: exact alpha and T, then the required gain, 4 significant figures
+A8 | NUM | lag compensator that raises the velocity constant tenfold: phase lost at the original crossover frequency, degrees to 4 significant figures
+A8 | DEF | prefilter gain giving zero steady-state step error with P control of a type-0 plant (two-degree-of-freedom loop), exact
+A8 | EXACT | PID with a first-order derivative filter on a first-order plant: gains placing all closed-loop poles at a stated polynomial, exact
+A8 | BOUND | PD control of a double integrator: exact set of (kp, kd) with damping ratio at least 0.7 and natural frequency at most 4
+A8 | CASES | internal model principle: lowest-order controller giving zero steady-state error to r(t) = 1 + t for a type-0 plant, and a stabilizing choice
+A8 | SIGN | plant with negative DC gain under PI control: required signs of kp and ki and the exact stability region
+A8 | NUM | PI controller that cancels the plant pole and sets a stated crossover, then the phase margin with a stated time delay, 4 significant figures
+A8 | DEF | sensitivity of T to a plant parameter, S_a^T = (a/T) dT/da, at a stated frequency, exact
+A8 | CHAIN | state feedback with integral action on a 1-state plant: gains for stated closed-loop poles, then the peak error after a unit step load disturbance, 4 significant figures
+A8 | BOUND | P control of a plant with one right-half-plane pole p and one right-half-plane zero z > p: exact K range for stability
+A8 | EXACT | reference feedforward F(s) so that Y/R equals a stated model, with the properness check, exact
+A9 | NUM | ZOH discretization of an underdamped second-order plant: the entries of Phi and Gamma to 4 significant figures
+A9 | CHAIN | discrete P control: the gain making the closed-loop discrete poles have equivalent continuous damping 0.5, 4 significant figures
+A9 | DEF | matched pole-zero discretization with one zero at infinity mapped to z = -1 and DC gains matched: exact discrete transfer
+A9 | BOUND | ZOH-sampled P control of K/(s+a): exact sample-period range for closed-loop stability at given K, a
+A9 | COUNT | number of roots of a stated quartic outside the unit circle, via a bilinear map and Routh
+A9 | SIGN | forward Euler versus backward Euler discretization of a stable pole: the exact step size above which forward Euler is unstable, and backward Euler's pole there
+A9 | EXACT | inverse z-transform of a stated X(z) with a double pole: exact x[k]
+A9 | CASES | all sample periods T in a stated interval for which ZOH sampling of an undamped oscillator loses controllability
+A9 | NUM | steady-state amplitude and phase of the output of a stated G(z) to a sampled sinusoid, 4 significant figures
+A9 | DEF | deadbeat control of a sampled plant: output at sample instants versus the largest intersample deviation of the continuous output, 4 significant figures
+A10 | NUM | describing function of a saturation: predicted limit-cycle amplitude and frequency for a stated plant, 4 significant figures
+A10 | CHAIN | LQR on a double integrator with stated Q and R: exact Riccati solution, gains and closed-loop poles
+A10 | BOUND | small-gain theorem: largest uniform bound on |Delta| for an additive uncertainty around a stated stable loop, exact
+A10 | DEF | H-infinity norm of a lightly damped second-order system (peak not at omega_n), exact
+A10 | EXACT | Lyapunov equation A^T P + P A = -Q for a stated 2x2 and Q: exact P, then the H2 norm of a stated output
+A10 | CASES | all equilibria of a stated second-order nonlinear system and the type of each (node, saddle, focus, center by linearization)
+A10 | SIGN | ideal relay feedback around a stated plant: predicted oscillation frequency and amplitude, and whether the describing-function test predicts a stable limit cycle
+A1 | MODEL | cart with an inverted pendulum where the input is the cart velocity command through a first-order actuator lag: exact linearized A and B
+A1 | MODEL | two rotating disks coupled by a torsional shaft, motor torque on disk 1, output angle of disk 2: exact transfer function
+A1 | MODEL | RLC ladder (two loops, two capacitors, one inductor) driven by a voltage source: exact state matrix with capacitor voltages and inductor current as states
+A1 | MODEL | hydraulic tank with a valve whose outflow is k sqrt(h) and a pump inflow: linearized transfer from pump flow to level at a stated equilibrium, exact
+A1 | SIGN | mass on a rotating arm (bead on a spinning rod) with stated radial coordinate: linearized radial dynamics and whether the equilibrium r = 0 is stable
+A1 | MODEL | quarter-car with a damper between the wheel and the body and a tire spring, road height input: exact transfer from road height to body height
+A1 | CHAIN | CSTR-style first-order reaction with temperature-independent rate: equilibrium concentration at a given feed, linearized pole, then the step-response gain
+A1 | MODEL | gantry crane with a pendulum load of length l, force on the trolley: exact small-angle transfer from force to load swing angle
+A1 | DEF | block diagram with two feedback loops and a feedforward path from the reference to the inner-loop summing junction: exact Y/R by block reduction
+A1 | MODEL | armature-controlled DC motor driving a flexible load (two inertias, shaft stiffness k, no damping): exact poles of the voltage-to-load-angle transfer
+A2 | DEF | system given as a block diagram with a pole-zero cancellation between two blocks: transfer function poles versus internal (characteristic) poles, list both
+A2 | CASES | all real values of a parameter a for which G(s) = (s + a)/(s^2 + 3s + 2) has a pole-zero cancellation, and the reduced transfer for each
+A2 | COUNT | number of zeros at infinity and finite zeros of the closed-loop transfer for a stated loop with a non-proper controller made proper by a filter
+A2 | EXACT | impulse response of a stated third-order transfer with a repeated real pole and a complex pair, exact time function
+A2 | BOUND | all values of k for which the DC gain of a stated closed-loop transfer is positive and finite
+A2 | DEF | relative degree and the initial value of the second derivative of the step response of a stated transfer function, exact
+A2 | SIGN | the sign of the initial step-response slope and of the DC gain for a stated transfer with one RHP zero, and whether undershoot occurs
+A4 | CASES | Routh array with an entire row of zeros (auxiliary polynomial) for a sixth-order polynomial: all imaginary-axis roots and the count in each half-plane
+A4 | BOUND | stability region in the (K, a) plane for s^3 + a s^2 + K s + 2K: exact inequalities including whether boundary points are stable
+A4 | DEF | BIBO stability versus internal stability for a loop with an unstable pole cancelled by a controller zero: decide each and name the unstable internal map
+A4 | COUNT | number of closed-loop poles with real part greater than -1 for a stated quartic, via the shifted Routh test
+A4 | CASES | all integer gains K in a stated range for which a fourth-order characteristic polynomial is Hurwitz
+A4 | BOUND | delay margin of a first-order loop with a pure delay: exact largest delay keeping the loop stable at stated gains
+A4 | EXACT | Hermite or Hurwitz-determinant test for a cubic with a parameter: exact parameter interval for stability
+A4 | SIGN | characteristic polynomial with a negative leading coefficient after a sign flip in the feedback path: number of RHP roots
+A5 | CASES | root locus of a loop with two RHP poles and two LHP zeros: exact gain range for stability and the jw-crossing frequencies
+A5 | BOUND | negative-gain (complementary) root locus of a stated third-order loop: exact real-axis segments and the stability range of K < 0
+A5 | EXACT | angle of departure from a complex open-loop pole of a stated loop with one zero, exact in degrees as an arctan expression
+A5 | DEF | centroid and asymptote angles for a loop with relative degree 4 and a stated zero, and the gain at which the locus crosses the imaginary axis
+A5 | CASES | root locus with respect to a pole location p (not gain) for a fixed-gain loop: all p giving a double closed-loop pole
+A5 | COUNT | number of distinct breakaway points on the real axis for a stated loop with three poles and one zero, with the gains there
+A7 | CASES | all values of a parameter for which a 3-state system in companion form loses observability with a stated output matrix
+A7 | DEF | minimal realization of a stated 2x2 transfer matrix: its McMillan degree and a minimal state dimension
+A7 | EXACT | controllable canonical form transformation T for a stated 2-state (A,B): exact T and the transformed A
+A7 | BOUND | all state-feedback gains K (scalar input, 2 states) making the closed loop have both eigenvalues in Re s <= -2, exact region
+A7 | SIGN | similarity transform that swaps and negates one state: exact new (A, B, C) and the unchanged transfer function
+A7 | COUNT | number of stable, unstable and uncontrollable modes of a stated 3-state system and whether it is stabilizable
+A7 | CASES | output feedback u = -k y on a 2-state system: all k for which the closed loop is asymptotically stable, exact
+A8 | EXACT | pole placement by Ackermann for a 3-state system in non-canonical form: exact gain vector
+A8 | CASES | all PI gains (kp, ki) for which a first-order plant with delay approximated by a first-order Pade is stable, exact region
+A8 | DEF | two-degree-of-freedom controller with setpoint weighting b: exact closed-loop zero location and the step overshoot sign effect
+A8 | BOUND | P control of a type-1 third-order plant: gain range giving a ramp error below a stated value while stable, exact
+A8 | EXACT | cascade control: inner P loop gain making the inner pole three times faster, then the outer PI gains for stated outer poles
+A8 | EXACT | observer gain L placing observer poles at stated locations for a 2-state system with output y = x1 + x2, exact
+A8 | CASES | disturbance feedforward for a plant with a disturbance path: the exact ideal feedforward and whether it is proper and stable
+A9 | CASES | Jury test of a third-order discrete characteristic polynomial with a parameter: exact parameter interval for stability
+A9 | DEF | z-transform final value of a discrete closed loop with an integrator in the controller and a step disturbance: exact steady error
+A9 | BOUND | discrete PI controller on a ZOH-sampled first-order plant: exact gain region for stability at a stated sample period
+A9 | EXACT | pulse transfer of a ZOH-sampled double integrator with a delay of half a sample (modified z-transform), exact
+A9 | SIGN | aliasing: the apparent frequency and sign of phase of a sampled sinusoid above Nyquist, exact
+A9 | COUNT | number of samples to reach zero error for a deadbeat controller on a sampled third-order plant, with the exact first control values
+A10 | CASES | Lyapunov function candidate V = x^T P x for a stated 2-state linear system: all values of a parameter in P making it a valid strict Lyapunov function
+A10 | BOUND | region of attraction estimate from a quadratic Lyapunov function for a stated nonlinear system: the largest level set inside the region where Vdot < 0, exact
+A10 | DEF | sensitivity peak Ms and the guaranteed gain margin it implies (Ms/(Ms-1)) for a stated loop, exact
+A10 | EXACT | LQR for a scalar unstable plant with stated q and r: exact Riccati solution, gain, closed-loop pole and the return-difference inequality check
+A10 | CASES | Kalman filter for a scalar random walk with stated noise variances: exact steady-state error variance and gain
+A10 | SIGN | linearization of a pendulum about the upright equilibrium with friction: stability type and the eigenvalues
+A10 | COUNT | number of limit cycles predicted by the describing function for a stated relay with hysteresis around a stated plant, and their stability
+A10 | BOUND | circle criterion: the largest sector [0, k] for which absolute stability is guaranteed for a stated stable plant, exact
+A10 | DEF | Bode sensitivity integral for a plant with one RHP pole: exact value of the integral of ln|S(jw)|
+A10 | CASES | minimum-time bang-bang control of a double integrator from a stated initial state: exact switching time and total time

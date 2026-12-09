@@ -1,8 +1,6 @@
 {
-  "bank_sha256_lf": "374bcc107deb1f217e123ba2dc924f7fe0b2477c5579b94502b9cc8b1db22f0b",
-  "accepted_prefix": [
-    "Q3-001"
-  ],
+  "bank_sha256_lf": "2133831367f5cafc2d47393e2a9a84621d131975ebd43f3480ca3112be375f2a",
+  "accepted_prefix": [],
   "models": [
     {
       "model": "Codex (bank authoring)",
@@ -19,258 +17,28 @@
   ],
   "entries": [
     {
-      "bank_id": "Q3-072",
-      "submission_id": "Q3-018",
-      "labels": [
-        "A1",
-        "B3",
-        "C2",
-        "D3"
-      ]
-    },
-    {
-      "bank_id": "Q3-089",
-      "submission_id": "Q3-019",
-      "labels": [
-        "A8",
-        "B5",
-        "C2",
-        "D3"
-      ]
-    },
-    {
-      "bank_id": "Q3-121",
-      "submission_id": "Q3-020",
-      "labels": [
-        "A7",
-        "B3",
-        "C1",
-        "D2"
-      ]
-    },
-    {
-      "bank_id": "Q3-128",
-      "submission_id": "Q3-021",
-      "labels": [
-        "A5",
-        "B1",
-        "C1",
-        "D1"
-      ]
-    },
-    {
-      "bank_id": "Q3-139",
-      "submission_id": "Q3-022",
-      "labels": [
-        "A6",
-        "B2",
-        "C2",
-        "D1"
-      ]
-    },
-    {
-      "bank_id": "Q3-147",
-      "submission_id": "Q3-023",
-      "labels": [
-        "A6",
-        "B1",
-        "C1",
-        "D1"
-      ]
-    },
-    {
-      "bank_id": "Q3-168",
-      "submission_id": "Q3-024",
-      "labels": [
-        "A3",
-        "B5",
-        "C2",
-        "D3"
-      ]
-    },
-    {
-      "bank_id": "Q3-179",
-      "submission_id": "Q3-025",
-      "labels": [
-        "A3",
-        "B4",
-        "C2",
-        "D3"
-      ]
-    },
-    {
       "bank_id": "Q3-190",
-      "submission_id": "Q3-026",
+      "submission_id": "Q3-010",
       "labels": [
         "A7",
         "B2",
         "C3",
         "D2"
-      ]
-    },
-    {
-      "bank_id": "Q3-202",
-      "submission_id": "Q3-027",
-      "labels": [
-        "A3",
-        "B1",
-        "C1",
-        "D1"
-      ]
-    },
-    {
-      "bank_id": "Q3-206",
-      "submission_id": "Q3-028",
-      "labels": [
-        "A3",
-        "B5",
-        "C1",
-        "D3"
-      ]
-    },
-    {
-      "bank_id": "Q3-231",
-      "submission_id": "Q3-029",
-      "labels": [
-        "A6",
-        "B6",
-        "C1",
-        "D1"
-      ]
-    },
-    {
-      "bank_id": "Q3-235",
-      "submission_id": "Q3-030",
-      "labels": [
-        "A3",
-        "B2",
-        "C2",
-        "D3"
-      ]
-    },
-    {
-      "bank_id": "Q3-268",
-      "submission_id": "Q3-031",
-      "labels": [
-        "A5",
-        "B2",
-        "C3",
-        "D1"
-      ]
-    },
-    {
-      "bank_id": "Q3-288",
-      "submission_id": "Q3-032",
-      "labels": [
-        "A1",
-        "B2",
-        "C2",
-        "D3"
-      ]
-    },
-    {
-      "bank_id": "Q3-309",
-      "submission_id": "Q3-033",
-      "labels": [
-        "A3",
-        "B6",
-        "C3",
-        "D1"
-      ]
-    },
-    {
-      "bank_id": "Q3-315",
-      "submission_id": "Q3-034",
-      "labels": [
-        "A2",
-        "B6",
-        "C2",
-        "D1"
       ]
     },
     {
       "bank_id": "Q3-343",
-      "submission_id": "Q3-035",
+      "submission_id": "Q3-011",
       "labels": [
         "A7",
         "B4",
         "C2",
         "D2"
-      ]
-    },
-    {
-      "bank_id": "Q3-355",
-      "submission_id": "Q3-036",
-      "labels": [
-        "A7",
-        "B2",
-        "C2",
-        "D2"
-      ]
-    },
-    {
-      "bank_id": "Q3-366",
-      "submission_id": "Q3-037",
-      "labels": [
-        "A3",
-        "B3",
-        "C2",
-        "D1"
-      ]
-    },
-    {
-      "bank_id": "Q3-393",
-      "submission_id": "Q3-038",
-      "labels": [
-        "A4",
-        "B4",
-        "C2",
-        "D1"
-      ]
-    },
-    {
-      "bank_id": "Q3-442",
-      "submission_id": "Q3-039",
-      "labels": [
-        "A9",
-        "B3",
-        "C2",
-        "D3"
-      ]
-    },
-    {
-      "bank_id": "Q3-445",
-      "submission_id": "Q3-040",
-      "labels": [
-        "A9",
-        "B4",
-        "C2",
-        "D1"
-      ]
-    },
-    {
-      "bank_id": "Q3-456",
-      "submission_id": "Q3-041",
-      "labels": [
-        "A4",
-        "B3",
-        "C3",
-        "D1"
-      ]
-    },
-    {
-      "bank_id": "Q3-482",
-      "submission_id": "Q3-042",
-      "labels": [
-        "A1",
-        "B2",
-        "C2",
-        "D3"
       ]
     },
     {
       "bank_id": "Q3-486",
-      "submission_id": "Q3-043",
+      "submission_id": "Q3-012",
       "labels": [
         "A2",
         "B3",
@@ -280,7 +48,7 @@
     },
     {
       "bank_id": "Q3-488",
-      "submission_id": "Q3-044",
+      "submission_id": "Q3-013",
       "labels": [
         "A2",
         "B2",
@@ -289,78 +57,18 @@
       ]
     },
     {
-      "bank_id": "Q3-512",
-      "submission_id": "Q3-045",
-      "labels": [
-        "A8",
-        "B4",
-        "C3",
-        "D2"
-      ]
-    },
-    {
-      "bank_id": "Q3-529",
-      "submission_id": "Q3-046",
-      "labels": [
-        "A7",
-        "B4",
-        "C3",
-        "D2"
-      ]
-    },
-    {
-      "bank_id": "Q3-541",
-      "submission_id": "Q3-047",
-      "labels": [
-        "A8",
-        "B4",
-        "C3",
-        "D3"
-      ]
-    },
-    {
       "bank_id": "Q3-551",
-      "submission_id": "Q3-048",
+      "submission_id": "Q3-014",
       "labels": [
         "A8",
         "B5",
         "C3",
         "D2"
-      ]
-    },
-    {
-      "bank_id": "Q3-554",
-      "submission_id": "Q3-049",
-      "labels": [
-        "A1",
-        "B4",
-        "C3",
-        "D3"
-      ]
-    },
-    {
-      "bank_id": "Q3-557",
-      "submission_id": "Q3-050",
-      "labels": [
-        "A2",
-        "B4",
-        "C3",
-        "D1"
-      ]
-    },
-    {
-      "bank_id": "Q3-564",
-      "submission_id": "Q3-051",
-      "labels": [
-        "A9",
-        "B5",
-        "C3",
-        "D1"
       ]
     },
     {
       "bank_id": "Q3-583",
-      "submission_id": "Q3-052",
+      "submission_id": "Q3-015",
       "labels": [
         "A3",
         "B4",
@@ -370,7 +78,7 @@
     },
     {
       "bank_id": "Q3-598",
-      "submission_id": "Q3-053",
+      "submission_id": "Q3-016",
       "labels": [
         "A9",
         "B4",
@@ -379,38 +87,8 @@
       ]
     },
     {
-      "bank_id": "Q3-617",
-      "submission_id": "Q3-054",
-      "labels": [
-        "A7",
-        "B4",
-        "C2",
-        "D3"
-      ]
-    },
-    {
-      "bank_id": "Q3-628",
-      "submission_id": "Q3-055",
-      "labels": [
-        "A8",
-        "B4",
-        "C3",
-        "D1"
-      ]
-    },
-    {
-      "bank_id": "Q3-633",
-      "submission_id": "Q3-056",
-      "labels": [
-        "A6",
-        "B5",
-        "C3",
-        "D1"
-      ]
-    },
-    {
       "bank_id": "Q3-045",
-      "submission_id": "Q3-057",
+      "submission_id": "Q3-017",
       "labels": [
         "A3",
         "B4",
@@ -434,7 +112,7 @@
     },
     {
       "bank_id": "Q3-046",
-      "submission_id": "Q3-058",
+      "submission_id": "Q3-018",
       "labels": [
         "A8",
         "B5",
@@ -458,7 +136,7 @@
     },
     {
       "bank_id": "Q3-291",
-      "submission_id": "Q3-059",
+      "submission_id": "Q3-019",
       "labels": [
         "A1",
         "B2",
@@ -482,7 +160,7 @@
     },
     {
       "bank_id": "Q3-293",
-      "submission_id": "Q3-060",
+      "submission_id": "Q3-020",
       "labels": [
         "A2",
         "B2",
@@ -506,7 +184,7 @@
     },
     {
       "bank_id": "Q3-338",
-      "submission_id": "Q3-061",
+      "submission_id": "Q3-021",
       "labels": [
         "A7",
         "B2",
@@ -525,12 +203,21 @@
         {
           "model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)",
           "version": "claude-opus-5-5"
+        },
+        {
+          "model": "GPT-5.4 (OpenAI API, reasoning high; well-formedness audit and neutral adjudication that flagged the incomplete key, 2026-12-09)",
+          "version": "gpt-5.4-2026-03-05"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; completed the reference answer and wrote its check script, 2026-12-09)",
+          "version": "claude-opus-5-5"
         }
-      ]
+      ],
+      "notes": "2026-12-09: reference answer completed with the explicit matrix M (gpt-5.4 audit flag; check q3/reviews/final_2026-12-09/check_Q3-338.py PASS)."
     },
     {
       "bank_id": "Q3-364",
-      "submission_id": "Q3-062",
+      "submission_id": "Q3-022",
       "labels": [
         "A3",
         "B4",
@@ -554,7 +241,7 @@
     },
     {
       "bank_id": "Q3-365",
-      "submission_id": "Q3-063",
+      "submission_id": "Q3-023",
       "labels": [
         "A3",
         "B2",
@@ -578,7 +265,7 @@
     },
     {
       "bank_id": "Q3-439",
-      "submission_id": "Q3-064",
+      "submission_id": "Q3-024",
       "labels": [
         "A9",
         "B4",
@@ -602,7 +289,7 @@
     },
     {
       "bank_id": "Q3-518",
-      "submission_id": "Q3-065",
+      "submission_id": "Q3-025",
       "labels": [
         "A7",
         "B2",
@@ -626,7 +313,7 @@
     },
     {
       "bank_id": "Q3-523",
-      "submission_id": "Q3-066",
+      "submission_id": "Q3-026",
       "labels": [
         "A1",
         "B3",
@@ -650,7 +337,7 @@
     },
     {
       "bank_id": "Q3-535",
-      "submission_id": "Q3-067",
+      "submission_id": "Q3-027",
       "labels": [
         "A2",
         "B2",
@@ -674,7 +361,7 @@
     },
     {
       "bank_id": "Q3-537",
-      "submission_id": "Q3-068",
+      "submission_id": "Q3-028",
       "labels": [
         "A3",
         "B1",
@@ -698,7 +385,7 @@
     },
     {
       "bank_id": "Q3-543",
-      "submission_id": "Q3-069",
+      "submission_id": "Q3-029",
       "labels": [
         "A6",
         "B3",
@@ -722,7 +409,7 @@
     },
     {
       "bank_id": "Q3-546",
-      "submission_id": "Q3-070",
+      "submission_id": "Q3-030",
       "labels": [
         "A3",
         "B1",
@@ -746,7 +433,7 @@
     },
     {
       "bank_id": "Q3-601",
-      "submission_id": "Q3-071",
+      "submission_id": "Q3-031",
       "labels": [
         "A10",
         "B5",
@@ -770,7 +457,7 @@
     },
     {
       "bank_id": "Q3-604",
-      "submission_id": "Q3-072",
+      "submission_id": "Q3-032",
       "labels": [
         "A8",
         "B5",
@@ -794,7 +481,7 @@
     },
     {
       "bank_id": "Q3-608",
-      "submission_id": "Q3-073",
+      "submission_id": "Q3-033",
       "labels": [
         "A9",
         "B4",
@@ -818,7 +505,7 @@
     },
     {
       "bank_id": "Q3-623",
-      "submission_id": "Q3-074",
+      "submission_id": "Q3-034",
       "labels": [
         "A9",
         "B3",
@@ -842,7 +529,7 @@
     },
     {
       "bank_id": "Q3-625",
-      "submission_id": "Q3-075",
+      "submission_id": "Q3-035",
       "labels": [
         "A3",
         "B2",
@@ -866,7 +553,7 @@
     },
     {
       "bank_id": "R2-005",
-      "submission_id": "Q3-076",
+      "submission_id": "Q3-036",
       "labels": [
         "A4",
         "B1",
@@ -895,7 +582,7 @@
     },
     {
       "bank_id": "R2-019",
-      "submission_id": "Q3-077",
+      "submission_id": "Q3-037",
       "labels": [
         "A5",
         "B5",
@@ -924,7 +611,7 @@
     },
     {
       "bank_id": "R2-024",
-      "submission_id": "Q3-078",
+      "submission_id": "Q3-038",
       "labels": [
         "A6",
         "B4",
@@ -953,7 +640,7 @@
     },
     {
       "bank_id": "R2-032",
-      "submission_id": "Q3-079",
+      "submission_id": "Q3-039",
       "labels": [
         "A6",
         "B4",
@@ -982,7 +669,7 @@
     },
     {
       "bank_id": "R2-050",
-      "submission_id": "Q3-080",
+      "submission_id": "Q3-040",
       "labels": [
         "A8",
         "B1",
@@ -1011,7 +698,7 @@
     },
     {
       "bank_id": "R2-074",
-      "submission_id": "Q3-081",
+      "submission_id": "Q3-041",
       "labels": [
         "A1",
         "B2",
@@ -1040,7 +727,7 @@
     },
     {
       "bank_id": "R2-081",
-      "submission_id": "Q3-082",
+      "submission_id": "Q3-042",
       "labels": [
         "A9",
         "B1",
@@ -1069,7 +756,7 @@
     },
     {
       "bank_id": "R3-006",
-      "submission_id": "Q3-083",
+      "submission_id": "Q3-043",
       "labels": [
         "A1",
         "B2",
@@ -1098,7 +785,7 @@
     },
     {
       "bank_id": "R3-010",
-      "submission_id": "Q3-084",
+      "submission_id": "Q3-044",
       "labels": [
         "A1",
         "B2",
@@ -1127,7 +814,7 @@
     },
     {
       "bank_id": "R3-022",
-      "submission_id": "Q3-085",
+      "submission_id": "Q3-045",
       "labels": [
         "A3",
         "B1",
@@ -1156,7 +843,7 @@
     },
     {
       "bank_id": "R3-023",
-      "submission_id": "Q3-086",
+      "submission_id": "Q3-046",
       "labels": [
         "A3",
         "B1",
@@ -1185,7 +872,7 @@
     },
     {
       "bank_id": "R3-027",
-      "submission_id": "Q3-087",
+      "submission_id": "Q3-047",
       "labels": [
         "A3",
         "B1",
@@ -1214,7 +901,7 @@
     },
     {
       "bank_id": "R3-032",
-      "submission_id": "Q3-088",
+      "submission_id": "Q3-048",
       "labels": [
         "A3",
         "B1",
@@ -1243,7 +930,7 @@
     },
     {
       "bank_id": "R3-045",
-      "submission_id": "Q3-089",
+      "submission_id": "Q3-049",
       "labels": [
         "A5",
         "B1",
@@ -1272,7 +959,7 @@
     },
     {
       "bank_id": "R3-050",
-      "submission_id": "Q3-090",
+      "submission_id": "Q3-050",
       "labels": [
         "A5",
         "B1",
@@ -1301,7 +988,7 @@
     },
     {
       "bank_id": "R3-053",
-      "submission_id": "Q3-091",
+      "submission_id": "Q3-051",
       "labels": [
         "A6",
         "B1",
@@ -1330,7 +1017,7 @@
     },
     {
       "bank_id": "R3-056",
-      "submission_id": "Q3-092",
+      "submission_id": "Q3-052",
       "labels": [
         "A6",
         "B5",
@@ -1359,7 +1046,7 @@
     },
     {
       "bank_id": "R3-062",
-      "submission_id": "Q3-093",
+      "submission_id": "Q3-053",
       "labels": [
         "A6",
         "B1",
@@ -1388,7 +1075,7 @@
     },
     {
       "bank_id": "R3-068",
-      "submission_id": "Q3-094",
+      "submission_id": "Q3-054",
       "labels": [
         "A7",
         "B3",
@@ -1414,11 +1101,273 @@
           "version": "claude-opus-5-5"
         }
       ]
+    },
+    {
+      "bank_id": "R4-009",
+      "submission_id": "Q3-055",
+      "labels": [
+        "A8",
+        "B5",
+        "C2",
+        "D1"
+      ],
+      "miss": "substantive",
+      "models": [
+        {
+          "model": "Claude Opus 5.5 (claude -p; round-4 authoring: question, reference answer, independent check script, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Sonnet 5 (claude -p, thinking off via MAX_THINKING_TOKENS=0; stand-in screen, up to 3 tries; first-pass judge)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; final judge, red team, blind solve, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection, labels and miss tags, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "R4-015",
+      "submission_id": "Q3-056",
+      "labels": [
+        "A8",
+        "B5",
+        "C2",
+        "D2"
+      ],
+      "miss": "last-digit",
+      "models": [
+        {
+          "model": "Claude Opus 5.5 (claude -p; round-4 authoring: question, reference answer, independent check script, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Sonnet 5 (claude -p, thinking off via MAX_THINKING_TOKENS=0; stand-in screen, up to 3 tries; first-pass judge)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; final judge, red team, blind solve, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection, labels and miss tags, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "R4-019",
+      "submission_id": "Q3-057",
+      "labels": [
+        "A9",
+        "B5",
+        "C2",
+        "D1"
+      ],
+      "miss": "last-digit",
+      "models": [
+        {
+          "model": "Claude Opus 5.5 (claude -p; round-4 authoring: question, reference answer, independent check script, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Sonnet 5 (claude -p, thinking off via MAX_THINKING_TOKENS=0; stand-in screen, up to 3 tries; first-pass judge)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; final judge, red team, blind solve, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection, labels and miss tags, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "R4-020",
+      "submission_id": "Q3-058",
+      "labels": [
+        "A9",
+        "B2",
+        "C2",
+        "D1"
+      ],
+      "miss": "substantive",
+      "models": [
+        {
+          "model": "Claude Opus 5.5 (claude -p; round-4 authoring: question, reference answer, independent check script, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Sonnet 5 (claude -p, thinking off via MAX_THINKING_TOKENS=0; stand-in screen, up to 3 tries; first-pass judge)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; final judge, red team, blind solve, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection, labels and miss tags, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "R4-030",
+      "submission_id": "Q3-059",
+      "labels": [
+        "A10",
+        "B4",
+        "C3",
+        "D1"
+      ],
+      "miss": "substantive",
+      "models": [
+        {
+          "model": "Claude Opus 5.5 (claude -p; round-4 authoring: question, reference answer, independent check script, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Sonnet 5 (claude -p, thinking off via MAX_THINKING_TOKENS=0; stand-in screen, up to 3 tries; first-pass judge)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; final judge, red team, blind solve, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection, labels and miss tags, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "R4-034",
+      "submission_id": "Q3-060",
+      "labels": [
+        "A10",
+        "B1",
+        "C3",
+        "D1"
+      ],
+      "miss": "substantive",
+      "models": [
+        {
+          "model": "Claude Opus 5.5 (claude -p; round-4 authoring: question, reference answer, independent check script, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Sonnet 5 (claude -p, thinking off via MAX_THINKING_TOKENS=0; stand-in screen, up to 3 tries; first-pass judge)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; final judge, red team, blind solve, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection, labels and miss tags, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "R4-062",
+      "submission_id": "Q3-061",
+      "labels": [
+        "A5",
+        "B1",
+        "C2",
+        "D1"
+      ],
+      "miss": "substantive",
+      "models": [
+        {
+          "model": "Claude Opus 5.5 (claude -p; round-4 authoring: question, reference answer, independent check script, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Sonnet 5 (claude -p, thinking off via MAX_THINKING_TOKENS=0; stand-in screen, up to 3 tries; first-pass judge)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; final judge, red team, blind solve, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection, labels and miss tags, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "R4-085",
+      "submission_id": "Q3-062",
+      "labels": [
+        "A9",
+        "B5",
+        "C3",
+        "D1"
+      ],
+      "miss": "substantive",
+      "models": [
+        {
+          "model": "Claude Opus 5.5 (claude -p; round-4 authoring: question, reference answer, independent check script, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Sonnet 5 (claude -p, thinking off via MAX_THINKING_TOKENS=0; stand-in screen, up to 3 tries; first-pass judge)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; final judge, red team, blind solve, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection, labels and miss tags, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        }
+      ]
+    },
+    {
+      "bank_id": "R4-094",
+      "submission_id": "Q3-063",
+      "labels": [
+        "A6",
+        "B1",
+        "C3",
+        "D1"
+      ],
+      "miss": "substantive",
+      "models": [
+        {
+          "model": "Claude Opus 5.5 (claude -p; round-4 authoring: question, reference answer, independent check script, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Sonnet 5 (claude -p, thinking off via MAX_THINKING_TOKENS=0; stand-in screen, up to 3 tries; first-pass judge)",
+          "version": "claude-sonnet-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (claude -p; final judge, red team, blind solve, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        },
+        {
+          "model": "Claude Opus 5.5 (Claude Code; selection, labels and miss tags, 2026-12-09)",
+          "version": "claude-opus-5-5"
+        }
+      ]
     }
   ],
   "extra_banks": {
     "q3/round2/questions.md": "5bddd6a93bc010efbde3bff2ed6be8ee8bd467cde312e6dc0256ad123d9f4643",
-    "q3/round3/questions.md": "f5d66e1326752a9e339a1ea3c03bdb21b72a50f2f257c54b18f2f888b1beb1af"
+    "q3/round3/questions.md": "f5d66e1326752a9e339a1ea3c03bdb21b72a50f2f257c54b18f2f888b1beb1af",
+    "q3/round4/questions.md": "a8849b7613492bba135a3176bfbe6bfd28b5f8990403fc31d0daa3ee8f161631"
   },
   "withdrawn": [
     {
@@ -1440,6 +1389,176 @@
       "bank_id": "Q3-600",
       "date": "2026-12-08",
       "reason": "MALFORMED in final gpt-5.4 audit and neutral adjudication (q3/reviews/final_2026-12-08/adjudication.md)"
+    },
+    {
+      "bank_id": "Q3-072",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-089",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-121",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-128",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-139",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-147",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-168",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-179",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-202",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-206",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-231",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-235",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-268",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-288",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-309",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-315",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-355",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-366",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-393",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-442",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-445",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-456",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-482",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-512",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-529",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-541",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-554",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-557",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-564",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-617",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-633",
+      "date": "2026-12-09",
+      "reason": "Sonnet 5 thinking-off stand-in wrong on fewer than 2 of 3 tries (logs/q3bank-thinkoff-*-judge.txt)"
+    },
+    {
+      "bank_id": "Q3-628",
+      "date": "2026-12-09",
+      "reason": "MALFORMED in final gpt-5.4 audit and neutral adjudication (q3/reviews/final_2026-12-09/adjudication.md): S=1 case depends on whether C=0 counts as strictly proper"
+    },
+    {
+      "bank_id": "R4-018",
+      "date": "2026-12-09",
+      "reason": "last-digit miss (does not count toward threshold) dropped to keep the official B1 share under 35% (R3) after Q3-628 was withdrawn"
+    },
+    {
+      "bank_id": "R4-026",
+      "date": "2026-12-09",
+      "reason": "last-digit miss (does not count toward threshold) dropped to keep the official B1 share under 35% (R3) after Q3-628 was withdrawn"
     }
   ]
 }

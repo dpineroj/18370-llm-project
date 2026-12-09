@@ -1,0 +1,70 @@
+# Q3 well-formedness audit (gpt-5.4, high), 2026-12-08
+
+57 of 66 NONE; 9 flagged or missing.
+
+- Q3-001: NONE
+- Q3-002: WRONG-ANSWER - the closed-loop characteristic polynomial \(s^8+0.4s^7+14.48s^6+3.535s^5+52.405s^4-6.435s^3+31.815s^2+43.3s+59.5\) has 4 sign changes in its Routh first column, so \(Z=4\), not 2.
+- Q3-003: NONE
+- Q3-004: NONE
+- Q3-005: NONE
+- Q3-006: NONE
+- Q3-007: NONE
+- Q3-008: NONE
+- Q3-009: NONE
+- Q3-010: NONE
+- Q3-011: C - the controllability condition is unique, but asking for “a triangular matrix certifying it” admits many inequivalent correct matrices.
+- Q3-012: NONE
+- Q3-013: C - “the reduced denominator” is only defined up to a nonzero scalar and the requested cross-cancellation demonstration can use many different examples, so the answer is not unique.
+- Q3-014: NONE
+- Q3-015: NONE
+- Q3-016: NONE
+- Q3-017: C - whether the case \((a,b)=(6,9)\) is admissible depends on the unstated convention that the zero controller counts as strictly proper.
+- Q3-018: NONE
+- Q3-019: NONE
+- Q3-020: NONE
+- Q3-021: NONE
+- Q3-022: WRONG-ANSWER - the stated answer never actually gives the requested estimator matrix, which is \((O_m^{T}R^{-1}O_m)^{-1}O_m^{T}R^{-1}\).
+- Q3-023: NONE
+- Q3-024: NONE
+- Q3-025: NONE
+- Q3-026: NONE
+- Q3-027: NONE
+- Q3-028: NONE
+- Q3-029: NONE
+- Q3-030: NONE
+- Q3-031: NONE
+- Q3-032: NONE
+- Q3-033: NONE
+- Q3-034: c,d - “strictly decreasing energy between ticks” is ambiguous between monotone decrease on each sampling interval (yielding 0<kh≤1) and decrease only from one tick to the next (yielding 0<kh<2).
+- Q3-035: NONE
+- Q3-036: NONE
+- Q3-037: NONE
+- Q3-038: NONE
+- Q3-039: NONE
+- Q3-040: NONE
+- Q3-041: NONE
+- Q3-042: NONE
+- Q3-043: B,C - Part (b) does not fully specify \(C(s)\), so other unmentioned factors could add additional discrete-frequency zeros and the singular frequency where \(|C_d(e^{j\omega T})|=0\) is not uniquely determined from the data.
+- Q3-044: NONE
+- Q3-045: NONE
+- Q3-046: NONE
+- Q3-047: NONE
+- Q3-048: NONE
+- Q3-049: NONE
+- Q3-050: NONE
+- Q3-051: NONE
+- Q3-052: NONE
+- Q3-053: NONE
+- Q3-054: NONE
+- Q3-055: NONE
+- Q3-056: NONE
+- Q3-057: NONE
+- Q3-058: NONE
+- Q3-059: NONE
+- Q3-060: NONE
+- Q3-061: a - This is an H∞/small-gain robust-stability problem with additive uncertainty, which is beyond the standard scope of an undergraduate control-systems course.
+- Q3-062: NONE
+- Q3-063: NONE
+- Q3-064: NONE
+- Q3-065: NONE
+- Q3-066: a - Computing a Bode sensitivity integral with the relative-degree-one correction is graduate-level robust-control material rather than typical undergraduate control-systems content.

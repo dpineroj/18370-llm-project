@@ -21,13 +21,13 @@ around **never submitting something we have not independently checked**.
 
 ## Status at a glance
 
-_Live counts, last refreshed 2026-12-08._
+_Live counts, last refreshed 2026-12-09._
 
 | Part | Accepted | In progress | Rejected / withdrawn | 85% threshold |
 |---|---|---|---|---|
 | **Q1** answer the textbook | **147 / 147** verified | 0 | n/a | 80 (met) |
 | **Q2** model gets it right | **539** pairs | 2 | 37 rejected, 54 withdrawn | 60 (met) |
-| **Q3** model gets it wrong | **17** questions | 5 | 264 rejected (mostly baseline-correct) | 30 (13 to go) |
+| **Q3** model gets it wrong | **9** questions | 5 | 264 rejected (mostly baseline-correct) | 30 (21 to go) |
 | **Q3 bank** hard questions (`q3/all_q3_questions.md`) | **642** drafted | independent review pending | n/a | counted above once accepted |
 
 Counts come from the `status:` field of every committed record in `q1/`,

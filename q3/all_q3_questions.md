@@ -4610,7 +4610,11 @@ A real discrete autonomous system has $x_{k+1}=Ax_k,y_k=Cx_k$ with state dimensi
 Suppose $O_m$ has full column rank and additive measurement noise has known positive definite covariance $R$. Derive the matrix mapping each stacked measurement $Y$ to the minimizer of $(Y-O_m x)^T R^{-1}(Y-O_m x)$.
 
 **Correct Answer:**
-The strictly convex objective $(Y-O_mx)^TR^{-1}(Y-O_mx)$ has normal equation $O_m^TR^{-1}O_mx=O_m^TR^{-1}Y$. Its coefficient is positive definite; inversion gives the unique weighted least-squares map.
+The strictly convex objective $(Y-O_mx)^TR^{-1}(Y-O_mx)$ has normal equation $O_m^TR^{-1}O_mx=O_m^TR^{-1}Y$. Its coefficient is positive definite; inversion gives the unique weighted least-squares map. The map is
+
+$$
+M=(O_m^TR^{-1}O_m)^{-1}O_m^TR^{-1},\qquad \hat x=MY.
+$$
 
 **Topic:**
 Observable image and finite data

@@ -42,6 +42,11 @@ if len(sys.argv) > 2 and sys.argv[1] == "--round":
     del sys.argv[1:3]
 R = ROUND.removeprefix("round")
 TAG = f"q3r{R}-thinkoff"
+# --gate (user decision 2026-12-09, usage saving): stop after a SOLVED t1; send t2/t3 only
+# when t1 is wrong. Items stopped this way are recorded as "solved on t1 (gate)".
+GATE = "--gate" in sys.argv
+if GATE:
+    sys.argv.remove("--gate")
 MODEL = "claude-sonnet-5"
 TRIES = 3
 CLAUDE = shutil.which("claude") or "claude"
@@ -151,7 +156,7 @@ def screen_item(item, work):
     wrong = 0
     try:
         for k in range(1, TRIES + 1):
-            if wrong >= 2 or wrong + (TRIES - k + 1) < 2:
+            if wrong >= 2 or wrong + (TRIES - k + 1) < 2 or (GATE and k == 2 and wrong == 0):
                 break
             wrong += judge(bid, k, q, a, send(bid, k, q, work), work).startswith("CHALLENGE")
     except Stop as exc:
@@ -189,11 +194,13 @@ def report():
             if v.exists():
                 verdicts.append(v.read_text("utf-8").strip())
         wrong = sum(v.startswith("CHALLENGE") for v in verdicts)
-        decided = wrong >= 2 or wrong + (TRIES - len(verdicts)) < 2
+        gated = GATE and len(verdicts) == 1 and wrong == 0
+        decided = wrong >= 2 or wrong + (TRIES - len(verdicts)) < 2 or gated
         pending += not decided
         total += wrong >= 2
         cell = " / ".join(re.sub(r"\|", "/", v)[:140] for v in verdicts) or "PENDING"
-        lines.append(f"| {bid} | {wrong} | {len(verdicts)}{'' if decided else ' (pending)'} "
+        note = " (gate: solved on t1)" if gated else "" if decided else " (pending)"
+        lines.append(f"| {bid} | {wrong} | {len(verdicts)}{note} "
                      f"| {cell} |")
     lines += ["", f"Qualifying (wrong on >= 2 tries): {total} of {len(items)}; "
                   f"undecided: {pending}."]
