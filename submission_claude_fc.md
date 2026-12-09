@@ -25,11 +25,13 @@ models:
       single shot), Claude Sonnet 5.5 (single prompt via Claude Code subagent, no
       tools), Claude Sonnet 5.5 (single prompt via Claude Code, file write for reply
       capture), GPT-4.1 (OpenAI Batch API, single shot), GPT-4.1 mini (blind reviewer),
-      GPT-6.2 Astra (blind solve and red-team review), GPT-6.2 Sol (fresh Codex CLI
-      session), OpenAI Codex, OpenAI Codex (author and verifier), gpt-6.2-astra
+      GPT-5.4 (OpenAI API, reasoning high; well-formedness and answer audit of the
+      final set, official diversity prompt), GPT-6.2 Astra (blind solve and red-team
+      review), GPT-6.2 Sol (fresh Codex CLI session), OpenAI Codex, OpenAI Codex (author
+      and verifier), gpt-6.2-astra
     version: claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-sonnet-5-5,
       claude-sonnet-5-5, claude-sonnet-5-5, gpt-4.1-2025-04-14, gpt-4.1-mini-2025-04-14,
-      gpt-6.2-astra, gpt-6.2-sol, unrecorded, GPT-6, gpt-6.2-astra
+      gpt-5.4-2026-03-05, gpt-6.2-astra, gpt-6.2-sol, unrecorded, GPT-6, gpt-6.2-astra
   question_3:
     name: 'Claude Opus 5.5 (Claude Code; completed the reference answer and wrote
       its check script, 2026-12-09), Claude Opus 5.5 (Claude Code; reference correction
@@ -53,12 +55,13 @@ models:
       stand-in screen, up to 3 tries; first-pass judge), Codex (bank authoring), Codex
       (independent blind solve), Codex (red team and key review), GPT-5.4 (OpenAI
       API, reasoning high; well-formedness audit and neutral adjudication that flagged
-      the incomplete key, 2026-12-09)'
+      the incomplete key, 2026-12-09), GPT-5.4 (OpenAI API, reasoning high; well-formedness
+      audit, neutral adjudication, official diversity prompt)'
     version: claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5,
       claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5,
       claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-sonnet-5, claude-sonnet-5,
       claude-sonnet-5, claude-sonnet-5, claude-sonnet-5, GPT-6, gpt-6.2-sol, gpt-6.2-astra,
-      gpt-5.4-2026-03-05
+      gpt-5.4-2026-03-05, gpt-5.4-2026-03-05
 ```
 
 **Model disclosures**
@@ -120,6 +123,7 @@ Recorded provenance for included answers; null means not recorded.
 - {"model": "Claude Sonnet 5.5 (single prompt via Claude Code subagent, no tools)", "version": "claude-sonnet-5-5"}
 - {"model": "Claude Sonnet 5.5 (single prompt via Claude Code, file write for reply capture)", "version": "claude-sonnet-5-5"}
 - {"model": "GPT-4.1 (OpenAI Batch API, single shot)", "version": "gpt-4.1-2025-04-14"}
+- {"model": "GPT-5.4 (OpenAI API, reasoning high; well-formedness and answer audit of the final set, official diversity prompt)", "version": "gpt-5.4-2026-03-05"}
 - {"model": "GPT-6.2 Sol (fresh Codex CLI session)", "version": "gpt-6.2-sol"}
 - {"model": "gpt-6.2-astra", "version": "gpt-6.2-astra"}
 
@@ -150,6 +154,7 @@ Recorded provenance for included answers; null means not recorded.
 - {"model": "Codex (independent blind solve)", "version": "gpt-6.2-sol"}
 - {"model": "Codex (red team and key review)", "version": "gpt-6.2-astra"}
 - {"model": "GPT-5.4 (OpenAI API, reasoning high; well-formedness audit and neutral adjudication that flagged the incomplete key, 2026-12-09)", "version": "gpt-5.4-2026-03-05"}
+- {"model": "GPT-5.4 (OpenAI API, reasoning high; well-formedness audit, neutral adjudication, official diversity prompt)", "version": "gpt-5.4-2026-03-05"}
 
 ## How to fill in this file
 

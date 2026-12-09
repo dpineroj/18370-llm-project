@@ -32,3 +32,9 @@ diversity:
 # Reasoning models reject a temperature setting; it is omitted.
 api_model: gpt-6.2-astra
 api_reasoning_effort: high
+
+# Models that reviewed the whole submitted set (2026-12-04 final checks,
+# q2/reviews/openai_full_2026-12-04/final); disclosed by tools/submission.py.
+set_reviewers:
+  - model: GPT-5.4 (OpenAI API, reasoning high; well-formedness and answer audit of the final set, official diversity prompt)
+    version: gpt-5.4-2026-03-05

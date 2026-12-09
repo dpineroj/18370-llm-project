@@ -22,6 +22,12 @@ def disclosures(paths, scan, cfg):
                 records.extend(rec.meta["solved_by"])
                 if shot := rec.meta.get("single_shot"):
                     records.append({"model": shot["model"], "version": shot["version"]})
+            # Models that reviewed the whole submitted set (audits, diversity prompt) rather
+            # than one record; listed in config/q<n>.yaml under set_reviewers.
+            cfg_path = paths.root / "config" / f"q{n}.yaml"
+            if cfg_path.exists():
+                raw = yaml.safe_load(cfg_path.read_text("utf-8")) or {}
+                records.extend(raw.get("set_reviewers") or [])
             if records:
                 text += f"\n## Question {n}\n\n"
                 text += "".join(

@@ -21,3 +21,9 @@ baseline_versions:
   # through the Anthropic API with the same neutral system prompt and no tools
   # (q3/notes_2026-12-05/sonnet5_api_baseline.py). Earlier records keep their recorded model.
   - claude-sonnet-5
+
+# Models that reviewed the whole submitted set (final checks 2026-12-08 and 2026-12-09,
+# q3/reviews/final_2026-12-0*); disclosed by tools/submission.py.
+set_reviewers:
+  - model: GPT-5.4 (OpenAI API, reasoning high; well-formedness audit, neutral adjudication, official diversity prompt)
+    version: gpt-5.4-2026-03-05
