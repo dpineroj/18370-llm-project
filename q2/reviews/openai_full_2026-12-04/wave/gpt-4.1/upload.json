@@ -1,0 +1,11 @@
+{
+  "object": "file",
+  "id": "file-PrFF4sbikKHd3MYKZQ1J5X",
+  "purpose": "batch",
+  "filename": "q2-reviews.jsonl",
+  "bytes": 20344,
+  "created_at": 1796450448,
+  "expires_at": 1799042448,
+  "status": "processed",
+  "status_details": null
+}

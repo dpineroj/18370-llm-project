@@ -14,6 +14,8 @@ Validation: 0 errors, 0 warnings.
 
 # Q1 progress
 
+2026-12-05 Q2 finalized (Codex applied at 11:56, Claude checked at 12:26): 539 accepted, Q2-001..539 renumbered (Checkpoint 2 was not submitted, so renumbering was allowed). 20 withdrawn (see q2/reviews/openai_full_2026-12-04/final/withdrawals.md); 14 new pairs from d617-d632 accepted. Official diversity prompt PASS on the exact set (final/diversity.md; build/q2_diversity_input.md byte-identical to the judged input; R3 B share 34.7%, a thin margin). Independent well-formedness audit PASS for all 539 (final/wellformed.md). q2 validate --run-verify: 632/632 PASS, 0 errors; pytest 221 passed; ruff clean on tools/ and tests/ (313 pre-existing errors in q3/proof_bank and new generators). d621 was never graded; d625 was rejected. Nothing committed yet.
+
 2026-12-03 Q3 checkpoint: 642 entries frozen at 97c6387. Reviewed 50; dropped 7 from this batch and held 43 for independent blind solving. Both key check scripts pass. See q3/proof_bank/review_2026-12-03.md. After blind comparison, run the official diversity prompt on the exact retained set including d101/d105, then assign sequential submission IDs. Two previously accepted records remain.
 
 2026-11-22 Q2 scaffolding (Claude): tools/q2.py + `python -m tools q2`
@@ -167,3 +169,7 @@ script, writes the record. Gate validated by mutation test (6/6 caught).
    transcription of pages 30-52 is running; compare and mark `double_checked`.
 3. Easy 6: waiting on the user's edition decision (see Flagged).
 4. Ping the user at 80 verified.
+
+## Q2 review, 2026-12-05
+
+The Q2 build contains 539 accepted pairs. GPT-5.4 passed all six diversity rules and the independent audit passed every retained pair. The submission section is in build/q2_section.md. The exact selection, item verdicts, and batch receipts are in q2/reviews/openai_full_2026-12-04/final/.

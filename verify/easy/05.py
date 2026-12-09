@@ -111,10 +111,12 @@ middle_at_high_edge = 45 + 45 * np.log10(10)
 c.check("middle line exact at w=a, 0 at a/10, 90 at 10a",
         abs(middle_at_one - np.degrees(np.arctan(1))) < 1e-12
         and abs(middle_at_low_edge) < 1e-12 and abs(middle_at_high_edge - 90) < 1e-12, "")
-# piecewise approximation continuity
-phase_left_edge = 45 - 45
-phase_right_edge = 45 + 45
-c.check("phase approx continuous at a/10 and 10a", abs(phase_left_edge - 0) < 1e-12 and abs(phase_right_edge - 90) < 1e-12, "")
+# Compare adjacent samples of the actual piecewise approximation at both joins.
+phase_approx = np.where(b1, 0.0, np.where(b3, 90.0, mid_line))
+join_indices = np.flatnonzero(np.diff(b1) | np.diff(b3))
+max_step = 45 * np.max(np.diff(np.log10(grid)))
+c.check("no jump at either phase approximation join",
+        len(join_indices) == 2 and np.all(np.abs(np.diff(phase_approx)[join_indices]) <= max_step + 1e-12))
 
 # interior extrema: independent optimizer (scalar bounded) + sympy stationary points
 def err_mid(lx):
@@ -148,7 +150,6 @@ c.check("limit x->0 phase -> 0, x->inf phase -> 90",
 mag_err_dB_all = 20 * np.max(np.abs(errpiece))
 c.check("overall magnitude approx within ~3.01 dB",
         mag_err_dB_all <= 3.0103 + 1e-6, f"{mag_err_dB_all:.5f} dB")
-phase_approx = np.where(b1, 0.0, np.where(b3, 90.0, mid_line))
 c.check("overall phase approx within ~5.71 deg",
         np.max(np.abs(P - phase_approx)) <= bound + 1e-6, f"{np.max(np.abs(P - phase_approx)):.5f}")
 

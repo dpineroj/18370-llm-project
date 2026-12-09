@@ -2,7 +2,6 @@
 
 This guide assumes no experience with model APIs, batch jobs or experiment tooling. Follow the
 steps in order. Steps 1 and 2 cost nothing. Step 3 makes at most 8 paid model calls.
-
 For the design behind the harness, see [docs/design.md](docs/design.md). For a compact
 command reference, see [README.md](README.md).
 

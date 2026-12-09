@@ -110,7 +110,9 @@ c.check("origin_attracting", bool(np.linalg.norm(x_final) < 1e-2), f"||x(5)|| = 
 c.check("negative_control_V1_fails", bool(b_val_unstable**2 > 4 * a_val * c_val), "b=3 fails b^2 <= 4ac")
 
 # V_2 is undefined at c = a
-c_equal_a_gap = 1.0 - 1.0
-c.check("negative_control_V2_singularity", bool(c_equal_a_gap == 0.0), "c = a causes division by zero in V2")
+V2_at_unit_state = V2.subs({x1: 1, x2: 0, b_sym: 1})
+c.check("negative_control_V2_singularity",
+        sp.limit(V2_at_unit_state, c_sym, a_sym) == sp.oo,
+        "V2 at (1,0) diverges as c approaches a for b=1")
 
 c.finish()

@@ -1,0 +1,40 @@
+{
+  "id": "batch_6b13a89336e481908bb470d1c6fa73da",
+  "object": "batch",
+  "endpoint": "/v1/chat/completions",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "errors": null,
+  "input_file_id": "file-9fvTmgbkFtb2CTd54j2yrF",
+  "completion_window": "24h",
+  "status": "completed",
+  "output_file_id": "file-7Ej3RMUViZz5msChvYPMUm",
+  "error_file_id": null,
+  "created_at": 1796450451,
+  "in_progress_at": 1796450452,
+  "expires_at": 1796536851,
+  "finalizing_at": 1796450632,
+  "completed_at": 1796450633,
+  "failed_at": null,
+  "expired_at": null,
+  "cancelling_at": null,
+  "cancelled_at": null,
+  "request_counts": {
+    "total": 16,
+    "completed": 16,
+    "failed": 0
+  },
+  "usage": {
+    "input_tokens": 1642,
+    "output_tokens": 23203,
+    "total_tokens": 24845,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "metadata": {
+    "review": "Q2 full diversity and wellformed 2026-12-04"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "chatcmpl-EszUusuJ1Pm83R2fjid9QVRqk9EOY",
+  "model": "gpt-5.4-2026-03-05",
+  "usage": {
+    "prompt_tokens": 593,
+    "completion_tokens": 4964,
+    "total_tokens": 5557,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4766,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  }
+}

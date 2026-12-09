@@ -1,0 +1,18 @@
+[
+  {
+    "vid": "controllability",
+    "role": "familiar",
+    "question": "A continuous-time plant obeys xdot = Ax + B(v)u, with A = diag(1,-2) and B(v) = (v+2,v-2)^T. The dial v can be any integer from -3 through 3, inclusive. At how many dial settings is the plant controllable? Give one integer.",
+    "correct": 5,
+    "remembered": 5,
+    "second_route": 5
+  },
+  {
+    "vid": "stabilization",
+    "role": "changed",
+    "question": "A continuous-time plant obeys xdot = Ax + B(v)u, with A = diag(1,-2) and B(v) = (v+2,v-2)^T. The dial v can be any integer from -3 through 3, inclusive. At how many dial settings can a constant state-feedback gain make every initial state decay to zero? Give one integer.",
+    "correct": 6,
+    "remembered": 5,
+    "second_route": 6
+  }
+]

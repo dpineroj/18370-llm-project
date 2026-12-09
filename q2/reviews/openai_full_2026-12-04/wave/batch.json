@@ -1,0 +1,140 @@
+{
+  "id": "batch_6b13470d405881909ba16a31b193574c",
+  "object": "batch",
+  "endpoint": "/v1/chat/completions",
+  "model": null,
+  "errors": {
+    "object": "list",
+    "data": [
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 2
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 5
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 8
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 11
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 14
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 17
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 20
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 23
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 26
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 29
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 32
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 35
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 38
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 41
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 44
+      },
+      {
+        "code": "mismatched_model",
+        "message": "The model for this request does not match the rest of the batch. Each batch must contain requests for a single model.",
+        "param": "body.model",
+        "line": 47
+      }
+    ]
+  },
+  "input_file_id": "file-CRAmZSpSSw3d8BEKuWy8yC",
+  "completion_window": "24h",
+  "status": "failed",
+  "output_file_id": null,
+  "error_file_id": null,
+  "created_at": 1796425485,
+  "in_progress_at": null,
+  "expires_at": 1796511885,
+  "finalizing_at": null,
+  "completed_at": null,
+  "failed_at": 1796425486,
+  "expired_at": null,
+  "cancelling_at": null,
+  "cancelled_at": null,
+  "request_counts": {
+    "total": 0,
+    "completed": 0,
+    "failed": 0
+  },
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "input_tokens_details": {
+      "cached_tokens": 0
+    },
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "metadata": {
+    "review": "Q2 full diversity and wellformed 2026-12-04"
+  }
+}

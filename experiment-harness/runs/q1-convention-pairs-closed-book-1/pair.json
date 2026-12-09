@@ -1,0 +1,12 @@
+﻿[
+  {
+    "rule": "original Ziegler-Nichols",
+    "question": "A commissioning sheet records critical proportional gain 5 and critical period 3 s. The controller was set using the original Ziegler-Nichols frequency-response PI tuning rule in Astrom and Murray, Feedback Systems, first edition, section 10.3. The plant has finite positive static gain, whose value was not recorded. Can the parallel-form integral gain be reconstructed uniquely? Give its value if so. Otherwise identify the missing measurement and show two compatible gain settings. The commissioning manual gives both rows in dimensionless form. Write p=kp/kc, t=Ti/Tc, i=ki*Tc/kc and g=K*kc, where K is plant static gain. The original row gives p=0.4 and t=0.8 for C(s)=kp*(1+1/(Ti*s)). The improved row gives i=0.16+0.62/g.",
+    "reference_answer": "Yes. The parallel integral gain is 5/6."
+  },
+  {
+    "rule": "improved (equation 10.11)",
+    "question": "A commissioning sheet records critical proportional gain 5 and critical period 3 s. The controller was set using the improved (equation 10.11) frequency-response PI tuning rule in Astrom and Murray, Feedback Systems, first edition, section 10.3. The plant has finite positive static gain, whose value was not recorded. Can the parallel-form integral gain be reconstructed uniquely? Give its value if so. Otherwise identify the missing measurement and show two compatible gain settings. The commissioning manual gives both rows in dimensionless form. Write p=kp/kc, t=Ti/Tc, i=ki*Tc/kc and g=K*kc, where K is plant static gain. The original row gives p=0.4 and t=0.8 for C(s)=kp*(1+1/(Ti*s)). The improved row gives i=0.16+0.62/g.",
+    "reference_answer": "No. The plant static gain K is missing. For K=1 the integral gain is 71/150. For K=2 it is 37/100. Accept any two distinct positive K values with their corresponding gains from (0.16 kc + 0.62/K)/Tc."
+  }
+]

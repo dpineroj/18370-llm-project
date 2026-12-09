@@ -7,7 +7,8 @@ For each bank ID, three fresh tool-free claude -p Opus calls (4 IDs at a time):
   judge  the 2026-12-03 judge prompt comparing the blind answer with the reference
 Outputs: q3/proof_bank/review_2026-12-06/{red,blind,judge}_<ID>.md (cached; reruns skip them).
 
-Usage: review_new.py Q3-045 Q3-046 ...
+Usage: review_new.py [--bank FILE --out DIR] Q3-045 Q3-046 ...
+(round 2: --bank q3/round2/questions.md --out q3/round2/review R2-001 ...)
 """
 
 import importlib.util
@@ -58,8 +59,15 @@ def review(bid, q, a, work):
 
 
 def main():
-    rows = {i: (q, a) for i, q, a, _t in
-            read_fields((ROOT / "q3/all_q3_questions.md").read_text("utf-8"), 3)}
+    global OUT
+    args, bank = sys.argv[1:], ROOT / "q3/all_q3_questions.md"
+    while args and args[0] in ("--bank", "--out"):
+        if args[0] == "--bank":
+            bank = ROOT / args[1]
+        else:
+            OUT = ROOT / args[1]
+        args = args[2:]
+    rows = {i: (q, a) for i, q, a, _t in read_fields(bank.read_text("utf-8"), 3)}
     work = Path(tempfile.mkdtemp(prefix="q3bank-review-"))
 
     def safe(bid):
@@ -69,7 +77,7 @@ def main():
             return bid, f"ERROR {exc}", ""
 
     with ThreadPoolExecutor(4) as pool:
-        for bid, red, judge in pool.map(safe, sys.argv[1:]):
+        for bid, red, judge in pool.map(safe, args):
             blind = "blind agrees" if judge.startswith("SOLVED") else f"BLIND: {judge[:90]}"
             print(f"{bid}: {red[:120]} | {blind}", flush=True)
 

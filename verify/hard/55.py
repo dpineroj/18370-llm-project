@@ -125,8 +125,8 @@ def main() -> None:
             high = mid
     kappa_max = 0.5 * (low + high)
     c.check(
-        "Critical gain factor kappa_max in [0.54, 0.55]",
-        0.54 < kappa_max < 0.55,
+        "Rounded-down gain meets the margin and rounded-up gain misses it",
+        0.54395 < kappa_max < 0.54396 and obj(0.54395) > 0 > obj(0.54396),
         f"kappa_max={kappa_max:.5f}",
     )
 

@@ -1,0 +1,22 @@
+﻿[
+  {
+    "history": false,
+    "nested": false,
+    "prompt": "A sampled PI controller computes the requested command v[k]=I[k]+2*e[k]. It issues u[k]=min(u[k-1]+2,max(u[k-1]-2,v[k])). After issuing u[k], update I[k+1]=I[k]+e[k]+(v[k]-u[k])/2. A saved state just before sample 3 contains I[3]=-4.125 and actuator output u[2]=-4. The error sample e[3]=-1. Find the accumulator immediately after sample 3. Give an exact number."
+  },
+  {
+    "history": false,
+    "nested": true,
+    "prompt": "A sampled PI controller computes the requested command v[k]=I[k]+2*e[k]. It issues u[k]=min(u[k-1]+2,max(u[k-1]-2,v[k])). The logger stores the signed shortfall as h[k]=-(u[k]-v[k]). After issuing u[k], update I[k+1]=I[k]+e[k]-(-h[k])/2. A saved state just before sample 3 contains I[3]=-4.125 and actuator output u[2]=-4. The error sample e[3]=-1. Find the accumulator immediately after sample 3. Give an exact number."
+  },
+  {
+    "history": true,
+    "nested": false,
+    "prompt": "A sampled PI controller computes the requested command v[k]=I[k]+2*e[k]. It issues u[k]=min(u[k-1]+2,max(u[k-1]-2,v[k])). After issuing u[k], update I[k+1]=I[k]+e[k]+(v[k]-u[k])/2. Before sample 0, I[0]=1 and the actuator output u[-1]=-2. The error samples e[0] through e[3] are -3, 2, -4, -1. Find the accumulator immediately after sample 3. Give an exact number."
+  },
+  {
+    "history": true,
+    "nested": true,
+    "prompt": "A sampled PI controller computes the requested command v[k]=I[k]+2*e[k]. It issues u[k]=min(u[k-1]+2,max(u[k-1]-2,v[k])). The logger stores the signed shortfall as h[k]=-(u[k]-v[k]). After issuing u[k], update I[k+1]=I[k]+e[k]-(-h[k])/2. Before sample 0, I[0]=1 and the actuator output u[-1]=-2. The error samples e[0] through e[3] are -3, 2, -4, -1. Find the accumulator immediately after sample 3. Give an exact number."
+  }
+]

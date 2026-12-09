@@ -1,0 +1,98 @@
+# Q2 well-formedness review
+
+GPT-4.1 reviewed 545 accepted questions against their graded answers. It returned NONE for 453, flagged 92, and gave 0 responses outside the expected format.
+
+## Model flags
+
+- **Q2-005** (b) - Not self-contained because it does not clearly specify if "$L(s)$" is the open-loop transfer function and omits that the frequency for negative real $L(j\omega)$ must be the phase crossover where $\arg L(j\omega) = -\pi$, instead ambiguously specifying "where the loop response is negative real".
+- **Q2-006** c - The system is not controllable (control input cannot affect $x_2$ independently), so the answer "True" is incorrect due to a miscalculation in the solution. The correct answer is "False".
+- **Q2-008** WRONG-ANSWER - The inverse has a pole at the original zero (2 > 0), which is in the right half-plane, so the correct answer is false, but the reasoning is not shown; otherwise, all criteria are met.
+- **Q2-009** c - The term "converge to zero" is ambiguous for discrete-time systems, as it can mean asymptotic or monotonic convergence, and does not clearly specify that all eigenvalues of the update matrix must be strictly within the unit circle.
+- **Q2-013** WRONG-ANSWER - The answer is false, since $L(s=-6)$ is negative (not a phase angle of 180$^\circ$), so $s=-6$ is not on the root locus for $K>0$.
+- **Q2-018** (c) - The question asks for $z$ that maximizes phase lead "relative to DC" at 10 rad/s, but the maximal phase lead occurs at $\omega = \sqrt{z \cdot 20}$, so the phase lead at $\omega = 10$ is maximized by setting $\sqrt{z \cdot 20} = 10$ (which is what the answer does), but the phrase "relative to DC is greatest at 10 rad/s" is ambiguous between maximizing at 10 rad/s and maximizing the phase lead value at 10 rad/s.
+- **Q2-026** WRONG-ANSWER - The required $k_p$ to satisfy both the ramp error and the pole position is $\frac{5}{2}$, not $\frac{15}{2}$.
+- **Q2-030** (a) - The question concerns thermodynamics, not control-systems content as expected for the course.
+- **Q2-032** WRONG-ANSWER - The answer omits dividing $u$ by $5$ and should be $\frac{dv}{d\tau} = \frac{u}{5} - 2v$, so the boxed answer is incorrect.
+- **Q2-036** (c) - Both 'damping ratio' and 'natural frequency' are needed to unambiguously determine the peak time; 'damped angular frequency' alone is insufficient.
+- **Q2-042** WRONG-ANSWER - The correct answer is false because purely imaginary eigenvalues indicate only marginal stability, not Lyapunov stability as defined (uniform boundedness for all small initial conditions).
+- **Q2-044** c - The phrase "toward larger real part" is ambiguous because it could mean either increasing or decreasing the real part (i.e., moving right or left on the complex plane), leading to multiple possible readings.
+- **Q2-045** WRONG-ANSWER - The calculation of $\operatorname{Re}\frac{ds}{dK}$ is incorrect; the result for the derivative at $s = i\sqrt{50}$ is negative, so the poles cross into the left half-plane as $K$ increases.
+- **Q2-050** WRONG-ANSWER - The unobservable mode at -5 is stable, so the pair is detectable and an observer can eliminate error, thus the answer 'True' is actually correct; therefore, NONE.
+- **Q2-058** WRONG-ANSWER - The correct normalized sensitivity evaluates to $s/(s+10)^2$, not $s/(s+10)$.
+- **Q2-061** c - The question invites justification and a limiting direction but asks for "the largest admissible $r$ as one integer," which is ambiguous at the equality boundary; the graded integer answer is correct but the question permits competing readings.
+- **Q2-069** WRONG-ANSWER - The correct transfer function is $U(s)/R(s) = \frac{2s}{s^2+6s+2}$; the numerator $2s+12$ is incorrect.
+- **Q2-071** c - The transfer function $F(s) = \frac{s+6}{6(s+1)}$ has a zero at $s=-6$, so $T(s)F(s)=1/(s+1)$ only for $s \ne -6$, not identically, thus there are competing readings about identity; also "identically" is ambiguous for rational functions.
+- **Q2-074** WRONG-ANSWER - The provided answer $e(t) = t e^{-6t}$ does not satisfy the differential equation $\dot e+6e=e^{-6t}$ with $e(0)=0$; the correct solution is $e(t) = \frac{1}{6}(e^{-6t} - e^{-12t})$.
+- **Q2-078** WRONG-ANSWER - The decay margin, defined as minus the spectral abscissa (the largest real part among the poles), is 8, not 6.
+- **Q2-080** WRONG-ANSWER - The Jacobian at the origin has strictly negative real part eigenvalue (-0), so the sufficient test is satisfied; the answer should be true.
+- **Q2-090** WRONG-ANSWER - The conclusion is false; the closed-loop system has 12 right-half-plane poles, not zero, per the convention and data.
+- **Q2-092** WRONG-ANSWER - At infinite frequency, the Nyquist point approaches the origin, which is farther from the critical point (-1,0) than at the unity-crossover; the correct answer is false.
+- **Q2-095** WRONG-ANSWER - The correct answer is false because a constant bias on the output is not observable from the output history; $(x,b)$ is unobservable.
+- **Q2-099** WRONG-ANSWER - The graded answer is incorrect; the correct feedback law is \(u(x,v) = (p^2+2p-6)v + (2p+1)p x\), and the coefficients in the answer do not place both poles at \(-p\) and \(-2p\).
+- **Q2-100** d - The request for "the resulting reduced reference controller $U/R$" is unclear about whether $(U/R)|_{Y=0}$ or the closed-loop $Y/R$ transfer function is required.
+- **Q2-107** WRONG-ANSWER - The system drives $x$ to zero in finite time since the control rounds $-6x$ to the nearest integer, so the answer should be false, not true.
+- **Q2-110** WRONG-ANSWER - The actuator is not in the closed sector [0,1] because for inputs beyond ±6, the output magnitude stops increasing (yielding output/input ratios less than 1 but above 0, but the definition of sector requires all ratios from 0 up to 1, including the possibility of a ratio of 0 for nonzero input, which does not occur here; also, confusion may arise from not clarifying sector definition for saturation nonlinearities).
+- **Q2-115** c - The contour as described is traversed outside the region of analyticity of $L(z)$, so the winding number is not well-defined.
+- **Q2-117** c - The question is ambiguous because it is unclear whether a real pole of higher multiplicity is being counted as one "distinct" pole or if it should be counted multiple times.
+- **Q2-127** WRONG-ANSWER - The answer is false since the system is not uniformly exponentially stable due to the periodically sign-changing coefficient.
+- **Q2-128** c - The question is ambiguous since "stay finite... including its endpoint" could be interpreted as allowing or excluding blowup exactly at $t=1/5$ for $m=5$.
+- **Q2-131** c - The question is ambiguous as the systems are similar (equal eigenvalues, both diagonalisable), so the correct answer is "true".
+- **Q2-138** WRONG-ANSWER - The answer ignores the impact of the feedback relationship and does not solve for $Y(s)/U(s)$ correctly given $U(s)=R(s)-2Y(s)$; the correct answer is $Y(s)/U(s) = 8/(s + 32)$.
+- **Q2-140** c,d - The order of the two trajectories is ambiguous, so the sign of the difference is not uniquely defined.
+- **Q2-142** WRONG-ANSWER - The algebra is incorrect; with $U = C E - 2Y$ and $Y = P U$, substituting and solving gives $Y/E = \frac{C(s)}{1 + 2 P(s) C(s)}$, which for these functions gives $Y/E = \frac{s}{(s+6)(1 + 2 \frac{s}{s+6} \frac{1}{s})} = \frac{s}{s+6+2} = \frac{s}{s+8}$, so the boxed function is wrong.
+- **Q2-143** c - There are two mathematically distinct ways to interpret "sorted after multiplication" leading to competing bands [$-54$, $-63$] or [$-63$, $-54$], causing ambiguity in inclusion/exclusion for endpoints.
+- **Q2-145** WRONG-ANSWER - The correct set is $\{1,2,3,4,5\}$; for $x(0^-)=6$, $x(0^+)=2-6=-4$, which does not converge to $-1$.
+- **Q2-146** WRONG-ANSWER - The characteristic equation is $d(s+6)+(s+2)=0$ but the boxed solution set omits $d=-4$ where $s+6=4/(-3)=-4/3$; also, for $s<-6$, $d+1<0$, so all $d<-1$, that is, $\{-4,-3,-2\}$, is right, but the sample output for $s$ at $d=-4$ is incorrect (should be $s+6=-4/3$); however, the error is mostly in the rationale not answer, so the answer matches.
+- **Q2-151** c - The term "rows of $F$" is ambiguous for entering them as row vectors or columns, creating possible uncertainty over $F$'s structure.
+- **Q2-152** WRONG-ANSWER - The error $h(t)-x(t)$ does tend to zero because the error dynamics have a stable pole and the command is constant, so the correct answer is true.
+- **Q2-154** WRONG-ANSWER - The correct compensator that makes $Y/D\equiv0$ is $F(s) = -e^{-6s}$, not $-e^{-3s}$.
+- **Q2-157** WRONG-ANSWER - The frequency of the imaginary-axis pole at the stability boundary is $b=2$, but the value comes from the root $s^2+4$, which has frequency $2$; however, the steady-state error $c$ has the wrong sign, as $e(\infty)=3/20$, not $-3/20$.
+- **Q2-163** (b) - The value of $A$ is incomplete; only its rows are partially described, making it ambiguous to reconstruct $A$ exactly.
+- **Q2-169** WRONG-ANSWER - The calculation of $|T(j\omega)|^2$ is incorrect; the denominator should be $(16-\omega^2)^2 + (4\sqrt{2}\,\omega)^2 = (16-\omega^2)^2 + 32\omega^2$, not $256+\omega^4$ as claimed.
+- **Q2-170** a - The simplification from $S(j1)=\frac{1+j}{11+j}$ is incorrect since $L(j1)=\frac{10}{1+j}$, so $1+L(j1)\neq 11+j$; also, WRONG-ANSWER, because the computed $|S(j1)|$ is mathematically wrong.
+- **Q2-173** (c) - The transfer function denominator is $s^2+3s+1$ whose roots are $(-3\pm\sqrt{5})/2$, but the root with the plus sign ($(-3+\sqrt{5})/2$) is less negative (closer to zero), making the graded answer mathematically correct; however, there is ambiguity as to which is slower since both are negative and magnitude-based interpretation is possible, risking competing readings.
+- **Q2-178** c - The question allows ambiguity because not all readers may agree that zero-order hold always preserves DC gain, and it does not ask for justification, leading to possible competing readings.
+- **Q2-179** c - The closed-loop transfer function numerator is incorrect; the correct $T(z)=\frac{0.25}{z-0.9+0.25}$, so the "exact final value" is ambiguous (competing answers).
+- **Q2-181** WRONG-ANSWER - The derivative of $g(t)$ is miscalculated, leading to an incorrect time of the peak.
+- **Q2-183** WRONG-ANSWER - The computed magnitude is $\frac{100}{\sqrt{200}} = 5\sqrt{2}$, but this simplifies to $5\sqrt{2} \approx 7.07$, which is not the correct magnitude; the correct magnitude is $|G(j10)| = \frac{100}{20} = 5$.
+- **Q2-187** WRONG-ANSWER - The boxed amplitude $A=\dfrac{4}{\pi}$ is incorrect; at $\omega = \sqrt{2}$ with $G(j\omega) = -1$, harmonic balance requires $N(A) = 1$ so $A = \dfrac{4}{\pi}$, but with the given plant $G(j\omega)$, $G(j\sqrt{2}) = 6/(-6) = -1$, so $N(A) = 1$ does indeed give $A = 4/\pi$, so the answer is correct; however, the computation of the denominator of $G(j\omega)$ given in the explanation is incorrect, as is the claim that its imaginary part vanishes at $\omega=\sqrt{2}$.
+- **Q2-216** c - The question is ambiguous since underdamped step responses never exactly reach their final value at a finite time; it could mean first crossing, but this is not specified.
+- **Q2-224** WRONG-ANSWER - The answer gives the phase lag as 5.730° but should report a negative value (−5.730°) for lag; sign convention is inconsistent.
+- **Q2-228** d - The question does not specify whether the phase lag should be given as a signed (negative) value or as an absolute magnitude, leading to ambiguity; the answer also fails to include the negative sign for lag.
+- **Q2-239** (b) - The matrix $A$ is not fully specified; "rows $(-1,0)$ and $(1,-2)$" is ambiguous regarding row order, making the system ill-defined.
+- **Q2-245** A - The question assumes familiarity with the Lyapunov equation and stability properties without defining them; also, matrix $A$ is given ambiguously as "having rows" rather than definitively as a matrix.
+- **Q2-248** WRONG-ANSWER - The flat magnitude is at $-20$ dB, so $K=0.1$ and the correct transfer function is $G(s) = \frac{0.2}{s+2}$, not $\frac{20}{s+2}$.
+- **Q2-269** WRONG-ANSWER - The answer is false since for $K$ large enough the closed-loop system has right-half plane poles; the question has no other defect.
+- **Q2-285** WRONG-ANSWER - The allocations are reversed; the correct allocation is $(u_1,u_2)=\left(\frac{b}{a+b}v,\;\frac{a}{a+b}v\right)$ only if $u_1$ multiplies $a$, but from the squared completion $u_1$ should be $\frac{b}{a+b}v$.
+- **Q2-286** c - Multiple conventions for the controller's properness are possible without further explanation, potentially leading to ambiguity.
+- **Q2-288** WRONG-ANSWER - The solution to $\dot y = \lambda y$, $y(0)=0$ is $y(t)=0$ for all $t$ only if $w^TB=0$, but the answer ignores the possible nonzero contribution of $u(t)$ when $w^TB\neq0$ even though $w^TB=0$ is assumed; still, the justification confuses the result since with $w^TB=0$, $u(t)$ doesn't appear, but this is not explained clearly.
+- **Q2-292** c - The dimension and context of evaluating T(s) at s=p is ill-posed since (1+PC) generically has a zero at s=p making the evaluation ambiguous; it does not guarantee the answer is unique unless extra conditions on C are stated.
+- **Q2-309** c - The question allows multiple readings of the coefficient's scope, whether inside or outside the $e^{-aT}$ factor, leading to ambiguity in the precise answer expected.
+- **Q2-311** WRONG-ANSWER - The answer's polynomial does not correctly represent $\Re(s) < -\sigma$ and miscalculates the real part; the correct left hand side is $2(x^2+y^2-1)+\sigma T\left((x+1)^2+y^2\right)<0$.
+- **Q2-333** (d) - It does not specify the required dimensions or forms explicitly for the final answer, especially regarding the identity matrix size.
+- **Q2-343** WRONG-ANSWER - The answer does not fully verify that this is the only (first) crossing with correct magnitude, so uniqueness is not fully established per (c), and the stated precision is not substantiated.
+- **Q2-351** WRONG-ANSWER - The calculated value for y[5] is incorrect due to incorrect use of signs and input values for u[k], resulting in a wrong final answer.
+- **Q2-360** c - The question asks for "all such k" but the answer asserts uniqueness without justifying it fully (the numerator s² + k = 0 gives k = −s² for any s; restricting to k > 0 and imaginary s only makes k = 25, but needs explicit confirmation no other possibilities exist).
+- **Q2-361** WRONG-ANSWER - The correct set is −12 < ℓ < −34/3, but this interval is empty since −34/3 ≈ −11.33 is greater than −12, so no real ℓ satisfies the condition.
+- **Q2-382** WRONG-ANSWER - The correct answer is False because the polynomial has roots with positive real parts; the s² row of the Routh table should be (4·9−1·10)/4 = (36−10)/4 = 6.5 and (4·1−9·0)/4 = 4/4 = 1, but the next row's first element is (6.5·10−4·1)/6.5 = (65−4)/6.5 ≈ 9.38, so the process seems correct but the original statement is false—one must actually check the root locations by calculation or inspection.
+- **Q2-393** WRONG-ANSWER - The determinant is positive 39, so the characteristic polynomial is s³ + 6s² + 10s + 39, not all eigenvalues have negative real part, so the true answer is "False".
+- **Q2-396** WRONG-ANSWER - The characteristic equation is incorrectly derived: it should be s³ + 6s² + 15s + k_i, but 5s + 10s double-counts s terms; also, Routh-Hurwitz for cubics is a₂·a₁ > a₀ (6·15 > k_i ⇒ k_i < 90), but the answer misses a sign check for a₀ > 0 (k_i > 0), so the given answer accidentally matches, but the expansion step is sloppy.
+- **Q2-403** WRONG-ANSWER - The answer omits the phase contribution from K>0, and the expression miscalculates the net effect, as the correct phase is arctan(ω/20) - π/2 - arctan(ω) (since the phase from s=0 is −π/2, from s+1 is −arctan(ω), and from numerator is arctan(ω/20)), but the answer's order changes the result.
+- **Q2-408** WRONG-ANSWER - The zero is at 0.1 and the pole at 10 so it is a lag compensator, but the graded answer says "lead".
+- **Q2-432** WRONG-ANSWER - The question asked for "true" or "false" but the graded answer included calculations and explanations rather than just "true" or "false".
+- **Q2-435** WRONG-ANSWER - Cancelling the s factor is incorrect for determining system type; the system type is 3, not 2.
+- **Q2-438** WRONG-ANSWER - The answer contains a sign error: (s+a) and (s+b) at s = −(a+b)/2 both simplify to (−(b−a)/2), so K = −[ (−(b−a)/2)^2 ] = −(b−a)^2/4, not (b−a)^2/4.
+- **Q2-440** WRONG-ANSWER - The impulse response for G(s) = b/(s+a)^2 is g(t) = b t e^(−a t), this is correct, but the area under g(t) from 0 to ∞ is ∫₀^∞ b t e^(−a t) dt = b/a², which matches, so the answer is actually correct; therefore, NONE.
+- **Q2-443** WRONG-ANSWER - The claim is false because state feedback can alter the transmission zeros in general, so the answer is incorrect.
+- **Q2-451** (b) - The system's dimension and variable initial conditions are missing, making it unclear if $x$ is a vector or scalar.
+- **Q2-453** WRONG-ANSWER - The inverse z-transform is incorrect; correct $x[k]$ is $x[k] = 2(1)^k - (0.5)^k$ for $k \geq 0$, not $2[1-(0.5)^k]$.
+- **Q2-456** WRONG-ANSWER - The correct relation is $k_i = K/T_i$ or $T_i = K/k_i$; since $K = k_p$, this gives $T_i = k_p/k_i$, whereas matching numerator coefficients in $C(s)$ shows $k_i = K/T_i$ so $T_i = K/k_i$ and the answer $T_i = k_p/k_i$ is correct. So, NONE.
+- **Q2-470** WRONG-ANSWER - The calculation does not account for the phase shift in the sine term, so the peak time is not at $\frac{\pi}{\omega_n\sqrt{1-\zeta^2}}$ but at $\frac{\pi - \cos^{-1}\zeta}{\omega_n\sqrt{1-\zeta^2}}$.
+- **Q2-479** WRONG-ANSWER - The answer confuses the structure: having all poles at z=0 means H(z) is strictly proper with positive powers of z in the denominator and thus corresponds to a right-shifted impulse response, which is nonzero for all n≥k, so the claim is false.
+- **Q2-482** WRONG-ANSWER - The magnitude is actually |G(jω)| = 1/(ω⁴ + 4ω² + 1)^{1/2} which is maximized at ω=0, but the explanation incorrectly states |G(jω)| = 1/(1+ω²), a first-order response.
+- **Q2-483** c - The claim is ambiguous, as it does not specify if only minimal or arbitrary realizations are meant, so multiple mathematically correct answers exist.
+- **Q2-496** WRONG-ANSWER - ω for phase −180° is ω = sqrt(3) tan(60°), but arctan(ω) = 60° is incorrect; thus the computed K and steady-state error are wrong.
+- **Q2-498** WRONG-ANSWER - The correct steady-state output is zero, as the system has type 1 (integrator in C), so the answer 1/4 is wrong.
+- **Q2-508** WRONG-ANSWER - The cancellation of (s + 1) is invalid because the initial conditions do not in general ensure that Y(s) has (s + 1) as a factor; Y(s) = (s + 1)/(s^2 + 3s + 2) is correct but the simplification to 1/(s + 2) is wrong.
+- **Q2-526** WRONG-ANSWER - The magnitude at $\omega=\sqrt{3}$ is $|G(i\sqrt{3})| = 1/(2\sqrt{3})$, but it does not equal $\sqrt{3}/6$; this final simplification is incorrect.
+- **Q2-531** (b) - The definition of $B$ is ambiguous due to inconsistent notation: is it a column vector or are the tuple parentheses transposed?

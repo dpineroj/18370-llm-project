@@ -13,6 +13,8 @@ target: 550
 # Course-prompt check of all 545 (q2/reviews/diversity_screen_full545_2026-12-03.md): FAIL on R4
 # only, C3 80/545 = 14.7%. The grader's C3 count is noisy (11.0%-19.0% across 2026-12-03 runs).
 submission_limit: 545
+# The Dec 5 build contains all 539 accepted pairs. The full-set Batch API review
+# passed R1–R6 and all 539 item checks; see q2/reviews/openai_full_2026-12-04/final/.
 
 # Local estimate of reference/diversity_prompt.md rules R1-R6 (from our own labels).
 # The official check is still the course prompt; run it before every submission.

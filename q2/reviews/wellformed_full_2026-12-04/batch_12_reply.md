@@ -1,0 +1,43 @@
+model: claude-opus-5-5
+ids: Q2-441..Q2-480
+
+Q2-441: NONE
+Q2-442: NONE
+Q2-443: c - If a closed-loop pole is placed on a zero, that zero cancels out of the r-to-y transfer function, so "leaves the zeros unchanged" can be read as either true or false.
+Q2-444: NONE
+Q2-445: NONE
+Q2-446: NONE
+Q2-447: NONE
+Q2-448: NONE
+Q2-449: NONE
+Q2-450: NONE
+Q2-451: NONE
+Q2-452: NONE
+Q2-453: NONE
+Q2-454: NONE
+Q2-455: NONE
+Q2-456: NONE
+Q2-457: NONE
+Q2-458: NONE
+Q2-459: NONE
+Q2-460: NONE
+Q2-461: NONE
+Q2-462: NONE
+Q2-463: NONE
+Q2-464: NONE
+Q2-465: NONE
+Q2-466: NONE
+Q2-467: NONE
+Q2-468: NONE
+Q2-469: NONE
+Q2-470: NONE
+Q2-471: NONE
+Q2-472: NONE
+Q2-473: NONE
+Q2-474: c - "Stable for some k>0" can mean one particular k, and any k<1 stays stable for every T because coth(T/2)>1, so the claim reads as true under that reading and false under the "every such k" reading.
+Q2-475: NONE
+Q2-476: NONE
+Q2-477: NONE
+Q2-478: NONE
+Q2-479: NONE
+Q2-480: NONE

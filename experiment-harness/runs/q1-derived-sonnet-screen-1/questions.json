@@ -1,0 +1,26 @@
+[
+  {
+    "vid": "H63",
+    "role": "changed",
+    "question": "Two stable command channels have transfer functions T_A(s)=6(1-s)/((s+2)(s+3)) and T_B(s)=6(1+s)/((s+2)(s+3)). Each starts from rest and receives a positive unit step. How many of the two outputs strictly exceed their own final value at some finite t>0? Give one integer.",
+    "correct": 1,
+    "remembered": 2,
+    "second_route": 1
+  },
+  {
+    "vid": "H39",
+    "role": "changed",
+    "question": "A continuous-time plant obeys xdot=Ax+B(v)u, with A=diag(1,-2) and B(v)=(v+2,v-2)^T. The signed dial v can be any real number. Among the dial settings at which the controllability matrix has rank less than two, how many admit a constant full-state feedback u=Kx that makes the origin asymptotically stable? Give one integer.",
+    "correct": 1,
+    "remembered": 0,
+    "second_route": 1
+  },
+  {
+    "vid": "M44",
+    "role": "changed",
+    "question": "Two continuous-time plants start at x(0)=0 and receive u(t)=1 for t>=0. In each, xdot=diag(-1,1)x+Bu and y=[1,0]x. Plant A uses B=(1,0)^T and plant B uses B=(1,1)^T. For how many of the plants does every state component remain bounded over t>=0 under this input? Give one integer.",
+    "correct": 1,
+    "remembered": 2,
+    "second_route": 1
+  }
+]

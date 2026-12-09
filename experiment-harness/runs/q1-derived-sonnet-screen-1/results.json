@@ -1,0 +1,53 @@
+{
+  "H63": {
+    "role": "changed",
+    "correct": 1,
+    "remembered": 2,
+    "sonnet": {
+      "counts": {
+        "correct": 2
+      },
+      "finals": [
+        1.0,
+        1.0
+      ],
+      "models": [
+        "claude-sonnet-5"
+      ]
+    }
+  },
+  "H39": {
+    "role": "changed",
+    "correct": 1,
+    "remembered": 0,
+    "sonnet": {
+      "counts": {
+        "correct": 2
+      },
+      "finals": [
+        1.0,
+        1.0
+      ],
+      "models": [
+        "claude-sonnet-5"
+      ]
+    }
+  },
+  "M44": {
+    "role": "changed",
+    "correct": 1,
+    "remembered": 2,
+    "sonnet": {
+      "counts": {
+        "correct": 2
+      },
+      "finals": [
+        1.0,
+        1.0
+      ],
+      "models": [
+        "claude-sonnet-5"
+      ]
+    }
+  }
+}

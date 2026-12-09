@@ -1,0 +1,14 @@
+{
+ "nyquist_table_one_rhp_pole-s2000": {
+  "generator": "frequency.nyquist_table_one_rhp_pole",
+  "seed": 2000,
+  "reference": "$2$",
+  "sonnet": {
+   "counts": {
+    "correct": 4
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ }
+}

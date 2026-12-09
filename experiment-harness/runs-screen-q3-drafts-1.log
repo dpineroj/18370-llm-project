@@ -1,0 +1,320 @@
+{
+ "reversed_error_feedthrough-s0": {
+  "generator": "feedback.reversed_error_feedthrough",
+  "seed": 0,
+  "reference": "$25$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "staggered_deadbeat_impulse-s0": {
+  "generator": "sampling.staggered_deadbeat_impulse",
+  "seed": 0,
+  "reference": "infeasible",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "nyquist_rhp_indentation-s0": {
+  "generator": "frequency.nyquist_rhp_indentation",
+  "seed": 0,
+  "reference": "$1$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "signed_bode_feedback_phase-s0": {
+  "generator": "frequency.signed_bode_feedback_phase",
+  "seed": 0,
+  "reference": "$-540$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "sensitivity_margin_inversion-s0": {
+  "generator": "robust.sensitivity_margin_inversion",
+  "seed": 0,
+  "reference": "$81$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "observer_error_polarity-s0": {
+  "generator": "statespace.observer_error_polarity",
+  "seed": 0,
+  "reference": "$-907$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "state_feedback_prefilter_sign-s0": {
+  "generator": "statespace.state_feedback_prefilter_sign",
+  "seed": 0,
+  "reference": "$-40$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "care_stabilizing_branch-s0": {
+  "generator": "optimal.care_stabilizing_branch",
+  "seed": 0,
+  "reference": "$6$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "h2_gramian_lyapunov_sign-s0": {
+  "generator": "robust.h2_gramian_lyapunov_sign",
+  "seed": 0,
+  "reference": "$34$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "kalman_minimal_mcmillan-s0": {
+  "generator": "statespace.kalman_minimal_mcmillan",
+  "seed": 0,
+  "reference": "$3$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "one_sided_log_sensitivity-s0": {
+  "generator": "frequency.one_sided_log_sensitivity",
+  "seed": 0,
+  "reference": "$17$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "minimum_phase_from_covariance-s0": {
+  "generator": "sampling.minimum_phase_from_covariance",
+  "seed": 0,
+  "reference": "$1$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "dual_strobe_alias_observability-s0": {
+  "generator": "sampling.dual_strobe_alias_observability",
+  "seed": 0,
+  "reference": "$90$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "independent_real_gain_box-s0": {
+  "generator": "robust.independent_real_gain_box",
+  "seed": 0,
+  "reference": "$8$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "prefilter_parabolic_bias-s0": {
+  "generator": "feedback.prefilter_parabolic_bias",
+  "seed": 0,
+  "reference": "$-48$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "delayed_noise_innovation-s0": {
+  "generator": "sampling.delayed_noise_innovation",
+  "seed": 0,
+  "reference": "$2221$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "delay_restabilization_intervals-s0": {
+  "generator": "frequency.delay_restabilization_intervals",
+  "seed": 0,
+  "reference": "$8$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "plant_input_sensitivity_energy-s0": {
+  "generator": "robust.plant_input_sensitivity_energy",
+  "seed": 0,
+  "reference": "$65$",
+  "sonnet": {
+   "counts": {
+    "wrong": 1
+   },
+   "wrong_answers": [
+    64.0
+   ]
+  },
+  "candidate": true,
+  "emit": "python -m tools gen emit robust.plant_input_sensitivity_energy --seed 0"
+ },
+ "clamp_log_indices-s0": {
+  "generator": "design.clamp_log_indices",
+  "seed": 0,
+  "reference": "$\\{1\\}$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "inverse_relative_center-s0": {
+  "generator": "feedback.inverse_relative_center",
+  "seed": 0,
+  "reference": "$\\frac{12 p}{p + 6}$",
+  "sonnet": {
+   "counts": {
+    "wrong": 1
+   },
+   "wrong_answers": [
+    0.0
+   ]
+  },
+  "candidate": true,
+  "emit": "python -m tools gen emit feedback.inverse_relative_center --seed 0"
+ },
+ "crane_crossing_distractor-s0": {
+  "generator": "locus.crane_crossing_distractor",
+  "seed": 0,
+  "reference": "$(162, 3 \\sqrt{2})$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "conveyor_error_distractor-s0": {
+  "generator": "response.conveyor_error_distractor",
+  "seed": 0,
+  "reference": "$0.325$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "controller_board_distractor-s0": {
+  "generator": "sampling.controller_board_distractor",
+  "seed": 0,
+  "reference": "$1$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "delayed_velocity_feedback-s0": {
+  "generator": "sampling.delayed_velocity_feedback",
+  "seed": 0,
+  "reference": "false",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "split_hold_transfer-s0": {
+  "generator": "sampling.split_hold_transfer",
+  "seed": 0,
+  "reference": "$\\frac{5 z + 1}{6 z \\left(z - 1\\right)}$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ },
+ "attitude_observer_distractor-s0": {
+  "generator": "statespace.attitude_observer_distractor",
+  "seed": 0,
+  "reference": "$(9, 20)$",
+  "sonnet": {
+   "counts": {
+    "correct": 1
+   },
+   "wrong_answers": []
+  },
+  "candidate": false
+ }
+}

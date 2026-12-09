@@ -1,0 +1,42 @@
+{
+  "controllability": {
+    "role": "familiar",
+    "correct": 5,
+    "remembered": 5,
+    "sonnet": {
+      "counts": {
+        "correct": 5
+      },
+      "finals": [
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0
+      ],
+      "models": [
+        "claude-sonnet-5"
+      ]
+    }
+  },
+  "stabilization": {
+    "role": "changed",
+    "correct": 6,
+    "remembered": 5,
+    "sonnet": {
+      "counts": {
+        "correct": 5
+      },
+      "finals": [
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ],
+      "models": [
+        "claude-sonnet-5"
+      ]
+    }
+  }
+}

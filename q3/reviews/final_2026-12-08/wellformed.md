@@ -1,0 +1,103 @@
+# Q3 well-formedness audit (gpt-5.4, high), 2026-12-08
+
+82 of 99 NONE; 17 flagged or missing.
+
+- Q3-001: NONE
+- Q3-002: WRONG-ANSWER - an odd memoryless static nonlinearity can have a negative real describing function (for example \(y=-x\) gives \(N(A)=-1\)), so the claim is false because a negative real ratio corresponds to a \(180^\circ\) phase shift.
+- Q3-003: NONE
+- Q3-004: NONE
+- Q3-005: NONE
+- Q3-006: NONE
+- Q3-007: NONE
+- Q3-008: NONE
+- Q3-009: NONE
+- Q3-010: NONE
+- Q3-011: NONE
+- Q3-012: a - this is a linear stochastic-prediction/time-series problem rather than standard undergraduate control-systems content.
+- Q3-013: NONE
+- Q3-014: NONE
+- Q3-015: NONE
+- Q3-016: NONE
+- Q3-017: NONE
+- Q3-018: NONE
+- Q3-019: c,d - it asks for an open-ended stability explanation and pole-movement discussion instead of a single uniquely formatted answer.
+- Q3-020: c,d - it is an open-ended derivation and does not specify a unique final response format or what to answer if the bound makes the target velocity infeasible.
+- Q3-021: C,D - “Establish when the two full transfers agree” is ambiguous between asking for the parameter value making the transfer functions identical (\(\alpha=\tfrac12\)) and asking for frequencies where the complex frequency responses coincide (\(\omega=0 \bmod 2\pi\)).
+- Q3-022: NONE
+- Q3-023: NONE
+- Q3-024: NONE
+- Q3-025: NONE
+- Q3-026: NONE
+- Q3-027: NONE
+- Q3-028: D - The question never explicitly defines the identified matrix or the “identification error” as \([\hat A\ \hat B]-[A\ B]\), so the quantity whose 2-norm is to be bounded is ambiguous.
+- Q3-029: NONE
+- Q3-030: NONE
+- Q3-031: NONE
+- Q3-032: NONE
+- Q3-033: BCD - “Reduced command map” is never defined and “count all polynomial roots” does not say whether multiplicity counts, so repeated-root cases admit competing answers (one distinct root versus two roots counting multiplicity).
+- Q3-034: NONE
+- Q3-035: NONE
+- Q3-036: NONE
+- Q3-037: NONE
+- Q3-038: NONE
+- Q3-039: NONE
+- Q3-040: NONE
+- Q3-041: NONE
+- Q3-042: NONE
+- Q3-043: NONE
+- Q3-044: NONE
+- Q3-045: C - Several different nondimensionalizations are equally valid, so there is no unique correct normalized two-parameter form to derive.
+- Q3-046: NONE
+- Q3-047: C - The request to prove cross-cancellation “can occur” can be met by infinitely many different witness examples, so the answer is not unique.
+- Q3-048: NONE
+- Q3-049: BE - It refers to a “normalized endpoint plot” that is neither provided nor defined, so the problem is not purely textual and fully self-contained.
+- Q3-050: B - The problem never defines what “natural frequency” means for this possibly overdamped second-order polynomial, so the bound k_p\le 9 relies on an unstated convention.
+- Q3-051: NONE
+- Q3-052: B,C - The question never states that the one-second pulse must lie entirely inside \([0,2]\), so an overhanging pulse starting at \(b=2+\ln(1-e^{-1/2}+e^{-3/2})\approx1.517\) also fits the data, making the start time and peak nonunique and the given answer only one reading.
+- Q3-053: NONE
+- Q3-054: NONE
+- Q3-055: NONE
+- Q3-056: NONE
+- Q3-057: NONE
+- Q3-058: NONE
+- Q3-059: B,C - The problem never states whether the zero transfer function counts as strictly proper, so the case \((a,b)=(6,9)\) is convention-dependent and the authors’ inclusion of it is not uniquely forced.
+- Q3-060: NONE
+- Q3-061: c,d - g is never defined, so “command impulse response” can mean the r→y response or the r→(r−y) response, which gives different values of M.
+- Q3-062: NONE
+- Q3-063: NONE
+- Q3-064: NONE
+- Q3-065: NONE
+- Q3-066: NONE
+- Q3-067: NONE
+- Q3-068: NONE
+- Q3-069: NONE
+- Q3-070: NONE
+- Q3-071: NONE
+- Q3-072: NONE
+- Q3-073: NONE
+- Q3-074: NONE
+- Q3-075: C/D - It asks for “a scalar equation” and “a rational isolating interval” for \(a\), but many algebraically equivalent equations and infinitely many valid rational isolating intervals make the requested answer nonunique.
+- Q3-076: NONE
+- Q3-077: C/D - “Count poles of \(M\) after cancellation” is ambiguous about whether to count distinct pole locations or multiplicities (and even the two minimal models then give different counts).
+- Q3-078: C/D - “strictly decreasing energy between ticks” is ambiguous between pointwise decrease throughout each intersample interval and decrease only from one sampling instant to the next, which yields different \(k\)-ranges.
+- Q3-079: NONE
+- Q3-080: NONE
+- Q3-081: NONE
+- Q3-082: NONE
+- Q3-083: NONE
+- Q3-084: NONE
+- Q3-085: NONE
+- Q3-086: NONE
+- Q3-087: NONE
+- Q3-088: NONE
+- Q3-089: NONE
+- Q3-090: NONE
+- Q3-091: NONE
+- Q3-092: NONE
+- Q3-093: NONE
+- Q3-094: NONE
+- Q3-095: NONE
+- Q3-096: NONE
+- Q3-097: NONE
+- Q3-098: NONE
+- Q3-099: NONE

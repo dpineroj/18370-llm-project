@@ -6,7 +6,7 @@ check   runs each check (python -I, 120 s timeout) and records PASS/FAIL in item
 bank    writes questions.md (## Question 3, ### R2-NNN, Question / Correct Answer / Topic)
         from the items whose check printed PASS as its last line.
 
-Usage: author.py author|check|bank
+Usage: author.py [--round roundN] author|check|bank   (default round2; roundN uses q3/roundN/)
 """
 
 import importlib.util
@@ -17,8 +17,13 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = Path(__file__).resolve().parents[2]
+ROUND = "round2"
+if len(sys.argv) > 2 and sys.argv[1] == "--round":
+    ROUND = sys.argv[2]
+    del sys.argv[1:3]
+HERE = ROOT / "q3" / ROUND
+PREFIX = "R" + ROUND.removeprefix("round") + "-"
 ITEMS = HERE / "items"
 spec = importlib.util.spec_from_file_location("sp", ROOT / "q3/proof_bank/sonnet_probe.py")
 sp = importlib.util.module_from_spec(spec)
@@ -30,6 +35,12 @@ TRAPS = {
     "DEF": "the requested quantity is precisely defined in the question and is easy to confuse with a nearby standard quantity",
     "SIGN": "a sign, branch or orientation convention, stated in the question, decides the answer",
     "EXACT": "the answer needs several exact steps of arithmetic with no shortcut formula",
+    "NUM": "the final decimal (4 significant figures) needs several transcendental evaluations "
+           "(arctan, exp, ln, square roots of non-round numbers) or a numerical solve; no shortcut",
+    "CHAIN": "three dependent stages, each feeding the next, so an early slip propagates",
+    "MODEL": "the model must be derived from a physical description with stated coordinate and "
+             "sign conventions",
+    "COUNT": "a count that needs careful bookkeeping of several separate contributions",
 }
 PROMPT = """You are writing one exam question for an undergraduate feedback-control course
 (Astrom & Murray level). Topic area: {area}. Task idea: {idea}.
@@ -42,6 +53,10 @@ Requirements:
   expression, set, or decimal to a stated number of significant figures).
 - Moderate difficulty: a careful student solves it in 10-20 minutes by a standard method.
 - Do not rely on any textbook-specific table, constant or named tuning rule.
+- Never use a singular ("the value", "the mode") for something that might be plural: ask for
+  "all" values when there could be more than one, and make sure the stated count is true.
+- For decimals, say "to 4 significant figures" and make sure the reference value is not within
+  1e-4 relative of a rounding boundary.
 - Use LaTeX inside $...$ for math. Use \\leq and \\geq, never \\le or \\ge.
 - The reference answer gives the derivation and states the final result clearly at the end.
 - The check is a self-contained Python 3 script (numpy, scipy, sympy only; no files, no network,
@@ -85,7 +100,7 @@ def parse(text):
 
 def author():
     ITEMS.mkdir(exist_ok=True)
-    work = Path(tempfile.mkdtemp(prefix="q3r2-author-"))
+    work = Path(tempfile.mkdtemp(prefix=f"q3{ROUND}-author-"))
     cmd = [*sp.BASE, "--model", "opus"]
 
     def one(job):
@@ -110,7 +125,7 @@ def author():
 
 
 def check():
-    work = Path(tempfile.mkdtemp(prefix="q3r2-check-"))
+    work = Path(tempfile.mkdtemp(prefix=f"q3{ROUND}-check-"))
     for f in sorted(ITEMS.glob("r*.md")):
         script = work / f"{f.stem}.py"
         script.write_text(parse(f.read_text("utf-8"))["CHECK"], "utf-8")
@@ -136,7 +151,7 @@ def bank():
                for k in ("QUESTION", "ANSWER", "TOPIC")):
             print(f"{f.stem}: skipped (heading or field marker inside the text)")
             continue
-        blocks.append(f"### R2-{f.stem[1:]}\n\n**Question:**\n{g['QUESTION']}\n\n"
+        blocks.append(f"### {PREFIX}{f.stem[1:]}\n\n**Question:**\n{g['QUESTION']}\n\n"
                       f"**Correct Answer:**\n{g['ANSWER']}\n\n**Topic:**\n{g['TOPIC']}\n")
     (HERE / "questions.md").write_text("## Question 3\n\n" + "\n".join(blocks), "utf-8",
                                        newline="\n")

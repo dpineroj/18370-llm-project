@@ -21,13 +21,13 @@ around **never submitting something we have not independently checked**.
 
 ## Status at a glance
 
-_Live counts, last refreshed 2026-12-03._
+_Live counts, last refreshed 2026-12-08._
 
 | Part | Accepted | In progress | Rejected / withdrawn | 85% threshold |
 |---|---|---|---|---|
 | **Q1** answer the textbook | **147 / 147** verified | 0 | n/a | 80 (met) |
-| **Q2** model gets it right | **545** pairs | 0 | 36 rejected, 35 withdrawn | 60 (met) |
-| **Q3** model gets it wrong | **6** questions | 0 | 124 rejected (mostly baseline-correct) | 30 (24 to go) |
+| **Q2** model gets it right | **539** pairs | 2 | 37 rejected, 54 withdrawn | 60 (met) |
+| **Q3** model gets it wrong | **17** questions | 5 | 264 rejected (mostly baseline-correct) | 30 (13 to go) |
 | **Q3 bank** hard questions (`q3/all_q3_questions.md`) | **642** drafted | independent review pending | n/a | counted above once accepted |
 
 Counts come from the `status:` field of every committed record in `q1/`,
@@ -102,12 +102,11 @@ the problem set's figure numbering matches it. Any answer that depends on a
 textbook-specific constant must be checked against the book itself, not against a
 model's memory.
 
-All 147 records remain marked verified, with no flagged records. A complete rerun
-passed all 147 verifier scripts using a 180-second per-script timeout after some
-scripts exceeded the normal 60-second limit. Current record validation reports
-six stale evidence hashes and six CRLF warnings following edits to Easy 5, Easy 6,
-Medium 44, Hard 2, Hard 55 and Hard 71. Evidence binding and the final submission
-rebuild remain pending.
+On December 3, all 147 Q1 verifiers passed and evidence binding finished with
+zero errors and zero warnings. Commit `ba3416a` changed the Final Answers for
+Easy 5, Easy 6, Medium 44, Hard 2, Hard 55 and Hard 71. Commit `439664e`
+refreshed their answer hashes. Normalizing the six working-tree files to LF
+cleared their line-ending warnings.
 
 The recent local review compared the main results of 67 saved blind replies and
 made corrections to bounds, derivation details and submission wording. Easy 6's
@@ -298,7 +297,7 @@ python -m tools validate --run-verify                  # check evidence, run all
 python -m tools validate --run-verify --bind-evidence  # refresh hashes after a reviewed change
 ```
 
-Verifiers run in a process pool with a 60-second timeout each. Lint rejects
+Q1 verifiers run in a process pool with a 900-second timeout each. Lint rejects
 scripts with no checks or with literal `True` checks. The hashes do not cover
 imported libraries, so re-run the verifiers after environment changes. Shared
 numerical helpers are documented in `verify/_lib/README.md`.
