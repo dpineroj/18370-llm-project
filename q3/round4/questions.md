@@ -1147,7 +1147,10 @@ The common mistakes would give $K_d = 2$ (the DC gain) or $K_d = 4$ (the continu
 
 **Final result.**
 
-(a) $$G_d(z) = \frac{(1-e^{-0.5})(1-e^{-2})}{1-e^{-1}}\cdot\frac{(z+1)(z-e^{-1})}{(z-e^{-0.5})(z-e^{-2})}$$
+(a)
+$$
+G_d(z) = \frac{(1-e^{-0.5})(1-e^{-2})}{1-e^{-1}}\cdot\frac{(z+1)(z-e^{-1})}{(z-e^{-0.5})(z-e^{-2})}
+$$
 
 (b) $K_d \approx 0.5382$
 

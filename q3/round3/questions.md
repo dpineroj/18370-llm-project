@@ -1796,8 +1796,10 @@ The feedback sign matters here. With positive feedback the denominator would be 
 **Step response of $T$.** We have $Y(s) = \dfrac{5(s+2)}{s\,[(s+3)^2+1]} = \dfrac{1}{s} + \dfrac{As + B}{(s+3)^2+1}$.
 
 Matching coefficients in $5(s+2) = (s^2 + 6s + 10) + s(As + B)$ gives $A = -1$ and $B = -1$. Therefore
-$$Y(s) = \frac{1}{s} - \frac{(s+3) - 2}{(s+3)^2 + 1}
-\quad\Rightarrow\quad y(t) = 1 - e^{-3t}(\cos t - 2\sin t).$$
+$$
+Y(s) = \frac{1}{s} - \frac{(s+3) - 2}{(s+3)^2 + 1}
+\quad\Rightarrow\quad y(t) = 1 - e^{-3t}(\cos t - 2\sin t).
+$$
 
 **Peak.** Differentiating:
 $$

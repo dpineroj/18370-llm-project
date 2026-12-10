@@ -25,13 +25,15 @@ models:
       API, single shot), GPT-6.2 Sol (fresh Codex CLI session), gpt-6.2-astra, Claude
       Opus 5.5 (Claude Code; graded and transferred the record), Claude Opus 5.5 (Claude
       Code; wrote generator and reference), Claude Opus 5.5 (claude -p; blind solve
-      and red-team review), GPT-4.1 mini (blind reviewer), GPT-5.4 (OpenAI API, reasoning
-      high; well-formedness and answer audit of the final set, official diversity
-      prompt), GPT-6.2 Astra (blind solve and red-team review), OpenAI Codex, OpenAI
-      Codex (author and verifier)
+      and red-team review), Claude Opus 5.5 (claude -p; official diversity prompt
+      on the final set), GPT-4.1 mini (blind reviewer), GPT-5.4 (OpenAI API, reasoning
+      high; well-formedness, answer and course-scope audit of the final set, official
+      diversity prompt), GPT-6.2 Astra (blind solve and red-team review), OpenAI Codex,
+      OpenAI Codex (author and verifier)
     version: claude-sonnet-5-5, claude-sonnet-5-5, claude-sonnet-5-5, gpt-4.1-2025-04-14,
       gpt-6.2-sol, gpt-6.2-astra, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5,
-      gpt-4.1-mini-2025-04-14, gpt-5.4-2026-03-05, gpt-6.2-astra, unrecorded, GPT-6
+      claude-opus-5-5, gpt-4.1-mini-2025-04-14, gpt-5.4-2026-03-05, gpt-6.2-astra,
+      unrecorded, GPT-6
   question_3:
     name: 'Claude Sonnet 5 (Anthropic Message Batches API, no tools, single shot),
       Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled, no tools,
@@ -54,10 +56,10 @@ models:
       Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06),
       Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-07),
       Codex (bank authoring), Codex (independent blind solve), Codex (red team and
-      key review), GPT-5.4 (OpenAI API, reasoning high; well-formedness audit and
-      neutral adjudication that flagged the incomplete key, 2026-12-09), GPT-5.4 (OpenAI
-      API, reasoning high; well-formedness audit, neutral adjudication, official diversity
-      prompt)'
+      key review), GPT-5.4 (OpenAI API, reasoning high; well-formedness and course-scope
+      audit, neutral adjudication, official diversity prompt), GPT-5.4 (OpenAI API,
+      reasoning high; well-formedness audit and neutral adjudication that flagged
+      the incomplete key, 2026-12-09)'
     version: claude-sonnet-5, claude-sonnet-5, claude-sonnet-5, claude-sonnet-5, claude-sonnet-5,
       claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5,
       claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5,
@@ -8387,17 +8389,6 @@ Velocity-feedback design
 ### Q2-012
 
 **Question:**
-A continuous-time first-order sensor has a single real mode. Its unforced deviation from equilibrium, initially nonzero, has a time constant of 5 s (the deviation falls to its initial value divided by $e$). Give the exact pole in inverse seconds.
-
-**Model answer:**
-The pole is $\boxed{-\tfrac{1}{5}\,\mathrm{s}^{-1}}$. For a real pole $p$, the deviation is $x(t)=x(0)e^{pt}$, so $x(5\,\mathrm{s})=x(0)/e$ gives $p(5\,\mathrm{s})=-1$.
-
-**Topic:**
-Pole from a measured time constant
-
-### Q2-013
-
-**Question:**
 A continuous-time unity negative feedback loop has $L(s)=K/[(s+5)(s+7)(s+9)]$, with $s$ in inverse seconds. Does the real point $s=-6$ belong to the root locus for a strictly positive real gain $K$? Answer true or false.
 
 **Model answer:**
@@ -8406,29 +8397,7 @@ True.
 **Topic:**
 Real-axis root-locus membership
 
-### Q2-014
-
-**Question:**
-A continuous-time negative feedback loop has a unique unity-gain crossover at 10 rad/s. There the unwrapped open-loop phase is -130 degrees. What additional phase lag at that crossover would bring the phase to minus 180 degrees? Give the phase margin as a positive number of degrees.
-
-**Model answer:**
-The phase margin is **50°**: at 10 rad/s, an additional 50° of lag takes the phase from −130° to −180°.
-
-**Topic:**
-Phase margin at a measured crossover
-
-### Q2-015
-
-**Question:**
-A continuous-time system initially at rest satisfies $\dot x=-5x+u$, $y=x-6u$ with time in seconds and dimensionless signals. At time zero $u$ jumps from zero to two and stays there. Give the exact right-hand output $y(0^+)$.
-
-**Model answer:**
-The finite step in $u$ leaves the state continuous, so $x(0^+)=x(0^-)=0$. The output depends directly on $u$, giving $y(0^+)=0-6(2)=\boxed{-12}$.
-
-**Topic:**
-Direct feedthrough at a step
-
-### Q2-016
+### Q2-013
 
 **Question:**
 At initial rest a discrete-time filter has transfer $H(z)=z^{-5}$, using $z^{-1}$ for one sample of delay. The input is the unit sample at $k=0$, with integer sample index $k$. Give the exact impulse response $h[k]$ as a shifted Kronecker delta (the two indices must coincide).
@@ -8439,7 +8408,7 @@ $h[k]=\delta_{k,5}=\delta[k-5]$, which is $1$ when $k=5$ and $0$ otherwise.
 **Topic:**
 Impulse sequence of a pure delay
 
-### Q2-017
+### Q2-014
 
 **Question:**
 A massless spring of stiffness 10 N/m is in series with an ideal viscous dashpot of coefficient 5 N s/m. Both are initially unloaded with zero elongation. Total extension jumps to 1 m at time zero and is held fixed. Tensile force is positive. For time $t>0$ in seconds, give the exact tensile force $F(t)$ in newtons.
@@ -8454,7 +8423,7 @@ The dashpot cannot elongate instantaneously under a finite force, so the spring 
 **Topic:**
 Relaxation of a series spring and dashpot
 
-### Q2-018
+### Q2-015
 
 **Question:**
 A lead network has $C(s)=(s+z)/(s+20)$ with $0<z<20$ in inverse seconds. Choose $z$ so that the phase lead relative to DC is greatest at 10 rad/s. Give the exact positive zero parameter $z$ in inverse seconds.
@@ -8467,7 +8436,7 @@ The phase lead relative to DC is $\phi(\omega)=\arctan(\omega/z)-\arctan(\omega/
 **Topic:**
 Lead zero for a specified peak-phase frequency
 
-### Q2-019
+### Q2-016
 
 **Question:**
 A stable real filter has $G(s)=(s+5)/(s+7)$ with time in seconds. In sinusoidal steady state at angular frequency $w$ in rad/s, find the square of the output-to-input amplitude ratio. Give an exact rational function of $w$.
@@ -8483,7 +8452,7 @@ $$
 **Topic:**
 Squared sinusoidal gain
 
-### Q2-020
+### Q2-017
 
 **Question:**
 In normalized continuous time, $\dot x_1=-5x_1+x_2+u$ and $\dot x_2=-x_2+g u$. From the zero state, the same unconstrained real input $u$ drives both equations. For which positive real $g$ does the reachable subspace have dimension less than two? Give the exact exceptional value.
@@ -8501,7 +8470,7 @@ For $g>0$, the determinant vanishes only at $g=4$. There $AB=-B$ and $B\ne 0$, s
 **Topic:**
 Exceptional actuator direction
 
-### Q2-021
+### Q2-018
 
 **Question:**
 A standard underdamped second-order low-pass servo has unit DC gain, no zeros, natural frequency 5 rad/s and zero initial state. For a unit step, require fractional overshoot (peak excess divided by final value) at most $e^{-\pi/5}$. Within $0<\zeta<1$ the admissible range is $b\leq\zeta<1$. Give the exact lower endpoint $b$; radicals are allowed.
@@ -8522,7 +8491,7 @@ Both sides are positive, so squaring gives $25\zeta^2\ge 1-\zeta^2$, or $\zeta\g
 **Topic:**
 Damping threshold for relative overshoot
 
-### Q2-022
+### Q2-019
 
 **Question:**
 From initial rest the normalized system $\dot x_1=-5x_1+u$, $\dot x_2=-5x_2+x_1$, $\dot x_3=-5x_3+x_2$ measures $y=-x_2+10x_3$. For a unit step, which argument correctly explains whether the output must take both signs? Use right derivatives at zero. A: the initial slope is negative and the final value positive. B: the slope is zero, the initial curvature negative and the final value positive. C: real negative poles force a nonnegative step response. Give only A, B, or C.
@@ -8533,7 +8502,7 @@ B
 **Topic:**
 Reason for a step-response sign reversal
 
-### Q2-023
+### Q2-020
 
 **Question:**
 In normalized continuous time, $G(s)=1/(s-5)$ starts at zero initial state. The input for $t\geq0$ is $u(t)=1-2e^{-5t}$. Which explanation correctly assesses this experiment and BIBO stability? A: bounded response to this input proves stability. B: an unstable pole forces divergence for this particular input. C: this input suppresses the growing mode, but another bounded input excites it. Give only A, B, or C.
@@ -8544,7 +8513,7 @@ C
 **Topic:**
 Why a bounded experiment can mask instability
 
-### Q2-024
+### Q2-021
 
 **Question:**
 A vessel has nonnegative dimensionless level $x$ and constant inflow $q>0$. In normalized time its level satisfies $\dot x=q-5x/(1+x)^2$. For which inflows are there two distinct positive equilibrium levels? The interval is $0<q<U$ with both endpoints excluded. Give the exact upper endpoint.
@@ -8555,7 +8524,7 @@ The upper endpoint is $\boxed{U=\tfrac54}$. At equilibrium, $q=5x/(1+x)^2$. This
 **Topic:**
 Two positive equilibria of a pumped vessel
 
-### Q2-025
+### Q2-022
 
 **Question:**
 A dimensionless sampled system obeys $x[k+1]=-5x[k]+u[k]$, one update per second. Only even ticks are measured. At each even tick set $u=-g x[k]$ and keep it held unchanged for that update and the next. For arbitrary initial $x[0]$, choose the real gain that makes $x[2]=0$. Give the exact signed gain.
@@ -8572,7 +8541,7 @@ For this to vanish for every $x[0]$, $25+4g$ must be zero.
 **Topic:**
 Deadbeat gain with a two-tick hold
 
-### Q2-026
+### Q2-023
 
 **Question:**
 In normalized units a unity negative feedback loop uses $P(s)=1/(s+5)$ and $C(s)=k_p+k_i/s$, with zero initial conditions. For a unit-slope ramp require steady tracking error $1/5$. Also require a closed-loop characteristic pole at $s=-10$. Select positive PI gains satisfying both requirements. Give only the exact proportional gain $k_p$.
@@ -8583,7 +8552,7 @@ $\frac{15}{2}$
 **Topic:**
 PI design from tracking and pole placement
 
-### Q2-027
+### Q2-024
 
 **Question:**
 A continuous-time unity negative feedback loop has $L(s)=10e^{-sT}/(s+5)$, where $T\geq0$ is a pure delay in seconds. With frequencies in rad/s, determine the delay interval from zero to the first loss of strict characteristic-root stability. It has the form $0\leq T<U$. Give the exact endpoint $U$ in seconds; radicals and pi are allowed.
@@ -8604,7 +8573,7 @@ At $T=0$ the only root is $-15$. Any root with $\Re s\ge0$ must satisfy $|s+5|=1
 **Topic:**
 First delay-induced loss of stability
 
-### Q2-028
+### Q2-025
 
 **Question:**
 With zero input the normalized system obeys $\dot x_1=-5x_1+15x_2$, $\dot x_2=-5x_2$. A claim says Euclidean energy $E=x_1^2+x_2^2$ can never increase for any initial states because the eigenvalues are negative. Which reasoning is valid? A: the negative eigenvalues prove monotone decay. B: energy initially grows at $(1,1)$ even though every trajectory decays. C: this matrix has a positive eigenvalue because energy initially grows. Give only A, B, or C.
@@ -8615,23 +8584,7 @@ B
 **Topic:**
 Transient energy growth in a stable system
 
-### Q2-029
-
-**Question:**
-A lossless gear makes load speed equal motor speed divided by 5. The load inertia is 75 kg m squared and motor inertia is 2 kg m squared. Neglect other inertia. Using kinetic energy equivalence, give the exact total inertia referred to the motor in kg m squared.
-
-**Model answer:**
-The total inertia referred to the motor is **$5\ \mathrm{kg\,m^2}$**. By kinetic energy equivalence, the load inertia is scaled by the square of the speed ratio:
-
-$$
-J_{\mathrm{eq}}=J_{\mathrm{motor}}+J_{\mathrm{load}}\left(\frac{\omega_{\mathrm{load}}}{\omega_{\mathrm{motor}}}\right)^2
-=2+75\left(\frac15\right)^2=5\ \mathrm{kg\,m^2}.
-$$
-
-**Topic:**
-Motor-side equivalent inertia
-
-### Q2-030
+### Q2-026
 
 **Question:**
 Two bodies are thermally isolated from their surroundings. Their heat capacities are 2 and 10 J/K. Heat flows from body 1 to body 2 at a rate of 3 W/K times their temperature difference. Justify the existence of a conserved mean by finding the linear invariant $aT_1+bT_2$ that equals the common temperature when $T_1=T_2$. Show the heat balance and end with the exact coefficient $b$.
@@ -8657,7 +8610,7 @@ Thus $\boxed{b=\frac56}$.
 **Topic:**
 Conservation in a two-body thermal model
 
-### Q2-031
+### Q2-027
 
 **Question:**
 A pendulum with angle $\theta$ measured from downward vertical obeys $2\ddot\theta+3\dot\theta+10\sin\theta=u$ in SI units, with positive torque as written. Choose the constant actuator torque to hold it at rest at $\theta=\pi/6$. Give the exact torque in N m.
@@ -8668,7 +8621,7 @@ The required torque is $\boxed{+5\ \mathrm{N\,m}}$, since holding the pendulum a
 **Topic:**
 Equilibrium actuator bias
 
-### Q2-032
+### Q2-028
 
 **Question:**
 A moving mass obeys $5\dot v+10v=u$ in SI units, where $v$ is velocity and $u$ is input force. Define normalized time $\tau=t/5$ and retain the same velocity and force units. Give $dv/d\tau$ as an exact expression in $u$ and $v$.
@@ -8683,7 +8636,7 @@ Since $t=5\tau$, the chain rule gives $dv/d\tau=5\,dv/dt$, and the original equa
 **Topic:**
 Normalized-time viscous dynamics
 
-### Q2-033
+### Q2-029
 
 **Question:**
 A minimal causal continuous-time rational SISO transfer has 7 finite poles and 5 finite zeros, counting multiplicities, and a nonzero numerator. Can it have a nonzero instantaneous feedthrough from input to output? Answer true or false.
@@ -8694,7 +8647,7 @@ False.
 **Topic:**
 Strict properness from relative degree
 
-### Q2-034
+### Q2-030
 
 **Question:**
 At initial rest a continuous-time plant has $G(s)=(s+8)/[(s+5)(s+7)]$ in normalized units. For a unit impulse, what coefficient multiplies $e^{-5t}$ in the output for $t>0$? Give the exact signed coefficient.
@@ -8709,7 +8662,7 @@ $$
 **Topic:**
 Residue of a real mode
 
-### Q2-035
+### Q2-031
 
 **Question:**
 In normalized time $\dot x_1=x_2$, $\dot x_2=-10x_1-7x_2+u$, and $y=6x_1+x_2$. Seek a nonzero exponential motion $(x_1,x_2,u)=(1,b,c)e^{zt}$ with identically zero output. Give the exact input waveform $u(t)$, allowing exponentials.
@@ -8724,18 +8677,7 @@ Zero output requires $6+b=0$, so $b=-6$. Since $\dot x_1=x_2$, we have $z=b=-6$.
 **Topic:**
 Transmission zero from a zero-output trajectory
 
-### Q2-036
-
-**Question:**
-A stable underdamped second-order low-pass servo has positive DC gain, no zeros, and damped angular frequency 5 rad/s. Starting from rest, apply a positive unit step. Give the first peak time in seconds in exact form; pi is allowed.
-
-**Model answer:**
-$\boxed{\pi/5\text{ s}}$. The step-response slope is a positive decaying exponential times $\sin(5t)$, so it first changes from positive to negative at $5t=\pi$.
-
-**Topic:**
-First peak time of a standard underdamped step
-
-### Q2-037
+### Q2-032
 
 **Question:**
 A continuous-time filter at initial rest has $G(s)=5/(s+5)$, with time in seconds. Its input is one from $t=0$ until the pulse ends at $t=2$ s, and zero thereafter. Give the exact output as a function of elapsed time $h=t-2>0$, allowing exponentials.
@@ -8750,7 +8692,7 @@ During the pulse, the output follows the unit-step response $1-e^{-5t}$, reachin
 **Topic:**
 Output after a finite rectangular pulse
 
-### Q2-038
+### Q2-033
 
 **Question:**
 An unforced mass obeys $\ddot x+10\dot x+25x=0$ in normalized units. Initially $x=1$ and the velocity $v$ is an integer between $-10$ and $10$, inclusive. Find all $v$ for which $x(t)$ is nonnegative and never increasing for every $t\geq0$. Give the complete integer set in increasing order, including any admissible endpoints.
@@ -8777,7 +8719,7 @@ When $v+5\ge0$, the linear factor is largest at $t=0$, where it equals $v$. Thus
 **Topic:**
 Initial velocities for a monotone mechanical release
 
-### Q2-039
+### Q2-034
 
 **Question:**
 A servo initially at rest has a pure delay of 5 seconds followed by a stable first-order lag of time constant 2 s and unit DC gain. A unit step is commanded at time zero. For dimensionless tracking error (command minus output), give the exact integral of absolute error from zero to infinity in seconds.
@@ -8794,7 +8736,7 @@ $$
 **Topic:**
 Integrated absolute error with transport lag
 
-### Q2-040
+### Q2-035
 
 **Question:**
 A dimensionless autonomous sampled system updates $(x,y)$ to $(g y,x/5)$, with real $g\geq0$. For every nonzero state require the Euclidean energy $x^2+y^2$ to decrease strictly on each tick. The admissible gains are $0\leq g<U$. Give the exact excluded upper endpoint $U$.
@@ -8812,7 +8754,7 @@ This is positive for every nonzero state exactly when $0\le g<1$. At $g=1$, the 
 **Topic:**
 One-step quadratic contraction bound
 
-### Q2-041
+### Q2-036
 
 **Question:**
 An unforced unit mass obeys $\ddot x+5\dot x+7x=0$ in normalized units. Its mechanical energy satisfies $\dot E=-5\dot x^2$. Explain why examining instants with zero energy derivative alone is insufficient. For the derivative to remain zero for all future time, what must the initial displacement be? Justify using the equation of motion and end with its exact value.
@@ -8825,7 +8767,7 @@ For $\dot E$ to remain zero for all future time, $\dot x$ must remain zero, so $
 **Topic:**
 Invariant set under viscous dissipation
 
-### Q2-042
+### Q2-037
 
 **Question:**
 A real two-state unforced continuous-time linear system has simple eigenvalues plus and minus 5 times the imaginary unit, in inverse seconds. Is the origin Lyapunov stable, meaning sufficiently small initial states remain uniformly small for all future time? Answer true or false.
@@ -8836,7 +8778,7 @@ True.
 **Topic:**
 Lyapunov stability of a simple oscillatory pair
 
-### Q2-043
+### Q2-038
 
 **Question:**
 For a continuous-time closed-loop transfer with constant nonzero numerator the denominator is $s^3+2s^2+25s+50$, with time in seconds. Its Routh array has a zero row. Use the preceding row to find the sustained sinusoidal mode. Give the positive frequency in rad/s exactly.
@@ -8847,7 +8789,7 @@ The row preceding the zero row is the $s^2$ row, $(2,50)$, so its auxiliary poly
 **Topic:**
 Oscillation frequency from a Routh auxiliary polynomial
 
-### Q2-044
+### Q2-039
 
 **Question:**
 A normalized unity negative feedback loop has $L(s)=K/[(s+7)((s+5)^2+1)]$. As positive gain increases from zero, does the pole initially at $-5+j$ move toward larger real part? Answer true or false.
@@ -8858,7 +8800,7 @@ True.
 **Topic:**
 Initial motion of an upper complex pole
 
-### Q2-045
+### Q2-040
 
 **Question:**
 For normalized unity negative feedback let $L(s)=K/[s(s+5)(s+10)]$. At positive gain $K_0=750$ there is a simple conjugate pair on the imaginary axis. Explain which way it crosses as gain increases: does the pair enter the right half-plane just above $K_0$? Justify with a local derivative or a stability test and end with true or false.
@@ -8879,7 +8821,7 @@ Thus both poles cross into the right half-plane as $K$ increases through $750$. 
 **Topic:**
 Direction of an imaginary-axis root crossing
 
-### Q2-046
+### Q2-041
 
 **Question:**
 At 2 rad/s a stable real LTI device has an in-phase gain of 5 and a quadrature gain of minus 2, i.e. the imaginary part of its frequency response is $-2$ using a cosine reference. In steady state with dimensionless input $u(t)=3\cos(2t)$, give the exact real output in sine and cosine terms for time in seconds.
@@ -8896,7 +8838,7 @@ With a cosine reference, $y_{\mathrm{ss}}(t)=\operatorname{Re}\{3(5-2i)e^{i2t}\}
 **Topic:**
 Sinusoidal output from quadrature data
 
-### Q2-047
+### Q2-042
 
 **Question:**
 A real stable causal device has positive DC gain, one pole at $-7$ and one real zero of unknown sign with absolute value 5 in inverse seconds. Only its magnitude at every angular frequency and its positive DC gain are measured. Can those data determine the sign of the zero? Justify by comparing the two candidate numerator magnitudes and end with true or false.
@@ -8923,7 +8865,7 @@ Since the gain factor and denominator are also identical, the magnitude response
 **Topic:**
 Phase ambiguity in magnitude-only identification
 
-### Q2-048
+### Q2-043
 
 **Question:**
 A dimensionless state-space sensor has no feedthrough and reads $y=x_1+5x_2$. The new coordinates are $z_1=x_1+x_2$ and $z_2=x_1-x_2$. Give the exact expression for $y$ in terms of $z_1,z_2$.
@@ -8938,7 +8880,7 @@ Adding and subtracting the coordinate equations gives $x_1=(z_1+z_2)/2$ and $x_2
 **Topic:**
 Output map in transformed coordinates
 
-### Q2-049
+### Q2-044
 
 **Question:**
 A dimensionless sampled system has zero initial state and updates $p[k+1]=p[k]+v[k]$, $v[k+1]=v[k]+u[k]$. Reach $p[3]=10$, $v[3]=0$ using three real commands. Minimize input energy $u[0]^2+u[1]^2+u[2]^2$. Give the exact optimal first command $u[0]$.
@@ -8957,7 +8899,7 @@ The feasible commands $(5,0,-5)$ attain this bound.
 **Topic:**
 Minimum-energy finite-horizon input
 
-### Q2-050
+### Q2-045
 
 **Question:**
 A continuous-time LTI plant has one unobservable mode, a simple pole at minus 5 per second. Every other mode is observable. With exact measurements and a known input, is the pair detectable, so an observer can asymptotically eliminate every initial estimation error? Answer true or false.
@@ -8968,7 +8910,7 @@ True.
 **Topic:**
 Detectability of an unseen stable mode
 
-### Q2-051
+### Q2-046
 
 **Question:**
 An unforced normalized system obeys $\dot x_1=x_2$, $\dot x_2=14x_1+5x_2$. For which positive slope $m$ is $x_2=m x_1$ an invariant line for all initial states on that line? Give the exact $m$.
@@ -8985,7 +8927,7 @@ for all $x_1$. Thus $(m-7)(m+2)=0$, and only $m=7$ is positive.
 **Topic:**
 Invariant state direction
 
-### Q2-052
+### Q2-047
 
 **Question:**
 A damped stage in SI units obeys $2\ddot x+3\dot x+5x=F+u$. A constant load $F=15$ N is applied from rest, and position feedback gives $u=-kx$ with $k\geq0$. Require final displacement at most 1 m, inclusive. Give the exact smallest admissible $k$ in N/m.
@@ -8996,7 +8938,7 @@ The smallest admissible gain is $\boxed{k=10\ \mathrm{N/m}}$. With feedback, the
 **Topic:**
 Proportional stiffness against a constant load
 
-### Q2-053
+### Q2-048
 
 **Question:**
 A PID loop uses a proportional path on error and an ideal differentiator of gain 5 on the negative measurement only. A reference step of amplitude 2 occurs while the measured position is continuous and has bounded derivative. Does the derivative path produce an impulse at the step instant? Answer true or false.
@@ -9007,7 +8949,7 @@ False.
 **Topic:**
 Derivative kick on a reference change
 
-### Q2-054
+### Q2-049
 
 **Question:**
 A normalized unity negative feedback servo has zero initial conditions. Near $s=0$ its loop gain is a finite positive constant times $s^{-m}$ to leading order, where $m$ is the nonnegative number of uncancelled integrators. Other dynamics may be designed to ensure strict closed-loop stability. To make tracking error tend to zero for $r(t)=5t^2$ applied from time zero, choose the smallest feasible $m$. Give one integer.
@@ -9018,18 +8960,7 @@ A normalized unity negative feedback servo has zero initial conditions. Near $s=
 **Topic:**
 Internal model for parabolic tracking
 
-### Q2-055
-
-**Question:**
-A cosine at 15 Hz is sampled at a uniform rate of 20 samples/s starting at time zero, with zero phase. Give the frequency in Hz of the identical sampled cosine in the closed baseband from zero to 10 Hz as one integer.
-
-**Model answer:**
-5
-
-**Topic:**
-Baseband alias
-
-### Q2-056
+### Q2-050
 
 **Question:**
 A normalized tank level satisfies $\dot x=-5x+u$ with time in seconds. The command is held constant over each sampling interval of length $T>0$ seconds. For arbitrary initial level write the exact coefficient multiplying the current command in the one-step update as a function of $T$. Give a single expression; exponentials allowed.
@@ -9040,7 +8971,7 @@ $\displaystyle \frac{1-e^{-5T}}{5}$
 **Topic:**
 Exact hold input weight
 
-### Q2-057
+### Q2-051
 
 **Question:**
 A sampled servo uses a causal moving average of consecutive samples with equal weights summing to one. Reject two additive sinusoidal sensor disturbances, of periods 5 and 6 samples, exactly for every phase. Give the smallest positive integer window length in samples.
@@ -9051,7 +8982,7 @@ A sampled servo uses a causal moving average of consecutive samples with equal w
 **Topic:**
 Moving-average notch design
 
-### Q2-058
+### Q2-052
 
 **Question:**
 With unity negative feedback around $G(s,a)=a/(s+a)$, let $T$ be the reference-to-output transfer. The scalar $a>0$ varies in both occurrences. Evaluate the normalized parameter sensitivity $(a/T)\partial T/\partial a$ at $a=5$. Give an exact rational function of $s$.
@@ -9073,7 +9004,7 @@ $$
 **Topic:**
 Sensitivity functions for parameter variation
 
-### Q2-059
+### Q2-053
 
 **Question:**
 A position servo commands a valve with upper limit 5 V. Its unsaturated command is 6 V and instantaneous error is negative. Under conditional integration the integrator freezes only when the proposed integral increment drives the command farther beyond the active limit. Integral gain is positive and the proposed increment has the sign of the error. Is the integrator enabled at this instant? Answer true or false.
@@ -9084,26 +9015,7 @@ True.
 **Topic:**
 PID implementation and anti-windup
 
-### Q2-060
-
-**Question:**
-A normalized relay actuator has dead zone $d=5$ and describing function $N(A)=4\sqrt{1-(d/A)^2}/(\pi A)$ for sinusoid amplitude $A>d$. At the only eligible phase crossing the plant gain is $-k$, $k>0$. Under harmonic balance the amplitude equation is $kN(A)=1$. Give the exact least admissible $k$, allowing $\pi$ and including tangency.
-
-**Model answer:**
-The least admissible gain is $\boxed{k_{\min}=\frac{5\pi}{2}}$, attained at tangency when $A=5\sqrt{2}$.
-
-To see this, set $x=5/A\in(0,1)$. Then
-
-$$
-N(A)=\frac{4}{5\pi}x\sqrt{1-x^2}\le \frac{2}{5\pi},
-$$
-
-since $2x\sqrt{1-x^2}\le x^2+(1-x^2)=1$, with equality at $x=1/\sqrt{2}$. Thus $k=1/N(A)$ is minimized at that amplitude.
-
-**Topic:**
-Describing functions of a physical relay
-
-### Q2-061
+### Q2-054
 
 **Question:**
 At one specified frequency the nominal open-loop Nyquist point is $-1+15j$. Additive uncertainty permits every complex perturbation in the closed disk of radius $r\geq0$ centered at zero. Justify whether every allowed perturbed point stays at least 5 units from the critical point $-1$ by finding the limiting perturbation direction. End with the largest admissible $r$ as one integer.
@@ -9118,7 +9030,7 @@ Thus every allowed point stays at least 5 units away exactly when $r\le 10$, wit
 **Topic:**
 Additive model uncertainty in the Nyquist plane
 
-### Q2-062
+### Q2-055
 
 **Question:**
 In normalized units a unity negative feedback system has open-loop transfer $L(s)=10(s+z)/[s(s+10)]$. The loop gain is fixed at exactly 10. Choose the positive zero parameter $z$ so that $s=-5$ is a pole of the closed-loop reference-to-output transfer $L(s)/(1+L(s))$. Give the exact value of $z$.
@@ -9135,7 +9047,7 @@ Setting $s=-5$ gives $25-100+10z=0$, so $z=15/2$. The numerator at $s=-5$ is $10
 **Topic:**
 Zero placement at fixed loop gain
 
-### Q2-063
+### Q2-056
 
 **Question:**
 A causal sampled servo at initial rest has one-sided z-transform $Y(z)/U(z)=(2z-1)/(z-1/6)$ for dimensionless input and output. A unit step is applied at sample $k=0$ and held thereafter. Does the first output sample $y[0]$ strictly exceed the limiting output as $k$ tends to infinity? Answer true or false.
@@ -9146,7 +9058,7 @@ True.
 **Topic:**
 Initial and limiting samples of a step response
 
-### Q2-064
+### Q2-057
 
 **Question:**
 A normalized motor speed servo has negligible inductance. With speed $v$, current $i$ and command $r$, the balances are $2i+6v=r-v$ and $\dot v=i-2v$. Give the exact expression for $\dot v$ in terms of $r$ and $v$ only.
@@ -9161,7 +9073,7 @@ $$
 **Topic:**
 Eliminating motor current in a speed servo
 
-### Q2-065
+### Q2-058
 
 **Question:**
 A normalized angle servo obeys $\ddot q+2\dot q+6\sin q=u$ with torque limits $-2\leq u\leq2$, inclusive. At a constant commanded angle, zero tracking error requires a static equilibrium. Which integers $m=6\sin q$ permit such an equilibrium? Give the complete integer set in increasing order.
@@ -9172,7 +9084,7 @@ $\boxed{\{-2,-1,0,1,2\}}$. At equilibrium, $\dot q=\ddot q=0$, so $u=6\sin q=m$.
 **Topic:**
 Static feasibility under actuator limits
 
-### Q2-066
+### Q2-059
 
 **Question:**
 A reverse-acting valve lowers pressure when its command increases. At fixed reference, its controller increases the valve command when measured pressure rises. The positive pressure sensor gain is 6. True or false: this controller action opposes a small upward pressure perturbation because the valve drives pressure downward. Answer true or false.
@@ -9183,7 +9095,7 @@ True.
 **Topic:**
 Feedback sign with a reverse-acting actuator
 
-### Q2-067
+### Q2-060
 
 **Question:**
 A normalized cart obeys $6\ddot x=u+d$, where $d$ is an arbitrary smooth disturbance. An ideal acceleration feedback path sets $u=(6-2)\ddot x-x$. True or false: with this path connected, arbitrary initial position and velocity still define a unique second-order trajectory for every such disturbance. Answer true or false.
@@ -9194,18 +9106,7 @@ True.
 **Topic:**
 Physical order under acceleration feedback
 
-### Q2-068
-
-**Question:**
-A unity negative feedback servo has a strictly proper coprime open-loop transfer with 6 finite zeros counting multiplicity. The reference enters only at the error summing junction. Give the number of finite zeros of the reference-to-output transfer, counting multiplicity, as one integer.
-
-**Model answer:**
-6
-
-**Topic:**
-Counting finite closed-loop zeros
-
-### Q2-069
+### Q2-061
 
 **Question:**
 At initial rest a normalized servo has $P(s)=1/(s+6)$, $C(s)=2/s$, $U=C(R-Y)$ and $Y=PU$. Give the exact reference-to-actuator transfer $U(s)/R(s)$ as a single rational function.
@@ -9218,7 +9119,7 @@ $$
 **Topic:**
 Control effort due to a reference
 
-### Q2-070
+### Q2-062
 
 **Question:**
 The normalized reference-to-output transfer of a servo with a parallel reference path is $T(s)=1/(s+2)+k/(s+6)$. For which integer $k$ between $-2$ and $2$ inclusive is the mode $e^{-6t}$ absent from the zero-state unit-step output? Give the complete integer set.
@@ -9235,7 +9136,7 @@ The coefficient of $e^{-6t}$ is $-k/6$, which vanishes only when $k=0$. Thus the
 **Topic:**
 Parameter condition for an absent reference mode
 
-### Q2-071
+### Q2-063
 
 **Question:**
 At initial rest a stable inner servo has command-to-position transfer $T(s)=6/(s+6)$. Design a stable proper series command compensator $F(s)$ so that $T(s)F(s)=1/(s+1)$ identically. Give the reduced rational function $F(s)$.
@@ -9250,31 +9151,7 @@ It is stable because its only pole is at $s=-1$, and proper because its numerato
 **Topic:**
 Model matching in the command channel
 
-### Q2-072
-
-**Question:**
-A positioning loop includes a pure transport delay of 6 seconds on its command link. True or false: a finite-dimensional continuous-time LTI state-space block can realize that link exactly for all inputs because a sufficiently long finite chain of first-order lags is itself an exact delay. Answer true or false.
-
-**Model answer:**
-False.
-
-**Topic:**
-Finite-dimensional realizability of servo transport delay
-
-### Q2-073
-
-**Question:**
-A stable unity-gain first-order position servo starts at rest and has closed-loop time constant 6 seconds. Its rise time for a positive reference step is measured from 10 to 90 percent of the final displacement. Give the exact rise time in seconds, allowing natural logarithms.
-
-**Model answer:**
-The exact rise time is $\boxed{6\ln 9\ \text{seconds}}$.
-
-For a first-order step response, the fraction of displacement remaining is $e^{-t/6}$. Between 10% and 90% completion, that fraction falls from $0.9$ to $0.1$, so $e^{-t_r/6}=0.1/0.9=1/9$. Taking natural logarithms gives the result.
-
-**Topic:**
-Rise interval of a closed-loop servo
-
-### Q2-074
+### Q2-064
 
 **Question:**
 A normalized closed-loop tracking error starts with zero initial error and obeys $\dot e+6e=e^{-6t}$ for $t\geq0$, where the right side is an injected load waveform. Give the exact expression for $e(t)$ in normalized time.
@@ -9289,18 +9166,7 @@ Multiplying the equation by $e^{6t}$ gives $\frac{d}{dt}(e^{6t}e(t))=1$. Integra
 **Topic:**
 Servo transient under pole-matched forcing
 
-### Q2-075
-
-**Question:**
-A normalized position servo commands velocity directly, $\dot x=u$, with $|u|\leq2$. It starts at $x(0)=0$. For which integer deadlines $T$ from zero through 8, inclusive, can it reach $x=12$ by time $T$ using a piecewise constant command? Give the complete integer set in increasing order.
-
-**Model answer:**
-$\boxed{\{6,7,8\}}$. The speed bound limits displacement by time $T$ to $2T$, so reaching $x=12$ requires $T\ge 6$. Setting $u=2$ for six time units reaches the target, and setting $u=0$ afterward holds it there.
-
-**Topic:**
-Time domain feasibility under speed saturation
-
-### Q2-076
+### Q2-065
 
 **Question:**
 A normalized flywheel speed servo follows $\dot v=u$. A controller applies $u=6(1-v)$ from rest until $t=1$, after which its commanded torque is zero forever. True or false: the speed still converges to the original unit reference as $t$ tends to infinity. Answer true or false.
@@ -9311,7 +9177,7 @@ False.
 **Topic:**
 Tracking after actuator disconnection
 
-### Q2-077
+### Q2-066
 
 **Question:**
 A stable linear position servo starts from rest and has nonzero positive final gain. Its step response has a finite peak above its final value. True or false: multiplying a positive reference step by 6 preserves percent overshoot because both peak excess and final change scale by the same factor. Answer true or false.
@@ -9322,7 +9188,7 @@ True.
 **Topic:**
 Scale invariance of normalized overshoot
 
-### Q2-078
+### Q2-067
 
 **Question:**
 The poles of a continuous-time closed-loop system are a real pole at minus 8 and a conjugate pair with real part minus 6 and imaginary parts plus and minus two, all in inverse seconds. Define the decay margin as minus the spectral abscissa. Give the decay margin in inverse seconds as one integer.
@@ -9333,7 +9199,7 @@ The poles of a continuous-time closed-loop system are a real pole at minus 8 and
 **Topic:**
 Exponential decay margin of a closed loop
 
-### Q2-079
+### Q2-068
 
 **Question:**
 An unforced normalized mass obeys $\ddot x=u$ and the servo applies $u=-6x-2\dot x$. Write $v=\dot x$ and use $V=(v^2+6x^2)/2$. Give the exact expression for $\dot V$ in terms of $x,v$.
@@ -9346,7 +9212,7 @@ $$
 **Topic:**
 Closed-loop energy dissipation law
 
-### Q2-080
+### Q2-069
 
 **Question:**
 A normalized positioning actuator obeys $\dot x=u$ and nonlinear feedback applies $u=-6x^3$. True or false: the Jacobian at the origin satisfies the sufficient test for local exponential stability that every eigenvalue have strictly negative real part. Answer true or false.
@@ -9357,7 +9223,7 @@ False.
 **Topic:**
 Limits of the linearization stability test
 
-### Q2-081
+### Q2-070
 
 **Question:**
 A normalized autonomous closed loop has state equations $\dot x=-x+2y$, $\dot y=-y$. Test the candidate $V=x^2+k y^2$. For which positive integers $k$ through 6, inclusive, is $\dot V$ negative definite? Give the integer set in increasing order.
@@ -9372,18 +9238,7 @@ This is negative at every nonzero state exactly when $k>1$. At $k=1$, it vanishe
 **Topic:**
 Admissible Lyapunov certificate weights
 
-### Q2-082
-
-**Question:**
-A normalized servo alternates between two closed-loop matrices, each for one second, forever. Mode 1 has rows $(-1,6)$ and $(0,-1)$; mode 2 has rows $(-1,0)$ and $(6,-1)$. Start with mode 1. True or false: this periodic system is asymptotically stable because each mode has both poles at minus one. Answer true or false.
-
-**Model answer:**
-False.
-
-**Topic:**
-Stability under periodic controller switching
-
-### Q2-083
+### Q2-071
 
 **Question:**
 A unity negative feedback loop has 8 finite open-loop poles and 6 finite open-loop zeros counting multiplicities, with no cancellations. Along the positive gain root locus, give the number of branches that escape to infinity as one integer.
@@ -9394,7 +9249,7 @@ A unity negative feedback loop has 8 finite open-loop poles and 6 finite open-lo
 **Topic:**
 Counting unbounded root-locus branches
 
-### Q2-084
+### Q2-072
 
 **Question:**
 A normalized unity negative feedback loop has $L(s)=K(s+6)/s^2$, with positive real gain. Write a nonreal locus point as $s=x+jy$. Eliminate $K$ using the root-locus angle condition. Give $y^2$ as an exact polynomial in $x$ on the nonreal branches.
@@ -9418,7 +9273,7 @@ The interval follows from $y^2>0$. On this curve $s^2/(s+6)=2x<0$, so the angle 
 **Topic:**
 Implicit geometry of curved locus branches
 
-### Q2-085
+### Q2-073
 
 **Question:**
 A normalized unity negative feedback servo has $L(s)=K/[s(s+12)]$. Follow both positive-gain locus branches. At which integer gains $K$ from $32$ to $40$ inclusive do both roots lie in the strict vertical strip $-7<\mathrm{Re}(s)<-5$? Give the integer set in increasing order.
@@ -9431,7 +9286,7 @@ The closed-loop equation $s^2+12s+K=0$ gives $s=-6\pm\sqrt{36-K}$. For $K<36$, b
 **Topic:**
 Integer gains in a root-locus settling strip
 
-### Q2-086
+### Q2-074
 
 **Question:**
 A normalized unity negative feedback loop has $L(s)=K/[(s+6)^2(s+8)]$. True or false: at the double pole $s=-6$, both positive gain root-locus branches have vertical tangents as they leave at $K=0$. Answer true or false.
@@ -9442,7 +9297,7 @@ True.
 **Topic:**
 Local directions at a repeated starting pole
 
-### Q2-087
+### Q2-075
 
 **Question:**
 A strictly proper rational unity negative feedback loop has three more poles than zeros and all its finite poles and zeros lie strictly to the left of minus 6 in normalized units. Its leading numerator and denominator coefficients are positive. True or false: all sufficiently large positive gain settings must stabilize the loop because every finite branch endpoint is stable. Answer true or false.
@@ -9453,18 +9308,7 @@ False.
 **Topic:**
 High-gain stability from root-locus asymptotes
 
-### Q2-088
-
-**Question:**
-A stable unity negative feedback loop has peak sensitivity magnitude 6 over all frequencies. Define the modulus margin as the minimum distance of its Nyquist curve from minus one. Give the exact dimensionless modulus margin as a ratio.
-
-**Model answer:**
-The modulus margin is $\boxed{\tfrac{1}{6}}$. For unity negative feedback, $S(j\omega)=1/(1+L(j\omega))$, so the minimum Nyquist distance $\min_\omega |1+L(j\omega)|$ is the reciprocal of the peak sensitivity magnitude.
-
-**Topic:**
-Modulus margin from peak sensitivity
-
-### Q2-089
+### Q2-076
 
 **Question:**
 A servo has normalized open-loop transfer $L(s)=6g/s^2$, with scalar gain multiplier $g>0$ and angular frequency in rad/s. Give the unique positive unity-magnitude crossover frequency as an exact expression in $g$, allowing square roots.
@@ -9475,7 +9319,7 @@ The unique positive crossover frequency is $\boxed{\omega_c=\sqrt{6g}\ \text{rad
 **Topic:**
 Crossover displacement along a fixed loop slope
 
-### Q2-090
+### Q2-077
 
 **Question:**
 A continuous-time servo has 6 right-half-plane open-loop poles, counting multiplicities, and none on the imaginary axis. The full Nyquist curve for unity negative feedback avoids minus one and winds around it 6 times counterclockwise. Using the convention that the signed clockwise count equals closed-loop minus open-loop right-half-plane pole count, True or false: the closed loop has no right-half-plane poles. Answer true or false.
@@ -9486,7 +9330,7 @@ True.
 **Topic:**
 Nyquist count with unstable open-loop poles
 
-### Q2-091
+### Q2-078
 
 **Question:**
 A feedback loop has exactly one phase crossing at minus 180 degrees, where its magnitude is minus 12 dB. A gain adjustment adds an integer number $m$ of dB uniformly at every frequency. Require at least 6 dB of gain margin after the change. Give the set of admissible integers from zero through 12 inclusive in increasing order.
@@ -9497,7 +9341,7 @@ The admissible integers are $\boxed{\{0,1,2,3,4,5,6\}}$. At the $-180^\circ$ cro
 **Topic:**
 Gain-change budget from a measured loop magnitude
 
-### Q2-092
+### Q2-079
 
 **Question:**
 A stable unity negative feedback servo has $L(s)=6/(s+1)$. True or false: increasing frequency toward infinity moves the Nyquist point closer to the critical point than it is at the unity-magnitude crossover, even though the high-frequency loop magnitude is smaller. Answer true or false.
@@ -9508,18 +9352,7 @@ True.
 **Topic:**
 Distinguishing return difference and gain crossover
 
-### Q2-093
-
-**Question:**
-A fully observable plant has 8 independent state coordinates. Two independent coordinates are measured directly with no noise. A reduced-order observer uses one observer state per unmeasured coordinate and copies the two measurements directly. Give the order of this observer as one integer.
-
-**Model answer:**
-6
-
-**Topic:**
-Reduced-order observer dimension
-
-### Q2-094
+### Q2-080
 
 **Question:**
 A normalized three-state control model starts at the zero state and obeys $\dot x_1=u$, $\dot x_2=x_1$, $\dot x_3=6x_1+2u$. For every reachable endpoint give $x_3$ as an exact expression in $x_1,x_2$.
@@ -9530,7 +9363,7 @@ Every reachable endpoint satisfies $\boxed{x_3=2x_1+6x_2}$, since $\dot x_3=2\do
 **Topic:**
 Reachable plane equation
 
-### Q2-095
+### Q2-081
 
 **Question:**
 A normalized plant has $\dot x=-6x+u$ with known input $u$. The only measurement is $y=x+b$ with unknown constant bias $b$. True or false: the augmented state $(x,b)$ is observable from ideal output history even when both initial values are unknown. Answer true or false.
@@ -9541,7 +9374,7 @@ True.
 **Topic:**
 Joint estimation of a sensor bias and a stable state
 
-### Q2-096
+### Q2-082
 
 **Question:**
 A normalized two-state plant has $\dot x_1=-x_1$, $\dot x_2=-2x_2+u$. The feedback hardware permits $u=-k x_2$ for integer $k$ from zero through 6, inclusive. For which settings is the sum of the real parts of the two closed-loop poles strictly below $-5$? Give the integer set in increasing order.
@@ -9552,7 +9385,7 @@ $\boxed{\{3,4,5,6\}}$. The closed-loop poles are $-1$ and $-2-k$, so their sum i
 **Topic:**
 Pole-sum feasibility with structured state feedback
 
-### Q2-097
+### Q2-083
 
 **Question:**
 An exact-model observer-based continuous-time regulator has a single plant state. Both state feedback and observer error feedback place their individual poles at minus 6 per second. In plant-state and estimate error coordinates the joint system is triangular. True or false: the repeated joint pole guarantees two independent eigenvectors for every such regulator. Answer true or false.
@@ -9563,18 +9396,7 @@ False.
 **Topic:**
 Separation principle with coincident poles
 
-### Q2-098
-
-**Question:**
-A speed servo uses a parallel PI controller. Its proportional gain is two in normalized units. Choose the positive integral gain so the proportional and integral contributions have equal magnitudes for sinusoidal error at 6 rad/s. Give the integral gain as one integer in normalized units.
-
-**Model answer:**
-12
-
-**Topic:**
-Design of a PI integral corner
-
-### Q2-099
+### Q2-084
 
 **Question:**
 A normalized position plant has $\dot x=v$, $\dot v=-6v+u$. Design negative state feedback $u=-a x-b v$ so the closed-loop poles are $-p$ and $-2p$ for any specified $p>0$. Give the single controller law $u(x,v)$ as an exact expression in $x,v,p$.
@@ -9587,7 +9409,7 @@ $$
 **Topic:**
 State feedback for a parameterized pole pair
 
-### Q2-100
+### Q2-085
 
 **Question:**
 At initial rest a normalized plant is $P(s)=1/s$. The controller is $U=(6+1)(bR-Y)+6(R-Y)/s$, with scalar setpoint weight $b$. Design the reference path so the mode at $s=-6$ is absent from the reference response and the DC gain stays one. Give the resulting reduced reference controller $U/R$ with $Y$ held at zero, as a rational function of $s$.
@@ -9610,7 +9432,7 @@ At $b=\tfrac17$, the numerator is $s+6$, so the $-6$ mode cancels and $Y/R=1/(s+
 **Topic:**
 Two-degree-of-freedom PI setpoint design
 
-### Q2-101
+### Q2-086
 
 **Question:**
 A normalized stage obeys $2\ddot x+6\dot x+x=u$. Its stabilizing feedback contributes zero command at zero tracking error and zero velocity error. Design a feedforward command for exact tracking of $x_d(t)=t^2$ with matching initial state. Give the exact feedforward input as a polynomial in $t$.
@@ -9625,7 +9447,7 @@ Along the desired trajectory, the feedback command is zero, so $u_{\mathrm{ff}}=
 **Topic:**
 Trajectory feedforward for a damped servo
 
-### Q2-102
+### Q2-087
 
 **Question:**
 A normalized loop-shaping design requires a first-order compensator $C(s)=k(s+2)/(s+p)$, $k,p>0$. Impose high-frequency gain one and DC gain 6. Give the designed compensator $C(s)$ as one reduced rational function.
@@ -9640,18 +9462,7 @@ $$
 **Topic:**
 Lag compensator from two gain plateaus
 
-### Q2-103
-
-**Question:**
-A continuous-time servo has an unforced closed-loop mode at minus 6 per second. With exact sampling at intervals of one second, give the corresponding discrete pole as an exact real number, allowing exponentials.
-
-**Model answer:**
-The discrete pole is exactly $\boxed{e^{-6}}$, since exact sampling maps $s$ to $z=e^{sT}$ with $s=-6\,\mathrm{s}^{-1}$ and $T=1\,\mathrm{s}$.
-
-**Topic:**
-Exact sample image of a closed-loop pole
-
-### Q2-104
+### Q2-088
 
 **Question:**
 A sampled servo uses a controller with one-sided transfer $U(z)/E(z)=2+6/(1-z^{-1})$, with zero prehistory. Let $a=e[k]$ and $b=e[k-1]$. Give the exact command increment $u[k]-u[k-1]$ as an expression in $a,b$.
@@ -9664,7 +9475,7 @@ $$
 **Topic:**
 Digital PI controller in incremental form
 
-### Q2-105
+### Q2-089
 
 **Question:**
 A sampled servo stores its commands in a shift register. At every tick it can output one delayed command, with the delay fixed at a nonnegative integer number of whole samples. True or false: this device alone implements an exact delay of 13 half-sample periods for arbitrary continuous command waveforms. Answer true or false.
@@ -9675,31 +9486,7 @@ False.
 **Topic:**
 Implementation of a fractional sample delay
 
-### Q2-106
-
-**Question:**
-A scalar sampled plant follows $x[k+1]=2x[k]+u[k]$. On reception the controller sets $u[k]=-(2-1/64)x[k]$. For lost packets the actuator applies zero. Each repeated cycle consists of one reception followed by $m$ losses. For which integers $0\leq m\leq 7$ do all states tend to zero as time advances? Give the integer set in increasing order.
-
-**Model answer:**
-$\boxed{\{0,1,2,3,4,5\}}$
-
-A reception multiplies the state by $1/64$, and each loss doubles it. The multiplier over one cycle is therefore $2^m/64=2^{m-6}$. All states tend to zero exactly when this multiplier is less than $1$, which requires $m<6$.
-
-**Topic:**
-Closed-loop stability under periodic missing commands
-
-### Q2-107
-
-**Question:**
-A normalized cart obeys $\dot x=u$. Every second a sampled controller measures $x$ exactly and holds $u$ at the nearest integer to $-6x$ until the next tick. Initially $x=1/24$. True or false: this nonzero initial position persists at every sample and throughout every hold interval. Answer true or false.
-
-**Model answer:**
-True.
-
-**Topic:**
-Equilibria under quantized sampled feedback
-
-### Q2-108
+### Q2-090
 
 **Question:**
 In a PI anti-windup loop the ordinary error integral input is zero. The actual actuator output is 6 V below the unsaturated controller command. The anti-windup correction to the integral contribution obeys the tracking time constant rule: actual minus commanded output divided by two seconds. Give the signed instantaneous rate of the integral contribution in V/s as an exact number.
@@ -9710,7 +9497,7 @@ $-3\ \text{V/s}$
 **Topic:**
 Anti-windup back-calculation rate
 
-### Q2-109
+### Q2-091
 
 **Question:**
 A normalized unity negative feedback system has nominal loop $L(s)=6/s$ and actual loop $L(s)(1+d)$ with scalar perturbation $d$. Divide the actual return difference by the nominal return difference to obtain $1+d M(s)$. Give the exact rational coefficient $M(s)$.
@@ -9727,7 +9514,7 @@ Thus $\boxed{M(s)=\frac{6}{s+6}}$.
 **Topic:**
 Multiplicative plant uncertainty and return difference
 
-### Q2-110
+### Q2-092
 
 **Question:**
 A feedback actuator passes its normalized input unchanged between minus 6 and plus 6 and clips to the nearest limit outside that interval. True or false: the actuator belongs to the closed sector from zero to one, where sector means the output-to-input ratio is in that interval for every nonzero real input. Answer true or false.
@@ -9738,18 +9525,7 @@ True.
 **Topic:**
 Sector bound of an actuator saturation
 
-### Q2-111
-
-**Question:**
-A normalized thermostat switches instantaneously at temperatures $-h$ and $+h$. It heats at constant rate 2 from the lower to the upper threshold and cools at constant rate 1 on the return. Require every complete on or off interval in the resulting cycle to last at least 6 time units. Which integer half-widths $1\leq h\leq 8$ qualify? Give the integer set in increasing order.
-
-**Model answer:**
-$\boxed{\{6,7,8\}}$. The temperature changes by $2h$ on each leg, so heating takes $h$ time units and cooling takes $2h$. Both intervals last at least 6 exactly when $h\ge 6$.
-
-**Topic:**
-Hysteresis feedback and minimum dwell time
-
-### Q2-112
+### Q2-093
 
 **Question:**
 A stable continuous-time feedback design satisfies the Bode sensitivity integral: the integral of the natural logarithm of sensitivity magnitude over all positive angular frequencies is zero. Below 6 rad/s this logarithm has strictly negative integrated area. True or false: sensitivity magnitude must exceed one somewhere above 6 rad/s to satisfy the stated integral. Answer true or false.
@@ -9760,41 +9536,7 @@ True.
 **Topic:**
 Bode sensitivity integral constraint
 
-### Q2-113
-
-**Question:**
-A zero-input system starts at $(x_0,y_0)=(1,0)$. At even ticks $k$ update $(x,y)$ to $(x/2+(5/4)y,y/2)$; at odd ticks update to $(x/2,-(5/4)x+y/2)$. Both coordinates on the right are pre-update values. Let $v_k=(x_k,y_k)$. Find the least positive integer $m$ for which $\|v_{k+m}-v_k\|$ tends to zero as $k$ tends to infinity, using the Euclidean norm. Give the integer, or give zero if no such integer exists.
-
-**Model answer:**
-The least such integer is $\boxed{4}$.
-
-Let $A$ and $B$ be the even- and odd-tick update matrices, respectively. The two-tick map is
-
-$$
-v_{2n+2}=BA\,v_{2n},\qquad
-BA=\begin{pmatrix}1/4&5/8\\-5/8&-21/16\end{pmatrix}.
-$$
-
-Decompose the initial state as
-
-$$
-v_0=\underbrace{(-1/3,\,2/3)}_{w}+\underbrace{(4/3,\,-2/3)}_{u}.
-$$
-
-Direct multiplication gives $BAw=-w$ and $BAu=-u/16$. Thus $v_{2n}=(-1)^n w+(-1/16)^n u$, and $v_{2n+1}=Av_{2n}$.
-
-The decaying term vanishes, so the four residue classes of $k$ modulo $4$ have respective limits
-
-$$
-w,\quad Aw=(2/3,\,1/3),\quad -w,\quad -Aw.
-$$
-
-A shift by $4$ therefore has vanishing difference. Since the four limits are distinct, shifts by $1,2,$ or $3$ have nonvanishing difference even along $k=4n$.
-
-**Topic:**
-Periodic discrete state transitions
-
-### Q2-114
+### Q2-094
 
 **Question:**
 A continuous-time system with zero input and arbitrary real initial state satisfies $\dot x_1=x_2$, $\dot x_2=x_3$, $\dot x_3=x_4$, $\dot x_4=0$. Its only measurement is $y=x_2+2x_3$. At time zero you know $y(0)$ and its exact right derivatives through order $m$. What is the smallest nonnegative $m$ that uniquely determines $x_2(0)$ for every initial state? Give the integer, or give $-1$ if impossible.
@@ -9805,7 +9547,7 @@ A continuous-time system with zero input and arbitrary real initial state satisf
 **Topic:**
 Partial-state reconstruction
 
-### Q2-115
+### Q2-095
 
 **Question:**
 A discrete-time unity negative feedback loop has $L(z)=4(z-1/2)/(z-2)^2$ and sensitivity $S(z)=1/(1+L(z))$. Traverse $z=e^{j\theta}$ once counterclockwise as $\theta$ increases from zero to $2\pi$. What is the signed winding number of the curve $S(z)$ about the point $+1$ in the complex plane? Count counterclockwise turns positively. Give one integer.
@@ -9816,7 +9558,7 @@ A discrete-time unity negative feedback loop has $L(z)=4(z-1/2)/(z-2)^2$ and sen
 **Topic:**
 Discrete-time Nyquist winding
 
-### Q2-116
+### Q2-096
 
 **Question:**
 Let $D=d/dt$. A scalar continuous-time system with zero input obeys $(D^{7} + 3 D^{6} + 2 D^{5} + 2 D^{4} + D^{3} - 5 D^{2} - 4)y=0$. At $t=0$, the real initial data consist of $y$ and its first six derivatives. What is the dimension of the linear subspace of these data for which $y(t)$ stays bounded on $t\geq0$? Bounded oscillations count even if they never decay. Give one integer.
@@ -9827,7 +9569,7 @@ Let $D=d/dt$. A scalar continuous-time system with zero input obeys $(D^{7} + 3 
 **Topic:**
 Bounded zero-input motions
 
-### Q2-117
+### Q2-097
 
 **Question:**
 For normalized continuous-time unity negative feedback let $L(s)=K/[s(s^2+15s+75)]$. Compare the distinct real poles of the closed loop at $K=124$ and $K=126$. A stationary root-locus point occurs at $s=-5$ for $K=125$. Does the number of distinct real poles decrease between the first and second gain? Answer true or false.
@@ -9838,7 +9580,7 @@ For normalized continuous-time unity negative feedback let $L(s)=K/[s(s^2+15s+75
 **Topic:**
 Real branch through a triple root
 
-### Q2-118
+### Q2-098
 
 **Question:**
 An unforced scalar system in normalized units obeys $\dot x=-5x^3$. At the equilibrium zero take $V=x^2$. Does there exist a single constant $c>0$ such that $\dot V\leq-cV$ for all sufficiently small nonzero real states? Answer true or false.
@@ -9849,7 +9591,7 @@ False. For $x\ne 0$, the inequality requires $c\le -\dot V/V=10x^2$, which tends
 **Topic:**
 Local exponential bound for a nonlinear equilibrium
 
-### Q2-119
+### Q2-099
 
 **Question:**
 A noiseless scalar plant multiplies its dimensionless state by 6 each tick and reports the current state divided by 5. An observer makes its correction before prediction: it adds gain $g$ times the current measurement minus its predicted measurement (the entire innovation is multiplied by $g$) to the current prior estimate, then multiplies the corrected estimate by 6. Choose the gain that makes the next prior estimate exact for every prior error. Give the exact integer $g$.
@@ -9860,7 +9602,7 @@ $\boxed{g=5}$
 **Topic:**
 Observer gain for correction before prediction
 
-### Q2-120
+### Q2-100
 
 **Question:**
 In a normalized continuous-time unity negative feedback loop the plant is $P(s)=(s+5)/[(s+10)(s+15)]$. The only controller is a finite real constant $K$. Design $K$ to place a closed-loop characteristic root exactly at $s=-5$. If every finite gain works, answer ALL; if no finite gain works, answer NONE; otherwise give the exact gain.
@@ -9871,7 +9613,7 @@ NONE
 **Topic:**
 Finite gain for a pole target at a plant zero
 
-### Q2-121
+### Q2-101
 
 **Question:**
 In normalized continuous time, two blocks at initial rest obey $v=G_1 u$, $y=G_2(v+d)$, $u=-10y$, where $G_1=(s+5)/(s-5)$ and $G_2=1/(s+5)$ in Laplace notation. Derive the reduced transfer from the interstage disturbance $d$ to the output $y$. Give the exact ratio $Y(s)/D(s)$ as a single fraction in $s$.
@@ -9888,7 +9630,7 @@ $$
 **Topic:**
 Interstage disturbance transfer after cancellation
 
-### Q2-122
+### Q2-102
 
 **Question:**
 In normalized continuous time a causal system at initial rest for $t<0$ obeys $y''+10y'+25y=\delta'(t)$, where the right side is the derivative of the unit Dirac impulse. Derive the response at strictly positive time. Give the exact expression for $y(t)$ for $t>0$.
@@ -9910,18 +9652,7 @@ $$
 **Topic:**
 Causal response to an impulse derivative
 
-### Q2-123
-
-**Question:**
-A unit-gain discrete delay reproduces its input exactly $d$ ticks later, where the integer delay lies in $0\leq d\leq 59$, inclusive. In separate steady runs apply unit cosines of phase zero at tick zero, at frequencies $2\pi/3$ and $\pi/2$ radians per tick. In each run only the output sample at tick zero is recorded: respectively $-1/2$ and zero. Which residues modulo 12 give all admissible delays? Give the complete set of least nonnegative residues as comma-separated integers in increasing order, enclosed in braces.
-
-**Model answer:**
-{1,5,7,11}
-
-**Topic:**
-Delay identification from cosine-only measurements
-
-### Q2-124
+### Q2-103
 
 **Question:**
 A normalized actuator obeys $\dot x=u x$. Its nominal command is $u_0=0$ until time zero and $u_0=1$ thereafter, with $x_0(0)=5$. Linearize for $t>0$ about the resulting nominal trajectory. In the first-order perturbation equation for $\delta\dot x$, give the exact coefficient of $\delta u$ as a function of $t$.
@@ -9937,7 +9668,7 @@ $$
 **Topic:**
 Linearization along a moving trim
 
-### Q2-125
+### Q2-104
 
 **Question:**
 A normalized continuous-time plant satisfies $\dot x=-x+u$, $y=x+5u$ and instantaneous positive feedback $u=r+y/5$. At time zero $x(0)=0$ and $r(0)=1$. Does this interconnection admit a finite real pair of simultaneous values for $u(0),y(0)$? Answer true or false.
@@ -9948,7 +9679,7 @@ False.
 **Topic:**
 Well-posedness of instantaneous interconnections
 
-### Q2-126
+### Q2-105
 
 **Question:**
 The causal zero-state output has Laplace transform $Y(s)=1/s+5/(s^2+25)$. A prediction gives 1 for the ordinary limit of $y(t)$ as $t$ tends to infinity. Is that prediction valid? Answer true or false.
@@ -9959,31 +9690,7 @@ False.
 **Topic:**
 Existence of an ordinary final value
 
-### Q2-127
-
-**Question:**
-In normalized time an unforced scalar system satisfies $\dot x=(-1+5\cos t)x$. Call it uniformly exponentially stable if some finite $M$ and $\alpha>0$ give $|x(t)|\leq M e^{-\alpha(t-t_0)}|x(t_0)|$ for every $t\geq t_0$. Is the zero solution uniformly exponentially stable? Answer true or false.
-
-**Model answer:**
-True.
-
-**Topic:**
-Uniform exponential stability with periodic coefficients
-
-### Q2-128
-
-**Question:**
-The normalized positive-feedback model $\dot x=x^2$ starts at integer $x(0)=m$ with $-2\leq m\leq 6$. For which $m$ does its forward trajectory stay finite throughout the closed interval $0\leq t\leq 1/5$, including its endpoint? Give the set of integers in increasing order.
-
-**Model answer:**
-$\boxed{\{-2,-1,0,1,2,3,4\}}$
-
-The solution $x(t)=\frac{m}{1-mt}$ stays finite for all $t\ge 0$ when $m\le 0$. For $m>0$, it blows up at $t=1/m$, so finiteness on the closed interval requires $1/m>1/5$, or $m<5$. Thus $m=5$ is excluded because it blows up exactly at the endpoint.
-
-**Topic:**
-Finite escape of nonlinear trajectories
-
-### Q2-129
+### Q2-106
 
 **Question:**
 A stable low-pass cascade has $G(s)=(5/(s+5))^6$, with time in seconds. Continue its unwrapped phase continuously from zero degrees at zero frequency along positive angular frequencies. At 5 rad/s give the signed phase in degrees as one integer.
@@ -9994,20 +9701,7 @@ A stable low-pass cascade has $G(s)=(5/(s+5))^6$, with time in seconds. Continue
 **Topic:**
 Continuous phase accumulation
 
-### Q2-130
-
-**Question:**
-A normalized linear mechanical impedance has force-to-velocity ratio $Z(s)=1+k/(s+5)$. For sinusoidal velocity of unit peak amplitude the mean absorbed power is $\mathrm{Re}(Z(j\omega))/2$. Which integer gains in $-7\leq k\leq0$ give nonnegative mean power at every $\omega\geq0$, including zero under the stated formula? Give the integer set in increasing order.
-
-**Model answer:**
-$\boxed{\{-5,-4,-3,-2,-1,0\}}$
-
-For $k\le 0$, $\operatorname{Re} Z(j\omega)=1+\frac{5k}{25+\omega^2}$ is minimized at $\omega=0$. The minimum mean power is therefore $\frac12(1+k/5)$, which is nonnegative exactly when $k\ge -5$.
-
-**Topic:**
-Frequency-domain dissipativity of an impedance
-
-### Q2-131
+### Q2-107
 
 **Question:**
 An unforced normalized two-state model obeys $\dot x_1=-5x_1+x_2$, $\dot x_2=-5x_2$. A second model obeys $\dot z_i=-5z_i$ for both states. Can an invertible constant linear change of state coordinates transform the first dynamics into the second? Answer true or false.
@@ -10018,7 +9712,7 @@ False. The second system’s matrix is $-5I$, which is similar only to itself. T
 **Topic:**
 Similarity of repeated-pole models
 
-### Q2-132
+### Q2-108
 
 **Question:**
 A normalized sampled plant obeys $p[k+1]=p[k]+v[k]+u[k]$, $v[k+1]=v[k]$, with same-index sensor $y[k]=p[k]+2u[k]$. Commands are $u[0]=5$, $u[1]=0$ and measurements are $y[0]=11$, $y[1]=11$. Initialize a plant-copy observer at $k=0$ to reproduce both measurements exactly under these commands. Give its required initial velocity as one signed integer.
@@ -10029,7 +9723,7 @@ A normalized sampled plant obeys $p[k+1]=p[k]+v[k]+u[k]$, $v[k+1]=v[k]$, with sa
 **Topic:**
 Estimator synchronization from measurements with feedthrough
 
-### Q2-133
+### Q2-109
 
 **Question:**
 A sampled PI servo transfers from manual output 15 V to automatic mode. In normalized signal units the first automatic command before integration is $u=2(r/2-y)+I$, in volts. The reference and measurement are both 5. Choose the stored integral contribution so that the switch produces no command jump. Give $I$ in volts as one integer.
@@ -10040,7 +9734,7 @@ A sampled PI servo transfers from manual output 15 V to automatic mode. In norma
 **Topic:**
 Bumpless switching with weighted proportional action
 
-### Q2-134
+### Q2-110
 
 **Question:**
 A normalized controller applies $u=5(r-y_m)-K s y_m/(1+s/5)$ in the Laplace domain. During a sensor bench test both the true output and reference are held at zero and measurement noise is added to $y_m$. Choose $K>0$ so the limiting magnitude from noise to command at infinite frequency equals 15. Give $K$ as one integer.
@@ -10051,7 +9745,7 @@ A normalized controller applies $u=5(r-y_m)-K s y_m/(1+s/5)$ in the Laplace doma
 **Topic:**
 Filtered derivative high-frequency noise specification
 
-### Q2-135
+### Q2-111
 
 **Question:**
 Discretize $G(s)=25/(s+5)^2$ by the bilinear substitution $s=5(z-1)/(z+1)$, with no further gain scaling. Write the reduced result as a ratio of polynomials in $z$ with monic denominator. Give only the exact numerator as a polynomial in $z$.
@@ -10062,7 +9756,7 @@ $\frac14 z^2+\frac12 z+\frac14$
 **Topic:**
 Bilinear image of zeros at infinity
 
-### Q2-136
+### Q2-112
 
 **Question:**
 An ideal undamped stage satisfies $\ddot x+25x=u$ in normalized time and starts from rest at zero position. A zero-order hold applies $u=1$ continuously, with sampling period $2\pi/5$. The sampled positions all equal zero. Is the continuous position identically zero throughout the first hold interval? Answer true or false.
@@ -10073,18 +9767,7 @@ False.
 **Topic:**
 Intersample forced motion
 
-### Q2-137
-
-**Question:**
-A displacement sensor with backlash has half-gap 5 mm. Its output stays fixed while the input is within 5 mm of the current output, then follows the moving input at exactly that separation. Input and output start at zero. The input moves continuously and monotonically to 15 mm, then reverses and moves monotonically to 9 mm. Give the final sensor output in mm as one integer.
-
-**Model answer:**
-10
-
-**Topic:**
-Mechanical backlash with memory
-
-### Q2-138
+### Q2-113
 
 **Question:**
 In normalized continuous time with zero initial conditions, a feedback test sets the plant input to $U(s)=R(s)-2Y(s)$, where $R$ is the reference and $Y$ is the physical output before the sensor gain. The exact measured reference-to-output transfer is $Y(s)/R(s)=8/(s+16)$. Give the plant transfer $Y(s)/U(s)$ as one reduced rational function of $s$.
@@ -10097,7 +9780,7 @@ $$
 **Topic:**
 Plant identification with calibrated sensor feedback
 
-### Q2-139
+### Q2-114
 
 **Question:**
 A normalized feedback test displaces the plant state and setpoint together: the local measurement is $y=x^2+xr$, and the test injects a signed perturbation $h$ along $(x,r)=(6+h,-6-2h)$. Give the exact coefficient of the term linear in $h$ in the actuator law $u=-g y$ as an expression in $g$.
@@ -10108,7 +9791,7 @@ The coefficient is $\boxed{6g}$. Along the perturbation, $x+r=-h$, so $u=-g\,x(x
 **Topic:**
 Directional derivative along a linked perturbation
 
-### Q2-140
+### Q2-115
 
 **Question:**
 In normalized units a flywheel has prescribed inertia $J(t)=6+t$ and angular momentum $J(t)v(t)$. Net torque equals its time derivative. A servo commands torque $u=-2(v-1)+1$, with no other torques. For two trajectories subjected to this same control law, their initial speed difference at $t=0$ is one. Give their exact signed speed difference at $t\geq0$ as a function of $t$, using the same trajectory order as initially.
@@ -10121,7 +9804,7 @@ Subtracting the two torque equations in the initial trajectory order gives $\fra
 **Topic:**
 Momentum balance in a variable-inertia servo
 
-### Q2-141
+### Q2-116
 
 **Question:**
 At initial rest a normalized feedback experiment obeys $Y=(U+D)/(s+6)$ and $U=-2(Y+N)$. Here $D$ adds at the physical input and $N$ is an arbitrary unknown sensor disturbance. The logger provides $U$ and $M=Y+U/(s+1)$, not the controller's sensor reading. To recover $D$ exactly as $D=A(s)M+B(s)U$, give only the reduced rational coefficient $B(s)$.
@@ -10132,7 +9815,7 @@ $-\dfrac{2s+7}{s+1}$
 **Topic:**
 Disturbance reconstruction from actuator and sensor records
 
-### Q2-142
+### Q2-117
 
 **Question:**
 A normalized servo has $P(s)=1/s$, $C(s)=s/(s+6)$, $Y=PU$ and $U=C E-2Y$. Normally $E=R-3Y$. In a loop test the outer junction is opened, an independent $E$ is injected, and the inner loop stays closed. The analyzer reports the signed signal that would be subtracted, defined here as $-3Y/E$. Give that exact signed rational function of $s$.
@@ -10147,7 +9830,7 @@ $$
 **Topic:**
 Opening one loop in a nested servo
 
-### Q2-143
+### Q2-118
 
 **Question:**
 A position regulator has signed final value $-60$ mm. Its specified band is the closed interval whose endpoints are 90 and 105 percent of that signed final value, sorted after multiplication. At indices 0 through 5 respectively the recorded positions in mm are $-64,-63,-60,-54,-53,-61$. Give the integer set of indices whose samples lie inside the band; both endpoints count.
@@ -10158,7 +9841,7 @@ The indices are $\boxed{\{1,2,3,5\}}$. The sorted band is $[-63,-54]$ mm, so the
 **Topic:**
 Asymmetric settling-band membership
 
-### Q2-144
+### Q2-119
 
 **Question:**
 A normalized servo actuator reports $u=2(r-y)+6\,d(r/2-y)/dt$. At a switch the reference jumps from $-2$ to $2$. The plant position is continuous, but the measured $y$ also includes a sensor reset and jumps from $1$ to $4$. All ordinary signals are bounded on each side. Give the signed area of the impulse in $u$ at that switch as one integer.
@@ -10169,20 +9852,7 @@ A normalized servo actuator reports $u=2(r-y)+6\,d(r/2-y)/dt$. At a switch the r
 **Topic:**
 Impulse contribution at a servo switching instant
 
-### Q2-145
-
-**Question:**
-A normalized position actuator has $\dot x=u$ and feedback $u=-(x+1)(x-2)(x-8)$. Before feedback starts a fixture sets the initialization $x(0^+)=2-x(0^-)$. Which integer pre-reset positions from $-2$ through 6, inclusive, lead to convergence to $-1$ under the post-reset dynamics? Give the integer set in increasing order.
-
-**Model answer:**
-$\boxed{\{1,2,3,4,5,6\}}$
-
-The basin of attraction of $-1$ is $x(0^+)<2$: the dynamics move right for $x<-1$ and left for $-1<x<2$, while $x=2$ is an equilibrium that trajectories cannot cross. The reset therefore requires $2-x(0^-)<2$, or $x(0^-)>0$.
-
-**Topic:**
-Attraction basin after a controller reset
-
-### Q2-146
+### Q2-120
 
 **Question:**
 A normalized unity negative feedback servo has $L(s)=(s+2)/(s+6)$. An external multiplier $K$ scales this entire loop. The finite dial $d$ sets $K=1/d$; integer settings $-4\leq d\leq4$ are allowed except zero. Exclude settings at which the characteristic polynomial loses degree. For which settings is the finite pole on the root locus strictly to the left of $s=-6$? Give the integer set in increasing order.
@@ -10201,7 +9871,7 @@ Thus $s<-6$ exactly when $d<-1$, giving the three settings above.
 **Topic:**
 Branch location with reciprocal gain calibration
 
-### Q2-147
+### Q2-121
 
 **Question:**
 A normalized servo has $1+K L(s)=0$ with strictly negative real $K$ and $L(s)=(s+6)/[s(s+12)]$. At the candidate pole $s=-6+6j$ an adjustable series network supplies phase. Its magnitude can be chosen freely. Give the required added phase in degrees, with clockwise rotation positive and the representative in $(-180,180]$. Give one signed integer.
@@ -10212,18 +9882,7 @@ A normalized servo has $1+K L(s)=0$ with strictly negative real $K$ and $L(s)=(s
 **Topic:**
 Signed angle deficit on a negative-gain locus
 
-### Q2-148
-
-**Question:**
-At a test frequency a feedback analyzer reports the reciprocal loop value as two minus 6 times the imaginary unit. Its phasors use the opposite time convention to the controller, so the controller's reciprocal loop value is the complex conjugate of the report. Unity negative feedback reaches its critical point when the actual loop equals minus one. A complex gain error multiplies the nominal loop by one plus that error. Give the signed imaginary part of the critical gain error in the controller convention as one integer.
-
-**Model answer:**
--6
-
-**Topic:**
-Multiplicative error at a Nyquist stability boundary
-
-### Q2-149
+### Q2-122
 
 **Question:**
 In normalized time a unity negative feedback delay loop has $L(s)=(-6+2e^{-s}+2e^{-2s})/m$. For integers $1\leq m\leq 10$, identify all settings for which the Nyquist curve passes exactly through $-1$ at some angular frequency $0<\omega\leq\pi$. Use only those positive frequencies. Give the integer set in increasing order.
@@ -10242,18 +9901,7 @@ On $0<\omega\le\pi$, the only solutions are $\omega=\pi$ and $\omega=2\pi/3$. Th
 **Topic:**
 Gain settings for delay-loop critical-point contacts
 
-### Q2-150
-
-**Question:**
-A closed-loop regulator in normalized state coordinates has a simple mode with right eigenvector $(2,0)^T$ and left eigenvector $(3,-36)$; the other mode is distinct. A reset changes the state from $(1,2)^T$ to $(5,1)^T$. Give the signed change in the modal coefficient multiplying the displayed right eigenvector, after minus before, as one integer for this instance.
-
-**Model answer:**
-8
-
-**Topic:**
-Modal amplitude after a regulator state reset
-
-### Q2-151
+### Q2-123
 
 **Question:**
 A sampled observer has normalized estimation error $e[k+1]=F e[k]$ and reported residual $r[k]=c e[k]$. The rows of $F$ are $(0,1,0),(0,0,6),(0,0,0)$ and $c=(0,1,-6)$. A logger stamps $r[k]$ with integer time $j=k+1$. For which stamps $1\leq j\leq5$ is the logged residual guaranteed zero for every initial error? Give the integer set in increasing order.
@@ -10264,7 +9912,7 @@ $\{3,4,5\}$
 **Topic:**
 Deadbeat error visibility at individual sample indices
 
-### Q2-152
+### Q2-124
 
 **Question:**
 A normalized plant follows $\dot x=-x+u$, $y=x+6u$, with known command $u=1$. Its observer obeys $\dot h=-h+u+2(y-h)$ and starts with $h(0)=x(0)$. True or false: because the autonomous error pole is minus three and the command is known, $h(t)-x(t)$ tends to zero. Answer true or false.
@@ -10275,7 +9923,7 @@ False.
 **Topic:**
 Forced observer error under command feedthrough
 
-### Q2-153
+### Q2-125
 
 **Question:**
 A normalized flywheel obeys $\dot v=u$ and starts at $v(0)=2$. Design a velocity regulator $u=-k v$ with integer $0\leq k\leq 6$. It must bring speed asymptotically to zero and satisfy the inclusive energy limit $\int_0^\infty u(t)^2\,dt\leq 10$. Give all admissible integer gains in increasing order.
@@ -10296,7 +9944,7 @@ Thus $2k\le 10$ requires $k\le 5$, with $k=5$ included because it meets the limi
 **Topic:**
 Admissible regulator designs under a braking energy limit
 
-### Q2-154
+### Q2-126
 
 **Question:**
 At initial rest the normalized disturbance and command channels to a regulated output are $Y=e^{-3s}U/(s+1)+D/(s+1)$. A preview sensor gives $M=e^{6s}D$, where preview time is measured in seconds. Retain the stabilizing feedback path $U=-Y/2+F(s)M$. Derive the unique compensator that makes $Y/D$ identically zero. Give $F(s)$ as one exact expression.
@@ -10318,7 +9966,7 @@ $$
 **Topic:**
 Exact preview compensation through a delayed actuator
 
-### Q2-155
+### Q2-127
 
 **Question:**
 A plant with a pure transport delay is controlled with a proportional gain $K>0$ in unity negative feedback, so the loop transfer function is $L(s)=\dfrac{K e^{-0.5 s}}{s(s+1)}$ with time in seconds. The closed loop is stable for all sufficiently small $K>0$. Find the supremum of the gains $K$ for which the closed loop is stable. Give $K$ to 4 significant figures.
@@ -10352,7 +10000,7 @@ At $s=i\omega$, the parenthesized term has real part $\tfrac12+1/(1+\omega^2)>0$
 **Topic:**
 Stability of a loop with time delay
 
-### Q2-156
+### Q2-128
 
 **Question:**
 A continuous plant $P(s)=\dfrac{1}{s(s+1)}$ (time in seconds) is driven through a zero-order hold and its output is sampled every $T=0.5$ s. A discrete proportional controller $u[k]=K\,e[k]$ closes a unity negative feedback loop at the sampling instants. The sampled closed loop is stable for all sufficiently small $K>0$. Find the supremum of the gains $K>0$ for which it is stable. Give $K$ to 4 significant figures.
@@ -10388,7 +10036,7 @@ The smaller bound determines the supremum.
 **Topic:**
 Sampled-data stability with zero-order hold
 
-### Q2-157
+### Q2-129
 
 **Question:**
 A plant $P(s)=\dfrac{s+2}{s(s-1)(s+6)}$ is controlled by a proportional gain $K>0$ in unity negative feedback (error $e=r-y$). Let $K^*$ be the gain such that the closed loop is asymptotically stable exactly when $K>K^*$. Report the ordered triple $(a,b,c)$ where $a=K^*$, $b>0$ is the frequency in rad/s of the closed-loop poles on the imaginary axis when $K=K^*$, and $c$ is the signed steady-state value of $e(t)$ for a unit ramp reference when $K=20$. Give exact values.
@@ -10417,7 +10065,7 @@ $$
 **Topic:**
 Stability range and steady-state error
 
-### Q2-158
+### Q2-130
 
 **Question:**
 A sampled plant has state update $x[k+1]=Ax[k]+Bu[k]$ with $A$ having rows $(1,2)$ and $(0,1/2)$ and $B=(0,1)^T$. Design state feedback $u[k]=-k_1x_1[k]-k_2x_2[k]$ that is deadbeat (both closed-loop eigenvalues at $z=0$). Report the ordered triple $(k_1,k_2,N)$, where $N$ is the smallest number of steps after which $x[N]=0$ for every initial state. Give exact values as an ordered triple.
@@ -10428,7 +10076,7 @@ $\displaystyle \left(\frac12,\frac32,2\right)$
 **Topic:**
 Deadbeat state feedback
 
-### Q2-159
+### Q2-131
 
 **Question:**
 A plant $P(s)=\dfrac{1}{s(s+2)}$ is controlled by $C(s)=\dfrac{K(s+1)}{s+p}$ in unity negative feedback. Choose real $K$ and $p$ so that two of the three closed-loop poles are exactly $-2\pm 2j$. Report the ordered triple $(K,p,s_3)$ where $s_3$ is the remaining closed-loop pole. Give exact values.
@@ -10455,7 +10103,7 @@ Substituting $p=2+a$ and $K=8a$ into the middle equation yields $6a=4$, so $a=2/
 **Topic:**
 Lead compensator design by pole placement
 
-### Q2-160
+### Q2-132
 
 **Question:**
 A closed-loop system has characteristic polynomial $p(s)=s^6+4s^4+5s^3-6s^2+20s-24$. Counting multiplicity, report the ordered triple $(a,b,c)$ where $a$ is the number of roots with positive real part, $b$ the number on the imaginary axis, and $c$ the number with negative real part. Give three integers.
@@ -10466,7 +10114,7 @@ $(3,\,2,\,1)$
 **Topic:**
 Routh-Hurwitz root location count
 
-### Q2-161
+### Q2-133
 
 **Question:**
 With zero initial conditions, the output of a feedback system has Laplace transform $Y(s)=\dfrac{s+3}{(s+1)^2(s^2+2s+5)}$, with time in seconds. Find $y(2)$, the output at $t=2$ s. Give it to 4 significant figures.
@@ -10495,7 +10143,7 @@ Thus $y(2)=\tfrac{e^{-2}}4(5-\cos 4-\sin 4)$, which rounds to the value above.
 **Topic:**
 Inverse Laplace transform by partial fractions
 
-### Q2-162
+### Q2-134
 
 **Question:**
 A servo has closed-loop transfer function $T(s)=\dfrac{26}{(s+2)(s^2+2s+13)}$ with time in seconds, zero initial conditions and a unit step reference. Define the 2% settling time as the smallest $t_s$ such that $|y(t)-y_\infty|\leq 0.02\,|y_\infty|$ for all $t\geq t_s$, where $y_\infty$ is the final value. Compute this exact definition (not an envelope approximation). Give $t_s$ in seconds to 3 significant figures.
@@ -10530,7 +10178,7 @@ rules out any later exit.
 **Topic:**
 Settling time of a third-order system
 
-### Q2-163
+### Q2-135
 
 **Question:**
 A small satellite carries a reaction wheel of inertia $2\times10^{-3}$ kg m$^2$ and a star tracker accurate to $5$ arcseconds that updates at $10$ Hz; the attitude controller itself was designed separately and is not part of this question. In normalized units one attitude axis is modeled as $\dot x=Ax+Bu$, $y=Cx$ with $A$ having rows $(0,1)$ and $(0,0)$, $B=(0,1)^T$ and $C=(1,0)$. A full-order observer $\dot{\hat x}=A\hat x+Bu+L(y-C\hat x)$ with $L=(l_1,l_2)^T$ must place both estimation-error eigenvalues at $-4$ and $-5$. Report the ordered pair $(l_1,l_2)$. Give exact values.
@@ -10541,7 +10189,7 @@ $\boxed{(l_1,l_2)=(9,20)}$. The estimation-error matrix $A-LC$ has characteristi
 **Topic:**
 Observer design by pole placement
 
-### Q2-164
+### Q2-136
 
 **Question:**
 A quadcopter weighs $1.2$ kg, has four rotors, and runs on a $14.8$ V battery; its design brief asked for an overshoot below $10\%$, and an extra filter pole at $s=-20$ was considered during design but was not installed. After tuning, the altitude loop from commanded to actual altitude has closed-loop transfer function exactly $T(s)=\dfrac{13}{s^2+4s+13}$, with time in seconds and zero initial conditions. For a unit step command, compute the percent overshoot, defined as $100\,(y_{\max}-y_\infty)/y_\infty$. Give it to 4 significant figures.
@@ -10554,7 +10202,7 @@ The denominator is $(s+2)^2+3^2$, so the decay rate is $2\,\mathrm{s}^{-1}$ and 
 **Topic:**
 Percent overshoot
 
-### Q2-165
+### Q2-137
 
 **Question:**
 A packaging conveyor uses a belt of mass $40$ kg on rollers of radius $5$ cm; an earlier PI tuning gave $12\%$ overshoot and was replaced, and the position sensor has a bandwidth of $200$ Hz, far above the loop bandwidth. In normalized units the belt position obeys $Y(s)=\dfrac{4}{s(s+5)}\,(U(s)+D(s))$, where $D$ is a load at the plant input, and the current controller is the pure gain $U=10\,E$ with unity negative feedback, $E=R-Y$. Starting at time zero the reference is the ramp $r(t)=3t$ and a constant load $d(t)=0.5$ acts from the same instant. Find the steady-state value of $e(t)$, signed, to 3 significant figures.
@@ -10581,7 +10229,7 @@ The positive load adds to the plant input, reducing the error needed to sustain 
 **Topic:**
 Steady-state error with a load disturbance
 
-### Q2-166
+### Q2-138
 
 **Question:**
 A municipal water tank is monitored by a level sensor with $1$ mm resolution that reports every $2$ s, its inlet valve has a $2$ s stroke time, and the site logs show the pump was replaced last year. In dimensionless units (level and time both normalized, with all tank constants absorbed so the equation already includes them) the level obeys $\dot h=-2\sqrt{h}+u$ with $h>0$. The tank is to be held at the equilibrium level $h=4$. Report the ordered pair $(a,b)$ where $a$ is the constant inflow $u$ that holds this equilibrium and $b$ is the pole of the linearized model $\delta\dot h=b\,\delta h+\delta u$ about it. Give exact values.
@@ -10594,28 +10242,7 @@ At equilibrium, $0=-2\sqrt{4}+a$, so $a=4$. The linearized pole is the derivativ
 **Topic:**
 Linearization about an equilibrium
 
-### Q2-167
-
-**Question:**
-A pump-speed loop was first designed with a lead compensator that gave $45^\circ$ phase margin at $3$ rad/s; that compensator was removed, and the plant's actuator also has a speed rate limit of $50$ rpm per second that is never reached in small-signal operation. With only a positive gain $K$ in unity negative feedback, the root locus is that of $1+K\,L(s)=0$ with $L(s)=\dfrac{1}{s(s+3)(s+6)}$. As $K$ increases from zero, two branches cross into the right half-plane. Report the ordered pair $(a,b)$ with $a$ the gain at which they cross the imaginary axis and $b>0$ the crossing frequency in rad/s. Give exact values.
-
-**Model answer:**
-$$
-\boxed{(a,b)=(162,\;3\sqrt{2})}
-$$
-
-The gain-only characteristic equation is $s(s+3)(s+6)+K=0$. At a crossing, $s=j b$ with $b>0$. Separating real and imaginary parts gives
-
-$$
-K-9b^2=0,\qquad b(18-b^2)=0.
-$$
-
-Thus the crossing frequency is $b=3\sqrt{2}\,\mathrm{rad/s}$, and the gain is $a=9b^2=162$.
-
-**Topic:**
-Root locus imaginary-axis crossing
-
-### Q2-168
+### Q2-139
 
 **Question:**
 A unity negative feedback loop has loop transfer function $L(s)=\dfrac{4}{s(s+2)}$. The sensitivity function is $S(s)=1/(1+L(s))$. Find the peak sensitivity $M_s=\max_{\omega\geq 0}|S(j\omega)|$. Give $M_s$ to 4 significant figures.
@@ -10641,7 +10268,7 @@ For $x\ge 0$, the derivative changes from positive to negative at $x=2+2\sqrt3$,
 **Topic:**
 Sensitivity function peak
 
-### Q2-169
+### Q2-140
 
 **Question:**
 A servo has closed-loop transfer function $T(s)=\dfrac{16}{s^2+4\sqrt{2}\,s+16}$, time in seconds. Define the bandwidth as the lowest frequency $\omega_B>0$ at which $|T(j\omega_B)|=|T(0)|/\sqrt{2}$. Give the exact bandwidth in rad/s.
@@ -10662,7 +10289,7 @@ Setting this equal to $1/2$ yields $\omega_B^4=256$, whose unique positive root 
 **Topic:**
 Closed-loop bandwidth
 
-### Q2-170
+### Q2-141
 
 **Question:**
 A unity negative feedback loop has $L(s)=\dfrac{10}{s+1}$, time in seconds. An output disturbance at $1$ rad/s is attenuated by the factor $|S(j1)|$, where $S=1/(1+L)$. Give $|S(j1)|$ exactly.
@@ -10679,7 +10306,7 @@ $$
 **Topic:**
 Disturbance attenuation by feedback
 
-### Q2-171
+### Q2-142
 
 **Question:**
 A stable plant $G(s)=\dfrac{2}{s+1}$ is connected in feedback with an unknown stable linear block $\Delta$. By the small-gain theorem, the loop is stable for every such $\Delta$ whose H-infinity norm (peak gain over frequency) is strictly less than a bound $\gamma$. Give the largest bound $\gamma$ that this small-gain argument guarantees, exactly.
@@ -10690,7 +10317,7 @@ The largest bound is $\boxed{\gamma=\tfrac12}$. The plant gain $\lvert G(j\omega
 **Topic:**
 Small-gain theorem
 
-### Q2-172
+### Q2-143
 
 **Question:**
 A DC motor obeys $J\dot\omega=K i-b\omega$ and $L\dot i=V-Ri-K\omega$ with $J=0.01$, $b=0.1$, $K=0.01$, $R=1$ and $L=0.5$ in SI units. For a constant voltage $V$, the speed settles to $\omega_\infty=G_0 V$. Give the exact steady-state gain $G_0$ in rad/s per volt.
@@ -10705,7 +10332,7 @@ At steady state, both derivatives vanish, so $i=b\omega_\infty/K$. Substituting 
 **Topic:**
 DC motor modeling
 
-### Q2-173
+### Q2-144
 
 **Question:**
 An input voltage $u$ drives a resistor $R$ into node 1, which has capacitor $C$ to ground; node 1 connects through a second resistor $R$ to node 2, which has a second capacitor $C$ to ground, and the output is the node 2 voltage with no load. In normalized units $R=C=1$. Give the exact slower (closer to zero) pole of the transfer function from $u$ to the output.
@@ -10724,20 +10351,7 @@ The denominator roots are $(-3\pm\sqrt5)/2$, and the plus sign gives the root cl
 **Topic:**
 Electrical circuit modeling
 
-### Q2-174
-
-**Question:**
-A $2$ kg cart moving on a level track is pushed by a constant force of $3$ N and resisted by viscous friction $0.5\,v$ N, where $v$ is its velocity in m/s. Starting from rest, report the ordered pair $(a,b)$ where $a$ is the terminal velocity in m/s and $b$ is the time constant of the velocity response in seconds. Give exact values.
-
-**Model answer:**
-$\boxed{(a,b)=(6,4)}$.
-
-At terminal velocity, the forces balance: $3=0.5a$, so $a=6\,\mathrm{m/s}$. The time constant is the mass divided by the viscous friction coefficient: $b=2/0.5=4\,\mathrm{s}$.
-
-**Topic:**
-First-order mechanical model
-
-### Q2-175
+### Q2-145
 
 **Question:**
 A system with zero initial conditions has $G(s)=\dfrac{2-s}{(s+1)(s+3)}$. For a unit step input, give the exact initial slope $\dot y(0^+)$ of the output.
@@ -10753,7 +10367,7 @@ $$
 **Topic:**
 Initial value theorem
 
-### Q2-176
+### Q2-146
 
 **Question:**
 A system with zero initial conditions has impulse response $h(t)=3e^{-2t}-e^{-5t}$ for $t\geq 0$. Its transfer function has exactly one finite zero. Give that zero exactly.
@@ -10771,7 +10385,7 @@ Setting the numerator to zero gives the finite zero $\boxed{s=-\tfrac{13}{2}}$.
 **Topic:**
 Transfer function from impulse response
 
-### Q2-177
+### Q2-147
 
 **Question:**
 For the positive gain root locus of $1+K\,\dfrac{s+3}{s(s+1)(s+5)}=0$, consider the parts of the real axis that belong to the locus between finite poles and zeros (exclude any segment extending to minus infinity). Give their total length exactly.
@@ -10782,18 +10396,7 @@ The total length is $\boxed{3}$. For positive gain, a real-axis point lies on th
 **Topic:**
 Root locus real-axis segments
 
-### Q2-178
-
-**Question:**
-The plant $G(s)=\dfrac{3}{s+2}$ is discretized with a zero-order hold and sampling period $T=0.1$ s to obtain $G_d(z)$. Give the exact DC gain $G_d(1)$.
-
-**Model answer:**
-$\boxed{G_d(1)=\tfrac{3}{2}}$. A zero-order hold preserves the steady-state response to a constant input, so the discrete DC gain equals $G(0)=\tfrac{3}{2}$.
-
-**Topic:**
-Zero-order hold discretization
-
-### Q2-179
+### Q2-148
 
 **Question:**
 A discrete-time plant $G(z)=\dfrac{1}{z-0.9}$ is controlled by the gain $K=0.25$ in unity negative feedback. For a unit step reference, give the exact final value of the output.
@@ -10804,18 +10407,7 @@ The exact final value is $\boxed{\tfrac57}$. The closed-loop transfer function i
 **Topic:**
 Discrete final value theorem
 
-### Q2-180
-
-**Question:**
-A discrete-time closed loop has a complex pole pair $0.8\,e^{\pm j\pi/4}$. Its free response is a decaying sinusoid. Give the oscillation period measured in samples, exactly.
-
-**Model answer:**
-The oscillation period is **8 samples**: the phase advances by $\pi/4$ radians per sample, so a full cycle takes $2\pi/(\pi/4)=8$ samples. The factor $0.8$ affects only the decay.
-
-**Topic:**
-Discrete pole locations
-
-### Q2-181
+### Q2-149
 
 **Question:**
 A system has $G(s)=\dfrac{1}{(s+1)(s+3)}$ with time in seconds and zero initial conditions. Its impulse response rises from zero, peaks once and decays. Give the exact time of the peak in seconds.
@@ -10828,7 +10420,7 @@ Taking the inverse Laplace transform gives the impulse response $g(t)=\tfrac12(e
 **Topic:**
 Impulse response peak
 
-### Q2-182
+### Q2-150
 
 **Question:**
 A plant $P(s)=\dfrac{1}{s+1}$ is controlled by the gain $C=4$ in unity negative feedback. The reference is zero and a step output disturbance of size $2$ is added to the plant output, so the measured output is $y=Pu+d$. Give the exact steady-state value of $y$.
@@ -10839,20 +10431,7 @@ $\boxed{y_{\mathrm{ss}}=\tfrac{2}{5}}$. The closed loop is stable (its pole is $
 **Topic:**
 Steady-state disturbance response
 
-### Q2-183
-
-**Question:**
-For $G(s)=\dfrac{100}{s+10}$ with time in seconds, give the exact magnitude $|G(j10)|$ of the frequency response at $10$ rad/s.
-
-**Model answer:**
-$$
-|G(j10)|=\frac{100}{|10+j10|}=\frac{100}{\sqrt{10^2+10^2}}=\boxed{5\sqrt{2}}.
-$$
-
-**Topic:**
-Frequency response magnitude
-
-### Q2-184
+### Q2-151
 
 **Question:**
 A closed loop has $T(s)=\dfrac{1}{s^2+0.4s+1}$, time in seconds. Give the exact frequency in rad/s at which $|T(j\omega)|$ is largest.
@@ -10870,26 +10449,7 @@ which is smallest when $\omega^2=23/25$.
 **Topic:**
 Resonant frequency
 
-### Q2-185
-
-**Question:**
-A lead compensator is $C(s)=\dfrac{s+1}{s+9}$. Its phase lead is the phase of $C(j\omega)$ for $\omega>0$. Give the maximum phase lead in degrees to 4 significant figures.
-
-**Model answer:**
-The maximum phase lead is $\boxed{53.13^\circ}$, attained at $\omega=3\ \mathrm{rad/s}$.
-
-The phase is $\phi(\omega)=\arctan(\omega)-\arctan(\omega/9)$. Its derivative,
-
-$$
-\phi'(\omega)=\frac{1}{1+\omega^2}-\frac{9}{81+\omega^2},
-$$
-
-changes from positive to negative at $\omega=3$, so the maximum is $\arctan(3)-\arctan(1/3)=53.13^\circ$ to four significant figures.
-
-**Topic:**
-Lead compensator phase
-
-### Q2-186
+### Q2-152
 
 **Question:**
 A plant $P(s)=\dfrac{1}{s+3}$ is controlled by a PI controller $C(s)=K_p+\dfrac{K_i}{s}$ in unity negative feedback. Choose the gains so the controller zero cancels the plant pole and the closed loop is first order with time constant $0.2$ s. Report the ordered pair $(K_p,K_i)$. Give exact values.
@@ -10902,20 +10462,7 @@ The controller zero is at $s=-K_i/K_p$, so canceling the plant pole at $s=-3$ re
 **Topic:**
 PI controller design
 
-### Q2-187
-
-**Question:**
-An ideal relay with output $\pm 1$ drives the plant $G(s)=\dfrac{6}{s(s+1)(s+2)}$, and the plant output is fed back through negative feedback to the relay input. Use the describing function $N(A)=\dfrac{4}{\pi A}$ of the relay for a sinusoidal input of amplitude $A$. Harmonic balance $1+N(A)G(j\omega)=0$ predicts a limit cycle. Give the predicted amplitude $A$ exactly.
-
-**Model answer:**
-The predicted amplitude is $\boxed{A=\dfrac{4}{\pi}}$.
-
-Since $N(A)>0$, harmonic balance requires $G(j\omega)$ to be negative real. Its denominator is $-3\omega^2+j\omega(2-\omega^2)$, whose imaginary part vanishes at the positive frequency $\omega=\sqrt{2}$. There $G(j\sqrt{2})=6/(-6)=-1$, so harmonic balance gives $N(A)=4/(\pi A)=1$.
-
-**Topic:**
-Describing function analysis
-
-### Q2-188
+### Q2-153
 
 **Question:**
 A chemical dosing skid has two metering pumps, a stainless mixing chamber and a flow meter calibrated to $0.5\%$; the plant operators log the dosing rate every minute. None of this enters the model below. In normalized units with zero initial conditions the block diagram is: $V=G_1(s)\,(R-2Y)$ with $G_1(s)=\dfrac{2}{s+1}$, and an inner loop with positive feedback $Y=G_2(s)\,(V+Y)$ with $G_2(s)=\dfrac{1}{s+3}$. An earlier layout used negative feedback in the inner loop, giving $Y=G_2(s)\,(V-Y)$, but it was rewired last month; the outer sensor gain of $2$ was kept. For the current wiring described above, give $Y(s)/R(s)$ as a single reduced fraction in $s$.
@@ -10930,7 +10477,7 @@ The current positive inner feedback gives $(s+3)Y=V+Y$, so $V=(s+2)Y$. Substitut
 **Topic:**
 Block diagram reduction
 
-### Q2-189
+### Q2-154
 
 **Question:**
 A magnetic levitation rig uses an electromagnet driven by a $48$ V amplifier and a Hall-effect position sensor, and the steel ball has a mass of $30$ g; none of these details enter the model below. In normalized units the linearized model is $\dot x_1=x_2$, $\dot x_2=x_3$, $\dot x_3=2x_1+x_2-2x_3+u$, with state feedback $u=-k_1x_1-k_2x_2-k_3x_3$. An earlier controller placed all three closed-loop eigenvalues at $-2$ and was abandoned because it saturated the amplifier, and an observer for this rig is designed separately. For closed-loop eigenvalues exactly $-1$, $-2$ and $-3$, report the ordered triple $(k_1,k_2,k_3)$. Give exact values.
@@ -10943,7 +10490,7 @@ $$
 **Topic:**
 State feedback by pole placement
 
-### Q2-190
+### Q2-155
 
 **Question:**
 A remotely operated pan stage is controlled over a wireless link whose radio uses a $2.4$ GHz carrier, and the stage motor has a $100{:}1$ gearbox; none of these details enter the model below. With time in seconds, the loop transfer function including the network delay is $L(s)=\dfrac{8\,e^{-0.1s}}{(s+1)(s+2)}$, closed with unity negative feedback, and it has a single gain crossover. Over a wired link the same loop has no delay, and a slower radio mode adds $0.3$ s of delay instead, but neither of those configurations is the one asked about; the operators require a phase margin of at least $30^\circ$. For the loop with the $0.1$ s delay given above, compute the phase margin in degrees, $180^\circ+\angle L(j\omega_c)$ with the phase taken continuously from $0^\circ$ at zero frequency, to 4 significant figures.
@@ -10970,7 +10517,7 @@ which meets the $30^\circ$ requirement.
 **Topic:**
 Phase margin with time delay
 
-### Q2-191
+### Q2-156
 
 **Question:**
 A winch for a research vessel is driven by a hydraulic motor rated at $15$ kW, with a drum of diameter $0.6$ m; none of these details enter the model below. In normalized units the loop is $1+K\,L(s)=0$ with $L(s)=\dfrac{1}{s(s+4)(s+8)}$ in unity negative feedback and $K>0$. The design places the complex pair of closed-loop poles on the branch leaving the real axis between $0$ and $-4$, at damping ratio exactly $0.5$. A second candidate with damping ratio $0.7$ was also evaluated and rejected as too slow, and for the chosen design the third closed-loop pole lies to the left of $-8$. For damping ratio exactly $0.5$, report the ordered pair $(K,\sigma)$, where $\sigma$ is the common real part of that complex pair. Give exact values.
@@ -10997,7 +10544,7 @@ so $\sigma=-4/3$ and $p=-28/3<-8$. The constant term is $K=-4p\sigma^2=1792/27$.
 **Topic:**
 Root locus gain for a damping ratio
 
-### Q2-192
+### Q2-157
 
 **Question:**
 A double integrator $\dot x_1=x_2$, $\dot x_2=u$ is controlled by state feedback $u=-2x_1-3x_2$. Give the closed-loop characteristic polynomial in $s$, monic.
@@ -11028,7 +10575,7 @@ $$
 **Topic:**
 State feedback
 
-### Q2-193
+### Q2-158
 
 **Question:**
 Realize $G(s)=\dfrac{2s+1}{s^2+4s+7}$ in controllable canonical form, with $A$ having rows $(0,1)$ and $(-a_0,-a_1)$, $B=(0,1)^T$ and $y=c_0x_1+c_1x_2$. Report the ordered pair $(c_0,c_1)$. Give exact values.
@@ -11057,7 +10604,7 @@ $$
 **Topic:**
 Canonical forms
 
-### Q2-194
+### Q2-159
 
 **Question:**
 For $\dot x=Ax$ with $A$ having rows $(0,1)$ and $(-2,-3)$, give the (1,2) entry (row 1, column 2) of the state-transition matrix $e^{At}$ as an exact function of $t$.
@@ -11084,7 +10631,7 @@ $$
 **Topic:**
 State-transition matrix
 
-### Q2-195
+### Q2-160
 
 **Question:**
 A damped pendulum obeys $\ddot\theta+\dot\theta+\sin\theta=u$ in normalized units. A constant input holds it at rest at $\theta=\pi/6$. Linearize about this equilibrium and write the result as $\delta\ddot\theta+\delta\dot\theta+k\,\delta\theta=\delta u$. Give $k$ exactly.
@@ -11113,7 +10660,7 @@ $$
 **Topic:**
 Linearization
 
-### Q2-196
+### Q2-161
 
 **Question:**
 A scalar plant $\dot x=x+u$ is regulated by the state feedback $u=-kx$ that minimizes the quadratic cost $J=\int_0^\infty (x^2+u^2)\,dt$. Give the optimal gain $k$ exactly.
@@ -11141,7 +10688,7 @@ $$
 **Topic:**
 Linear quadratic regulator
 
-### Q2-197
+### Q2-162
 
 **Question:**
 Two interacting tanks with unit cross-sections obey $\dot h_1=q-(h_1-h_2)$ and $\dot h_2=(h_1-h_2)-h_2$ in normalized units, where $q$ is the inflow to tank 1. The model has two real negative poles $-1/\tau_1$ and $-1/\tau_2$. Give the exact sum $\tau_1+\tau_2$ of the two time constants.
@@ -11184,7 +10731,7 @@ $$
 **Topic:**
 Fluid system modeling
 
-### Q2-198
+### Q2-163
 
 **Question:**
 An undamped pendulum obeys $\ddot\theta+4\sin\theta=0$ in normalized units, with $\theta$ measured from the hanging position. Linearize about the upright equilibrium $\theta=\pi$. Give the positive eigenvalue of the linearized model exactly.
@@ -11213,7 +10760,7 @@ $$
 **Topic:**
 Linearization
 
-### Q2-199
+### Q2-164
 
 **Question:**
 An oscillator $\dot x=Ax$ with $A$ having rows $(0,1)$ and $(-1,0)$ is measured by $y=x_1$. An observer with gain $L=(4,3)^T$ gives estimation error dynamics $\dot e=(A-LC)e$ with $C=(1,0)$. The error matrix has a repeated eigenvalue. Give it exactly.
@@ -11242,7 +10789,7 @@ $$
 **Topic:**
 Observer error dynamics
 
-### Q2-200
+### Q2-165
 
 **Question:**
 A system has $\dot x_1=x_1+u$ and $\dot x_2=-x_2$, and uses the state feedback $u=-kx_1$ with real $k$. The closed loop is asymptotically stable exactly when $k$ exceeds a threshold. Give that threshold exactly.
@@ -11267,7 +10814,7 @@ $$
 **Topic:**
 Stabilization by state feedback
 
-### Q2-201
+### Q2-166
 
 **Question:**
 An ideal op-amp has its non-inverting input grounded. The input voltage $v_i$ drives the inverting input through a $10$ k$\Omega$ resistor, and a $1\ \mu$F capacitor connects the output to the inverting input. Give the transfer function $V_o(s)/V_i(s)$ exactly, with time in seconds.
@@ -11302,32 +10849,7 @@ This is an inverting integrator with gain $-100\ \text{s}^{-1}$.
 **Topic:**
 Electronic modeling
 
-### Q2-202
-
-**Question:**
-An ideal PID controller $C(s)=K_p+K_i/s+K_d s$ has $K_p=5$, $K_i=6$ and $K_d=1$. Give the set of its finite zeros in increasing order.
-
-**Model answer:**
-Combine terms over a common denominator:
-
-$$
-C(s)=\frac{K_d s^2+K_p s+K_i}{s}=\frac{s^2+5s+6}{s}=\frac{(s+2)(s+3)}{s}.
-$$
-
-The numerator is a degree-2 polynomial with roots $s=-2$ and $s=-3$. The pole at $s=0$ does not cancel with either root, so both roots are zeros of $C$. The only other zero would be at infinity, because the numerator degree exceeds the denominator degree. That zero is not finite, so it is excluded.
-
-Check: $(-2)^2+5(-2)+6=0$ and $(-3)^2+5(-3)+6=0$.
-
-Final answer:
-
-$$
-\{-3,\,-2\}
-$$
-
-**Topic:**
-PID controller zeros
-
-### Q2-203
+### Q2-167
 
 **Question:**
 A series RLC circuit with $R=2\ \Omega$, $L=1$ H and $C=0.25$ F is driven by a source voltage $v_s$, and the output is the capacitor voltage $v_C$. Writing $V_C/V_s=\dfrac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}$, report the ordered pair $(\omega_n,\zeta)$ with $\omega_n$ in rad/s. Give exact values.
@@ -11368,7 +10890,7 @@ $$
 **Topic:**
 Electrical circuit modeling
 
-### Q2-204
+### Q2-168
 
 **Question:**
 A plant $P(s)=\dfrac{1}{s(s+1)}$ is controlled by a proportional gain $K>0$ in unity negative feedback. Choose $K$ so that the phase margin is exactly $45^\circ$. Give $K$ exactly.
@@ -11399,7 +10921,7 @@ $$
 **Topic:**
 Gain adjustment for phase margin
 
-### Q2-205
+### Q2-169
 
 **Question:**
 A plant $P(s)=\dfrac{1}{s(s+2)}$ is controlled by $C(s)=K(s+3)$ in unity negative feedback. Choose $K$ so that $s=-4$ is a closed-loop pole. Give $K$ exactly.
@@ -11428,40 +10950,7 @@ $$
 **Topic:**
 PD controller design
 
-### Q2-206
-
-**Question:**
-A system $G(s)=\dfrac{s+3}{s+1}$ with zero initial state receives a unit step. Report the ordered pair $(y(0^+),\,y(\infty))$. Give exact values.
-
-**Model answer:**
-The step response has Laplace transform
-
-$$
-Y(s)=\frac{s+3}{s(s+1)}=\frac{3}{s}-\frac{2}{s+1}.
-$$
-
-So for $t\ge 0$
-
-$$
-y(t)=3-2e^{-t}.
-$$
-
-Initial value theorem: $y(0^+)=\lim_{s\to\infty} sY(s)=\lim_{s\to\infty}\frac{s+3}{s+1}=1$.
-
-Final value theorem (the pole at $s=-1$ is stable): $y(\infty)=\lim_{s\to 0} sY(s)=\frac{3}{1}=3$.
-
-Both values agree with $y(t)=3-2e^{-t}$, which gives $y(0)=1$ and $y(\infty)=3$.
-
-Final Answer
-
-$$
-(y(0^+),\,y(\infty))=(1,\,3)
-$$
-
-**Topic:**
-Initial and final value theorems
-
-### Q2-207
+### Q2-170
 
 **Question:**
 An integrating plant $P(s)=1/s$ is controlled by $C(s)=4+K_i/s$ in unity negative feedback. Choose $K_i$ so the closed loop is critically damped (a repeated real pole). Give $K_i$ exactly.
@@ -11489,7 +10978,7 @@ $$
 **Topic:**
 PI controller design
 
-### Q2-208
+### Q2-171
 
 **Question:**
 A loop $L(s)=\dfrac{K}{(s+1)^3}$ with $K>0$ is closed in unity negative feedback. Define the gain margin as $1/|L(j\omega_{180})|$ at the frequency where the phase is $-180^\circ$. Choose $K$ so the gain margin is exactly $2$. Give $K$ exactly.
@@ -11513,7 +11002,7 @@ $$
 **Topic:**
 Gain margin design
 
-### Q2-209
+### Q2-172
 
 **Question:**
 A system $G(s)=\dfrac{1-s}{(s+1)^2}$ with zero initial conditions receives a unit step. Its output first dips below zero before rising to $1$. Give the exact minimum value of the output.
@@ -11556,63 +11045,7 @@ $$
 **Topic:**
 Inverse response
 
-### Q2-210
-
-**Question:**
-A stable, minimum phase, rational $G(s)$ with positive DC gain has squared magnitude $|G(j\omega)|^2=\dfrac{1}{\omega^2+4}$ for all real $\omega$. Give $G(s)$ exactly.
-
-**Model answer:**
-Spectral factorization: with $s=j\omega$, $\omega^2=-s^2$, so
-$$
-G(s)G(-s)=\frac{1}{4-s^2}=\frac{1}{(2+s)(2-s)}.
-$$
-The factor with the pole in the open left half-plane is $\frac{1}{s+2}$, which is stable. It has no zeros, so it is minimum phase. Any other choice would be $\pm\frac{1}{s+2}$ times an all-pass factor, and an all-pass factor that is stable and rational must add poles and zeros that give non-minimum phase or extra dynamics. Minimality and positive DC gain fix the sign: $G(0)=\tfrac12>0$.
-
-Check: $|G(j\omega)|^2=\dfrac{1}{|j\omega+2|^2}=\dfrac{1}{\omega^2+4}$.
-
-**Final Answer**
-
-$$
-G(s)=\frac{1}{s+2}
-$$
-
-**Topic:**
-Transfer function from magnitude response
-
-### Q2-211
-
-**Question:**
-A PI controller is written $C(s)=K_p\left(1+\dfrac{1}{T_i s}\right)$ with gain $K_p=2$ and reset time $T_i=0.5$ s. Give the location of its zero in the $s$-plane exactly.
-
-**Model answer:**
-Combine the terms over a common denominator:
-
-$$
-C(s)=K_p\left(1+\frac{1}{T_i s}\right)=K_p\,\frac{T_i s+1}{T_i s}=\frac{K_p}{T_i}\cdot\frac{s+1/T_i}{s}
-$$
-
-The numerator vanishes when $T_i s+1=0$, so $s=-1/T_i$. The zero does not depend on $K_p$ (it only scales the gain). With $T_i=0.5$ s:
-
-$$
-s=-\frac{1}{0.5}=-2
-$$
-
-The controller also has a pole at the origin, $s=0$, from the integrator.
-
-Final Answer
-
-The zero is at
-
-$$
-s=-2\ \text{rad/s}
-$$
-
-that is, on the negative real axis at $s=-1/T_i=-2$. This is independent of $K_p=2$.
-
-**Topic:**
-PI controller parameters
-
-### Q2-212
+### Q2-173
 
 **Question:**
 A plant $P(s)=\dfrac{1}{s+1}$ is controlled by $C(s)=2+\dfrac{3}{s}$ in unity negative feedback with zero reference. A unit step disturbance enters at the plant input at $t=0$. The output returns to zero. Give the exact value of $\int_0^\infty y(t)\,dt$.
@@ -11649,7 +11082,7 @@ $$
 **Topic:**
 Integrated disturbance response
 
-### Q2-213
+### Q2-174
 
 **Question:**
 A servo has closed-loop transfer function $T(s)=\dfrac{5}{s^2+2s+5}$ with time in seconds and zero initial conditions. For a unit step, give the exact time at which the output first reaches its final value.
@@ -11678,7 +11111,7 @@ $$
 **Topic:**
 Rise time
 
-### Q2-214
+### Q2-175
 
 **Question:**
 A plant $P(s)=\dfrac{10}{s+1}$ is driven by a unit gain controller acting on $r-2y$, because the sensor in the negative feedback path has gain $2$. For a unit step reference, give the exact steady-state value of $r-y$, the error measured against the true output.
@@ -11715,44 +11148,7 @@ $$
 **Topic:**
 Steady-state error
 
-### Q2-215
-
-**Question:**
-A continuous closed-loop pole at $s=-2$ is sampled with period $T$, so it maps to $z=e^{sT}$. Choose the sampling period so the discrete pole is $e^{-0.2}$. Give $T$ in seconds exactly.
-
-**Model answer:**
-The pole at $s=-2$ maps to $z = e^{sT} = e^{-2T}$.
-
-Set this equal to the target discrete pole:
-
-$$
-e^{-2T} = e^{-0.2}
-$$
-
-The exponential is one-to-one on the reals, so the exponents are equal:
-
-$$
--2T = -0.2
-$$
-
-Solving for $T$:
-
-$$
-T = \frac{0.2}{2} = 0.1
-$$
-
-Check: $e^{-2(0.1)} = e^{-0.2}$, as required.
-
-Final Answer
-
-$$
-T = 0.1\ \text{s} = \frac{1}{10}\ \text{s}
-$$
-
-**Topic:**
-Pole mapping under sampling
-
-### Q2-216
+### Q2-176
 
 **Question:**
 A sampled loop with period $T=0.1$ s has $L(z)=\dfrac{0.5}{z-1}$ in unity negative feedback. The reference is the sampled unit ramp $r[k]=kT$ (one unit per second). Give the steady-state error exactly.
@@ -11787,7 +11183,7 @@ $$
 **Topic:**
 Discrete steady-state error
 
-### Q2-217
+### Q2-177
 
 **Question:**
 A discrete closed loop has characteristic polynomial $z^2+az+0.5$ with real $a$. Both roots lie strictly inside the unit circle exactly when $|a|$ is below a bound. Give that bound exactly.
@@ -11818,7 +11214,7 @@ $$
 **Topic:**
 Jury stability test
 
-### Q2-218
+### Q2-178
 
 **Question:**
 A cart obeys $\ddot x=u$ with state $(x,\dot x)$. It is discretized with a zero-order hold and period $T=0.2$ s, giving $x[k+1]=A_dx[k]+B_du[k]$. Give the first entry of $B_d$ exactly.
@@ -11844,51 +11240,7 @@ $$
 **Topic:**
 Exact discretization
 
-### Q2-219
-
-**Question:**
-For $G(s)=\dfrac{5(s+2)}{(s+1)(s+4)}$, give the DC gain $G(0)$ exactly.
-
-**Model answer:**
-The DC gain is the transfer function evaluated at $s=0$. The pole at $s=-1$ and the pole at $s=-4$ are both in the open left half-plane, so $G(0)$ is finite and is the steady-state gain of the stable system.
-
-$$
-G(0)=\frac{5(0+2)}{(0+1)(0+4)}=\frac{10}{4}=\frac{5}{2}
-$$
-
-Final Answer
-
-$$
-G(0)=\frac{5}{2}
-$$
-
-**Topic:**
-Steady-state gain
-
-### Q2-220
-
-**Question:**
-A zero-order hold with period $T=0.02$ s is approximated as a pure half-sample delay $e^{-sT/2}$. Give the phase lag it adds at $10$ rad/s, in degrees, to 4 significant figures.
-
-**Model answer:**
-The delay $e^{-sT/2}$ evaluated at $s=j\omega$ is $e^{-j\omega T/2}$. It has unit magnitude and phase $-\omega T/2$.
-
-With $\omega = 10$ rad/s and $T = 0.02$ s, the delay is $T/2 = 0.01$ s, so the phase is $-10 \times 0.01 = -0.1$ rad.
-
-In degrees: $0.1 \times 180/\pi = 5.72958^\circ$.
-
-Final answer:
-
-$$
-\phi = -\frac{\omega T}{2}\cdot\frac{180}{\pi} \approx -5.730^\circ
-$$
-
-The phase lag is about $5.730^\circ$.
-
-**Topic:**
-Sampling delay
-
-### Q2-221
+### Q2-179
 
 **Question:**
 A realization of the root-locus plant $1/[s(s+1)(s+5)]$ has state $(x,\dot x,\ddot x)$ and dynamics $\dddot x+6\ddot x+5\dot x=u$. An observer uses the known input $u$ and only the velocity output $y=\dot x$. Can a constant output injection make every state estimation error decay exponentially? Justify by identifying an indistinguishable error trajectory.
@@ -11901,7 +11253,7 @@ For this error trajectory, the output residual is identically zero. Any constant
 **Topic:**
 Detecting motion in a root-locus plant
 
-### Q2-222
+### Q2-180
 
 **Question:**
 Write $G(s)=\dfrac{8}{2s+4}$ in the form $\dfrac{K}{\tau s+1}$. Report the ordered pair $(K,\tau)$ with $\tau$ in seconds. Give exact values.
@@ -11926,32 +11278,7 @@ $$
 **Topic:**
 First-order transfer functions
 
-### Q2-223
-
-**Question:**
-A control loop contains a pure time delay $e^{-0.1s}$ (time in seconds). Give the phase lag the delay adds at $5$ rad/s, in degrees, to 4 significant figures.
-
-**Model answer:**
-The delay $e^{-0.1s}$ evaluated at $s=j\omega$ is $e^{-j0.1\omega}$. Its magnitude is 1 and its phase is $-0.1\omega$ radians.
-
-At $\omega = 5$ rad/s the phase is $-0.1 \times 5 = -0.5$ rad.
-
-Converting to degrees:
-
-$$
-0.5\ \text{rad} \times \frac{180^\circ}{\pi} = 28.6479^\circ
-$$
-
-The delay adds a phase lag of
-
-$$
-28.65^\circ
-$$
-
-**Topic:**
-Time delay
-
-### Q2-224
+### Q2-181
 
 **Question:**
 A plant $P(s)=\dfrac{1}{s+2}$ is controlled by $C(s)=\dfrac{4}{s}$ in unity negative feedback, and a disturbance $d$ adds at the plant input. With the reference at zero, give $Y(s)/D(s)$ as a single reduced fraction in $s$.
@@ -11980,7 +11307,7 @@ $$
 **Topic:**
 Disturbance transfer function
 
-### Q2-225
+### Q2-182
 
 **Question:**
 Call a stable rational transfer function minimum phase when all its poles and zeros lie in the open left half-plane. True or false: $G(s)=\dfrac{s-2}{(s+1)(s+3)}$ is minimum phase because both of its poles are in the open left half-plane. Answer true or false.
@@ -12006,7 +11333,7 @@ $$
 **Topic:**
 Minimum-phase systems
 
-### Q2-226
+### Q2-183
 
 **Question:**
 A unity negative feedback loop has DC loop gain $L(0)=4$. Give the DC value of the complementary sensitivity $T=L/(1+L)$ exactly.
@@ -12033,7 +11360,7 @@ $$
 **Topic:**
 Sensitivity functions
 
-### Q2-227
+### Q2-184
 
 **Question:**
 A measured disturbance $d$ affects the output through $P_d(s)=\dfrac{1}{s+3}$ and the control input acts through $P(s)=\dfrac{2}{s+1}$, so $Y=Pu+P_dd$. The ideal feedforward $u=F(s)d$ with $F=-P_d/P$ cancels $d$. Give $F(0)$ exactly.
@@ -12060,7 +11387,7 @@ $$
 **Topic:**
 Feedforward from measured disturbances
 
-### Q2-228
+### Q2-185
 
 **Question:**
 Blocks $G_1=\dfrac{1}{s+1}$ and $G_2=\dfrac{2}{s+3}$ are connected in parallel (their outputs add), and the sum drives $G_3=\dfrac{1}{s}$ in series. Give the overall transfer function as a single reduced fraction in $s$.
@@ -12091,7 +11418,7 @@ $$
 **Topic:**
 Block diagram reduction
 
-### Q2-229
+### Q2-186
 
 **Question:**
 The scalar system $\dot x=-x+x^3$ has the equilibrium $x=0$. Find the largest $r>0$ such that every initial condition with $|x(0)|<r$ gives a solution that tends to zero. Give $r$ exactly.
@@ -12120,7 +11447,7 @@ $$
 **Topic:**
 Region of attraction
 
-### Q2-230
+### Q2-187
 
 **Question:**
 A forward path $G(s)=\dfrac{10}{s(s+2)}$ is closed by negative feedback through a sensor $H(s)=\dfrac{1}{s+5}$. Give the closed-loop characteristic polynomial as a monic polynomial in $s$.
@@ -12143,7 +11470,7 @@ $$
 **Topic:**
 Feedback with sensor dynamics
 
-### Q2-231
+### Q2-188
 
 **Question:**
 A system with zero initial conditions has transfer function $G(s)=\dfrac{1}{(s+1)^2}$. Every bounded input with $|u(t)|\leq 1$ for all $t$ produces an output with $|y(t)|\leq M$ for all $t$. Give the smallest such constant $M$ exactly.
@@ -12170,7 +11497,7 @@ $$
 **Topic:**
 BIBO stability gain
 
-### Q2-232
+### Q2-189
 
 **Question:**
 A stable system has $\dot x=Ax+Bu$, $y=Cx$ with $A$ having rows $(-1,0)$ and $(1,-2)$, $B=(1,0)^T$ and $C=(0,1)$. Give its DC gain exactly.
@@ -12202,7 +11529,7 @@ $$
 **Topic:**
 State-space steady-state gain
 
-### Q2-233
+### Q2-190
 
 **Question:**
 A loop $L(s)=K/s$ with $K>0$ must satisfy the sensitivity specification $|S(j1)|\leq 0.1$ at $1$ rad/s, where $S=1/(1+L)$. Give the smallest admissible $K$ exactly.
@@ -12235,7 +11562,7 @@ $$
 **Topic:**
 Sensitivity specification
 
-### Q2-234
+### Q2-191
 
 **Question:**
 A scalar sampled system obeys $x[k+1]=\frac{1}{2}x[k]$. Its quadratic Lyapunov function $V=Px^2$ satisfies the discrete Lyapunov equation $aPa-P=-1$ with $a=\frac{1}{2}$. Give the exact value of $P$.
@@ -12258,7 +11585,7 @@ Check: $V[k+1]-V[k]=P\left(\tfrac14-1\right)x^2=-x^2$, as required, and $P>0$.
 **Topic:**
 Discrete Lyapunov equation
 
-### Q2-235
+### Q2-192
 
 **Question:**
 Block $G_1=\dfrac{1}{s+1}$ has its own negative feedback loop with gain $H_1=2$, and block $G_2=\dfrac{1}{s}$ has its own negative feedback loop with gain $H_2=3$. The two closed inner loops are connected in cascade with no outer loop. Give the overall transfer function as a single reduced fraction in $s$.
@@ -12293,7 +11620,7 @@ $$
 **Topic:**
 Block diagram reduction
 
-### Q2-236
+### Q2-193
 
 **Question:**
 A closed loop has characteristic polynomial $s^3+a s^2+4s+2$ with real parameter $a>0$. Find the infimum of the values of $a$ for which the closed loop is asymptotically stable. Give the exact value.
@@ -12323,7 +11650,7 @@ $$
 **Topic:**
 Routh-Hurwitz coefficient condition
 
-### Q2-237
+### Q2-194
 
 **Question:**
 A pure integrator has transfer function $G(s)=1/s$ and impulse response $h(t)=1$ for $t\geq 0$. True or false: the integrator is BIBO stable because its impulse response is bounded. Answer true or false.
@@ -12360,7 +11687,7 @@ $$
 **Topic:**
 BIBO stability
 
-### Q2-238
+### Q2-195
 
 **Question:**
 For $\dot x=Ax$ with $A$ having rows $(0,1)$ and $(-2,-3)$, let $P$ be the symmetric solution of the Lyapunov equation $A^TP+PA=-I$. Give the exact value of the entry $P_{11}$ (first row, first column).
@@ -12388,40 +11715,7 @@ $$
 **Topic:**
 Lyapunov equation
 
-### Q2-239
-
-**Question:**
-A DC motor has armature resistance $2\ \Omega$, armature inductance $0.5$ H and torque constant $0.1$ N m/A, and is driven by a constant $12$ V supply. Its armature equation is $L\,di/dt=V-Ri-K\omega$ and its torque is $\tau=Ki$. With the shaft held at stall ($\omega=0$), give the steady torque in N m exactly.
-
-**Model answer:**
-At stall, $\omega = 0$, so the armature equation becomes
-
-$$
-L\frac{di}{dt} = V - Ri.
-$$
-
-This is a first-order linear equation with time constant $L/R = 0.5/2 = 0.25$ s. It is stable, so the current settles to a steady value. In steady state $di/dt = 0$, which gives
-
-$$
-i_{ss} = \frac{V}{R} = \frac{12}{2} = 6\ \text{A}.
-$$
-
-The steady torque is then
-
-$$
-\tau = K i_{ss} = 0.1 \times 6 = \frac{3}{5}\ \text{N m}.
-$$
-
-Final answer:
-
-$$
-\tau = \frac{3}{5}\ \text{N m} = 0.6\ \text{N m}
-$$
-
-**Topic:**
-DC motor modeling
-
-### Q2-240
+### Q2-196
 
 **Question:**
 A first-order system starting at rest receives a step input. Its output settles at $8$ and passes through $4$ at $t=2$ s. Assuming the first-order form $y(t)=y_\infty(1-e^{-t/\tau})$, give the exact time constant $\tau$ in seconds.
@@ -12442,7 +11736,7 @@ $$
 **Topic:**
 System identification from a step
 
-### Q2-241
+### Q2-197
 
 **Question:**
 A stable minimum phase first-order system with positive DC gain has an asymptotic Bode magnitude plot that is flat at $20$ dB below $2$ rad/s and falls at $-20$ dB/decade above $2$ rad/s. Give its transfer function $G(s)$ exactly.
@@ -12475,28 +11769,7 @@ $$
 **Topic:**
 Transfer function from Bode plot
 
-### Q2-242
-
-**Question:**
-An integrating plant $\dot y=w$ is driven through an actuator with a dead zone: $w=0$ when $|v|\leq 0.5$, $w=v-0.5$ when $v>0.5$, and $w=v+0.5$ when $v<-0.5$. The controller is $v=2(r-y)$ with a constant reference. The output can come to rest anywhere the actuator output is zero. Give the largest possible magnitude of the steady-state error $r-y$ exactly.
-
-**Model answer:**
-At rest, $\dot y = w = 0$, which requires $|v| \leq 0.5$ (the dead zone).
-
-With $v = 2(r-y) = 2e$, the condition is $|2e| \leq 0.5$, so $|e| \leq 0.25$.
-
-Every error in this range is an equilibrium, because $w=0$ there and $y$ stays put. Outside the range, $w \neq 0$ and $y$ keeps moving toward $r$ (for $e>0.25$, $w = 2e - 0.5 > 0$ and $\dot y > 0$ reduces $e$). The error therefore converges to the edge of the dead zone at worst, and the largest possible steady-state error magnitude is the boundary value.
-
-**Final Answer**
-
-$$
-\max |r-y|_{ss} = \frac{1}{4}
-$$
-
-**Topic:**
-Dead-zone nonlinearity
-
-### Q2-243
+### Q2-198
 
 **Question:**
 An unforced nonlinear system obeys $\dot x=x-x^3$. How many equilibria does it have on the real line? Give one integer.
@@ -12521,7 +11794,7 @@ $$
 **Topic:**
 Nonlinear equilibria
 
-### Q2-244
+### Q2-199
 
 **Question:**
 A static actuator has output $y=u^3$. At the operating point $u_0=2$ its local gain is $dy/du$. A scheduled controller gain $K_c$ in series must make the local loop gain $K_c\,dy/du$ equal to $6$. Give $K_c$ exactly.
@@ -12546,7 +11819,7 @@ $$
 **Topic:**
 Gain scheduling
 
-### Q2-245
+### Q2-200
 
 **Question:**
 A digital controller computes $y[k]=0.6\,y[k-1]+0.2\,u[k]+0.4\,u[k-1]$ with zero initial conditions. Give its transfer function $Y(z)/U(z)$ as a single ratio of polynomials in $z$.
@@ -12581,7 +11854,7 @@ $$
 **Topic:**
 Difference equations
 
-### Q2-246
+### Q2-201
 
 **Question:**
 A discrete system $H(z)=\dfrac{0.5}{z-0.5}$ with zero initial conditions is driven by a unit step applied at $k=0$. Give the output $y[3]$ exactly.
@@ -12613,128 +11886,7 @@ $$
 **Topic:**
 Discrete step response
 
-### Q2-247
-
-**Question:**
-A system matrix $A$ has rows $(1,2)$ and $(3,4)$. After a change of coordinates $z=T^{-1}x$ with an invertible $T$, the new system matrix is $T^{-1}AT$. Give $\det(T^{-1}AT)$ exactly.
-
-**Model answer:**
-Determinant is multiplicative, so
-
-$$
-\det(T^{-1}AT)=\det(T^{-1})\det(A)\det(T)=\frac{1}{\det T}\det(A)\det T=\det A .
-$$
-
-For $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, $\det A = 1\cdot 4 - 2\cdot 3 = -2$.
-
-Final Answer
-
-$$
-\det(T^{-1}AT) = -2
-$$
-
-**Topic:**
-Similarity transformations
-
-### Q2-248
-
-**Question:**
-For $G(s)=\dfrac{100}{(s+1)(s+10)}$, give the low-frequency (DC) gain in dB, exactly.
-
-**Model answer:**
-The DC gain is G(0) = 100/((0+1)(0+10)) = 100/10 = 10.
-
-In dB: 20 log10(10) = 20 dB.
-
-Both poles (s = -1 and s = -10) are in the open left half-plane, so the system is stable and G(0) is the true steady-state gain. There are no integrators, so the low-frequency asymptote is flat.
-
-**Final Answer**
-
-$$
-20\log_{10}|G(0)| = 20\log_{10}(10) = 20\ \text{dB}
-$$
-
-**Topic:**
-Bode magnitude at DC
-
-### Q2-249
-
-**Question:**
-For $G(s)=\dfrac{10(s+1)}{s^2(s+10)}$, give the slope of the asymptotic Bode magnitude plot at very high frequency, in dB/decade, as an exact integer.
-
-**Model answer:**
-At very high frequency, $G(s)=\dfrac{10(s+1)}{s^2(s+10)}$ behaves like $\dfrac{10\,s}{s^3}=\dfrac{10}{s^2}$.
-
-The relative degree is the denominator degree minus the numerator degree, which is $3-1=2$. Each pole in excess of the zeros contributes $-20$ dB/decade, so the high-frequency slope is $-40$ dB/decade.
-
-Check with the asymptotes. Below $\omega=1$ the double integrator gives $-40$ dB/decade. The zero at $1$ adds $+20$, so the slope is $-20$ between $\omega=1$ and $\omega=10$. The pole at $10$ adds $-20$, so the slope is $-40$ for $\omega>10$.
-
-$$
--40
-$$
-
-**Topic:**
-Bode magnitude asymptotes
-
-### Q2-250
-
-**Question:**
-A compensator is $C(s)=\dfrac{10(s+1)}{s+10}$. Give its high-frequency gain, the limit of $|C(j\omega)|$ as $\omega\to\infty$, as an exact number.
-
-**Model answer:**
-For $C(s)=\dfrac{10(s+1)}{s+10}$, the numerator and denominator have the same degree. As $s=j\omega$ with $\omega\to\infty$, the dominant terms are $10s$ over $s$, so
-
-$$
-\lim_{\omega\to\infty} C(j\omega) = 10.
-$$
-
-Check with the magnitude:
-
-$$
-|C(j\omega)| = \frac{10\sqrt{\omega^2+1}}{\sqrt{\omega^2+100}} \to 10 \quad (\omega\to\infty).
-$$
-
-(The DC gain is $C(0)=1$, so the compensator is a lead compensator whose gain rises from 1 to 10.)
-
-**Final Answer**
-
-$$
-\lim_{\omega\to\infty}|C(j\omega)| = 10
-$$
-
-**Topic:**
-Compensator frequency response
-
-### Q2-251
-
-**Question:**
-The type-1 loop $L(s)=\dfrac{20}{s(s+5)}$ has a low-frequency asymptote on its Bode magnitude plot that is a straight line of slope $-20$ dB/decade. At what frequency, in rad/s, does this low-frequency asymptote cross $0$ dB? Give the exact value.
-
-**Model answer:**
-For $\omega \ll 5$, the factor $(s+5)$ is approximately $5$, so
-
-$$
-L(j\omega) \approx \frac{20}{5\, j\omega} = \frac{4}{j\omega}.
-$$
-
-The low-frequency asymptote therefore has magnitude
-
-$$
-|L|_{\text{asym}} = \frac{4}{\omega},
-$$
-
-which is a line of slope $-20$ dB/decade. It crosses $0$ dB when $4/\omega = 1$.
-
-**Final Answer**
-
-$$
-\omega = 4\ \text{rad/s}
-$$
-
-**Topic:**
-Bode low-frequency asymptote
-
-### Q2-252
+### Q2-202
 
 **Question:**
 A unity negative feedback loop has $L(s)=\dfrac{100}{(s+1)(s+2)(s+3)}$, which has no open-loop right half-plane poles. Give the net number of clockwise encirclements of the point $-1$ by the Nyquist plot of $L$ over the full Nyquist contour.
@@ -12763,7 +11915,7 @@ $$
 **Topic:**
 Nyquist criterion
 
-### Q2-253
+### Q2-203
 
 **Question:**
 A standard second-order closed loop $T(s)=\dfrac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}$ has damping ratio $\zeta=0.3$. Give its resonant peak, the maximum of $|T(j\omega)|$ over $\omega$, as a plain ratio to 4 significant figures.
@@ -12774,7 +11926,7 @@ A standard second-order closed loop $T(s)=\dfrac{\omega_n^2}{s^2+2\zeta\omega_n 
 **Topic:**
 Resonant peak
 
-### Q2-254
+### Q2-204
 
 **Question:**
 For the positive gain root locus of $1+K\,\dfrac{s^2+4s+8}{s(s+4)}=0$, define the arrival angle at the zero $z_0=-2+2j$ as the angle of $s-z_0$, measured counterclockwise from the positive real axis in degrees in $(-180,180]$, for locus points $s$ approaching $z_0$ as $K\to\infty$. Give the exact arrival angle.
@@ -12795,7 +11947,7 @@ Because $K>0$, $s-z_0$ has the same angle as $K(s-z_0)$, which tends to the nega
 **Topic:**
 Root locus arrival angle
 
-### Q2-255
+### Q2-205
 
 **Question:**
 For the positive gain root locus of $1+\dfrac{K}{s(s+4)}=0$, the two branches meet on the real axis and break away. Give the exact value of $K$ at the breakaway point.
@@ -12808,7 +11960,7 @@ The characteristic equation is $s^2+4s+K=0$, or $(s+2)^2=4-K$. The two roots coi
 **Topic:**
 Root locus breakaway gain
 
-### Q2-256
+### Q2-206
 
 **Question:**
 A negative gain root locus ($K<0$) has three open-loop poles and no finite zeros. Give the smallest positive angle, in degrees measured from the positive real axis, of its asymptotes.
@@ -12821,7 +11973,7 @@ For a negative-gain root locus with three poles and no finite zeros, the asympto
 **Topic:**
 Complementary root locus asymptotes
 
-### Q2-257
+### Q2-207
 
 **Question:**
 For the positive gain root locus of $1+\dfrac{K}{s(s^2+2s+2)}=0$, define the departure angle at the pole $p_0=-1+j$ as the angle of $s-p_0$, measured counterclockwise from the positive real axis in degrees in $(-180,180]$, for locus points $s$ leaving $p_0$ as $K$ increases from zero. Give the exact departure angle.
@@ -12842,7 +11994,7 @@ Since $K>0$, the departure direction is the argument of $1-j$, which is $-45^\ci
 **Topic:**
 Root locus departure angle
 
-### Q2-258
+### Q2-208
 
 **Question:**
 Consider $s(s+3)+K(s+1)=0$ with $K<0$. Prove that the two closed-loop poles are real and of opposite signs for every such $K$, without solving for the poles explicitly. Explain what this implies for asymptotic stability.
@@ -12857,7 +12009,7 @@ The positive pole produces an exponentially growing mode. Thus the closed-loop s
 **Topic:**
 Negative-gain branch ordering
 
-### Q2-259
+### Q2-209
 
 **Question:**
 A unity negative feedback loop has $L(s)=\dfrac{K(s-1)}{(s+2)(s+3)}$ with positive gain $K$. Choose $K$ so that a closed-loop pole lies exactly at $s=0$. Give the exact $K$.
@@ -12868,7 +12020,7 @@ The exact gain is $\boxed{K=6}$. A closed-loop pole at $s=0$ requires $1+L(0)=0$
 **Topic:**
 Root locus with a right-half-plane zero
 
-### Q2-260
+### Q2-210
 
 **Question:**
 A unity negative feedback loop has $L(s)=\dfrac{K}{s(s+2)(s+5)}$. With $K=10$, give the exact sum of the three closed-loop poles.
@@ -12881,7 +12033,7 @@ The closed-loop characteristic equation is $s(s+2)(s+5)+10=0$, which expands to 
 **Topic:**
 Root locus pole sum
 
-### Q2-261
+### Q2-211
 
 **Question:**
 Let $D(s),N(s)$ be real polynomials with $\deg D=5$, $\deg N=1$. The unique zero $z$ of $N$ satisfies $D(z)\ne0$. A root $s(K)$ of $D(s)+KN(s)=0$ tends to $z$ as $K\to+\infty$. Derive $\lim_{K\to\infty} K[s(K)-z]$ in terms of the polynomial data. Give the signed expression.
@@ -12902,7 +12054,7 @@ $$
 **Topic:**
 Root-locus finite-zero convergence
 
-### Q2-262
+### Q2-212
 
 **Question:**
 A unity negative feedback loop has $L(s)=\dfrac{K(s+1)}{s(s+2)}$. True or false: the closed loop is asymptotically stable for every positive gain $K>0$. Answer true or false.
@@ -12913,7 +12065,7 @@ True.
 **Topic:**
 Effect of a zero on the root locus
 
-### Q2-263
+### Q2-213
 
 **Question:**
 An undamped closed loop has characteristic polynomial $s^4+5s^2+4$. True or false: the closed loop is asymptotically stable. Answer true or false.
@@ -12924,7 +12076,7 @@ False.
 **Topic:**
 Stability classification
 
-### Q2-264
+### Q2-214
 
 **Question:**
 A closed-loop state matrix $A$ has rows $(-1,10)$ and $(0,-2)$. True or false: every eigenvalue of $A$ lies in the open left half-plane, so $\dot x=Ax$ is asymptotically stable. Answer true or false.
@@ -12935,7 +12087,7 @@ True.
 **Topic:**
 Eigenvalue stability test
 
-### Q2-265
+### Q2-215
 
 **Question:**
 A loop $P(s)=\dfrac{4}{s(s+2)}$ is augmented with the lag compensator $C(s)=\dfrac{s+0.1}{s+0.01}$, so $L=CP$. Give the velocity error constant $K_v=\lim_{s\to 0} sL(s)$ exactly.
@@ -12950,7 +12102,7 @@ $$
 **Topic:**
 Lag compensation
 
-### Q2-266
+### Q2-216
 
 **Question:**
 A stable unity negative feedback loop has $L(s)=\dfrac{10(s+1)}{s^2(s+5)}$. The reference is the parabolic input $r(t)=t^2/2$. Give the exact steady-state value of the error $e=r-y$.
@@ -12971,7 +12123,7 @@ $$
 **Topic:**
 Steady-state error
 
-### Q2-267
+### Q2-217
 
 **Question:**
 An integrator controller $K/s$ with $K>0$ must have magnitude $0$ dB at $10$ rad/s. Give the exact gain $K$.
@@ -12982,7 +12134,7 @@ $K=10$. A magnitude of $0$ dB is unity, so at $\omega=10$ rad/s, $\left|K/(j10)\
 **Topic:**
 Gain crossover design
 
-### Q2-268
+### Q2-218
 
 **Question:**
 A signal-flow graph has nodes n1 to n6. The input R is applied at node n1 (n1 = R) and the output is Y = n6. Its directed branches, written from -> to: gain, are n1 -> n2: 1; n2 -> n3: $1/(s+1)$; n3 -> n4: $2/s$; n4 -> n5: $1/(s+2)$; n5 -> n6: 4; n6 -> n2: $-1$; n5 -> n3: $-2$; n2 -> n4: 1. Every node other than n1 takes the sum of the signals on its incoming branches. Give $Y(s)/R(s)$ as a single reduced fraction in $s$.
@@ -13003,7 +12155,7 @@ Substituting $n_5=Y/4$ and $n_2=R-Y$, then collecting the $Y$ terms, gives the f
 **Topic:**
 Signal-flow graph reduction
 
-### Q2-269
+### Q2-219
 
 **Question:**
 A plant is known to have the form $G(s)=\dfrac{K}{s(s+a)}$ with positive constants $K$ and $a$. Two points read exactly off its Bode magnitude plot are $|G(j1)|=2\sqrt{5}$ and $|G(j2)|=5\sqrt{2}/4$, with frequencies in rad/s. Report the ordered pair $(K,a)$. Give exact values.
@@ -13022,7 +12174,7 @@ Solving yields $a^2=4$ and $K^2=100$. Both constants are positive, so $K=10$ and
 **Topic:**
 System identification from frequency response
 
-### Q2-270
+### Q2-220
 
 **Question:**
 Two parallel feedback paths have transfer functions $G_1=s/(s+a)$ and $G_2=a/(s+a)$, $a>0$. Each individual straight-line Bode magnitude has a corner at $a$. Explain, by adding complex transfer functions, whether the parallel sum must retain a corner there and why adding the two magnitudes in dB would give a different operation.
@@ -13050,7 +12202,7 @@ That is the magnitude in dB of a **cascade**. In the parallel sum, the relative 
 **Topic:**
 Asymptotic Bode corners in a parallel sum
 
-### Q2-271
+### Q2-221
 
 **Question:**
 For $L(s)=2(s+3)/[s(s-1)]$, indent the Nyquist contour around the origin by $s=\epsilon e^{j\theta}$, with $\theta$ increasing from $-\pi/2$ to $+\pi/2$. Derive the finite limiting curve $\lim_{\epsilon\downarrow0}\epsilon L(\epsilon e^{j\theta})$ as a function of $\theta$. State whether its continuously unwrapped argument increases or decreases.
@@ -13069,30 +12221,7 @@ The limiting curve is the left semicircle of radius $6$, running clockwise from 
 **Topic:**
 Nyquist image of an origin indentation
 
-### Q2-272
-
-**Question:**
-Consider the positive gain root locus of $1+K\,\dfrac{(s+1)^2}{s^3(s+10)}=0$, $K>0$. For small $K$ some closed-loop poles lie in the right half-plane, and the closed loop is asymptotically stable exactly when $K>K^*$. Report the ordered pair $(a,b)$ with $a=K^*$ and $b>0$ the frequency in rad/s at which branches cross the imaginary axis when $K=K^*$. Give exact values.
-
-**Model answer:**
-$$
-\boxed{(a,b)=\left(\frac{25}{4},\,\frac{\sqrt{5}}{2}\right)}
-$$
-
-The characteristic polynomial is $s^4+10s^3+Ks^2+2Ks+K$. The first column of its Routh array is
-
-$$
-1,\quad 10,\quad \frac{4K}{5},\quad 2K-\frac{25}{2},\quad K.
-$$
-
-For $K>0$, all entries are positive exactly when $K>25/4$.
-
-At $K=25/4$, the imaginary part of the characteristic equation at $s=j\omega$ gives $2K\omega-10\omega^3=0$. The positive crossing frequency is therefore $\omega=\sqrt{K/5}=\sqrt{5}/2\ \mathrm{rad/s}$.
-
-**Topic:**
-Root locus imaginary-axis crossing
-
-### Q2-273
+### Q2-222
 
 **Question:**
 A thermal loop obeys $C\dot T=-h(T-T_a)+u$ with known positive $C,h$ and measured ambient temperature $T_a(t)$. For a differentiable reference $r(t)$ set $u=u_f-k(T-r)$, $k>0$. Design the unique $u_f(t)$ independent of $T$ for which $T=r$ is an exact trajectory whenever initialized on it.
@@ -13111,7 +12240,7 @@ With this input, the tracking error $e=T-r$ obeys $C\dot e=-(h+k)e$. Thus $e(t_0
 **Topic:**
 Thermal feedforward
 
-### Q2-274
+### Q2-223
 
 **Question:**
 An ideal gear imposes $\theta_m=n\theta_L$ with $n>0$. A torsional spring at the load stores $k\theta_L^2/2$; the motor angle is the generalized coordinate. Derive the signed motor-side restoring torque as a function of $\theta_m$, $k$, and $n$.
@@ -13134,7 +12263,7 @@ The negative sign means the torque acts toward $\theta_m=0$.
 **Topic:**
 Compliant transmission reflection
 
-### Q2-275
+### Q2-224
 
 **Question:**
 A gravity tank satisfies $A\dot h=u-c\sqrt h$ with $A,c>0$. At a positive equilibrium inflow $u_0$, derive the small-signal time constant from inflow perturbation to level perturbation as a function of $A,c,u_0$.
@@ -13155,7 +12284,7 @@ $$
 **Topic:**
 Draining tank operating-point family
 
-### Q2-276
+### Q2-225
 
 **Question:**
 At rest, dry friction can take any torque in $[-F,F]$, $F>0$. A position servo applies $K(r-x)$ and a constant disturbance adds $d$, with $K>0$. In terms of $F,K,d$, give the closed interval of errors $e=r-x$ at which rest equilibrium is possible.
@@ -13172,45 +12301,7 @@ At rest, friction must supply torque $-(Ke+d)$. This is possible exactly when $|
 **Topic:**
 Static friction at a servo target
 
-### Q2-277
-
-**Question:**
-Two opposed cables provide net force $F=t_1-t_2$ and are preloaded by the exact constraint $t_1+t_2=P$. The limits are $0\le t_i\le M$ with $M<P<2M$. Give the closed interval of achievable $F$ in terms of $P,M$.
-
-**Model answer:**
-The achievable net force is $F\in[P-2M,\;2M-P]$.
-
-Since $t_2=P-t_1$, the cable limits give $P-M\le t_1\le M$. Then $F=2t_1-P$ increases continuously from $P-2M$ to $2M-P$.
-
-**Topic:**
-Cable-driven unilateral actuation
-
-### Q2-278
-
-**Question:**
-A servo must generate a specified real torque $v=u_1+u_2$ with two unconstrained actuators. Given $a,b>0$, derive the unique allocation $(u_1,u_2)$ minimizing $a u_1^2+b u_2^2$.
-
-**Model answer:**
-The unique minimizing allocation is
-
-$$
-(u_1,u_2)=\left(\frac{b}{a+b}v,\;\frac{a}{a+b}v\right).
-$$
-
-Substitute $u_2=v-u_1$ and complete the square:
-
-$$
-a u_1^2+b(v-u_1)^2
-=(a+b)\left(u_1-\frac{b}{a+b}v\right)^2
-+\frac{ab}{a+b}v^2.
-$$
-
-Since $a+b>0$, the objective is minimized uniquely when the squared term vanishes. The constraint then determines $u_2$, and the minimum cost is $\frac{ab}{a+b}v^2$.
-
-**Topic:**
-Parallel actuator allocation
-
-### Q2-279
+### Q2-226
 
 **Question:**
 A unity negative feedback loop is internally stable and $P(s)=(s-z)/(s+a)^2$, $z,a>0$. A proper controller $C(s)$ has no pole at $z$. For the unit-step response $y$ at initial rest assume $y(t)$ tends to a positive limit. Explain why $y(t)$ must be negative at some time, using the Laplace transform evaluated at $z$.
@@ -13227,7 +12318,7 @@ The positive limit makes $y(t)$ bounded below by a positive constant for all suf
 **Topic:**
 Reference shaping at a plant zero
 
-### Q2-280
+### Q2-227
 
 **Question:**
 For continuous-time $\dot x=Ax$, $y=Cx$, suppose $Av=\lambda v$ and $Cv=0$ for nonzero $v$. Prove in one line that no constant observer injection $L$ can move the error eigenvalue associated with $v$. Use error matrix $A-LC$.
@@ -13238,7 +12329,7 @@ For every constant $L$, $(A-LC)v=Av-L(Cv)=\lambda v$, so $v\neq 0$ remains an er
 **Topic:**
 Unobservable output injection
 
-### Q2-281
+### Q2-228
 
 **Question:**
 Starting at zero, $\dot x=Ax+Bu$ with $A$ real and $B$ a column. A nonzero real row $w^T$ satisfies $w^TA=\lambda w^T$ and $w^TB=0$. Is any target $x_f$ with $w^Tx_f=1$ reachable in finite time by a piecewise continuous input? Give yes or no and justify using a scalar differential equation.
@@ -13255,7 +12346,7 @@ The unique solution is $y(t)=0$ for all $t$, regardless of the input. Thus every
 **Topic:**
 Finite-horizon unreachable target
 
-### Q2-282
+### Q2-229
 
 **Question:**
 Let $P(s)=s/(s+1)$ and $C(s)=k/s$ with $k>0$ in unity negative feedback at initial rest. For a unit step reference, can the controller output converge to a finite constant? Decide and justify from the unreduced reference-to-control map.
@@ -13281,34 +12372,7 @@ The controller output therefore grows without bound.
 **Topic:**
 Integral tracking feasibility
 
-### Q2-283
-
-**Question:**
-With zero initial conditions take $u=k_d s e$, $y=u/(s+a)$, $e=r-y$, $a,k_d>0$. For a unit step $r$, derive the coefficient of the Dirac impulse in $u(t)$ as a function of $k_d$. Use the ideal differentiator as written.
-
-**Model answer:**
-The Dirac impulse in $u(t)$ has coefficient $\boxed{\dfrac{k_d}{1+k_d}}$.
-
-For a unit step, $R(s)=1/s$. Substituting the feedback relation into the ideal differentiator gives
-
-$$
-U(s)=k_d s\left(\frac1s-\frac{U(s)}{s+a}\right),
-$$
-
-so
-
-$$
-U(s)=\frac{k_d(s+a)}{(1+k_d)s+a}
-=\frac{k_d}{1+k_d}
-+\frac{a k_d^2}{(1+k_d)^2}\frac{1}{s+a/(1+k_d)}.
-$$
-
-The constant term in $s$ inverts to $\dfrac{k_d}{1+k_d}\delta(t)$, and the strictly proper term gives a causal exponential.
-
-**Topic:**
-Control effort derivative kick area
-
-### Q2-284
+### Q2-230
 
 **Question:**
 A measured disturbance enters through $Y=P U+D W$ where $P=1/(s+a)$, $D=1/[(s+b)(s+c)]$, and $a,b,c>0$. With $U=-K Y+F W$, $K>0$, derive the unique transfer $F$ which cancels the disturbance-to-output response at zero initial conditions.
@@ -13337,7 +12401,7 @@ The cancellation is independent of $K$.
 **Topic:**
 Weighted disturbance cancellation
 
-### Q2-285
+### Q2-231
 
 **Question:**
 Let $P(s)=1/(s-p)$, $p>0$, and let $C$ internally stabilize unity negative feedback. Explain why $T(p)=1$ for the complementary sensitivity $T=PC/(1+PC)$, using stability of the plant-input-disturbance map $P/(1+PC)$.
@@ -13354,7 +12418,7 @@ then gives $1-T(p)=0$, so $\boxed{T(p)=1}$.
 **Topic:**
 Unstable plant reference interpolation
 
-### Q2-286
+### Q2-232
 
 **Question:**
 A loop includes $A(s)=(a-s)/(a+s)$ with $a>0$. Derive the continuous unwrapped phase of this factor at $s=j\omega$, $\omega\ge0$, in radians with phase zero at DC.
@@ -13371,7 +12435,7 @@ It starts at $0$ at DC, equals $-\pi/2$ at $\omega=a$, and approaches $-\pi$ rad
 **Topic:**
 Phase of a stable all-pass factor
 
-### Q2-287
+### Q2-233
 
 **Question:**
 For a feedback oscillator $H(s)=1/(s^2+2\zeta\omega_n s+\omega_n^2)$, $\zeta,\omega_n>0$, derive the local log-magnitude slope $d\ln|H(j\omega)|/d\ln\omega$ as a function of the normalized frequency $x=\omega/\omega_n>0$ and $\zeta$.
@@ -13398,7 +12462,7 @@ $$
 **Topic:**
 Magnitude slope at a pole pair
 
-### Q2-288
+### Q2-234
 
 **Question:**
 A real-rational strictly proper loop $L(s)$ has no imaginary-axis pole and its complete Nyquist curve avoids $-1$. Explain whether replacing it by $L(\tau s)$ for real $\tau>0$ changes the signed encirclement count of $-1$. Use the frequency parametrization.
@@ -13417,7 +12481,7 @@ Strict properness gives $L(j\Omega)\to 0$ at both ends, and the large closing se
 **Topic:**
 Nyquist invariance under time scaling
 
-### Q2-289
+### Q2-235
 
 **Question:**
 Two sensors in a control loop see the same periodic motion at angular frequency $\omega>0$, but one has a pure delay $\tau\ge0$. From their exact relative phase at this frequency alone, measured modulo $2\pi$, is $\tau$ uniquely identifiable over all nonnegative delays? Give yes or no and an explicit ambiguity.
@@ -13428,7 +12492,7 @@ No. The relative phase is $-\omega\tau$ modulo $2\pi$. For example, the distinct
 **Topic:**
 Delay-free relative measurement
 
-### Q2-290
+### Q2-236
 
 **Question:**
 At one frequency the nominal loop value is the negative real number $-a$, $a>0$, and additive complex uncertainty fills the closed disk of radius $r$ centered there, $0<r<a$. For positive real gain $k$, find all $k$ for which the scaled disk excludes $-1$ strictly.
@@ -13445,7 +12509,7 @@ Scaling by $k>0$ gives a closed disk centered at $-ka$ with radius $kr$. Thus $-
 **Topic:**
 Positive gain sector for a shifted disk
 
-### Q2-291
+### Q2-237
 
 **Question:**
 A regulated state satisfies $\dot x=(a-bk)x$, with independent uncertain $a\in[a_-,a_+]$, $b\in[b_-,b_+]$, $0<b_-<b_+$, and gain $k\ge0$. Given $\rho>0$ and $a_++\rho>0$, find all gains that ensure $|x(t)|\le e^{-\rho t}|x(0)|$ for every uncertainty and $t\ge0$.
@@ -13464,7 +12528,7 @@ The solution is $x(t)=e^{(a-bk)t}x(0)$, so the bound holds for every initial sta
 **Topic:**
 Robust decay for scalar uncertain plant
 
-### Q2-292
+### Q2-238
 
 **Question:**
 For the positive-gain root locus $1+K/[s(s+a)]=0$, $a>0$, let $K_*=a^2/4$. Derive the exact displacements of both closed-loop roots relative to $-a/2$ at $K=K_*+\epsilon$, $\epsilon>0$, in terms of $\epsilon$.
@@ -13489,7 +12553,7 @@ One root moves straight up and the other straight down, each by $\sqrt{\epsilon}
 **Topic:**
 Root locus at coalescing branches
 
-### Q2-293
+### Q2-239
 
 **Question:**
 For $L(s)=K/(s+a)^2$, $a>0$, $K>0$, can a real point strictly to the left of $-a$ lie on the closed-loop root locus? Give yes or no and justify with the sign of the gain required there.
@@ -13500,7 +12564,7 @@ No. The closed-loop characteristic equation is $(s+a)^2+K=0$. For real $s<-a$, $
 **Topic:**
 Root locus inverse gain feasibility
 
-### Q2-294
+### Q2-240
 
 **Question:**
 The characteristic equation is $D(s)+K N(s)=0$ for real polynomials $D,N$. At gain $K_0$ a simple pole is $s_0$. Derive $ds/dK$ there in terms of $D,N$, their derivatives, $K_0$ and $s_0$.
@@ -13522,7 +12586,7 @@ $$
 **Topic:**
 Pole sensitivity under gain perturbation
 
-### Q2-295
+### Q2-241
 
 **Question:**
 For $\dot x=Ax$, take $P=P^T>0$, $Q=-(A^TP+PA)>0$, and $V=x^TPx$. Give the largest real $\gamma$ satisfying $\dot V\le-\gamma V$ for all states, in terms of the eigenvalues of a symmetric matrix formed from $P,Q$.
@@ -13539,7 +12603,7 @@ Since $\dot V=-x^TQx$, the inequality requires $\gamma\le x^TQx/(x^TPx)$ for eve
 **Topic:**
 Lyapunov decay certification
 
-### Q2-296
+### Q2-242
 
 **Question:**
 A loop uses a stable biproper transfer $G(s)=(s-z)/(s+a)$ with $a,z>0$. Can an exactly inverse, causal, BIBO-stable rational prefilter $F$ satisfy $FG=1$ identically? Answer yes or no and identify the forced pole.
@@ -13550,7 +12614,7 @@ No. The identity $FG=1$ forces $F(s)=(s+a)/(s-z)$. Its pole at $s=z>0$ lies in t
 **Topic:**
 Stability of an inverse realization
 
-### Q2-297
+### Q2-243
 
 **Question:**
 A differentiable input drives $\dot x=Ax+Bu$, $y=Cx+Du$ with constant compatible matrices. Derive the exact sensor derivative $\dot y$ as a linear combination of $x,u,\dot u$; keep all feedthrough terms.
@@ -13567,7 +12631,7 @@ The direct feedthrough $Du$ contributes $D\dot u$.
 **Topic:**
 Output derivative with sensor feedthrough
 
-### Q2-298
+### Q2-244
 
 **Question:**
 For $\dot x=Ax+Bu+Ew$, $y=Cx+v$ and $\dot{\hat x}=A\hat x+Bu+L(y-C\hat x)$, derive the error dynamics in terms of $e=\hat x-x$, process disturbance $w$ and measurement error $v$.
@@ -13585,7 +12649,7 @@ The $Bu$ terms cancel because the plant and observer use the same input.
 **Topic:**
 Observer noise injection sign
 
-### Q2-299
+### Q2-245
 
 **Question:**
 For a continuous-time LTI plant on $[0,T]$ with fixed $A$, let $W$ be its reachability Gramian for input matrix $B$. Replace $B$ by $\beta B$ with nonzero real $\beta$. Express the new Gramian in terms of $W,\beta$.
@@ -13596,7 +12660,7 @@ The new reachability Gramian is $\boxed{\beta^2 W}$. The Gramian integrand conta
 **Topic:**
 Input scaling in a reachability Gramian
 
-### Q2-300
+### Q2-246
 
 **Question:**
 A noiseless position encoder samples $x(t)$ every $T>0$. Design the unique causal three-tap estimate of instantaneous velocity at $kT$ using $x[k],x[k-1],x[k-2]$ that is exact for every quadratic position trajectory. Return the weight vector in that order.
@@ -13611,29 +12675,7 @@ For a quadratic, the Taylor expansion about $kT$ is exact. Matching the constant
 **Topic:**
 Kinematic velocity from a sampled encoder
 
-### Q2-301
-
-**Question:**
-In $x[k+1]=Ax[k]+Bu[k]$, a slow controller issues $v[m]$ and the actuator applies $u[2m]=v[m]$, $u[2m+1]=-v[m]$. With $X[m]=x[2m]$, derive the lifted model in terms of $A,B$.
-
-**Model answer:**
-The lifted model is
-
-$$
-X[m+1]=A^2X[m]+(AB-B)v[m].
-$$
-
-The first fast step gives $x[2m+1]=AX[m]+Bv[m]$. Substituting into the second step gives
-
-$$
-X[m+1]=A\bigl(AX[m]+Bv[m]\bigr)-Bv[m]
-      =A^2X[m]+(AB-B)v[m].
-$$
-
-**Topic:**
-Multirate actuator lifting
-
-### Q2-302
+### Q2-247
 
 **Question:**
 For $\dot x=-ax+u$, $a>0$, the actuator applies $u(kT+t)=v_k e^{-at}$, $0\le t<T$. Derive the exact coefficient of $v_k$ in the sampled state update, as a function of $a,T$.
@@ -13651,7 +12693,7 @@ The two exponential factors multiply to $e^{-aT}$ for every $t$, so the exact co
 **Topic:**
 Exponential hold in a scalar servo
 
-### Q2-303
+### Q2-248
 
 **Question:**
 Let $A$ generate an undamped planar rotation at frequency $\omega>0$ and let $B$ be a fixed nonzero input column. Under zero-order hold at $T=2\pi/\omega$, explain why the sampled input cannot change the state at sample times, despite the continuous system being controllable.
@@ -13670,7 +12712,7 @@ In continuous time, $B$ and $AB$ span the plane, so the system is controllable. 
 **Topic:**
 Controllability after full-period sampling
 
-### Q2-304
+### Q2-249
 
 **Question:**
 Under the bilinear map $s=(2/T)(z-1)/(z+1)$, $T>0$, let $z=x+jy\ne-1$. For prescribed $\sigma>0$, give a real inequality in $x,y,T,\sigma$ equivalent to $\Re(s)<-\sigma$; leave it as a polynomial inequality.
@@ -13693,7 +12735,7 @@ Since $T>0$ and $z\ne-1$, clearing the denominator preserves the inequality. Exp
 **Topic:**
 Bilinear mapping of damping boundary
 
-### Q2-305
+### Q2-250
 
 **Question:**
 A sampled scalar plant satisfies $x[k+1]=a x[k]+b u[k-1]$ with $b\ne0$. At sample $k$, $x[k]$, $u[k-1]$, and the desired value $r[k+2]$ are known. Derive the unique command $u[k]$ that enforces $x[k+2]=r[k+2]$ in the nominal model.
@@ -13717,7 +12759,7 @@ The command is unique because $b\ne 0$.
 **Topic:**
 Deadbeat tracking with actuator latency
 
-### Q2-306
+### Q2-251
 
 **Question:**
 A scalar digital servo has errors $e[k+1]=(1-g)e[k]$ at constant reference, with real $g$. Find the full set of gains for which every positive initial error converges monotonically to zero without ever becoming negative. Permit reaching zero in a finite number of steps.
@@ -13730,7 +12772,7 @@ Since $e[k]=(1-g)^k e[0]$, a nonnegative error after the first step requires $1-
 **Topic:**
 Monotone sampled tracking
 
-### Q2-307
+### Q2-252
 
 **Question:**
 An ideal unsaturated integrator in a position loop obeys $\dot z=r-y$. At constant $r$, a mechanical stop holds $y$ constant with $y\ne r$. Can this condition be an equilibrium of the full controller-plus-plant state? Give yes or no and explain using $z$.
@@ -13741,53 +12783,7 @@ No. An equilibrium requires every state to be constant, including $z$. Since $r-
 **Topic:**
 Contact sticking under integral control
 
-### Q2-308
-
-**Question:**
-A relay-controlled planar plant has modes $(\dot x,\dot y)=(a,b)$ for $x<0$ and $(-c,d)$ for $x>0$, $a,c>0$. At $x=0$ use the convex combination of the two mode velocities whose normal component is zero. Derive the tangential sliding velocity $\dot y$.
-
-**Model answer:**
-Let $\lambda$ be the weight on the $x<0$ mode. The zero normal velocity condition gives
-
-$$
-\lambda a-(1-\lambda)c=0
-\quad\Longrightarrow\quad
-\lambda=\frac{c}{a+c},\qquad 1-\lambda=\frac{a}{a+c}.
-$$
-
-Applying these weights to the tangential components yields
-
-$$
-\boxed{\dot y=\frac{cb+ad}{a+c}}.
-$$
-
-**Topic:**
-Relay sliding velocity
-
-### Q2-309
-
-**Question:**
-A reset compensator obeys $\dot z=e_0$ between events $T>0$ apart, where $e_0$ is a fixed real constant. At each event $z^+=q z^-$ with $|q|<1$. Derive the asymptotic post-reset state as a function of $e_0,T,q$.
-
-**Model answer:**
-The asymptotic post-reset state is
-
-$$
-z_\infty^+=\frac{q e_0T}{1-q}.
-$$
-
-Let $z_n^+$ be the state immediately after the $n$th reset. Over the next interval, $\dot z=e_0$ adds $e_0T$ to the state, so
-
-$$
-z_{n+1}^+=q(z_n^++e_0T).
-$$
-
-The fixed point satisfies $(1-q)z_\infty^+=q e_0T$. Subtracting it from the recurrence gives $z_{n+1}^+-z_\infty^+=q(z_n^+-z_\infty^+)$, so the post-reset state converges to this value from any initial state because $|q|<1$.
-
-**Topic:**
-Reset controller periodic state
-
-### Q2-310
+### Q2-253
 
 **Question:**
 An integrator uses back-calculation $\dot z=k_i e+k_b(u-v)$, $v=k_p e+z$ with $k_i,k_b,k_p>0$. Suppose $e=e_0>0$ remains fixed and the actuator is held at its upper limit $u=M$. Derive the stationary integrator state in this regime.
@@ -13810,138 +12806,7 @@ The corresponding command is $v^\star=M+\frac{k_i}{k_b}e_0>M$, consistent with u
 **Topic:**
 Anti-windup tracking equilibrium
 
-### Q2-311
-
-**Question:**
-An actuator has ideal backlash of half-width $b>0$. At reversal it is in contact on the positive flank with motor position $m=y+b$ and fixed load position $y$. Ignoring elasticity and inertia during take-up, for what reverse motor travel distances $d\ge0$ has contact with the negative flank not yet occurred? Exclude the instant of first contact.
-
-**Model answer:**
-The negative flank has not yet been reached for $\boxed{0\le d<2b}$. After reverse travel $d$, the motor position is $m=y+b-d$. First contact occurs at $m=y-b$, which gives $d=2b$.
-
-**Topic:**
-Backlash take-up after reversal
-
-### Q2-312
-
-**Question:**
-A plant obeys $\dot y=-a y+u$, $a>0$, and the actuator limits $|\dot u|\le S$, $S>0$, with no amplitude bound. With consistent initial conditions and sinusoidal target $y=A\sin(\omega t)$, $\omega>0$, give all amplitudes $A\ge0$ admitting exact tracking for all time.
-
-**Model answer:**
-Exact tracking is possible precisely for
-
-$$
-\boxed{0\le A\le \frac{S}{\omega\sqrt{a^2+\omega^2}}.}
-$$
-
-The plant equation uniquely determines the required input:
-
-$$
-u(t)=\dot y(t)+ay(t)
-=A\bigl(\omega\cos(\omega t)+a\sin(\omega t)\bigr).
-$$
-
-Its derivative is
-
-$$
-\dot u(t)=A\omega\bigl(a\cos(\omega t)-\omega\sin(\omega t)\bigr),
-$$
-
-so its peak absolute value is $A\omega\sqrt{a^2+\omega^2}$. With consistent initial conditions, this input gives exact tracking whenever that peak is at most $S$, including equality.
-
-**Topic:**
-First-order command feasibility under slew limit
-
-### Q2-313
-
-**Question:**
-For $\dot x=Ax+Bu$, $y=Cx$ with no direct feedthrough, use $u=v-Kx$. Show by an invertible block column operation why the values of $s$ at which the Rosenbrock matrix $[sI-A,-B;C,0]$ loses normal rank are unchanged by this feedback. Give the right multiplier.
-
-**Model answer:**
-The feedback $u=v-Kx$ gives the closed-loop state matrix $A-BK$. Its Rosenbrock matrix satisfies
-
-$$
-\begin{bmatrix}
-sI-(A-BK)&-B\\
-C&0
-\end{bmatrix}
-=
-\begin{bmatrix}
-sI-A&-B\\
-C&0
-\end{bmatrix}
-\underbrace{\begin{bmatrix}
-I_n&0\\
--K&I_m
-\end{bmatrix}}_{\text{right multiplier}}.
-$$
-
-The multiplier is invertible, with inverse obtained by replacing $-K$ with $K$. Thus the two matrices have the same rank at every $s$, so they have the same normal rank and lose rank at exactly the same values of $s$.
-
-**Topic:**
-State feedback and invariant zeros
-
-### Q2-314
-
-**Question:**
-A square rational two-input two-output plant $G(s)$ has full normal rank. Swapping the two sensor channels gives $G_m=JG$ with $J=[0,1;1,0]$. At any finite $s_0$ where $G$ has no pole, explain whether this rewiring can create or remove a transmission zero defined by rank loss.
-
-**Model answer:**
-Swapping the sensor channels can neither create nor remove a transmission zero defined by rank loss. At every finite $s_0$ where $G$ has no pole, $J$ is invertible ($J^{-1}=J$), so
-
-$$
-\operatorname{rank}G_m(s_0)=\operatorname{rank}\bigl(JG(s_0)\bigr)=\operatorname{rank}G(s_0).
-$$
-
-Both plants have normal rank $2$, so $G_m$ loses rank at $s_0$ exactly when $G$ does.
-
-**Topic:**
-Determinant under sensor interchange
-
-### Q2-315
-
-**Question:**
-A digital tracking compensator uses an internal model with a monic polynomial in the forward shift $E$, where $(Er)[k]=r[k+1]$. Design the lowest-degree monic polynomial $p(E)$ that annihilates every quadratic reference sequence $r[k]=a+bk+ck^2$ identically.
-
-**Model answer:**
-The lowest-degree monic polynomial is
-
-$$
-\boxed{p(E)=(E-1)^3=E^3-3E^2+3E-1.}
-$$
-
-Each application of $E-1$ takes a forward difference, so three applications annihilate every quadratic sequence.
-
-To see why degree three is necessary, write $p(E)=\sum_j p_j E^j$. Applying it to $1$, $k$, and $k^2$ and evaluating at $k=0$ gives
-
-$$
-\sum_j p_j=0,\qquad \sum_j j p_j=0,\qquad \sum_j j^2 p_j=0.
-$$
-
-These conditions imply $p(1)=p'(1)=p''(1)=0$, so any such polynomial must contain $(E-1)^3$.
-
-**Topic:**
-Polynomial reference annihilation
-
-### Q2-316
-
-**Question:**
-A periodic switched linear system spends $t_1>0$ in mode $A_1$, then $t_2>0$ in mode $A_2$, without resets. Assume the matrices commute. Give a necessary and sufficient eigenvalue condition on $t_1A_1+t_2A_2$ for exponential stability, and justify using the one-period transition matrix.
-
-**Model answer:**
-The system is exponentially stable if and only if every eigenvalue $\lambda$ of $t_1A_1+t_2A_2$ satisfies $\operatorname{Re}\lambda<0$.
-
-The one-period transition matrix is
-
-$$
-M=e^{t_2A_2}e^{t_1A_1}=e^{t_1A_1+t_2A_2},
-$$
-
-where the second equality follows from commutativity. At period boundaries the state evolves by powers $M^k$, which decay exponentially exactly when $\rho(M)<1$. The transition within each period is uniformly bounded, so this decay extends to all times. By spectral mapping, the eigenvalues of $M$ are $e^\lambda$, and $|e^\lambda|<1$ exactly when $\operatorname{Re}\lambda<0$.
-
-**Topic:**
-Switching two commuting modes
-
-### Q2-317
+### Q2-254
 
 **Question:**
 A nonlinear servo equilibrates where $x^3+b x=u$ with $b>0$. Let $x_*$ be its equilibrium at a fixed command $u$. Derive the local sensitivity $\partial x_*/\partial b$ at fixed $u$, expressed using $x_*,b$.
@@ -13962,7 +12827,7 @@ $$
 **Topic:**
 Parametric equilibrium sensitivity
 
-### Q2-318
+### Q2-255
 
 **Question:**
 A complex-conjugate closed-loop pole pair has negative real part. All pole coordinates are multiplied by the same positive scalar $c$ through a change of time scale. Explain algebraically whether the damping ratio of the pair changes.
@@ -13987,24 +12852,7 @@ The real-part magnitude and the pole magnitude scale by the same factor, so thei
 **Topic:**
 Damping ratio under modal time rescaling
 
-### Q2-319
-
-**Question:**
-A nonlinear process obeys $\dot x=f(x)+g(x)u$, $y=h(x)$ on an interval where $h'(x)g(x)\ne0$. Design the unique static state feedback $u(x,v)$ that yields $\dot y=v$ for every virtual input $v$.
-
-**Model answer:**
-By the chain rule, $\dot y=h'(x)f(x)+h'(x)g(x)u$. Setting $\dot y=v$ and solving gives
-
-$$
-\boxed{u(x,v)=\frac{v-h'(x)f(x)}{h'(x)g(x)}}.
-$$
-
-Since $h'(x)g(x)\ne 0$ throughout the interval, this is the unique solution for each $x$ and $v$.
-
-**Topic:**
-Output linearization with actuator sign
-
-### Q2-320
+### Q2-256
 
 **Question:**
 Let $\dot x=Ax$ with a finite constant real matrix $A$ and nonzero initial state. Can the full state become exactly zero at a finite positive time? Justify using the state transition matrix, even when $A$ is Hurwitz.
@@ -14023,7 +12871,7 @@ When $A$ is Hurwitz, $e^{At}\to 0$ as $t\to\infty$, so the state approaches zero
 **Topic:**
 No finite settling of an autonomous linear state
 
-### Q2-321
+### Q2-257
 
 **Question:**
 A discrete plant with a constant actuator bias has $x[k+1]=a x[k]+u[k]+b$, $b[k+1]=b[k]$, and only $y[k]=x[k]$ is measured without noise. The scalar $a$ and applied commands are known. Prove that any two consecutive outputs determine the unknown bias uniquely and give the reconstruction formula.
@@ -14040,7 +12888,7 @@ Every term on the right is known. If two biases $b_1$ and $b_2$ produced the sam
 **Topic:**
 Sampled actuator bias offset
 
-### Q2-322
+### Q2-258
 
 **Question:**
 For an asymptotically stable unforced continuous-time plant $\dot x=Ax$, $y=Cx$, suppose $A^TW+WA=-C^TC$. Prove the identity between $\int_0^\infty y^Ty\,dt$ and a quadratic form in $x(0)$, by differentiating the stored quadratic form.
@@ -14071,7 +12919,7 @@ $$
 **Topic:**
 Output energy identity
 
-### Q2-323
+### Q2-259
 
 **Question:**
 In $u=k(br-y)$, $y=P(s)(u+d)$, $k>0$, $b$ is a scalar command weight and $d$ a plant-input disturbance. At initial rest, explain algebraically whether changing only $b$ can alter the transfer from $d$ to $y$. Assume the closed loop is well posed.
@@ -14094,7 +12942,7 @@ The command weight $b$ multiplies only the reference term.
 **Topic:**
 Feedback with a constant command weight
 
-### Q2-324
+### Q2-260
 
 **Question:**
 A stable plant has $P(s)=1/(s+a)^m$, $a>0$, where $m$ is a positive integer. The desired reference map is $M(s)=1/(s+b)^n$, $b>0$, with positive integer $n$. For which $n$, in terms of $m$, can a causal proper rational feedforward $F$ achieve $PF=M$ identically from rest? Permit direct feedthrough.
@@ -14111,25 +12959,7 @@ Its relative degree is $n-m$, so it is proper precisely when $n\ge m$. At $n=m$,
 **Topic:**
 Relative degree and causal command inversion
 
-### Q2-325
-
-**Question:**
-A unit mass obeys $\ddot y=u$ with locally bounded actuator force. At a switching instant a continuous reference position has a nonzero jump in its first derivative. Can the output track that reference exactly on open intervals immediately before and after the switch as well as at the switch itself? Give yes or no and justify using the integral of force.
-
-**Model answer:**
-No. If the switch occurs at $t_s$, then
-
-$$
-\dot y(t_s+\varepsilon)-\dot y(t_s-\varepsilon)
-=\int_{t_s-\varepsilon}^{t_s+\varepsilon}u(t)\,dt.
-$$
-
-Local boundedness gives $|u(t)|\le M$ near the switch, so the integral has magnitude at most $2M\varepsilon$ and tends to zero. Exact tracking on both open intervals would make the left-hand side tend to the reference’s nonzero velocity jump. Matching the position at the switch cannot resolve that contradiction.
-
-**Topic:**
-Tracking error across a velocity jump
-
-### Q2-326
+### Q2-261
 
 **Question:**
 In a digital controller the optimization variable is $v[k]=u[k]-u[k-1]$. Given $x[k+1]=Ax[k]+Bu[k]$, derive both block matrices of the augmented update for $z[k]=(x[k]^T,u[k-1]^T)^T$ with input $v[k]$.
@@ -14161,26 +12991,7 @@ where $m=\dim u$ and $I_m$ is the $m\times m$ identity.
 **Topic:**
 Incremental input regulator
 
-### Q2-327
-
-**Question:**
-Two parallel controller states obey $\dot z_1=e$, $\dot z_2=e$ and influence the plant only through $u=z_1+z_2$. At constant reference the closed loop has an equilibrium. Explain why no individual equilibrium of the full state can be asymptotically stable, by constructing neighboring equilibria.
-
-**Model answer:**
-Let $(x^*,z_1^*,z_2^*)$ be an equilibrium, with $x^*$ the plant state. For any small $\delta\ne 0$, consider
-
-$$
-(x^*,\,z_1^*+\delta,\,z_2^*-\delta).
-$$
-
-The shifts cancel in $u=z_1+z_2$, so the plant sees the same input and stays at $x^*$. At the same constant reference, the error remains zero, so both controller derivatives are zero. The shifted state is therefore also an equilibrium.
-
-These distinct equilibria lie arbitrarily close to the original one. A trajectory initialized at any of them stays there forever, so the original equilibrium cannot attract a whole neighborhood. The same argument applies to every equilibrium, ruling out asymptotic stability of any individual full-state equilibrium.
-
-**Topic:**
-Equilibrium of two integrators sharing an error
-
-### Q2-328
+### Q2-262
 
 **Question:**
 A scalar plant obeys $\dot x=u$. At sample times a controller applies held input $u=-kx$ until the next sample. The interval can vary independently in $[h_-,h_+]$ with $0<h_-<h_+$. Find all real gains $k$ guaranteeing a single constant $q<1$ with $|x_{j+1}|\le q|x_j|$ for every interval and state.
@@ -14199,24 +13010,7 @@ Necessity follows from the longest interval alone: $|1-kh_+|<1$ requires $0<kh_+
 **Topic:**
 Uncertainty in a clocked control update
 
-### Q2-329
-
-**Question:**
-A pressure tank at a single measured steady point follows $0=u-a\sqrt h-bh$, with measured $h>0,u>0$ and unknown positive $a,b$. Can both leak coefficients be identified uniquely from that single operating point? Answer yes or no with a symbolic family of indistinguishable positive coefficients.
-
-**Model answer:**
-No. For any $t\in(0,1)$, the positive coefficients
-
-$$
-a=\frac{tu}{\sqrt h},\qquad b=\frac{(1-t)u}{h}
-$$
-
-satisfy $a\sqrt h+bh=u$. Thus infinitely many distinct pairs fit the same measured operating point.
-
-**Topic:**
-Pressure tank leak distinguishability
-
-### Q2-330
+### Q2-263
 
 **Question:**
 For a real-rational loop transfer $L$, suppose $L(j\omega)$ is finite and nonzero throughout $[-\Omega,\Omega]$, with $L(0)>0$. Explain why the continuous unwrapped phase anchored to zero at DC is odd on that interval, including the role of the anchor.
@@ -14237,34 +13031,7 @@ The anchor fixes which continuous phase lift is used. With $\phi(0)=2\pi k$, the
 **Topic:**
 Phase of a conjugate-symmetric loop
 
-### Q2-331
-
-**Question:**
-For $\dot e=-ae+d(t)$ with $a>0$ and arbitrary piecewise continuous disturbances $|d(t)|\le D$, $D>0$, find all $R\ge0$ such that the interval $[-R,R]$ is forward invariant for every allowed disturbance. Include equality.
-
-**Model answer:**
-The interval $[-R,R]$ is forward invariant for every allowed disturbance **if and only if $R\ge D/a$**, including $R=D/a$.
-
-For any $|e(0)|\le R$, the solution satisfies
-
-$$
-|e(t)|\le e^{-at}R+\frac Da(1-e^{-at}).
-$$
-
-If $R\ge D/a$, this bound is at most $R$ for every $t\ge0$.
-
-If $R<D/a$, choose $e(0)=R$ and $d(t)\equiv D$. Then
-
-$$
-e(t)-R=\left(\frac Da-R\right)(1-e^{-at})>0
-$$
-
-for every $t>0$, so the trajectory leaves the interval immediately.
-
-**Topic:**
-Error envelopes for a leaky integrator
-
-### Q2-332
+### Q2-264
 
 **Question:**
 A closed-loop equation is $(s+a)^2+K=0$ with $a>0$ and $K\ge0$. Explain whether either root branch has a finite one-sided derivative $ds/dK$ at $K=0$; justify using a difference quotient.
@@ -14283,7 +13050,7 @@ Its magnitude tends to infinity as $h\to0^+$, so neither quotient has a finite l
 **Topic:**
 Sensitivity of a repeated pole
 
-### Q2-333
+### Q2-265
 
 **Question:**
 A plant is a cascade of two blocks. The actuator block maps the plant input $u_p$ to an internal signal $v$ by
@@ -14328,7 +13095,7 @@ Evaluating at t = 5:
 **Topic:**
 Internal stability with a hidden unstable mode
 
-### Q2-334
+### Q2-266
 
 **Question:**
 A signal flow graph has a source node $R$, internal nodes $X_{1}$, $X_{2}$, $X_{3}$, $X_{4}$ and an output node $Y$. It is given only by the following list of directed edges; there are no other edges.
@@ -14376,7 +13143,7 @@ Y = (23/11)/1.5 · R = 46/33 R ≈ 1.3939 R
 **Topic:**
 Signal flow graph reduction
 
-### Q2-335
+### Q2-267
 
 **Question:**
 A signal flow graph has a source node $R$, internal nodes $X_{1}$, $X_{2}$, $X_{3}$ and an output node $Y$. It is given only by the following list of directed edges; there are no other edges.
@@ -14425,7 +13192,7 @@ The numerator is 0.7a + 2.7 = 0.7s + 3.05, so the zero is at s = −3.05/0.7 ≈
 **Topic:**
 Zeros from a signal flow graph
 
-### Q2-336
+### Q2-268
 
 **Question:**
 A plant with transfer function $G(s)=\dfrac{12}{s(s+2)}$ is placed in a negative feedback loop. The controller acts on $r-y_m$, where the measured output $y_m$ comes from a sensor with transfer function $H(s)=\dfrac{1}{0.1s+1}$ driven by the true output $y$, so $Y(s)=G(s)\left(R(s)-H(s)Y(s)\right)$. Time is in seconds. For the unit ramp reference $r(t)=t$ (for $t\geq 0$) and zero initial conditions, find the steady-state value of the true tracking error $e(t)=r(t)-y(t)$. Give it as a single number to 4 significant figures.
@@ -14455,7 +13222,7 @@ Stability check: D = 0.1s³ + 1.2s² + 2s + 12. Routh condition: 1.2·2 = 2.4 > 
 **Topic:**
 Ramp tracking error with sensor dynamics
 
-### Q2-337
+### Q2-269
 
 **Question:**
 The plant $G(s)=\dfrac{1}{(s+0.5)(s+5)}$ (time in seconds) is driven through a zero-order hold, and its output is sampled by an ideal sampler synchronized with the hold, with sampling period $T=0.1$ s. The resulting pulse transfer function $G(z)$ from the hold input sequence to the sampled output has exactly one finite zero. Find that zero. Give it as a single real number to 4 significant figures.
@@ -14500,7 +13267,7 @@ z₀ = [bq − ap − (b−a)pq] / [(b−a)(1−p−q) + bq − ap]
 **Topic:**
 Zero-order-hold discretization
 
-### Q2-338
+### Q2-270
 
 **Question:**
 A first-order system with cubic damping has state $x$, input $u$ and output $y$:
@@ -14527,7 +13294,7 @@ The small-signal DC gain is **δy/δu ≈ 0.4180**.
 **Topic:**
 Linearization about an operating point
 
-### Q2-339
+### Q2-271
 
 **Question:**
 A discrete-time loop with unity negative feedback has the loop transfer function
@@ -14581,7 +13348,7 @@ Two closed-loop poles lie outside the unit circle, so Z = 2.
 **Topic:**
 Discrete-time Nyquist criterion
 
-### Q2-340
+### Q2-272
 
 **Question:**
 A feedback system is built from the following blocks and summing junctions, with signs exactly as written. The outer error is $e=r-1\,y$. An inner loop forms $v=e+0.2\,y_{1}$ (positive feedback) and $Y_{1}(s)=\dfrac{5}{s+4}V(s)$. A disturbance is subtracted after the inner loop, $w=y_{1}-d$, and the plant gives $Y(s)=\dfrac{3}{s+1}W(s)$. Time is in seconds. With zero initial conditions, the inputs are steps applied at $t=0$: $r(t)=4$ and $d(t)=1.5$ for $t\geq 0$. The closed loop is stable. Find the steady-state value of $y(t)$ as $t\to\infty$. Give it as a single number to 4 significant figures.
@@ -14605,7 +13372,7 @@ y = 15.5/6 = 2.5833
 **Topic:**
 Steady-state response of a multi-loop block diagram
 
-### Q2-341
+### Q2-273
 
 **Question:**
 A discrete-time system obeys the difference equation
@@ -14634,7 +13401,7 @@ k=5: y[5] = -0.5(-11.0105) + 0.4(8.765) + 2u[4] - 2u[3] = 5.50525 + 3.506 + 2 + 
 **Topic:**
 Difference equations with initial conditions
 
-### Q2-342
+### Q2-274
 
 **Question:**
 A two-state plant with state $x=(x_{1},x_{2})$ and input $u$ obeys
@@ -14662,7 +13429,7 @@ Both conditions together give the open interval $\left(-\tfrac52,\,3\right)$.
 **Topic:**
 Stabilizing state-feedback gain interval
 
-### Q2-343
+### Q2-275
 
 **Question:**
 A servo has $\dot x=-x+26u$, $\dot w=w+u$, $y=x$, and $u=r-y$. At zero initial state a unit step reference gives finite DC tracking gain. For the same unit step and zero initial state, does the unmeasured state $w(t)$ remain bounded? Answer yes or no.
@@ -14685,7 +13452,7 @@ The unstable mode w does not affect y, so it is hidden from the output. The outp
 **Topic:**
 Hidden mode in a DC servo
 
-### Q2-344
+### Q2-276
 
 **Question:**
 Between updates a scalar tracking error decays exponentially, halving every 5 s. At $t=5k$ let $e_k$ denote the error just before the update. The update instantaneously subtracts $g e_{k-1}$ from that error, after which exponential decay resumes. Choose $g>0$ for a repeated real discrete-time closed-loop pole. Give $g$ exactly.
@@ -14710,7 +13477,7 @@ The double pole is then at z = 1/4.
 **Topic:**
 Sampled servo with a delayed update
 
-### Q2-345
+### Q2-277
 
 **Question:**
 A mass obeys $5\ddot x+\dot x+125x=u$, with no force other than the spring, passive damper, and actuator represented here. The actuator obeys $\dot u+u=-k\dot x$. Give all real $k$ for which every internal pole has strictly negative real part.
@@ -14745,36 +13512,7 @@ At k = −131/6 the polynomial has a pair of roots on the imaginary axis, so the
 **Topic:**
 Active damping with actuator lag
 
-### Q2-346
-
-**Question:**
-Two stable, strictly proper causal servo elements have unit DC gains and finite first impulse-response moments of 5 s and 7 s. Cascade them in the forward path of an internally stable unity negative feedback loop. Assuming the closed-loop impulse response $h$ has an absolutely integrable first moment, give the exact normalized mean lag $\int_0^\infty t h(t)\,dt / \int_0^\infty h(t)\,dt$.
-
-**Model answer:**
-**Mean lag = 6 s**
-
-Let G₁ and G₂ be the two elements, with impulse responses g₁ and g₂. The unit DC gains give Gᵢ(0) = ∫gᵢ dt = 1. The first moments give Gᵢ′(0) = −∫t gᵢ dt, so G₁′(0) = −5 and G₂′(0) = −7.
-
-**Loop transfer function.** Let L = G₁G₂. Then
-
-- L(0) = 1
-- L′(0) = G₁′(0)G₂(0) + G₁(0)G₂′(0) = −5 − 7 = −12
-
-**Closed loop.** With unity negative feedback, T = L/(1+L), so
-
-- T(0) = 1/(1+1) = 1/2
-- T′(s) = L′/(1+L)², so T′(0) = −12/4 = −3
-
-**Normalized mean lag.** Since H(s) = T(s), we have ∫h dt = T(0) and ∫t h dt = −T′(0). The ratio is
-
-∫t h dt / ∫h dt = −T′(0)/T(0) = 3/(1/2) = **6 s**
-
-The closed-loop DC gain is 1/2 rather than 1, which is why the lag is not simply 5 + 7 = 12.
-
-**Topic:**
-Closed-loop first moment
-
-### Q2-347
+### Q2-278
 
 **Question:**
 For unity negative feedback with $L(s)=K(s+z)/[s(s+10)]$, find the ordered pair $(K,z)$ of positive real design parameters for which the closed-loop characteristic polynomial has a repeated root at $s=-8$. Give exact values.
@@ -14793,38 +13531,7 @@ Matching coefficients:
 **Topic:**
 Repeated root with a movable zero
 
-### Q2-348
-
-**Question:**
-For an internally stable unity negative feedback loop, $T=L/(1+L)$. At $\omega=4$ rad/s, $L(j\omega)=j$, $d\log |L(j\omega)|/d\omega=3$ s (natural logarithm), and the derivative of its continuously unwrapped phase is $-5$ s. Give the exact group delay $-d\arg T(j\omega)/d\omega$ at this frequency.
-
-**Model answer:**
-**Group delay = 4 s**
-
-Write ln L = ln|L| + j·arg L. At ω = 4 the given derivatives give
-
-d(ln L)/dω = 3 − 5j.
-
-Since arg T = arg L − arg(1+L), we need the phase derivative of 1+L:
-
-d ln(1+L)/dω = L′/(1+L) = [L/(1+L)]·(d ln L/dω).
-
-With L = j, L/(1+L) = j/(1+j) = (1+j)/2. Then
-
-(1+j)/2 · (3 − 5j) = (3 − 5j + 3j + 5)/2 = 4 − j.
-
-The imaginary part is the phase derivative, so d arg(1+L)/dω = −1 rad/s.
-
-Therefore
-
-d arg T/dω = −5 − (−1) = −4 s,
-
-and the group delay is −d arg T/dω = **4 s**.
-
-**Topic:**
-Group delay through a feedback loop
-
-### Q2-349
+### Q2-279
 
 **Question:**
 Let $P(s)=p/(s+p)$ with $p>0$, $y=P u$, and $u=3(r-y-n)$ where $n$ is additive measurement noise. At $r=0$ require the squared magnitude of the noise-to-output transfer at 15 rad/s to be at most one tenth of its own squared DC magnitude. Give the full admissible range of $p$ in rad/s.
@@ -14854,7 +13561,7 @@ Since p > 0, the admissible range is:
 **Topic:**
 Sensor-noise attenuation with feedback
 
-### Q2-350
+### Q2-280
 
 **Question:**
 A primary mass and an auxiliary mass obey $2\ddot x=-3x-k(x-z)-\dot x+f$ and $\ddot z=k(x-z)-2\dot x$. The velocity feedback terms use the primary velocity only. At initial rest choose $k>0$ to give the reduced transfer $X/F$ a zero at $s=5j$. Give all such $k$ exactly.
@@ -14880,7 +13587,7 @@ To confirm the zero is not cancelled, evaluate the denominator at s = 5j with k 
 **Topic:**
 Active vibration absorber antiresonance
 
-### Q2-351
+### Q2-281
 
 **Question:**
 A discrete-time observer error satisfies $e[k+1]=(A-LC)e[k]$ with $A=\operatorname{diag}(5,7)$, $C=(1,1)$ and $L=(\ell,-2\ell)^T$ for real $\ell$. Find all real $\ell$ for which the causal estimation error tends to zero for every initial error.
@@ -14907,35 +13614,7 @@ The first condition already implies the other two, so the set of stabilizing gai
 **Topic:**
 Causal observer error dynamics
 
-### Q2-352
-
-**Question:**
-In normalized units $\dot h=u^2-h$. At $h=36$ the nominal actuator alternates between $+6$ for the first half of each 2 s period and $-6$ for the other half. During both halves the perturbation law is $\delta u=-2\delta h$, with continuous level and fixed switching times. Give the exact one-period multiplier $\delta h(2)/\delta h(0)$ of the linearization for a nonzero initial perturbation.
-
-**Model answer:**
-The one-period multiplier is **e⁻²** (about 0.135).
-
-**Nominal trajectory.** With u = ±6, u² = 36, so ḣ = 36 − h = 0 at h = 36. The nominal state stays at h = 36 in both halves, and only the sign of u changes.
-
-**Linearization.** The perturbation obeys
-
-δḣ = 2u δu − δh.
-
-Substituting δu = −2δh gives
-
-δḣ = (−4u − 1) δh.
-
-- First half (u = +6, 1 s): the rate is −24 − 1 = −25, so the factor is e⁻²⁵.
-- Second half (u = −6, 1 s): the rate is +24 − 1 = +23, so the factor is e²³.
-
-**Multiplier.** The level is continuous and the switching times are fixed, so there is no jump term. The two factors multiply:
-
-δh(2)/δh(0) = e⁻²⁵ · e²³ = **e⁻²**
-
-**Topic:**
-Tank servo periodic linearization
-
-### Q2-353
+### Q2-282
 
 **Question:**
 Two disks obey $\ddot\theta_1=-12(\theta_1-\theta_2)+u$ and $3\ddot\theta_2=12(\theta_1-\theta_2)-u$. An internal actuator applies $u=-3(\dot\theta_1-\dot\theta_2)$. With both angles measured relative to an inertial frame, is the origin of the full four-state autonomous system Lyapunov stable? Answer yes or no.
@@ -14953,7 +13632,7 @@ The double zero eigenvalue means a small initial velocity, such as θ̇₁ = θ�
 **Topic:**
 Internal versus relative torsional motion
 
-### Q2-354
+### Q2-283
 
 **Question:**
 A spring of stiffness 6 joins a wall to a massless junction at displacement $z$. A spring of stiffness 3 joins the junction to a mass of 0.5 at displacement $x$. An actuator exerts force $k x$ on the junction relative to ground, positive in the same direction as $x$ and $z$. A ground damper exerts $-\dot x$ on the mass. Give all real $k$ for which the zero equilibrium is asymptotically stable.
@@ -14982,7 +13661,7 @@ At k = 6 there is a zero eigenvalue, so the equilibrium is not asymptotically st
 **Topic:**
 Massless junction under feedback
 
-### Q2-355
+### Q2-284
 
 **Question:**
 For $P(s)=1/(s+2)$, define $y=P(d+u)$ and $u=-ky$. Let $d$ be a unit impulse from initial rest. Among real gains giving internal asymptotic stability, choose the unique $k$ minimizing $\int_0^\infty(y(t)^2+u(t)^2)\,dt$. Give the exact gain.
@@ -15007,56 +13686,7 @@ The root −2 − √5 violates k > −2, so the only admissible root is k = √
 **Topic:**
 Impulse energy with actuator feedback
 
-### Q2-356
-
-**Question:**
-In causal discrete time let $H(z)=(z+1)/(z^2-z/2)$ and close unity negative feedback with forward transfer $H$. From initial rest, does the ordinary series $\sum_{k=0}^\infty t[k]$ converge, where $t[k]$ is the closed-loop reference-to-output impulse response? Answer yes or no; ordinary convergence is meant even if an Abel limit exists.
-
-**Model answer:**
-**No.** The series does not converge in the ordinary sense.
-
-The closed-loop transfer function is
-
-T(z) = H/(1+H) = (z+1)/(z² − z/2 + z + 1) = (z+1)/(z² + z/2 + 1).
-
-The denominator's roots have product 1 and are complex conjugates, so they lie on the unit circle at z = e^{±jθ} with cos θ = −1/4. The numerator's zero at z = −1 does not cancel either pole, since the denominator there is 1.5.
-
-The impulse response is therefore a sinusoid of constant amplitude, t[k] ≈ A·cos(θk + φ) with A ≠ 0. Since t[k] does not tend to 0, the series Σt[k] cannot converge. An Abel limit exists, T(1) = 2/2.5 = 0.8, but it does not give ordinary convergence.
-
-**Topic:**
-Feedback impulse summability at the unit circle
-
-### Q2-357
-
-**Question:**
-The straight-line (asymptotic) Bode magnitude plot of a loop transfer function, in dB versus $\log_{10}\omega$ with $\omega$ in rad/s, is flat at $40$ dB for $\omega\leq 1$; then has slope $-20$ dB/decade from $1$ to $5$ rad/s; then slope $-40$ dB/decade from $5$ to $50$ rad/s; then slope $-60$ dB/decade above $50$ rad/s. At what frequency does this straight-line plot cross $0$ dB? Give $\omega$ in rad/s to 4 significant figures.
-
-**Model answer:**
-Starting at 40 dB for ω ≤ 1 rad/s:
-
-- From ω = 1 to 5: slope −20 dB/dec, so the drop is 20·log₁₀(5) = 20(0.69897) = 13.979 dB. The level at ω = 5 is 26.021 dB.
-- From ω = 5 to 50: slope −40 dB/dec over one decade, so the drop is 40 dB. The level at ω = 50 would be −13.979 dB, which is below 0 dB. The crossing therefore occurs within this segment.
-
-Within the segment from 5 rad/s, the level reaches 0 dB after dropping 26.021 dB:
-
-log₁₀(ω/5) = 26.021/40 = 0.650515
-
-ω = 5 · 10^0.650515
-
-10^0.650515 = 10^0.65 · 10^0.000515 ≈ 4.46684 · 1.001187 ≈ 4.47214
-
-(Check: 10^0.65 = 4.466836; times 1.001187 gives 4.472138.)
-
-So ω = 5 · 4.47214 = 22.3607
-
-This equals 10√5 = 22.36. Check: 26.021/40 = 0.65052, and log₁₀(√5·... ) is consistent, since ω² = 25·10^(1.30103) = 25·20 = 500, so ω = √500 = 22.36.
-
-**ω ≈ 22.36 rad/s**
-
-**Topic:**
-Asymptotic Bode magnitude
-
-### Q2-358
+### Q2-285
 
 **Question:**
 A three-state system with scalar input $u$ obeys
@@ -15090,7 +13720,7 @@ The matrix has full rank 3, so the system is controllable.
 **Topic:**
 Controllability test
 
-### Q2-359
+### Q2-286
 
 **Question:**
 An autonomous two-state system obeys $\dot x_{1}=-3x_{1}-3x_{2}$ and $\dot x_{2}=-3x_{1}-4x_{2}$, and it is measured through the single output $y=x_{1}+c\,x_{2}$, where $c$ is a real constant. Find the positive value of $c$ for which the system is not observable from $y$. Give $c$ exactly.
@@ -15115,7 +13745,7 @@ Setting 3c² − c − 3 = 0 gives c = (1 ± √37)/6. The positive root is c = 
 **Topic:**
 Observability condition on a parameter
 
-### Q2-360
+### Q2-287
 
 **Question:**
 A closed loop with gain $K$ has characteristic polynomial
@@ -15139,7 +13769,7 @@ So the stable range is 4/3 < K < 14.
 **Topic:**
 Routh-Hurwitz gain window
 
-### Q2-361
+### Q2-288
 
 **Question:**
 For the loop transfer function
@@ -15160,7 +13790,7 @@ Centroid = (Σpoles − Σzeros)/(n − m) = (−9a − (−a))/3 = −8a/3.
 **Topic:**
 Root-locus asymptotes
 
-### Q2-362
+### Q2-289
 
 **Question:**
 A designer wants a closed loop that behaves as a standard second-order system (two complex poles, no zeros, unit DC gain) and whose unit step response overshoots its final value by exactly 3 percent. What damping ratio $\zeta$ must the closed-loop poles have? Give $\zeta$ to 4 significant figures.
@@ -15189,7 +13819,7 @@ $$
 **Topic:**
 Transient specifications
 
-### Q2-363
+### Q2-290
 
 **Question:**
 Consider the loop transfer function $L(s)=\dfrac{K}{s(s+8)}$ used in unity negative feedback, with gain $K>0$. Claim: for every $K>0$ the phase margin of this loop is positive. Is the claim true or false? Answer true or false.
@@ -15208,7 +13838,7 @@ which is strictly positive for every K > 0. The closed loop is stable for all K 
 **Topic:**
 Phase margin of type-1 loops
 
-### Q2-364
+### Q2-291
 
 **Question:**
 A sampled-data closed loop has characteristic polynomial $z^{2}-0.2z-0.5$. The discrete closed loop is stable when both roots lie strictly inside the unit circle. Is this closed loop stable? Answer true or false.
@@ -15228,7 +13858,7 @@ The closed loop is stable.
 **Topic:**
 Discrete-time stability test
 
-### Q2-365
+### Q2-292
 
 **Question:**
 A unity-feedback servo has a type-1 loop with velocity error constant $K_{v}=2$ per second. A lag compensator $C(s)=\dfrac{s+z_{c}}{s+p_{c}}$ with its zero at $z_{c}=0.4$ rad/s is inserted in series, and nothing else changes. Choose the pole $p_{c}>0$ so that the new velocity error constant is exactly 3 times the old one. Give $p_{c}$ in rad/s as an exact number.
@@ -15249,7 +13879,7 @@ This gives K_v,new = 2 · 3 = 6 s⁻¹. The pole is below the zero (p_c < z_c), 
 **Topic:**
 Lag compensator design
 
-### Q2-366
+### Q2-293
 
 **Question:**
 A voltage source $v_{s}(t)$ drives a single series loop containing a resistor $R$, an inductor $L$ and a capacitor $C$ (all positive constants). With zero initial conditions, find the transfer function $V_{o}(s)/V_{s}(s)$, where $v_{o}$ is the voltage across the capacitor. Give it as a single simplified rational expression in $s$, $R$, $L$ and $C$.
@@ -15278,7 +13908,7 @@ Equivalently, this is (1/(LC)) / (s² + (R/L)s + 1/(LC)).
 **Topic:**
 Electrical system modeling
 
-### Q2-367
+### Q2-294
 
 **Question:**
 A plant $G(s)=\dfrac{K}{s+6}$, with $K$ a positive constant, is placed in a negative feedback loop whose sensor has transfer function $H(s)=\dfrac{1}{s+1}$, so the controller input is $r-y_{m}$ with $Y_{m}(s)=H(s)Y(s)$ and $Y(s)=G(s)(R(s)-Y_{m}(s))$. Find the closed-loop transfer function $Y(s)/R(s)$ as a single rational expression in $s$ and $K$, with the denominator expanded as a polynomial in $s$.
@@ -15305,7 +13935,7 @@ Multiplying numerator and denominator by (s+6)(s+1):
 **Topic:**
 Closed-loop transfer function with sensor dynamics
 
-### Q2-368
+### Q2-295
 
 **Question:**
 A scalar system with constant input obeys $\dot x=-7x+x^{2}+1$. It has two real equilibria. Consider the smaller of the two. Is it asymptotically stable or unstable? Answer with exactly one of: asymptotically stable, unstable.
@@ -15320,7 +13950,7 @@ The derivative is f′(x) = 2x − 7. At the smaller equilibrium, f′ = 2(0.146
 **Topic:**
 Equilibrium stability of a nonlinear system
 
-### Q2-369
+### Q2-296
 
 **Question:**
 A system has transfer function $G(s)=\dfrac{0.25s+1}{0.5s+1}$ with time in seconds. From zero initial conditions it receives a unit step input at $t=0$. Find its output $y(t)$ for $t>0$ as an exact expression in $t$.
@@ -15344,7 +13974,7 @@ Check: y(0⁺) = 0.5, which matches the direct feedthrough G(∞) = 0.25/0.5 = 0
 **Topic:**
 First-order step response with a zero
 
-### Q2-370
+### Q2-297
 
 **Question:**
 The loop transfer function $L(s)=\dfrac{K}{s(s+1)(s+5)}$, with $K>0$, is used in unity negative feedback. Two requirements must both hold: the closed loop must be stable (every closed-loop pole with negative real part), and the steady-state error to a unit ramp reference must be at most 0.5. The gains meeting both requirements are exactly those with $K_{1}\leq K<K_{2}$. Give the exact ordered pair $(K_{1},K_{2})$.
@@ -15363,7 +13993,7 @@ Both conditions together give 10 ≤ K < 30.
 **Topic:**
 Steady-state error and stability trade-off
 
-### Q2-371
+### Q2-298
 
 **Question:**
 Does every root of $s^{4}+4s^{3}+9s^{2}+10s+1$ have negative real part? Answer true or false.
@@ -15386,7 +14016,7 @@ The first column (1, 4, 6.5, 9.38, 1) is all positive, so there are no sign chan
 **Topic:**
 Routh-Hurwitz decision for a quartic
 
-### Q2-372
+### Q2-299
 
 **Question:**
 For $L(s)=\dfrac{K(s+10)}{s(s+1)}$ with a real constant $K$, find $|L(j\omega)|^{2}$ for $\omega>0$ as a single rational expression in $\omega$ and $K$.
@@ -15409,7 +14039,7 @@ $$
 **Topic:**
 Frequency response magnitude
 
-### Q2-373
+### Q2-300
 
 **Question:**
 The plant $P(s)=\dfrac{3}{s}$ (time in seconds) is driven through a zero-order hold and its output is sampled every $T$ seconds by a sampler synchronized with the hold. A discrete proportional controller $u[k]=1.5\,e[k]$ with $e[k]=r[k]-y[k]$ closes the loop. Find the supremum of the sampling periods $T>0$ for which the sampled closed loop is stable. Give it in seconds as an exact number.
@@ -15432,7 +14062,7 @@ At T = 4/9 the pole sits at z = −1, which is on the stability boundary, so the
 **Topic:**
 Sampling period and stability
 
-### Q2-374
+### Q2-301
 
 **Question:**
 A body with heat capacity $C$ receives heating power $P$ and loses heat by convection and radiation: $C\dot T=P-h(T-T_{a})-k(T^{4}-T_{a}^{4})$, where $T$ is its absolute temperature, $T_{a}$ the constant ambient temperature, and $C,h,k>0$. Linearize the model for small deviations about an equilibrium temperature $T_{0}$ and give the time constant of the linearized model, as an expression in $C$, $h$, $k$ and $T_{0}$.
@@ -15455,7 +14085,7 @@ The linearized thermal conductance is h + 4kT₀³, where the 4kT₀³ term come
 **Topic:**
 Linearization of a thermal model
 
-### Q2-375
+### Q2-302
 
 **Question:**
 For the system $\dot x_{1}=-x_{1}+3x_{2}$, $\dot x_{2}=-3x_{1}-x_{2}^{3}$, consider $V(x)=x_{1}^{2}+x_{2}^{2}$. Claim: the time derivative $\dot V$ along trajectories is negative definite on a neighborhood of the origin (negative at every nonzero point of that neighborhood). Is the claim true or false? Answer true or false.
@@ -15470,7 +14100,7 @@ This is zero only when x₁ = 0 and x₂ = 0, and negative at every other point.
 **Topic:**
 Lyapunov function check
 
-### Q2-376
+### Q2-303
 
 **Question:**
 A system with transfer function $G(s)=\dfrac{1(s+1)}{(s+3)(s+6)}$ (time in seconds) starts from zero initial conditions and receives a unit impulse at $t=0$. Find its output $g(t)$ for $t>0$ as an exact expression in $t$.
@@ -15492,7 +14122,7 @@ The impulse response is the inverse Laplace transform:
 **Topic:**
 Inverse Laplace transform
 
-### Q2-377
+### Q2-304
 
 **Question:**
 A closed loop is to behave as a standard second-order system $T(s)=\dfrac{\omega_{n}^{2}}{s^{2}+2\zeta\omega_{n}s+\omega_{n}^{2}}$ with damping ratio $\zeta=0.3$, and its $-3$ dB bandwidth (the frequency where $|T(j\omega)|$ first falls to $1/\sqrt{2}$) must be 20 rad/s. Find the required natural frequency $\omega_{n}$ in rad/s. Give it to 4 significant figures.
@@ -15519,7 +14149,7 @@ Then ωₙ = 20 / 1.45369 ≈ 13.758, which rounds to **13.76 rad/s** at 4 signi
 **Topic:**
 Closed-loop bandwidth specification
 
-### Q2-378
+### Q2-305
 
 **Question:**
 A permanent-magnet DC motor has rotor inertia $J$, viscous friction $b$, armature resistance $R$, inductance $L$ and torque constant equal to back-emf constant $K$, all positive. Its equations are $J\dot\omega+b\omega=Ki$ and $L\dot i+Ri=v-K\omega$, with armature voltage $v$, current $i$ and speed $\omega$. With zero initial conditions, find $\Omega(s)/V(s)$ as a single simplified rational expression.
@@ -15543,7 +14173,7 @@ All coefficients are positive, so the second-order denominator has both roots in
 **Topic:**
 DC motor modeling
 
-### Q2-379
+### Q2-306
 
 **Question:**
 A motor with rotor inertia $0.002\,\mathrm{kg\,m^{2}}$ drives a pure inertia load of $0.08\,\mathrm{kg\,m^{2}}$ through an ideal, lossless gear with ratio $n$ (the motor turns $n$ times per load turn). Friction and gear inertia are negligible. For a fixed motor torque, which ratio $n>0$ gives the largest load angular acceleration? Give $n$ exactly.
@@ -15570,7 +14200,7 @@ This is the inertia-matching condition: the load inertia reflected to the motor 
 **Topic:**
 Actuator sizing and gearing
 
-### Q2-380
+### Q2-307
 
 **Question:**
 A causal continuous-time LTI system has impulse response $h(t)=\dfrac{\sin(1t)}{t+1}$ for $t\geq 0$ and $h(t)=0$ for $t<0$. Is the system bounded-input bounded-output (BIBO) stable? Answer true or false.
@@ -15587,7 +14217,7 @@ So h is not absolutely integrable, and the system is not BIBO stable. (Note that
 **Topic:**
 BIBO stability
 
-### Q2-381
+### Q2-308
 
 **Question:**
 The loop $L(s)=\dfrac{K}{s(s+8)}$ is closed with unity negative feedback. The unit step response must overshoot its final value by at most 5 percent. The admissible gains form an interval $0<K\leq K_{\max}$. Find $K_{\max}$ to 4 significant figures.
@@ -15608,7 +14238,7 @@ K_max = 16/ζ² = 16/0.47626 ≈ 33.60.
 **Topic:**
 Transient specification as a gain bound
 
-### Q2-382
+### Q2-309
 
 **Question:**
 Consider the linear system
@@ -15635,7 +14265,7 @@ For a cubic s³ + a₂s² + a₁s + a₀, the Routh–Hurwitz conditions are tha
 **Topic:**
 Stability of a linear state equation
 
-### Q2-383
+### Q2-310
 
 **Question:**
 The loop $L(s)=\dfrac{K(s+4)}{s(s+3)}$ with $K>0$ is closed with unity negative feedback. The closed-loop poles are a complex-conjugate (non-real) pair exactly when $K_{1}<K<K_{2}$. Give the exact ordered pair $(K_{1},K_{2})$.
@@ -15652,7 +14282,7 @@ The poles are complex (non-real) when the discriminant is negative: 1 < K < 9.
 **Topic:**
 Root-locus breakaway and break-in gains
 
-### Q2-384
+### Q2-311
 
 **Question:**
 The loop $L(s)=\dfrac{4}{s+3}$ (time in seconds) has a single gain crossover frequency. A pure time delay $e^{-\tau s}$ with $\tau=0.05$ s is inserted in series in the loop. Claim: compared with the loop without delay, $|L(j\omega)|$ decreases at every frequency $\omega>0$. Is the claim true or false? Answer true or false.
@@ -15663,7 +14293,7 @@ The loop $L(s)=\dfrac{4}{s+3}$ (time in seconds) has a single gain crossover fre
 **Topic:**
 Effect of time delay on margins
 
-### Q2-385
+### Q2-312
 
 **Question:**
 The plant $P(s)=\dfrac{1}{(s+1)(s+5)}$ is controlled by $C(s)=10+\dfrac{k_{i}}{s}$ in unity negative feedback. The closed loop is stable exactly for $k_{i}$ in an open interval $(k_{1},k_{2})$. Give the exact ordered pair $(k_{1},k_{2})$.
@@ -15684,7 +14314,7 @@ So the closed loop is stable exactly for 0 < k_i < 90.
 **Topic:**
 PI tuning limits
 
-### Q2-386
+### Q2-313
 
 **Question:**
 Two tanks are connected in series without interaction: inflow $q_{in}$ enters tank 1, tank 1 drains through a linear outlet into tank 2, and tank 2 drains through its own linear outlet. Tank $i$ has cross-sectional area $A_{i}$ and outlet flow $q_{i}=h_{i}/R_{i}$, with level $h_{i}$, so $A_{1}\dot h_{1}=q_{in}-q_{1}$ and $A_{2}\dot h_{2}=q_{1}-q_{2}$. With zero initial conditions, find the transfer function from $q_{in}$ to the level $h_{2}$ as a simplified expression in $s$, $A_{1}$, $A_{2}$, $R_{1}$, $R_{2}$.
@@ -15711,7 +14341,7 @@ Expanded form: R₂ / (A₁A₂R₁R₂ s² + (A₁R₁ + A₂R₂) s + 1).
 **Topic:**
 Fluid system modeling
 
-### Q2-387
+### Q2-314
 
 **Question:**
 A mass of 0.2 kg rests on a frictionless surface and is attached to a wall by a linear spring. Choose the spring stiffness $k$ (in N/m) so that the free, undamped oscillation has frequency 0.5 hertz (cycles per second). Give $k$ exactly, in terms of $\pi$ if needed.
@@ -15726,7 +14356,7 @@ Since ω = √(k/m), k = mω² = 0.2·π².
 **Topic:**
 Natural frequency specification
 
-### Q2-388
+### Q2-315
 
 **Question:**
 Classify $G(s)=\dfrac{s + 6}{s^{2} + 12 s + 36}$ as strictly proper, proper but not strictly proper, or improper (after cancelling any common factors). Answer with exactly one of: strictly proper, proper but not strictly proper, improper.
@@ -15741,7 +14371,7 @@ The numerator has degree 0 and the denominator has degree 1, so the relative deg
 **Topic:**
 Properness of transfer functions
 
-### Q2-389
+### Q2-316
 
 **Question:**
 The plant $G(s)=\dfrac{10(s+3)}{(s+4)(s+7)}$ is placed in negative feedback with a unity sensor $H(s)=1$, so $Y(s)/R(s)=G/(1+GH)$. Claim: the zeros of $Y(s)/R(s)$ are exactly the zeros of $G(s)$. Is the claim true or false? Answer true or false.
@@ -15760,7 +14390,7 @@ Check for cancellation: D+N at s = −3 is (1)(4) + 0 = 4 ≠ 0, so the zero at 
 **Topic:**
 Closed-loop zeros
 
-### Q2-390
+### Q2-317
 
 **Question:**
 The system $G(s)=\dfrac{6(s+0.5)}{0.5(s+1)(s+6)}$ has unit DC gain. Starting from zero initial conditions it receives a unit step. Does its output ever exceed the final value 1? Answer true or false.
@@ -15779,7 +14409,7 @@ The peak is at t ≈ 0.6 s, where y ≈ 1.65 (the maximum is where 1.2e^(−t) =
 **Topic:**
 Effect of a zero on the step response
 
-### Q2-391
+### Q2-318
 
 **Question:**
 Claim: every real polynomial of degree 4 whose coefficients are all strictly positive has all of its roots with negative real part. Is the claim true or false? Answer true or false.
@@ -15799,7 +14429,7 @@ So the claim is false.
 **Topic:**
 Coefficient tests for stability
 
-### Q2-392
+### Q2-319
 
 **Question:**
 For $L(s)=\dfrac{13}{s+1}$, the set of frequencies $\omega>0$ with $|L(j\omega)|>1$ is an interval $(0,\omega_{c})$. Find $\omega_{c}$ in rad/s exactly.
@@ -15812,7 +14442,7 @@ For $L(s)=\dfrac{13}{s+1}$, the set of frequencies $\omega>0$ with $|L(j\omega)|
 **Topic:**
 Gain crossover from the magnitude
 
-### Q2-393
+### Q2-320
 
 **Question:**
 The signal $x(t)=e^{-1t}$ for $t\geq 0$ is sampled every $T$ seconds, giving $x[k]=x(kT)$. Using the one-sided transform $X(z)=\sum_{k=0}^{\infty}x[k]z^{-k}$, find $X(z)$ as a closed-form expression in $z$ and $T$.
@@ -15831,7 +14461,7 @@ This converges when |e^{-T} z^{-1}| < 1, i.e. |z| > e^{-T}, and then
 **Topic:**
 Z-transform of sampled signals
 
-### Q2-394
+### Q2-321
 
 **Question:**
 A sensor signal contains a pure sinusoid of 15 Hz. It is sampled ideally at 2000 samples per second. Will the sampled sequence show the sinusoid at its true frequency, rather than at a different (aliased) apparent frequency? Answer true or false.
@@ -15844,7 +14474,7 @@ The sampling rate is 2000 Hz, so the Nyquist frequency is 1000 Hz. The 15 Hz sin
 **Topic:**
 Sampling and aliasing
 
-### Q2-395
+### Q2-322
 
 **Question:**
 For the loop $L(s)=\dfrac{K(s+4)}{s(s+5)(s+8)}$ with $K>0$, claim: exactly 2 branches go to infinity along straight-line asymptotes as $K\to\infty$. Is the claim true or false? Answer true or false.
@@ -15859,7 +14489,7 @@ The asymptotes are straight lines at angles ±90°, centered at σ = (0 − 5 �
 **Topic:**
 Root-locus construction rules
 
-### Q2-396
+### Q2-323
 
 **Question:**
 Classify $C(s)=\dfrac{1(s+0.1)}{s+10}$ as a lead compensator or a lag compensator, meaning whether its phase $\angle C(j\omega)$ is positive or negative for every $\omega>0$. Answer with exactly one of: lead, lag.
@@ -15872,7 +14502,7 @@ Phase = arctan(ω/0.1) − arctan(ω/10). The zero is at 0.1 and the pole at 10,
 **Topic:**
 Lead and lag compensators
 
-### Q2-397
+### Q2-324
 
 **Question:**
 The continuous controller $C(s)=\dfrac{2}{s+1}$ is discretized with the backward-Euler substitution $s=\dfrac{z-1}{Tz}$, where $T>0$ is the sampling period. Give the resulting $C(z)$ as a single simplified rational expression in $z$ and $T$.
@@ -15895,7 +14525,7 @@ C(z) = 2Tz / (z − 1 + Tz) = 2Tz / ((1+T)z − 1)
 **Topic:**
 Discretizing a continuous controller
 
-### Q2-398
+### Q2-325
 
 **Question:**
 Claim: discretizing any stable continuous-time rational transfer function (all poles with negative real part) with the forward-Euler substitution $s=\dfrac{z-1}{T}$ gives a stable discrete-time transfer function (all poles strictly inside the unit circle) for every sampling period $T>0$. Is the claim true or false? Answer true or false.
@@ -15912,7 +14542,7 @@ So stability is preserved only if T is small enough, specifically for real poles
 **Topic:**
 Stability of discretization rules
 
-### Q2-399
+### Q2-326
 
 **Question:**
 Is the equilibrium $x=0$ of the scalar system $\dot x=-x^{3}$ asymptotically stable? Answer true or false.
@@ -15923,7 +14553,7 @@ Is the equilibrium $x=0$ of the scalar system $\dot x=-x^{3}$ asymptotically sta
 **Topic:**
 Stability when linearization fails
 
-### Q2-400
+### Q2-327
 
 **Question:**
 Claim: if $G_{1}(s)$ and $G_{2}(s)$ are proper rational transfer functions that are both BIBO stable, then the series connection $G_{1}(s)G_{2}(s)$ is also BIBO stable. Is the claim true or false? Answer true or false.
@@ -15936,7 +14566,7 @@ For a proper rational transfer function, BIBO stability is equivalent to all pol
 **Topic:**
 Stability of interconnections
 
-### Q2-401
+### Q2-328
 
 **Question:**
 The plant $P(s)=\dfrac{2}{(s+1)(s+3)}$ is controlled by a proportional gain $K$ in unity negative feedback. Find the gain $K>0$ for which the steady-state error $r-y$ to a unit step reference is exactly 0.04. Give $K$ exactly.
@@ -15959,7 +14589,7 @@ Stability check: the closed-loop characteristic polynomial is s² + 4s + 3 + 2K 
 **Topic:**
 Proportional control and steady-state error
 
-### Q2-402
+### Q2-329
 
 **Question:**
 A rotor with moment of inertia $J$ is connected to ground by a torsional spring of stiffness $k$ and a rotary viscous damper $b$, and is driven by an applied torque $\tau$. With zero initial conditions, find $\Theta(s)/T(s)$, where $\theta$ is the rotor angle and $T(s)$ the transform of $\tau$, as a simplified expression in $s$, $J$, $b$, $k$.
@@ -15986,7 +14616,7 @@ Equivalently, $\dfrac{1/J}{s^2 + (b/J)s + k/J}$, with natural frequency $\omega_
 **Topic:**
 Rotational system modeling
 
-### Q2-403
+### Q2-330
 
 **Question:**
 Consider $\dot x=f(x)$ with $f$ continuously differentiable and an equilibrium $x^{*}$ with $f(x^{*})=0$. Claim: if every eigenvalue of the Jacobian at the equilibrium has negative real part, the equilibrium is locally asymptotically stable. Is the claim true or false? Answer true or false.
@@ -15997,7 +14627,7 @@ Consider $\dot x=f(x)$ with $f$ continuously differentiable and an equilibrium $
 **Topic:**
 Linearization and local stability
 
-### Q2-404
+### Q2-331
 
 **Question:**
 For $G(s)=\dfrac{100(s+1)(s+20)}{s(s+8)(s^{2}+0.2s+1)}$, how many corner (break) frequencies appear in its asymptotic Bode magnitude plot, counting each distinct break frequency once? Give a single integer.
@@ -16012,7 +14642,7 @@ The zero at ω = 1 and the complex pole pair at ω = 1 coincide, so they count o
 **Topic:**
 Asymptotic Bode plots
 
-### Q2-405
+### Q2-332
 
 **Question:**
 Classify the system $\ddot y+4\dot y+1y=1u$ (input $u$, output $y$) as linear time-invariant, linear time-varying, or nonlinear. Answer with exactly one of: linear time-invariant, linear time-varying, nonlinear.
@@ -16023,7 +14653,7 @@ linear time-invariant
 **Topic:**
 System classification
 
-### Q2-406
+### Q2-333
 
 **Question:**
 Classify the system $G(s)=\dfrac{2}{s(s^{2}+4)}$ as asymptotically stable, marginally stable, or unstable, judged by its poles and their multiplicities. Answer with exactly one of: asymptotically stable, marginally stable, unstable.
@@ -16036,7 +14666,7 @@ The poles are at s = 0 and s = ±2j. All three lie on the imaginary axis and eac
 **Topic:**
 Stability classification from poles
 
-### Q2-407
+### Q2-334
 
 **Question:**
 Is the unit step response of $G(s)=\dfrac{4}{s^{2}+2s+4}$ underdamped, critically damped, or overdamped? Answer with exactly one of: underdamped, critically damped, overdamped.
@@ -16049,7 +14679,7 @@ For G(s) = 4/(s² + 2s + 4), ωₙ² = 4, so ωₙ = 2, and 2ζωₙ = 2, so ζ 
 **Topic:**
 Damping classification
 
-### Q2-408
+### Q2-335
 
 **Question:**
 Claim: for every real $2\times2$ matrix $A$ with $\operatorname{tr}A<0$ and $\det A>0$, both eigenvalues of $A$ have negative real part. Is the claim true or false? Answer true or false.
@@ -16069,7 +14699,7 @@ In either case, both eigenvalues have negative real part.
 **Topic:**
 Trace and determinant tests
 
-### Q2-409
+### Q2-336
 
 **Question:**
 Is the state matrix of the system $\dot x_{1}=-3x_{1}+x_{2}$, $\dot x_{2}=-3x_{2}$ diagonalizable by a similarity transformation (that is, does it have two linearly independent eigenvectors)? Answer true or false.
@@ -16082,7 +14712,7 @@ The state matrix is A = [[-3, 1], [0, -3]]. It has a repeated eigenvalue λ = -3
 **Topic:**
 Eigenvectors and diagonalization
 
-### Q2-410
+### Q2-337
 
 **Question:**
 A PID controller is $C(s)=k_{p}+k_{i}/s+k_{d}s$ with nonnegative gains. Claim: with $k_{i}>0$, the integral term makes $|C(j\omega)|$ grow without bound as $\omega\to\infty$. Is the claim true or false? Answer true or false.
@@ -16097,7 +14727,7 @@ At high frequency, C(jω) = k_p + j(k_d ω − k_i/ω). The integral term contri
 **Topic:**
 Effects of PID terms
 
-### Q2-411
+### Q2-338
 
 **Question:**
 The plant $P(s)=\dfrac{K}{s}$ is driven through a zero-order hold, and its output is sampled every $T$ seconds by a sampler synchronized with the hold. Give the pulse transfer function $P(z)$ from the hold input sequence to the sampled output as a simplified expression in $z$, $K$ and $T$.
@@ -16116,7 +14746,7 @@ The ZOH followed by the integrator gives a discrete integrator (a delay-and-accu
 **Topic:**
 Zero-order-hold equivalents
 
-### Q2-412
+### Q2-339
 
 **Question:**
 Classify the equilibrium at the origin of $\dot x_{1}=x_{1}+2x_{2}$, $\dot x_{2}=3x_{1}+2x_{2}$ as a stable node, unstable node, saddle, stable focus, unstable focus, or center. Answer with exactly one of: stable node, unstable node, saddle, stable focus, unstable focus, center.
@@ -16129,7 +14759,7 @@ Matrix A = [[1,2],[3,2]]. Its determinant is 1·2 − 2·3 = −4, which is nega
 **Topic:**
 Phase-plane classification
 
-### Q2-413
+### Q2-340
 
 **Question:**
 The plant $P(s)=\dfrac{2}{(s-3)(s+2)}$ is controlled by $C(s)=\dfrac{2(s-3)}{s+3}$ in unity negative feedback; the controller zero exactly cancels the plant pole at $s=3$, and $PC/(1+PC)$ has all its poles in the open left half-plane. Claim: this feedback loop is internally stable. Is the claim true or false? Answer true or false.
@@ -16154,7 +14784,7 @@ This has a pole at s = 3 in the right half-plane, so the loop is not internally 
 **Topic:**
 Internal stability and cancellations
 
-### Q2-414
+### Q2-341
 
 **Question:**
 A state-space model $\dot x=Ax+Bu$, $y=Cx+Du$ is rewritten in new coordinates $z=Tx$ with an invertible matrix $T$. Claim: under this change of coordinates, the eigenvalues of the state matrix change. Is the claim true or false? Answer true or false.
@@ -16167,7 +14797,7 @@ Under z = Tx, the new state matrix is Ã = TAT⁻¹, which is similar to A. Simi
 **Topic:**
 Similarity transformations
 
-### Q2-415
+### Q2-342
 
 **Question:**
 For $\dot x=-3x+u$ with initial condition $x(0)=1$, let $x_{1}(t)$ be the response to an input $u_{1}(t)$ and $x_{2}(t)$ the response to $u_{2}(t)$, both from this same initial condition. Claim: for every pair of inputs, the response to $u_{1}+u_{2}$ (again from the same initial condition) is $x_{1}(t)+x_{2}(t)$. Is the claim true or false? Answer true or false.
@@ -16186,7 +14816,7 @@ The sum x₁ + x₂ contains the free response twice (2e^{-3t}), while the respo
 **Topic:**
 Linearity and initial conditions
 
-### Q2-416
+### Q2-343
 
 **Question:**
 Does the Nyquist plot of $L(j\omega)$ for $L(s)=\dfrac{10}{s(s+1)}$ cross the negative real axis at some finite frequency $\omega>0$? Answer true or false.
@@ -16207,7 +14837,7 @@ This matches the phase: it is −90° − arctan(ω), which approaches −180° 
 **Topic:**
 Nyquist plot geometry
 
-### Q2-417
+### Q2-344
 
 **Question:**
 Two stable systems have dominant closed-loop poles at (A) $s=-4$ and (B) $s=-0.5\pm 5j$. Using the standard 2% settling-time estimate $4/\sigma$, where $\sigma$ is the distance of the dominant poles from the imaginary axis, which system settles faster? Answer with exactly one of: A, B.
@@ -16220,35 +14850,7 @@ System A has σ = 4, so Ts ≈ 4/4 = 1 s. System B has σ = 0.5, so Ts ≈ 4/0.5
 **Topic:**
 Settling time from pole locations
 
-### Q2-418
-
-**Question:**
-An ideal relay outputs $+h$ when its input is positive and $-h$ when its input is negative. Give its describing function $N(E)$ for the sinusoidal input $E\sin\omega t$ as an expression in $h$ and $E$.
-
-**Model answer:**
-**Describing function of an ideal relay**
-
-For input e(t) = E sin ωt, the output is a square wave of amplitude h:
-
-- y(t) = +h for 0 < ωt < π
-- y(t) = −h for π < ωt < 2π
-
-The output is odd and has half-wave symmetry, so there is no DC term and no a₁ component. Only b₁ matters:
-
-b₁ = (1/π) ∫₀^{2π} y(t) sin ωt d(ωt) = (2/π) ∫₀^π h sin θ dθ = (2/π)(h)(2) = 4h/π
-
-The fundamental component is therefore (4h/π) sin ωt, and a₁ = 0, so the phase shift is zero.
-
-The describing function is the ratio of the fundamental output amplitude to the input amplitude:
-
-**N(E) = 4h / (πE)**
-
-It is real, with no phase shift, and decreases as 1/E as the input amplitude grows.
-
-**Topic:**
-Describing functions
-
-### Q2-419
+### Q2-345
 
 **Question:**
 The discrete-time system $y[k]=-y[k-1]+u[k]-u[k-2]$ is at rest before $k=0$ (all past inputs and outputs are zero). Is the map from the input sequence $u$ to the output sequence $y$ BIBO stable? Answer true or false.
@@ -16267,7 +14869,7 @@ The impulse response is absolutely summable (sum = 2), so the map is BIBO stable
 **Topic:**
 BIBO stability of difference equations
 
-### Q2-420
+### Q2-346
 
 **Question:**
 The two-state model $\dot x_{1}=-3x_{1}+u$, $\dot x_{2}=-x_{2}-u$, $y=x_{1}+x_{2}$ has scalar input $u$ and scalar output $y$. Is this realization minimal (both controllable and observable)? Answer true or false.
@@ -16286,7 +14888,7 @@ Both tests pass, so the realization is minimal.
 **Topic:**
 Minimal realizations
 
-### Q2-421
+### Q2-347
 
 **Question:**
 Is the origin of the discrete-time system $x_{1}[k+1]=-x_{2}[k]$, $x_{2}[k+1]=1.5x_{1}[k]-0.25x_{2}[k]$ asymptotically stable? Answer true or false.
@@ -16305,7 +14907,7 @@ The system is not asymptotically stable.
 **Topic:**
 Discrete-time state-space stability
 
-### Q2-422
+### Q2-348
 
 **Question:**
 Does the unit step response of the stable system $G(s)=\dfrac{1-s}{(s+1)(s+2)(s+3)}$ initially move in the direction opposite to its final value? Answer true or false.
@@ -16320,7 +14922,7 @@ The final value is G(0) = 1/6 > 0. The right-half-plane zero at s = 1 produces t
 **Topic:**
 Nonminimum-phase step response
 
-### Q2-423
+### Q2-349
 
 **Question:**
 What is the system type of the unity-feedback loop with $L(s)=\dfrac{2s(s+1)}{s^{3}(s+3)}$? Answer with exactly one of: 0, 1, 2, 3.
@@ -16335,7 +14937,7 @@ The system type is the number of free integrators (poles at s=0) in the loop tra
 **Topic:**
 System type
 
-### Q2-424
+### Q2-350
 
 **Question:**
 Claim: every continuous-time LTI system whose impulse response satisfies $h(t)\to0$ as $t\to\infty$ is BIBO stable. Is the claim true or false? Answer true or false.
@@ -16355,7 +14957,7 @@ The bounded input x(t) = 1 (for t ≥ 0) gives output y(t) = ∫₀^t 1/(1+τ) d
 **Topic:**
 BIBO stability and impulse responses
 
-### Q2-425
+### Q2-351
 
 **Question:**
 For the root locus of $L(s)=\dfrac{K}{(s+a)(s+b)}$ with $b>a>0$ and $K>0$, give the gain $K$ at the breakaway point on the real axis as an expression in $a$ and $b$.
@@ -16384,7 +14986,7 @@ K = −[(a−b)/2]·[(b−a)/2] = (b−a)²/4.
 **Topic:**
 Root-locus breakaway gain
 
-### Q2-426
+### Q2-352
 
 **Question:**
 Claim: a linear system $\dot x=Ax$ can have at most one isolated equilibrium point, whereas a nonlinear system $\dot x=f(x)$ can have several (an isolated equilibrium is one with a neighborhood containing no other equilibrium). Is the claim true or false? Answer true or false.
@@ -16402,7 +15004,7 @@ So a linear system can never have more than one isolated equilibrium. A nonlinea
 **Topic:**
 Equilibria of linear and nonlinear systems
 
-### Q2-427
+### Q2-353
 
 **Question:**
 The system $G(s)=\dfrac{b}{(s+a)^{2}}$, with $a>0$ and $b>0$, has impulse response $g(t)$. Give the area $\int_{0}^{\infty}g(t)\,dt$ as an expression in $a$ and $b$.
@@ -16421,7 +15023,7 @@ This is also G(0), by the final value / DC gain property. Since a > 0 the system
 **Topic:**
 Impulse-response integrals
 
-### Q2-428
+### Q2-354
 
 **Question:**
 For the unity-feedback loop $L(s)=\dfrac{K(s+c)}{s^{2}(s+8)}$, find the set of real zero locations $c$ for which the closed loop is stable for every gain $K>0$. This set is an open interval; give it as the exact ordered pair (lower end, upper end).
@@ -16442,7 +15044,7 @@ Check the boundaries: c = 0 gives a0 = 0, so there is a root at s = 0 (marginal,
 **Topic:**
 Zero placement for a double-integrator loop
 
-### Q2-429
+### Q2-355
 
 **Question:**
 A system obeys $\dddot y+a\ddot y+b\dot y=c\dot u+du$, with all initial conditions zero. Give its transfer function $Y(s)/U(s)$ as a simplified rational expression in $s$, $a$, $b$, $c$ and $d$.
@@ -16465,7 +15067,7 @@ $$
 **Topic:**
 Transfer functions from differential equations
 
-### Q2-430
+### Q2-356
 
 **Question:**
 For the plant $\dot x_{1}=x_{2}$, $\dot x_{2}=-ax_{1}+u$ (with constant $a$) and measurement $y=x_{1}$, a full-order observer $\dot{\hat x}=A\hat x+Bu+L(y-C\hat x)$ uses the gain $L=(\ell_{1},\ell_{2})^{T}$. Give the characteristic polynomial $\det(sI-A+LC)$ of the estimation-error dynamics, expanded as a polynomial in $s$ with coefficients in $a$, $\ell_{1}$ and $\ell_{2}$.
@@ -16486,7 +15088,7 @@ Determinant = (s + ℓ₁)s + (a + ℓ₂)
 **Topic:**
 Observer error dynamics
 
-### Q2-431
+### Q2-357
 
 **Question:**
 Consider the lead compensator $C(s)=\dfrac{s+z}{s+p}$ with $0<z<p$. Claim: inserting it in a loop raises the loop's high-frequency gain relative to its low-frequency gain, which tends to amplify sensor noise. Is the claim true or false? Answer true or false.
@@ -16499,7 +15101,7 @@ For C(s) = (s+z)/(s+p) with 0 < z < p, the DC gain is z/p < 1 and the high-frequ
 **Topic:**
 Lead compensator frequency response
 
-### Q2-432
+### Q2-358
 
 **Question:**
 Claim: the zero-order-hold discretization $G(z)$ of every minimum-phase continuous-time plant $G(s)$ is minimum phase (all zeros of $G(z)$ strictly inside the unit circle) for every sampling period $T>0$. Is the claim true or false? Answer true or false.
@@ -16520,7 +15122,7 @@ More generally, when the relative degree of G(s) is 3 or more, sufficiently fast
 **Topic:**
 Sampling zeros and poles
 
-### Q2-433
+### Q2-359
 
 **Question:**
 For the root locus of $L(s)=\dfrac{K(s+5)}{s(s+4)}$ with $K>0$, how many distinct breakaway or break-in points lie on the real axis? Answer with exactly one of: 0, 1, 2.
@@ -16540,7 +15142,7 @@ Both lie on the locus: −2.76 is between −4 and 0 (breakaway), and −7.24 is
 **Topic:**
 Root-locus breakaway points
 
-### Q2-434
+### Q2-360
 
 **Question:**
 Claim: the transfer function $G(s)=Y(s)/U(s)$ of a linear time-invariant system determines its output for any input and any nonzero initial state. Is the claim true or false? Answer true or false.
@@ -16551,7 +15153,7 @@ Claim: the transfer function $G(s)=Y(s)/U(s)$ of a linear time-invariant system 
 **Topic:**
 Scope of transfer-function models
 
-### Q2-435
+### Q2-361
 
 **Question:**
 Does $G(s)=\dfrac{(s-1)(s-5)}{(s+1)(s+5)}$ satisfy $|G(j\omega)|=1$ for every real $\omega$ (that is, is it an all-pass transfer function)? Answer true or false.
@@ -16570,7 +15172,7 @@ This is an all-pass function because its zeros (1 and 5) are the mirror images, 
 **Topic:**
 All-pass transfer functions
 
-### Q2-436
+### Q2-362
 
 **Question:**
 For $Y(s)=\dfrac{2}{s(s^{2}-s+6)}$, does the final value theorem give the correct value of $\lim_{t\to\infty}y(t)$ (that is, does that limit exist and equal $\lim_{s\to0}sY(s)$)? Answer true or false.
@@ -16585,7 +15187,7 @@ The final value theorem requires that all poles of sY(s) lie in the open left ha
 **Topic:**
 Final value theorem
 
-### Q2-437
+### Q2-363
 
 **Question:**
 Classify the equilibrium $x=0$ of $\dot x_{1}=0$, $\dot x_{2}=0$ in the Lyapunov sense. Answer with exactly one of: asymptotically stable, stable but not asymptotically stable, unstable.
@@ -16596,7 +15198,7 @@ stable but not asymptotically stable
 **Topic:**
 Lyapunov stability of linear systems
 
-### Q2-438
+### Q2-364
 
 **Question:**
 The plant $P(s)=\dfrac{5}{s(s+1)}$ is in a unity negative-feedback loop. Which of the following is the simplest controller that gives zero steady-state error to a unit step reference, assuming its gains are chosen so that the loop is stable? Answer with exactly one of: P, PD, PI.
@@ -16609,7 +15211,7 @@ The plant already has an integrator (type 1), so a unit step reference gives zer
 **Topic:**
 Controller structure for steady-state error
 
-### Q2-439
+### Q2-365
 
 **Question:**
 Find the sequence $x[k]$, $k\geq0$, whose z-transform is $X(z)=\dfrac{z}{(z-1)(z-0.5)}$. Give $x[k]$ as a closed-form expression in $k$.
@@ -16633,7 +15235,7 @@ Check: x[0] = 0, x[1] = 1, x[2] = 1.5. Expanding X(z) = z⁻¹/((1−z⁻¹)(1�
 **Topic:**
 Inverse z-transform
 
-### Q2-440
+### Q2-366
 
 **Question:**
 Two identical RC sections (each a series resistor $R$ followed by a capacitor $C$ to ground) are cascaded with no buffer between them, so each section loads the one before it. The output is the voltage across the second capacitor, with no external load. Give $V_{o}(s)/V_{i}(s)$ as a simplified rational expression in $s$, $R$ and $C$.
@@ -16672,7 +15274,7 @@ This differs from the product of two separate first-order sections, 1/(1 + sRC)�
 **Topic:**
 Loaded RC ladder networks
 
-### Q2-441
+### Q2-367
 
 **Question:**
 The stable system $G(s)=\dfrac{s^{2}+1}{(s+1)(s+2)(s+3)}$ is driven by $u(t)=\sin 1t$. Is its steady-state output identically zero? Answer true or false.
@@ -16687,7 +15289,7 @@ Because the system is stable, the transient dies out, and the steady-state respo
 **Topic:**
 Transmission zeros and sinusoidal blocking
 
-### Q2-442
+### Q2-368
 
 **Question:**
 A PI controller is written in parallel form $C(s)=k_{p}+\dfrac{k_{i}}{s}$ and, equivalently, in ideal form $C(s)=K\left(1+\dfrac{1}{T_{i}s}\right)$, with all gains positive. Give $T_{i}$ as an expression in $k_{p}$ and $k_{i}$.
@@ -16708,7 +15310,7 @@ $$
 **Topic:**
 Controller parameterizations
 
-### Q2-443
+### Q2-369
 
 **Question:**
 Can the discrete-time transfer function $H(z)=\dfrac{z^{2}-z}{z-0.3}$ be implemented by a causal system, one whose output at step $k$ depends only on inputs up to step $k$? Answer true or false.
@@ -16725,7 +15327,7 @@ For a causal system, the ROC must extend outward from the outermost pole, and H(
 **Topic:**
 Causality of discrete transfer functions
 
-### Q2-444
+### Q2-370
 
 **Question:**
 A unity negative-feedback loop with $L(s)=\dfrac{10(s+2)}{s^{2}(s+5)}$ is driven by the unit step $r(t)=1$, for $t\geq0$. Is the steady-state tracking error zero, finite and nonzero, or unbounded? Answer with exactly one of: zero, finite nonzero, unbounded.
@@ -16751,7 +15353,7 @@ The first column (1, 5, 6, 20) has no sign changes, so the closed loop is stable
 **Topic:**
 Steady-state error classes
 
-### Q2-445
+### Q2-371
 
 **Question:**
 A transfer function $G(s)$ has poles at $s=-p_{1}$ and $s=-p_{2}$ and no finite zeros (with $p_{1}$, $p_{2}$ positive), and its DC gain is $G(0)=1$. Give $G(s)$ as an expression in $s$, $p_{1}$ and $p_{2}$.
@@ -16772,7 +15374,7 @@ $$
 **Topic:**
 Transfer functions from pole-zero data
 
-### Q2-446
+### Q2-372
 
 **Question:**
 Give the unit-ramp response $y(t)$, $t\geq0$, of $G(s)=\dfrac{a}{s+a}$ (initially at rest, input $u(t)=t$ for $t\geq0$) as an expression in $t$ and $a$.
@@ -16801,7 +15403,7 @@ Equivalently, y(t) = t − (1 − e^{−at})/a.
 **Topic:**
 Ramp response of first-order systems
 
-### Q2-447
+### Q2-373
 
 **Question:**
 Claim: for every real-coefficient rational open-loop transfer function $L(s)$, the root locus of $1+KL(s)=0$ for $K>0$ is symmetric about the real axis. Is the claim true or false? Answer true or false.
@@ -16812,7 +15414,7 @@ Claim: for every real-coefficient rational open-loop transfer function $L(s)$, t
 **Topic:**
 Root-locus symmetry
 
-### Q2-448
+### Q2-374
 
 **Question:**
 Claim: for a stable minimum-phase transfer function whose Bode magnitude falls at a constant $-40$ dB/decade over several decades on both sides of a frequency $\omega_{0}$, the phase at $\omega_{0}$ is close to $-180^{\circ}$. Is the claim true or false? Answer true or false.
@@ -16823,7 +15425,7 @@ Claim: for a stable minimum-phase transfer function whose Bode magnitude falls a
 **Topic:**
 Bode gain-phase relation
 
-### Q2-449
+### Q2-375
 
 **Question:**
 Claim: every single-input single-output state-space model written in controllable canonical form (companion-form $A$, input matrix $B=(0,\dots,0,1)^{T}$) is observable. Is the claim true or false? Answer true or false.
@@ -16843,7 +15445,7 @@ Controllable canonical form is therefore observable only when the numerator and 
 **Topic:**
 Canonical realizations
 
-### Q2-450
+### Q2-376
 
 **Question:**
 Claim: under the mapping $z=e^{sT}$ with sampling period $T>0$, a ray of constant damping ratio $\zeta$ (with $0<\zeta<1$) in the s-plane maps to a circle centered at the origin of the z-plane. Is the claim true or false? Answer true or false.
@@ -16858,7 +15460,7 @@ A circle centered at the origin would correspond to constant |z|, which means co
 **Topic:**
 s-plane to z-plane mapping
 
-### Q2-451
+### Q2-377
 
 **Question:**
 A mass $m$ is supported by a spring $k$ and a damper $c$ in parallel, whose lower ends are attached to a base that moves vertically with displacement $y(t)$. Let $x(t)$ be the displacement of the mass, both measured from the static equilibrium (gravity balanced). Taking $x(t)$ as the output, give $X(s)/Y(s)$ as a simplified expression in $s$, $m$, $c$ and $k$.
@@ -16881,7 +15483,7 @@ Taking the Laplace transform with zero initial conditions:
 **Topic:**
 Base excitation
 
-### Q2-452
+### Q2-378
 
 **Question:**
 In the force-voltage analogy between mechanical and electrical systems (force corresponds to voltage and velocity corresponds to current), which electrical element corresponds to a spring $k$? Answer with exactly one of: inductor, capacitor, resistor.
@@ -16894,7 +15496,7 @@ A spring obeys F = k∫v dt, and a capacitor obeys V = (1/C)∫i dt. With force 
 **Topic:**
 Electromechanical analogies
 
-### Q2-453
+### Q2-379
 
 **Question:**
 Claim: adding a left-half-plane zero at $s=-z$ ($z>0$) to the underdamped system $G(s)=\dfrac{\omega_{n}^{2}}{s^{2}+2\zeta\omega_{n}s+\omega_{n}^{2}}$ ($0<\zeta<1$), and rescaling so the DC gain stays 1, always reduces the percent overshoot of the unit step response. Is the claim true or false? Answer true or false.
@@ -16911,7 +15513,7 @@ So adding an LHP zero increases overshoot, and the claim is false.
 **Topic:**
 Effect of added zeros on overshoot
 
-### Q2-454
+### Q2-380
 
 **Question:**
 The plant $G(s)=\dfrac{K}{s+a}$ is placed in a positive-feedback loop with constant feedback gain $h$: the plant input is the reference $r$ plus $h\,y$. Give $Y(s)/R(s)$ as a simplified rational expression in $s$, $K$, $a$ and $h$.
@@ -16928,7 +15530,7 @@ This has its pole at s = hK − a, so the positive feedback moves the pole to th
 **Topic:**
 Positive feedback loops
 
-### Q2-455
+### Q2-381
 
 **Question:**
 For the underdamped system $G(s)=\dfrac{\omega_{n}^{2}}{s^{2}+2\zeta\omega_{n}s+\omega_{n}^{2}}$ with $0<\zeta<1$ and $\omega_{n}>0$, give the time $t_{p}$ of the first peak of the unit step response, as an expression in $\zeta$ and $\omega_{n}$.
@@ -16955,7 +15557,7 @@ $$
 **Topic:**
 Step-response extrema
 
-### Q2-456
+### Q2-382
 
 **Question:**
 Claim: in a unity-feedback loop around the type-0 plant $P(s)=\dfrac{5}{(s+1)(s+4)}$, a sufficiently large finite proportional gain $k_{p}$ (keeping the loop stable) makes the steady-state error to a unit step exactly zero. Is the claim true or false? Answer true or false.
@@ -16972,7 +15574,7 @@ This is nonzero for every finite k_p. It shrinks toward zero as k_p grows, but i
 **Topic:**
 Proportional control and step error
 
-### Q2-457
+### Q2-383
 
 **Question:**
 Classify, in the Lyapunov sense, the equilibrium $\theta=\pi$ (pendulum pointing up) with $\dot\theta=0$ of the pendulum $\ddot\theta+4\sin\theta=0$. Answer with exactly one of: asymptotically stable, stable but not asymptotically stable, unstable.
@@ -16985,7 +15587,7 @@ Let x = θ − π. Since sin(π + x) = −sin x, the dynamics become ẍ − 4 s
 **Topic:**
 Nonlinear pendulum equilibria
 
-### Q2-458
+### Q2-384
 
 **Question:**
 A body with thermal capacitance $C$ is heated with power $q(t)$ and loses heat to ambient through a thermal resistance $R$; let $\theta(t)$ be its temperature above ambient, initially zero. Taking $\theta(t)$ as output, give $\Theta(s)/Q(s)$ as an expression in $s$, $R$ and $C$.
@@ -17008,7 +15610,7 @@ This is a first-order lag with DC gain R and time constant τ = RC.
 **Topic:**
 Thermal system models
 
-### Q2-459
+### Q2-385
 
 **Question:**
 Does any branch of the root locus of $L(s)=\dfrac{K}{s^{2}+2s+5}$ enter the open right half-plane for some gain $K>0$? Answer true or false.
@@ -17025,7 +15627,7 @@ For K > 0, the term under the root is negative, so the roots are s = −1 ± j�
 **Topic:**
 Root locus from complex poles
 
-### Q2-460
+### Q2-386
 
 **Question:**
 Claim: for the loop $L(s)=\dfrac{K}{s(s+1)}$, increasing $K>0$ strictly increases the phase margin. Is the claim true or false? Answer true or false.
@@ -17042,7 +15644,7 @@ For example, K = 1 gives PM ≈ 51.8°, while K = 10 gives PM ≈ 17.8°.
 **Topic:**
 Phase margin versus loop gain
 
-### Q2-461
+### Q2-387
 
 **Question:**
 For the double integrator $\dot x_{1}=x_{2}$, $\dot x_{2}=u$ with the single measured output $y=x_{2}$ (velocity), is the system observable? Answer true or false.
@@ -17061,7 +15663,7 @@ Intuitively, the velocity x₂ is measured, and its derivative gives u, which is
 **Topic:**
 Observability and sensor choice
 
-### Q2-462
+### Q2-388
 
 **Question:**
 Claim: a causal discrete-time LTI system whose rational transfer function $H(z)$ has all of its poles at $z=0$ has an impulse response that is exactly zero after finitely many samples. Is the claim true or false? Answer true or false.
@@ -17074,7 +15676,7 @@ A causal rational H(z) with all poles at z = 0 has the form H(z) = N(z)/z^k. For
 **Topic:**
 Finite impulse response and pole locations
 
-### Q2-463
+### Q2-389
 
 **Question:**
 The scalar system $\dot x=-x^{2}+u$ is held at the equilibrium produced by the constant input $u_{0}>0$, with $x_{0}>0$. Give the coefficient $a$ of the linearized model $\delta\dot x=a\,\delta x+\delta u$ as an expression in $u_{0}$.
@@ -17091,7 +15693,7 @@ The input coefficient is ∂f/∂u = 1, which matches the given model δẋ = a 
 **Topic:**
 Linearization about an input-dependent equilibrium
 
-### Q2-464
+### Q2-390
 
 **Question:**
 For which real values of $a$ does $G(s)=\dfrac{s+a}{s(s+6)}$ have a pole-zero cancellation? Give all such values as an ordered tuple in increasing order.
@@ -17108,7 +15710,7 @@ Cancellation occurs when the zero coincides with a pole:
 **Topic:**
 Pole-zero cancellation
 
-### Q2-465
+### Q2-391
 
 **Question:**
 Does the magnitude $|G(j\omega)|$ of $G(s)=\dfrac{1}{s^{2}+2s+1}$ exceed its DC value $|G(0)|$ at some frequency $\omega>0$ (a resonant peak)? Answer true or false.
@@ -17123,7 +15725,7 @@ G(s) = 1/(s+1)², so the damping ratio is ζ = 1 (critically damped, ωₙ = 1).
 **Topic:**
 Resonant peaks
 
-### Q2-466
+### Q2-392
 
 **Question:**
 Claim: any two state-space realizations of the same proper rational transfer function have the same number of state variables. Is the claim true or false? Answer true or false.
@@ -17138,7 +15740,7 @@ For example, G(s) = 1/s is realized by (A, B, C, D) = (0, 1, 1, 0) with one stat
 **Topic:**
 Realization dimension
 
-### Q2-467
+### Q2-393
 
 **Question:**
 Claim: for the standard second-order system $\dfrac{\omega_{n}^{2}}{s^{2}+2\zeta\omega_{n}s+\omega_{n}^{2}}$ with fixed $0<\zeta<1$, doubling $\omega_{n}$ halves the percent overshoot of the unit step response. Is the claim true or false? Answer true or false.
@@ -17149,7 +15751,7 @@ Claim: for the standard second-order system $\dfrac{\omega_{n}^{2}}{s^{2}+2\zeta
 **Topic:**
 Time scaling of second-order responses
 
-### Q2-468
+### Q2-394
 
 **Question:**
 Claim: for a full-order Luenberger observer $\dot{\hat x}=A\hat x+Bu+L(y-C\hat x)$ of the exactly known plant $\dot x=Ax+Bu$, $y=Cx$, the estimation error $e=x-\hat x$ obeys $\dot e=(A-LC)e$ whatever the input $u(t)$ is. Is the claim true or false? Answer true or false.
@@ -17166,7 +15768,7 @@ The Bu terms cancel exactly because the observer uses the same input as the plan
 **Topic:**
 Observer error dynamics
 
-### Q2-469
+### Q2-395
 
 **Question:**
 Claim: in a PID loop around a strictly proper plant, applying the derivative term to the measured output $y$ instead of to the error $e=r-y$ (with the same gains) removes the impulse-like spike (derivative kick) in the control signal at the moment of the step. Is the claim true or false? Answer true or false.
@@ -17179,7 +15781,7 @@ With a step in the reference r, the error e = r − y jumps instantly, so the de
 **Topic:**
 Derivative kick
 
-### Q2-470
+### Q2-396
 
 **Question:**
 Is the Nyquist plot of $G(j\omega)$, $-\infty<\omega<\infty$, for $G(s)=\dfrac{5}{(s+1)(s+4)}$ a circle in the complex plane (apart from possibly one missing point)? Answer true or false.
@@ -17194,7 +15796,7 @@ A direct check agrees. The plot passes through $G(0)=1.25$ and approaches $0$ as
 **Topic:**
 Nyquist plot shapes
 
-### Q2-471
+### Q2-397
 
 **Question:**
 For the double integrator $\dot x_{1}=x_{2}$, $\dot x_{2}=u$ with measurement $y=x_{1}$, the control $u=-k_{1}\hat x_{1}-k_{2}\hat x_{2}$ uses the estimate produced by the full-order observer $\dot{\hat x}=A\hat x+Bu+L(y-\hat x_{1})$ with gain $L=(\ell_{1},\ell_{2})^{T}$. Give the characteristic polynomial of the complete four-state closed-loop system (plant plus observer), expanded in $s$, as an expression in $s$, $k_{1}$, $k_{2}$, $\ell_{1}$ and $\ell_{2}$.
@@ -17230,7 +15832,7 @@ Expanded:
 **Topic:**
 Observer-based state feedback
 
-### Q2-472
+### Q2-398
 
 **Question:**
 The plant $\dot x=-ax+u$, $y=x$ is augmented with an integrator state $z$ obeying $\dot z=r-y$, and the control is $u=-kx+k_{i}z$. Give the closed-loop transfer function $Y(s)/R(s)$ as a simplified rational expression in $s$, $a$, $k$ and $k_{i}$.
@@ -17254,7 +15856,7 @@ This has unity DC gain (at s = 0 the value is 1), so the integrator gives zero s
 **Topic:**
 Integral action in state feedback
 
-### Q2-473
+### Q2-399
 
 **Question:**
 The plant $P(s)=\dfrac{1}{s+1}$ is driven by a proportional controller with gain $4$ whose output passes through an actuator that saturates at $\pm1$, so the plant input is the controller output clipped to $[-1,1]$. The loop has unity negative feedback and starts at rest. For the constant reference $r=2$, what is the steady-state output $y$? Give the exact value.
@@ -17273,7 +15875,7 @@ Stability: y' = -y + sat(4(2 - y)). Starting at y = 0, the controller output is 
 **Topic:**
 Actuator saturation in feedback
 
-### Q2-474
+### Q2-400
 
 **Question:**
 The system $G(s)=\dfrac{1}{s+1}$ is driven by $u(t)=1+\sin t$ for $t\geq0$. Give its steady-state output $y_{ss}(t)$ (what remains after the transient decays) as an expression in $t$.
@@ -17301,7 +15903,7 @@ Equivalently, y_ss(t) = 1 + ½(sin t − cos t).
 **Topic:**
 Superposition of steady-state responses
 
-### Q2-475
+### Q2-401
 
 **Question:**
 A sampled system with sampling period $T=0.05$ s has a complex pole pair at $z=0.4\pm0.8j$. Mapping these poles back through $z=e^{sT}$ (principal branch, $|\operatorname{Im}s|<\pi/T$), what is the damping ratio $\zeta$ of the equivalent continuous-time pole pair? Give 4 significant figures.
@@ -17321,7 +15923,7 @@ Then ζ = −ln|z| / √((ln|z|)² + (arg z)²) = 0.11157 / √(0.012448 + 1.225
 **Topic:**
 z-plane pole interpretation
 
-### Q2-476
+### Q2-402
 
 **Question:**
 At what time $t>0$ does the unit step response of $G(s)=\dfrac{1-s}{(s+3)^{2}}$ reach its minimum (the bottom of its initial undershoot)? Give the exact value.
@@ -17351,7 +15953,7 @@ Let me give the value cleanly: y(t) = 1/9 + e^{−3t}(−1/9 − 4t/3), which at
 **Topic:**
 Nonminimum-phase undershoot timing
 
-### Q2-477
+### Q2-403
 
 **Question:**
 For the unity-feedback loop $L(s)=\dfrac{K}{s(s+1)(s+10)}$, what is the infimum of the steady-state error to a unit ramp reference over all gains $K>0$ that keep the closed loop stable? Give the exact value.
@@ -17378,7 +15980,7 @@ Since K = 110 itself gives marginal stability (not stable), the infimum is not a
 **Topic:**
 Steady-state accuracy versus stability
 
-### Q2-478
+### Q2-404
 
 **Question:**
 The stable discrete-time system $H(z)=\dfrac{0.5}{z-0.5}$ is driven by $u[k]=\cos(\pi k/4)$ for $k\geq0$. What is the amplitude of the steady-state output sinusoid? Give 4 significant figures.
@@ -17399,7 +16001,7 @@ Amplitude = 0.5 / 0.73681 ≈ **0.6786**
 **Topic:**
 Discrete-time frequency response
 
-### Q2-479
+### Q2-405
 
 **Question:**
 For the unity-feedback loop $L(s)=\dfrac{K}{(s+1)^{3}}$, the gain $K>0$ is chosen so that the gain margin is exactly $2$ (as a ratio, not in dB). What is the resulting steady-state error to a unit step reference? Give the exact value.
@@ -17418,7 +16020,7 @@ e_ss = 1/(1+K_p) = 1/(1+4) = **1/5**
 **Topic:**
 Gain margin and steady-state error
 
-### Q2-480
+### Q2-406
 
 **Question:**
 For $L(s)=\dfrac{K}{s(s+8)}$ in unity negative feedback, $K$ is set so that the two closed-loop poles are critically damped. Using the 2% settling-time estimate $4/\sigma$, with $\sigma$ the distance of the closed-loop poles from the imaginary axis, what settling time does this give, in seconds? Give the exact value.
@@ -17435,7 +16037,7 @@ Then σ = 4, so the 2% settling time estimate is
 **Topic:**
 Critical damping on the root locus
 
-### Q2-481
+### Q2-407
 
 **Question:**
 The plant $P(s)=\dfrac{1}{s+3}$ is controlled by $C(s)=1+\dfrac{4}{s}$ in unity negative feedback with reference $r=0$. A ramp disturbance $d(t)=t$ for $t\geq0$ is added at the plant input (the plant input is $u+d$). What is the steady-state value of the output $y$? Give the exact value.
@@ -17470,7 +16072,7 @@ The integrator in C rejects constant disturbances, but a ramp disturbance leaves
 **Topic:**
 Disturbance rejection with integral action
 
-### Q2-482
+### Q2-408
 
 **Question:**
 Is the unity-feedback loop $L(s)=\dfrac{K(s+3)}{s^{2}(s+1)}$ stable for every gain $K>0$? Answer true or false.
@@ -17496,7 +16098,7 @@ The root locus agrees. The two poles at the origin head into the right half-plan
 **Topic:**
 Compensating a double integrator
 
-### Q2-483
+### Q2-409
 
 **Question:**
 For $\dot x=-4x+u$, $y=x$, with initial condition $x(0)=3$ and a unit step input $u(t)=1$ for $t\geq0$, give $y(t)$ for $t\geq0$ as an expression in $t$.
@@ -17517,7 +16119,7 @@ Check: y(0) = 1/4 + 11/4 = 3 ✓, and ẏ + 4y = −11e^(−4t) + 1 + 11e^(−4t
 **Topic:**
 Zero-input plus zero-state response
 
-### Q2-484
+### Q2-410
 
 **Question:**
 The closed loop $T(s)=\dfrac{5}{s+5}$ is to be implemented digitally with sampling frequency $\omega_{s}=2\pi/T_{s}$ equal to 10 times its $-3$ dB bandwidth (both in rad/s). What sampling period $T_{s}$ in seconds does this give? Give 4 significant figures.
@@ -17536,7 +16138,7 @@ T_s = 2π/50 = π/25 ≈ **0.1257 s**
 **Topic:**
 Choosing a sampling rate
 
-### Q2-485
+### Q2-411
 
 **Question:**
 A PD controller with a filtered derivative, $C(s)=k_{p}+\dfrac{k_{d}s}{\tau s+1}$ (all parameters positive), is used to limit noise amplification. Give its high-frequency gain $\lim_{\omega\to\infty}|C(j\omega)|$ as an expression in $k_{p}$, $k_{d}$ and $\tau$.
@@ -17561,7 +16163,7 @@ This is finite, unlike the ideal PD controller, whose gain grows without bound a
 **Topic:**
 Derivative filtering
 
-### Q2-486
+### Q2-412
 
 **Question:**
 For the system $\ddot y+y=u$, is $x=(y,\;2y)$ a valid choice of state vector, meaning that its value at any time, together with the input from then on, determines all future behavior? Answer true or false.
@@ -17576,7 +16178,7 @@ The proposed $x = (y,\, 2y)$ contains only $y$ (the second component is just a s
 **Topic:**
 Choosing state variables
 
-### Q2-487
+### Q2-413
 
 **Question:**
 A proportional controller $k_{p}$ is placed in unity negative feedback around $P(s)=\dfrac{1}{s+4}$ and chosen so that the closed-loop time constant is $0.1$ s. What is the resulting steady-state error to a unit step reference? Give the exact value.
@@ -17595,7 +16197,7 @@ Equivalently, e_ss = 1/(1 + kp·P(0)) = 1/(1 + 6/4) = 1/2.5 = 0.4.
 **Topic:**
 Proportional design for speed and accuracy
 
-### Q2-488
+### Q2-414
 
 **Question:**
 Classify the equilibrium $x=0$, $\dot x=0$ of $\ddot x+0.5\dot x+x^{3}-x=0$ by linearization. Answer with exactly one of: asymptotically stable, stable but not asymptotically stable, unstable.
@@ -17612,22 +16214,7 @@ One eigenvalue has a positive real part (a saddle), so the equilibrium is unstab
 **Topic:**
 Equilibria of a double-well oscillator
 
-### Q2-489
-
-**Question:**
-Classify the equilibrium $x=0$ of the time-varying system $\dot x=-\dfrac{x}{1+t}$ for $t\geq0$, with initial time $t_{0}=0$. Answer with exactly one of: exponentially stable, asymptotically stable but not exponentially stable, stable but not asymptotically stable, unstable.
-
-**Model answer:**
-Solving the equation: dx/x = -dt/(1+t), so x(t) = x0/(1+t) (with t0 = 0).
-
-Since |x(t)| ≤ |x0|, the equilibrium is stable (uniformly, as well, since for any t0 the solution is x(t) = x0(1+t0)/(1+t) and the factor (1+t0)/(1+t) ≤ 1 for t ≥ t0). Also x(t) → 0 as t → ∞, so it is asymptotically stable. However, the decay is algebraic (1/(1+t)), not exponential, so no bound of the form k|x0|e^{-λt} can hold.
-
-**asymptotically stable but not exponentially stable**
-
-**Topic:**
-Stability of time-varying systems
-
-### Q2-490
+### Q2-415
 
 **Question:**
 The system $\ddot y+3\dot y+2y=0$ starts from $y(0)=1$, $\dot y(0)=-2$. Give its Laplace transform $Y(s)$ as a simplified rational expression in $s$.
@@ -17654,7 +16241,7 @@ This corresponds to y(t) = e^(−2t), which satisfies y(0) = 1 and ẏ(0) = −2
 **Topic:**
 Initial conditions in the Laplace domain
 
-### Q2-491
+### Q2-416
 
 **Question:**
 The plant $P(s)=\dfrac{3}{(s+4)(s+1)}$ has no zeros. What is the smallest number of integrators (poles at $s=0$) that a controller $C(s)$ must contain so that the unity-feedback loop, if stable, tracks a unit step with zero steady-state error? Answer with exactly one of: 0, 1, 2, 3.
@@ -17667,7 +16254,7 @@ The plant P(s) = 3/((s+4)(s+1)) has no poles at s = 0, so the loop L(s) = C(s)P(
 **Topic:**
 Integral action with plant zeros at the origin
 
-### Q2-492
+### Q2-417
 
 **Question:**
 Claim: inserting a pure time delay $e^{-sT}$ ($T>0$) in the sensor path of a stable negative-feedback loop whose forward path contains one free integrator (and the reference is compared with the sensor output) changes the steady-state error $r-y$ for a unit step reference, provided the loop stays stable. Is the claim true or false? Answer true or false.
@@ -17686,7 +16273,7 @@ One caveat on the definition: if the sensor had a DC gain other than 1, the erro
 **Topic:**
 Sensor dynamics and steady-state error
 
-### Q2-493
+### Q2-418
 
 **Question:**
 A sampled closed loop with sampling period $T=0.1$ s has a dominant real pole at $z=0.8$. Mapping it to the s-plane with $z=e^{sT}$ and using the 2% settling-time estimate $4/\sigma$, what settling time in seconds does this give? Give 4 significant figures.
@@ -17703,7 +16290,7 @@ Settling time = 4/σ = 4/2.23144 ≈ 1.793 s
 **Topic:**
 Settling time of sampled systems
 
-### Q2-494
+### Q2-419
 
 **Question:**
 A mass $m$ moves on a line with viscous damping $b$ (friction force $-b\dot x$) and no spring. Initially at rest at $x=0$, it receives a force impulse of strength $I$ (units N$\cdot$s) at $t=0$. Give its final position $\lim_{t\to\infty}x(t)$ as an expression in $m$, $b$ and $I$.
@@ -17726,7 +16313,7 @@ The result does not depend on m. A larger mass gets a smaller initial velocity b
 **Topic:**
 Impulse response of a damped mass
 
-### Q2-495
+### Q2-420
 
 **Question:**
 A stable first-order plant, initially at rest, has unit step response $y(t)=3(1-e^{-t})$ for $t\geq0$. The plant is then placed in a unity negative-feedback loop with no controller (controller gain 1). What is the time constant of the closed loop, in seconds? Give the exact value.
@@ -17745,7 +16332,7 @@ The pole sits at s = −4, so the closed-loop time constant is
 **Topic:**
 Identification then feedback
 
-### Q2-496
+### Q2-421
 
 **Question:**
 A plant is known to have the form $G(s)=\dfrac{K}{\tau s+1}$ with $K>0$ and $\tau>0$. Measurements give a DC gain of $5$ and a phase of $-45^{\circ}$ at $\omega=1$ rad/s. Give $G(s)$ as an expression in $s$.
@@ -17760,7 +16347,7 @@ The phase of G(jω) is −arctan(ωτ). Setting this equal to −45° at ω = 1 
 **Topic:**
 Identification from frequency response
 
-### Q2-497
+### Q2-422
 
 **Question:**
 The controller $C(s)=k_{p}+k_{d}s$ (with $k_{p},k_{d}>0$) is placed in unity negative feedback around $P(s)=\dfrac{3}{s+1}$. Give the value $y(0^{+})$ of the closed-loop output just after a unit step is applied to the reference, as an expression in $k_{p}$ and $k_{d}$.
@@ -17781,7 +16368,7 @@ The transfer function is biproper (the derivative term gives a direct feedthroug
 **Topic:**
 Initial value with derivative action
 
-### Q2-498
+### Q2-423
 
 **Question:**
 The plant $G(s)=\dfrac{K}{s+a}$ (with $K,a>0$) is in a negative-feedback loop whose sensor has constant gain $h>0$, and the reference passes through a constant prefilter $N$ before the summing junction (plant input $=Nr-hy$). Assuming the loop is stable, give the value of $N$ that makes the closed-loop DC gain from $r$ to $y$ equal to 1, as an expression in $K$, $a$ and $h$.
@@ -17806,7 +16393,7 @@ The loop is stable since the pole is at s = −(a + Kh) < 0 for K, a, h > 0.
 **Topic:**
 Reference prefilter design
 
-### Q2-499
+### Q2-424
 
 **Question:**
 Two first-order blocks are connected in series: the input $u$ drives $G_{1}(s)=\dfrac{1}{s+1}$, whose output drives $G_{2}(s)=\dfrac{s+1}{s+5}$, whose output is $y$. The series system is realized with two states, one state from a minimal realization of each block. Is this two-state realization controllable from $u$ and observable from $y$? Answer with exactly one of: controllable and observable, controllable but not observable, observable but not controllable, neither.
@@ -17834,7 +16421,7 @@ Observability: CA = [1, -4]·A = [1·(-1) + (-4)·1, 0 + (-4)(-5)] = [-5, 20]. M
 **Topic:**
 Pole-zero cancellation in series connections
 
-### Q2-500
+### Q2-425
 
 **Question:**
 A stable plant $P(s)=\dfrac{3}{s+2}$ is in unity negative feedback with the PI controller $C(s)=k_{p}+\dfrac{k_{i}}{s}$, and the gains $k_{p},k_{i}>0$ make the loop stable. With the reference held at zero, a unit step load disturbance is added at the plant input. Give $\int_{0}^{\infty}e(t)\,dt$, where $e=r-y$, as an expression in $k_{p}$ and $k_{i}$.
@@ -17863,7 +16450,7 @@ Since the loop is stable, the integral of e equals E(0) (final value theorem app
 **Topic:**
 Integral action and load disturbances
 
-### Q2-501
+### Q2-426
 
 **Question:**
 Two masses $m_{1}$ and $m_{2}$ slide without friction and are joined by a spring of stiffness $k$. A force $f$ acts on $m_{1}$, and the output is the position of $m_{1}$. The transfer function from $f$ to that position has a pair of zeros on the imaginary axis at $s=\pm i\omega_{z}$. Give $\omega_{z}$ in rad/s as an expression in $m_{1}$, $m_{2}$ and $k$.
@@ -17891,7 +16478,7 @@ This assumes the masses are free to slide with only the spring connecting them (
 **Topic:**
 Two-mass flexible system
 
-### Q2-502
+### Q2-427
 
 **Question:**
 A DC motor speed loop obeys $J\dot{\omega}+b\omega=K_{m}u+T_{L}$, where $J,b,K_{m}>0$ and the constant load torque $T_{L}>0$ aids the motion. The proportional controller is $u=k_{p}(r-\omega)$ with $k_{p}>0$ and a constant reference $r$. Give the steady-state speed error $r-\omega$ as an expression in $J$, $b$, $K_{m}$, $k_{p}$, $r$ and $T_{L}$.
@@ -17924,7 +16511,7 @@ The result does not depend on $J$, since $J$ only affects the transient. Because
 **Topic:**
 Load disturbance under proportional control
 
-### Q2-503
+### Q2-428
 
 **Question:**
 The system $\dot{x}=Ax+Bu$, $y=Cx$ has $A$ with rows $(0,1)$ and $(-2,-3)$, $B=(0,1)^{T}$ and $C=(1,0)$. The control is $u=-Kx+Nr$ with the row vector $K=(4,2)$ and a constant scalar $N$. What value of $N$ makes the closed-loop DC gain from $r$ to $y$ equal to 1? Give the exact value.
@@ -17949,7 +16536,7 @@ DC gain = N/6 = 1, so N = 6.
 **Topic:**
 State feedback with reference scaling
 
-### Q2-504
+### Q2-429
 
 **Question:**
 A two-state system $\dot{x}=Ax+Bu$, $y=x_{1}$, with $B=(0,1)^{T}$, has state transition matrix $e^{At}$ with first row $(2 e^{- t} - e^{- 2 t},\ e^{- t} - e^{- 2 t})$ and second row $(- 2 e^{- t} + 2 e^{- 2 t},\ - e^{- t} + 2 e^{- 2 t})$ for $t\geq0$. Give the transfer function from $u$ to $y$ as an expression in $s$.
@@ -17968,7 +16555,7 @@ Check: A = d/dt e^{At} at t=0. Derivative of the first row: (−2+2, −1+2) = (
 **Topic:**
 State transition matrix
 
-### Q2-505
+### Q2-430
 
 **Question:**
 For the unity negative-feedback loop with $L(s)=\dfrac{K}{(s+a)^{2}}$, where $K>0$ and $a>0$, consider the sensitivity function $S=1/(1+L)$. Claim: for every $K>0$ and $a>0$, $|S(i\omega)|\leq1$ at every frequency $\omega$. Is the claim true or false?
@@ -17996,7 +16583,7 @@ This is expected. L has relative degree 2, so its phase approaches −180° at h
 **Topic:**
 Sensitivity function magnitude
 
-### Q2-506
+### Q2-431
 
 **Question:**
 For the unity negative-feedback loop with $L(s)=\dfrac{K}{s(s+1)}$, $K>0$, choose $K$ so that the phase margin is exactly $45^{\circ}$. With that $K$, what is the steady-state error $e=r-y$ to the unit ramp reference $r(t)=t$? Give the exact value.
@@ -18017,7 +16604,7 @@ The steady-state error to the unit ramp is e_ss = 1/K_v = 1/√2.
 **Topic:**
 Phase-margin design and ramp error
 
-### Q2-507
+### Q2-432
 
 **Question:**
 A stable LTI system has impulse response $g(t)=e^{-t}-e^{-3t}$ for $t\geq0$ (and zero for $t<0$). What is the gain $|G(i\omega)|$ of its frequency response at $\omega=\sqrt{3}$ rad/s? Give the exact value.
@@ -18034,7 +16621,7 @@ At s = iω with ω = √3:
 **Topic:**
 Impulse response and frequency response
 
-### Q2-508
+### Q2-433
 
 **Question:**
 The system $\dot{x}_{1}=x_{2}$, $\dot{x}_{2}=-x_{2}+u\cos x_{1}$ is linearized about the equilibrium $x_{1}=0$, $x_{2}=0$, $u=0$. Is the linearized model controllable? Answer true or false.
@@ -18055,7 +16642,7 @@ Its determinant is 0·(−1) − 1·1 = −1 ≠ 0, so it has full rank 2.
 **Topic:**
 Linearization and controllability
 
-### Q2-509
+### Q2-434
 
 **Question:**
 The closed-loop characteristic polynomial of a system is $s^{3}+(5+a)s^{2}+(6+a)s+2a$, where $a\geq0$ is a design parameter. Rewrite the characteristic equation in the form $1+aL(s)=0$, with $L$ independent of $a$, so that root-locus rules apply to $a$. Give $L(s)$ in lowest terms as an expression in $s$.
@@ -18080,7 +16667,7 @@ The open-loop poles are 0, −2, −3 and the zeros are −1/2 ± j√7/2.
 **Topic:**
 Root locus in a non-gain parameter
 
-### Q2-510
+### Q2-435
 
 **Question:**
 For the characteristic equation $1+KL(s)=0$ with $L(s)=\dfrac{1}{(s+1)(s+2)}$, consider only negative gains $K<0$. Claim: the whole real-axis segment $s<-2$ belongs to the root locus for $K<0$. Is the claim true or false?
@@ -18103,7 +16690,7 @@ The claim is **true**.
 **Topic:**
 Negative-gain root locus
 
-### Q2-511
+### Q2-436
 
 **Question:**
 A discrete-time unity negative-feedback loop has open-loop transfer function $L(z)=\dfrac{K(z+1)}{(z-1)(z-0.5)}$ with sample period $T=0.1$ s, and $K>0$ is small enough that the loop is stable. Give the steady-state error $e[k]=r[k]-y[k]$ to the unit ramp $r[k]=kT$ as an expression in $K$.
@@ -18124,7 +16711,7 @@ Check via the final value theorem: R(z) = Tz/(z−1)², E(z) = R/(1+L), and e_ss
 **Topic:**
 Discrete-time steady-state error
 
-### Q2-512
+### Q2-437
 
 **Question:**
 The system $\dot{x}=Ax+Bu$, $y=Cx+Du$ has $A$ with rows $(0,1)$ and $(-2,-3)$, $B=(0,1)^{T}$, $C=(10,4)$ and $D=1$. Give the zeros of its transfer function from $u$ to $y$ as an ordered pair $(z_{1},z_{2})$ with $z_{1}<z_{2}$.
@@ -18148,7 +16735,7 @@ Poles are at −1 and −2, so there is no cancellation.
 **Topic:**
 Zeros of a state-space model
 
-### Q2-513
+### Q2-438
 
 **Question:**
 A stable unity negative-feedback loop has peak sensitivity $M_{s}=\max_{\omega}|1/(1+L(i\omega))|=2$. Using only this value, give the guaranteed lower bounds on the gain margin (as a ratio, not in dB) and on the phase margin (in degrees) as an ordered pair (gain margin bound, phase margin bound). Give exact values.
@@ -18171,7 +16758,7 @@ Since |1+L(iω)| ≥ 1/Ms for all ω, the Nyquist curve stays outside a circle o
 **Topic:**
 Robustness margins from peak sensitivity
 
-### Q2-514
+### Q2-439
 
 **Question:**
 A motor with rotor inertia $J_{m}=0.005$ kg m$^{2}$ and viscous friction $b_{m}=0.0005$ N m s drives a load with inertia $J_{L}=0.2$ kg m$^{2}$ and viscous friction $b_{L}=0.05$ N m s through an ideal rigid gearbox; the motor turns 5 times for each turn of the load. What is the time constant, in seconds, of the motor speed response to a step in motor torque? Give the exact value.
@@ -18193,7 +16780,7 @@ b_eq = b_m + b_L/n² = 0.0005 + 0.05/25 = 0.0005 + 0.002 = 0.0025 N m s
 **Topic:**
 Gear trains and reflected inertia
 
-### Q2-515
+### Q2-440
 
 **Question:**
 For $\dot{x}=Ax$ with $A$ having rows $(0,1)$ and $(-2,-3)$, and initial state $x(0)=(1,-2)^{T}$, give $x_{1}(t)$ for $t\geq0$ as an expression in $t$.
@@ -18214,7 +16801,7 @@ Check: x2 = x1' = -2e^{-2t}, so x2(0) = -2 ✓, and x2' = 4e^{-2t} = -2e^{-2t} -
 **Topic:**
 Modes and eigenvectors
 
-### Q2-516
+### Q2-441
 
 **Question:**
 A unity negative-feedback loop has a stable plant with DC gain 99 and a controller with constant gain 1. The plant's DC gain then drops by 10%, and the loop remains stable. By what percentage does the closed-loop DC gain change? Give the exact value, negative for a decrease.
@@ -18241,7 +16828,7 @@ So the change is 900/901 − 1 = −1/901.
 **Topic:**
 Sensitivity to plant variation
 
-### Q2-517
+### Q2-442
 
 **Question:**
 For the unity negative-feedback loop with $L(s)=\dfrac{K}{s(s+3)^{2}}$, one value $K>0$ places two of the closed-loop poles at $s=-\frac{1}{2}\pm i\frac{\sqrt{15}}{2}$. Give the third closed-loop pole and that value of $K$ as an ordered pair (pole, $K$). Give exact values.
@@ -18266,7 +16853,7 @@ The third pole is s = -5.
 **Topic:**
 Root-locus pole-sum property
 
-### Q2-518
+### Q2-443
 
 **Question:**
 For the unity negative-feedback loop with $L(s)=\dfrac{K}{s(s+2)}$, $K>0$, the 2% settling time of the closed-loop step response is estimated by $4/\sigma$, where $-\sigma$ is the real part of the slowest closed-loop pole. Let $a=2$. Claim: for $0<K<a^{2}/4$, increasing $K$ lengthens the estimate. Is the claim true or false?
@@ -18287,7 +16874,7 @@ Check: K = 0.75 gives σ = 0.5 and an estimate of 8. K = 0.96 gives σ = 0.8 and
 **Topic:**
 Gain and settling time
 
-### Q2-519
+### Q2-444
 
 **Question:**
 The impulse response of $G(s)=\dfrac{3s+1}{(s+2)(s+4)}$ is $g(t)$. Give $g(0^{+})$ and $\dot{g}(0^{+})$ as an ordered pair. Give exact values.
@@ -18310,7 +16897,7 @@ Check: G(s) is strictly proper with relative degree 1, so g(0⁺) = 3 (the leadi
 **Topic:**
 Initial value theorem
 
-### Q2-520
+### Q2-445
 
 **Question:**
 Two state-space realizations of the same single-input, single-output system are related by the similarity transformation $x=Tz$ with $T$ invertible. Claim: the two realizations have the same characteristic polynomial and the same input matrix $B$. Is the claim true or false?
@@ -18332,7 +16919,7 @@ The claim is half right: the characteristic polynomial (and hence the eigenvalue
 **Topic:**
 Controllability under coordinate change
 
-### Q2-521
+### Q2-446
 
 **Question:**
 For the unity negative-feedback loop with $L(s)=\dfrac{4}{s(s+2)}$ and a unit step reference, give the integral of the squared error $\int_{0}^{\infty}e(t)^{2}\,dt$, where $e=r-y$. Give the exact value.
@@ -18364,7 +16951,7 @@ Sum: 5/16 + 2/16 + 1/16 = 8/16 = 1/2 ✓.
 **Topic:**
 Integral performance indices
 
-### Q2-522
+### Q2-447
 
 **Question:**
 The system $\dot{x}_{1}=x_{2}$, $\dot{x}_{2}=-x_{1}+u$ is sampled with a zero-order hold and sample period $T=1$ s. Is the resulting discrete-time system controllable? Answer true or false.
@@ -18391,29 +16978,7 @@ As a check, B_d is a nonzero vector and not an eigenvector of A_d, because A_d i
 **Topic:**
 Sampling and controllability
 
-### Q2-523
-
-**Question:**
-An actuator with a dead zone (zero output for inputs between $-0.5$ and $0.5$, and output equal to input minus $0.5$ in magnitude outside that band) drives the stable plant $P(s)=\dfrac{1}{s+1}$ in a unity negative-feedback loop with a PI controller. The reference is the constant $r=2$. Claim: if the closed loop settles to a constant equilibrium, the steady-state error at that equilibrium is nonzero, because the controller output must exceed the dead zone. Is the claim true or false?
-
-**Model answer:**
-**The claim is false.**
-
-At a constant equilibrium, every signal is constant. The PI controller is u = Kp·e + Ki∫e dt. For u to be constant, the integrator state must stop changing, which requires e = 0. So the steady-state error is zero, provided an equilibrium exists.
-
-Checking that the equilibrium exists:
-
-- With e = 0, the output is y = r = 2.
-- The plant has DC gain P(0) = 1, so the actuator output must be v = 2.
-- Outside the dead zone, v = u − 0.5, so the actuator input must be u = 2.5. This is above 0.5, so it is outside the dead zone and consistent.
-- The integrator holds u = 2.5 on its own, since Kp·e = 0 and Ki∫e dt = 2.5.
-
-The controller output does have to exceed the dead-zone threshold, but the integral term supplies that value without needing any residual error. A dead zone cannot force a steady-state error in a loop with integral action. It can only cause a delay, because the integrator has to wind up to 2.5, and possibly limit cycles. If the loop settles, it settles at e = 0.
-
-**Topic:**
-Dead zone and integral action
-
-### Q2-524
+### Q2-448
 
 **Question:**
 A standard second-order system $\dfrac{\omega_{n}^{2}}{s^{2}+2\zeta\omega_{n}s+\omega_{n}^{2}}$ with $0<\zeta<1$ has an impulse response proportional to $e^{-t}\sin(2t)$ for $t\geq0$. Give $(\zeta,\omega_{n})$ as exact values.
@@ -18439,7 +17004,7 @@ From $\zeta\omega_n = 1$, we get $\zeta = 1/\sqrt{5}$. This lies in $(0,1)$, as 
 **Topic:**
 Second-order parameters from a response
 
-### Q2-525
+### Q2-449
 
 **Question:**
 A mass-spring-damper system released from a displaced position at rest oscillates freely, and the ratio of each displacement peak to the next peak one period later is $e^{2\pi/\sqrt{3}}$. Assuming a linear second-order model with $0<\zeta<1$, what is its damping ratio $\zeta$? Give the exact value.
@@ -18472,7 +17037,7 @@ This satisfies 0 < ζ < 1.
 **Topic:**
 Damping from measured decay
 
-### Q2-526
+### Q2-450
 
 **Question:**
 A sampled drive alternates two update laws indefinitely. At even ticks it uses $x_{k+1}=x_k/2+r$; at odd ticks it uses $x_{k+1}=-x_k/4+2r$, for fixed real command $r$. Find the unique initial state at tick zero that puts the drive immediately on its period-two steady response. Give $x_0$ as a function of $r$.
@@ -18579,7 +17144,7 @@ is the **unique initial state** that immediately puts the sequence on its period
 **Topic:**
 Periodic initialization of an alternating hold
 
-### Q2-527
+### Q2-451
 
 **Question:**
 Two stable experiments use the same unknown positive plant DC gain $p$ and sensor DC gain $h$. The measured physical output is $y$, and at equilibrium the actuator drives the plant with $g(r-hy)$. The measured ratios $y/r$ are $m$ at $g=1$ and $n$ at $g=2$. Both measurements are exact and compatible with finite positive gains. Eliminate $p$ and give $h$ as a function of $m,n$.
@@ -18827,153 +17392,7 @@ $$
 **Topic:**
 Identifying a sensor by switching an actuator gain
 
-### Q2-528
-
-**Question:**
-Two signed motor commands produce total force $f=u+v$. A shared power converter permits precisely the commands satisfying $(u-v)^2+(u+2v)^2\leq b^2$, with $b>0$. The reachable forces form the closed interval $[-F,F]$. Derive its positive endpoint $F$ in terms of $b$.
-
-**Model answer:**
-Let's solve the problem step by step.
-
-**Given:**
-
-- Two signed motor commands: $u$ and $v$
-- Total force: $f = u + v$
-- Feasibility region: $(u-v)^2 + (u+2v)^2 \leq b^2$, where $b > 0$
-- Reachable forces: closed interval $[ -F, F ]$
-- Task: Express the positive endpoint $F$ in terms of $b$.
-
-**1. Express the Constraint in Terms of $u$ and $v$**
-
-$$
-(u-v)^2 + (u+2v)^2 \leq b^2
-$$
-
-Expand both terms:
-
-- $(u-v)^2 = u^2 - 2uv + v^2$
-- $(u+2v)^2 = u^2 + 4uv + 4v^2$
-
-Sum:
-
-$$
-(u-v)^2 + (u+2v)^2 = (u^2 - 2uv + v^2) + (u^2 + 4uv + 4v^2)
-= (u^2 + u^2) + (-2uv + 4uv) + (v^2 + 4v^2)
-= 2u^2 + 2uv + 5v^2
-$$
-
-So the constraint is:
-
-$$
-2u^2 + 2uv + 5v^2 \leq b^2
-$$
-
-**2. Optimize $f = u+v$ under the Constraint**
-
-Let's define:
-
-$$
-f = u + v
-\implies u = f - v
-$$
-
-Substitute into the constraint:
-
-$$
-2u^2 + 2uv + 5v^2 = 2(f-v)^2 + 2(f-v)v + 5v^2
-$$
-
-Expand:
-
-- $2(f-v)^2 = 2(f^2 - 2fv + v^2) = 2f^2 - 4fv + 2v^2$
-- $2(f-v)v = 2f v - 2v^2$
-- So, sum all:
-
-$$
-2u^2 + 2uv + 5v^2 = (2f^2 - 4fv + 2v^2) + (2f v - 2v^2) + 5v^2
-= 2f^2 - 4fv + 2v^2 + 2fv - 2v^2 + 5v^2
-$$
-
-Combine like terms:
-- $-4fv + 2fv = -2fv$
-- $2v^2 - 2v^2 + 5v^2 = 5v^2$
-
-So:
-
-$$
-2f^2 - 2fv + 5v^2 \leq b^2
-$$
-
-**3. For a Given $f$, What is Feasible? Maximize/Minimize $f$.**
-
-We want the maximum $F$ such that _there is at least one pair $(u, v)$ or equivalently $v$_ where the constraint is met. For the endpoints, for each $f$ (fixed), the minimal value of the constraint as $v$ varies must be $\leq b^2$. The maximum possible $f$ corresponds to the **largest real $f$ such that for some $v$, $2f^2 - 2fv + 5v^2 \leq b^2$**.
-
-Put another way: **For each $f$, the minimum value of $2f^2 - 2fv + 5v^2$ over $v$ must be less than or equal to $b^2$. The maximal such $f$ is the endpoint $F$.**
-
-Let’s find the minimum of $h(v) = 2f^2 - 2f v + 5v^2$ with respect to $v$:
-
-- $h(v) = 5v^2 - 2fv + 2f^2$
-- This is a quadratic in $v$
-
-Minimum at:
-
-$$
-v_* = \frac{-(-2f)}{2 \cdot 5} = \frac{2f}{10} = \frac{f}{5}
-$$
-
-Plug back in to get the minimum value:
-
-$$
-h(v_*) = 2f^2 - 2f v_* + 5v_*^2
-= 2f^2 - 2f \left(\frac{f}{5}\right) + 5\left(\frac{f}{5}\right)^2
-$$
-
-Calculate:
-
-- $-2f \cdot \frac{f}{5} = -\frac{2}{5} f^2$
-- $5 \cdot \left(\frac{f^2}{25}\right) = \frac{f^2}{5}$
-
-Sum:
-
-$$
-h(v_*) = 2f^2 - \frac{2}{5}f^2 + \frac{1}{5}f^2
-= 2f^2 - \frac{2}{5}f^2 + \frac{1}{5}f^2
-= 2f^2 - \frac{1}{5}f^2
-= \frac{10}{5}f^2 - \frac{1}{5}f^2 = \frac{9}{5}f^2
-$$
-
-So, the minimal value is $\displaystyle \frac{9}{5} f^2$. Set this less than or equal to $b^2$:
-
-$$
-\frac{9}{5} f^2 \leq b^2
-$$
-
-So
-
-$$
-f^2 \leq \frac{5}{9}b^2
-\implies f \leq \frac{b}{3/\sqrt{5}} = \frac{b\sqrt{5}}{3}
-$$
-
-So, the positive endpoint is
-
-$$
-\boxed{
-F = \frac{\sqrt{5}}{3} b
-}
-$$
-
-**Summary:**  
-The maximum attainable force is:
-
-$$
-\boxed{F = \frac{\sqrt{5}}{3} b}
-$$
-
-**Topic:**
-Force authority with coupled motor current limits
-
-### Q2-529
+### Q2-452
 
 **Question:**
 At a manual-to-automatic handoff the PI controller uses $u=2(r-q)+I$, $\dot I=3(r-q)$ and $\dot q=4(y-q)$. At the switching instant $r=2$, $\dot r=-1$ and $y=1$. The manual actuator command is $-1$ and its slope is zero. Both internal states can be initialized independently. Choose the ordered pair $(q(0),I(0))$ giving continuity of both command and first derivative. Give exact values.
@@ -19098,7 +17517,7 @@ $$
 **Topic:**
 Matching the command and slope during PI transfer
 
-### Q2-530
+### Q2-453
 
 **Question:**
 Three free modes have mutually distinct decay rates. Sensors report $y_1=x_1+2x_2$, $y_2=x_2+3x_3$ and $y_3=2x_1+x_3$. Design a static readout $w_1y_1+w_2y_2+w_3y_3$ that reproduces $x_2$ for every initial state and every time. Give the unique ordered triple of weights.
@@ -19299,211 +17718,7 @@ $$
 **Topic:**
 Sensor weights for isolating a physical mode
 
-### Q2-531
-
-**Question:**
-A cart moving toward a target has $\dot x=v$ and, under full braking while $v>0$, $\dot v=-a-bv$ with $a,b>0$. The brake is released at the first instant of zero speed. At speed $v_0>0$, how much distance must remain to the target to stop exactly there under full braking? Give the exact distance in terms of $a,b,v_0$.
-
-**Model answer:**
-Given:
-
-- The cart's position is $x$, velocity is $v$.
-- Equation of motion when braking (for $v > 0$):
-  
-$$
-\dot{v} = -a - b v \qquad (a, b > 0)
-$$
-
-- Initial speed when starting braking: $v_0 > 0$.
-- At the first instant when $v = 0$, brakes are released.
-- **Goal:** Find the distance $d$ (between the cart and the target at the moment when $v = v_0$) such that the cart stops exactly at the target under this braking law.
-
-Let:
-
-- $x_0$: position where braking begins ($v = v_0$).
-- $x_1$: where $v = 0$ (the stop point; this must be the target).
-- Want: $d = x_1 - x_0$ (distance over which braking occurs from $v_0$ to rest).
-
-Let's calculate.
-
-**1. **Solve the velocity equation**
-
-$$
-\dot{v} = -a - b v
-$$
-
-with initial condition $v(0) = v_0$.
-
-Separation:
-
-$$
-\frac{dv}{dt} = -a - b v
-$$
-
-$$
-\frac{dv}{-a - b v} = dt
-$$
-
-Integrate both sides:
-
-The left side:
-
-$$
-\int_{v_0}^{0} \frac{dv}{-a-bv} = \int_0^{T} dt
-$$
-
-where $T$ is the stopping time.
-
-Left side (let's factor -1):
-
-$$
-\int_{v_0}^{0} \frac{dv}{-a-bv}
-= -\int_{v_0}^{0} \frac{dv}{a + b v}
-= -\left[\frac{1}{b} \ln|a + bv|\right]_{v_0}^0
-$$
-
-$$
-= -\frac{1}{b} \left( \ln(a) - \ln(a + b v_0) \right)
-= -\frac{1}{b} \ln\left( \frac{a}{a + b v_0} \right)
-= \frac{1}{b} \ln\left( \frac{a + b v_0}{a} \right)
-$$
-
-So the stopping time:
-
-$$
-T = \frac{1}{b} \ln \left( \frac{a + b v_0}{a} \right)
-$$
-
-**2. **Compute the stopping distance**
-
-Recall $\dot{x} = v$:
-
-$$
-d = \int_{0}^T v(t) \, dt
-$$
-
-But let's express $v$ as a function of $t$ first:
-
-From the ODE:
-
-$$
-\dot{v} + b v = -a
-$$
-
-The integrating factor is $e^{b t}$:
-
-$$
-\frac{d}{dt}(v e^{b t}) = -a e^{b t}
-\implies v e^{b t} = -\frac{a}{b} e^{b t} + C
-$$
-
-$$
-v = -\frac{a}{b} + C e^{-b t}
-$$
-
-At $t = 0$, $v(0) = v_0$:
-
-$$
-v_0 = -\frac{a}{b} + C \implies C = v_0 + \frac{a}{b}
-$$
-
-So,
-
-$$
-v(t) = -\frac{a}{b} + \left( v_0 + \frac{a}{b} \right) e^{-b t}
-$$
-
-Calculate $d$:
-
-$$
-d = \int_0^T v(t) dt = \int_0^T \left[ -\frac{a}{b} + \left( v_0 + \frac{a}{b} \right) e^{-b t} \right] dt
-$$
-
-$$
-= \int_0^T \left( -\frac{a}{b} \right) dt + \int_0^T \left( v_0 + \frac{a}{b} \right) e^{-b t} dt
-$$
-
-$$
-= -\frac{a}{b} T + \left( v_0 + \frac{a}{b} \right) \left[ -\frac{1}{b} e^{-b t} \right]_0^T
-$$
-
-$$
-= -\frac{a}{b} T + \left( v_0 + \frac{a}{b} \right) \left( - \frac{1}{b} e^{-b T} + \frac{1}{b} \right )
-$$
-
-$$
-= -\frac{a}{b} T + \frac{v_0 + \frac{a}{b}}{b} (1 - e^{-b T})
-$$
-
-Substitute $T$:
-
-Recall from above:
-
-$$
-T = \frac{1}{b} \ln \left( 1 + \frac{b v_0}{a} \right )
-$$
-
-and
-
-$$
-e^{-b T} = \frac{a}{a + b v_0}
-$$
-
-So,
-
-- $v_0 + \frac{a}{b} = \frac{b v_0 + a}{b}$
-
-Therefore:
-
-$$
-d = -\frac{a}{b} T + \frac{b v_0 + a}{b^2} (1 - e^{-b T})
-$$
-
-Now, plug in $T$ and $e^{-b T}$:
-
-- $T = \frac{1}{b} \ln(1 + \frac{b v_0}{a})$
-
-$$
-1 - e^{-b T} = 1 - \frac{a}{a + b v_0} = \frac{b v_0}{a + b v_0}
-$$
-
-- $b v_0 + a$ is as is.
-
-So:
-
-$$
-d = -\frac{a}{b^2} \ln\left(1 + \frac{b v_0}{a}\right) + \frac{b v_0 + a}{b^2} \left( \frac{b v_0}{a + b v_0} \right)
-$$
-
-$$
-= -\frac{a}{b^2} \ln\left( 1 + \frac{b v_0}{a} \right ) + \frac{b v_0 (b v_0 + a)}{b^2 (a + b v_0)}
-$$
-
-$$
-= -\frac{a}{b^2} \ln\left( 1 + \frac{b v_0}{a} \right ) + \frac{v_0 (b v_0 + a)}{b (a + b v_0)}
-$$
-
-And that's the exact answer.
-
-**Final formula**
-
-$$
-\boxed{
-d = -\frac{a}{b^2} \ln\!\left( 1 + \frac{b v_0}{a} \right) + \frac{v_0 (b v_0 + a)}{b (a + b v_0)}
-}
-$$
-
-where
-
-- $a, b > 0$: braking parameters,
-- $v_0 > 0$: initial speed.
-
-This is the distance you should remain from the target (at speed $v_0$) to stop exactly at the target under full braking.
-
-**Topic:**
-Stopping surface with viscous drag
-
-### Q2-532
+### Q2-454
 
 **Question:**
 At one frequency the loop value is $L=2\exp(j(\pi/2+\theta))$ with unknown phase error $-\delta\leq\theta\leq\delta$ and $0\leq\delta\leq\pi/2$. The sensitivity is $S=1/(1+L)$. Find the largest half-width $\delta$ for which $|S|\leq1/2$ for every permitted error. Give an exact value in radians.
@@ -19645,7 +17860,7 @@ But the **exact value** is $\boxed{\delta = \arcsin\left(\frac{1}{4}\right)}$.
 **Topic:**
 Phase jitter permitted by a sensitivity cap
 
-### Q2-533
+### Q2-455
 
 **Question:**
 A unity negative feedback loop has $L(s)=K(s+b)/(s+a)^2$, with $b>a>0$. At small $K>0$, let $s_+(K)$ be the closed-loop pole with positive imaginary part. Derive the limit of $(\operatorname{Im}s_+(K))^2/K$ as $K$ decreases to zero. Express it in terms of $a,b$.
@@ -19763,7 +17978,7 @@ $$
 **Topic:**
 Local splitting rate at a repeated open-loop pole
 
-### Q2-534
+### Q2-456
 
 **Question:**
 For a unit mass $\ddot x=u$ on $0\leq t\leq T$, choose a real square-integrable acceleration minimizing $\int_0^T u(t)^2\,dt$. The initial position and velocity are zero; the final position is $d>0$ and the final velocity is zero. Give the unique minimizing waveform $u(t)$ up to equality almost everywhere, in terms of $d,T,t$.
@@ -19943,7 +18158,7 @@ for $0 \leq t \leq T$. This is the unique square-integrable function minimizing 
 **Topic:**
 Minimum-energy rest-to-rest acceleration waveform
 
-### Q2-535
+### Q2-457
 
 **Question:**
 A PI actuator has raw command $v=P+I$, applied command $u=\min(v,U)$, and integrator law $\dot I=-a+b(u-v)$ with constants $a,b>0$. The proportional term $P$ and upper limit $U$ are constant throughout the experiment. Initially $v(0)=U+e$ with $e>0$. Derive the first time at which the raw command reaches $U$, in terms of $a,b,e$.
@@ -20076,97 +18291,7 @@ where
 **Topic:**
 Time to leave saturation with integrator back-calculation
 
-### Q2-536
-
-**Question:**
-A digital sensor samples real zero-mean noise $w_k$ with $\mathbb{E}[w_iw_j]=0$ for $i\ne j$ and $\mathbb{E}[w_k^2]=v>0$ for all integer indices. It reports $m_k=(w_k+w_{k-1})/2$. The controller differentiates those reports using $d_k=(m_k-m_{k-1})/T$ with $T>0$. Derive $\mathbb{E}[d_k d_{k-2}]$ as a function of $v,T$.
-
-**Model answer:**
-Let's proceed step by step:
-
-**1. **Given**
-
-- $w_k$ is zero-mean white noise:
-  - $\mathbb{E}[w_i w_j] = 0$ for $i \ne j$
-  - $\mathbb{E}[w_k^2] = v$
-- The sensor reports:
-  
-$$
-m_k = \frac{w_k + w_{k-1}}{2}
-$$
-
-- The controller computes:
-  
-$$
-d_k = \frac{m_k - m_{k-1}}{T}
-$$
-
-- **Goal:** Compute $\mathbb{E}[d_k d_{k-2}]$ in terms of $v, T$.
-
-**2. **Compute $d_k$ and $d_{k-2}$ in terms of $w$:**
-
-First,
-
-$$
-m_k = \frac{w_k + w_{k-1}}{2}
-$$
-
-$$
-m_{k-1} = \frac{w_{k-1} + w_{k-2}}{2}
-$$
-
-So,
-
-$$
-d_k = \frac{m_k - m_{k-1}}{T}
-= \frac{1}{T} \left[ \frac{w_k + w_{k-1}}{2} - \frac{w_{k-1} + w_{k-2}}{2} \right]
-= \frac{1}{T} \cdot \frac{w_k + w_{k-1} - w_{k-1} - w_{k-2}}{2}
-= \frac{1}{2T} (w_k - w_{k-2})
-$$
-
-Similarly,
-
-$$
-d_{k-2} = \frac{1}{2T}(w_{k-2} - w_{k-4})
-$$
-
-**3. **Compute the expectation:**
-
-$$
-\mathbb{E}[d_k d_{k-2}] = \mathbb{E} \left[ \frac{1}{2T}(w_k - w_{k-2}) \cdot \frac{1}{2T}(w_{k-2} - w_{k-4}) \right]
-= \frac{1}{4T^2} \mathbb{E} \left[ (w_k - w_{k-2})(w_{k-2} - w_{k-4}) \right]
-$$
-
-Now expand:
-
-$$
-(w_k - w_{k-2})(w_{k-2} - w_{k-4}) = w_k w_{k-2} - w_k w_{k-4} - w_{k-2}^2 + w_{k-2} w_{k-4}
-$$
-
-Take expectations term by term:
-- $\mathbb{E}[w_k w_{k-2}] = 0$ (because $k \neq k-2$, uncorrelated)
-- $\mathbb{E}[w_k w_{k-4}] = 0$
-- $\mathbb{E}[w_{k-2}^2] = v$
-- $\mathbb{E}[w_{k-2} w_{k-4}] = 0$
-
-So,
-
-$$
-\mathbb{E}[d_k d_{k-2}] = \frac{1}{4T^2} \left( 0 - 0 - v + 0 \right ) = -\frac{v}{4T^2}
-$$
-
-**Final Answer**
-
-$$
-\boxed{
-    \mathbb{E}[d_k d_{k-2}] = -\frac{v}{4T^2}
-}
-$$
-
-**Topic:**
-Noise covariance after an overlapping sensor average
-
-### Q2-537
+### Q2-458
 
 **Question:**
 A linear actuator obeys $\dot x_1=-2x_1+f$, $\dot x_2=-3x_2+f$ and $y=x_1+x_2$. The fault $f$ is an unknown real constant and the initial state is unknown. At one instant the exact output, slope and curvature are $p=y$, $q=\dot y$, and $r=\ddot y$. Eliminate the state and express $f$ solely in terms of $p,q,r$.
@@ -20632,17 +18757,6 @@ Monotone closed-loop step despite a negative residue
 ### Q3-016
 
 **Question:**
-A scalar digital servo iterates $x_{k+1}=x_k-\Delta\lfloor x_k/\Delta+1/2\rfloor$ for $\Delta>0$. A second identical stage is then clocked repeatedly with the same law but an offset reference $r$; its update is $x\mapsto x-\Delta\lfloor(x-r)/\Delta+1/2\rfloor$. Starting from arbitrary $x_0$, alternate the first and second stages forever. Determine exactly which $r$ guarantee a constant trajectory after finitely many updates for every initial state and prove what happens to the other residue classes.
-
-**Correct Answer:**
-Each update preserves $x$ modulo $\Delta$ and picks its unique representative in $I_0=[-\Delta/2,\Delta/2)$ or $I_r=r+I_0$, respectively. After two updates the pattern repeats. A residue settles iff its two representatives coincide, namely iff its $I_0$ representative belongs to $I_r$. Every residue settles exactly when $I_0\subset I_r$, equivalent to $r=0$ as the half-open intervals have equal length. Other residues alternate between distinct representatives, including the exact ties as prescribed by the half-open intervals.
-
-**Topic:**
-Quantizer deadband and boundary tie breaking
-
-### Q3-017
-
-**Question:**
 The normalized continuous-time SISO plant is $P(s)=\frac{4}{s^{2} + 2 s + 4}$. Use causal real-rational transfers, zero initial state and unity negative feedback $u=C(r-y-n)$, $y=P(u+d)$. Signals $r,n,d$ are the command, measurement noise and plant-input disturbance. Set unspecified external inputs to zero. Tracking error means $r-y$. Controller uniqueness is up to equality of transfer functions.
 
 (a) Restrict $C/(1+PC)=1/(1+\tau s)$ to $\tau>0$. Determine exactly the possible values of $M=\int_0^\infty t\,g(t)dt$ for the command impulse response $g$. Prove every claimed value is attained by an internally stabilizing controller.
@@ -20657,7 +18771,7 @@ The normalized continuous-time SISO plant is $P(s)=\frac{4}{s^{2} + 2 s + 4}$. U
 **Topic:**
 Achievable first command moment
 
-### Q3-018
+### Q3-017
 
 **Question:**
 The normalized continuous-time SISO plant is $P(s)=- \frac{s - 1}{\left(s + 1\right)^{2}}$. Use causal real-rational transfers, zero initial state and unity negative feedback $u=C(r-y-n)$, $y=P(u+d)$. Signals $r,n,d$ are the command, measurement noise and plant-input disturbance. Set unspecified external inputs to zero. Tracking error means $r-y$. Controller uniqueness is up to equality of transfer functions.
@@ -20674,7 +18788,7 @@ The normalized continuous-time SISO plant is $P(s)=- \frac{s - 1}{\left(s + 1\ri
 **Topic:**
 Reference prefilter for moment matching
 
-### Q3-019
+### Q3-018
 
 **Question:**
 A tank of constant cross-sectional area $A>0$ obeys $A\dot h=q-b\sqrt h$ for $h>0$, $b>0$. A sensor reports $y=\alpha h$ with $\alpha>0$.
@@ -20687,7 +18801,7 @@ For positive level, $d\sqrt h/dt=-b/(2A)$. The first zero is $2A\sqrt{h_0}/b$. C
 **Topic:**
 Tank with an outlet and a level transducer
 
-### Q3-020
+### Q3-019
 
 **Question:**
 A motor satisfies $L\dot i+Ri+k_e\omega=v$ and $J\dot\omega+b\omega=k_t i-\tau$. All six coefficients are positive; voltage and load torque are independent inputs.
@@ -20700,7 +18814,7 @@ Elimination gives $I/\tau=k_e/[(Ls+R)(Js+b)+k_ek_t]$. A resisting load reduces s
 **Topic:**
 Motor with back electromotive force
 
-### Q3-021
+### Q3-020
 
 **Question:**
 A real discrete autonomous system has $x_{k+1}=Ax_k,y_k=Cx_k$ with state dimension $n$. Let $O_m$ stack $C,CA,\ldots,CA^{m-1}$. Exact outputs start at sample zero.
@@ -20717,7 +18831,7 @@ $$
 **Topic:**
 Observable image and finite data
 
-### Q3-022
+### Q3-021
 
 **Question:**
 A stable strictly proper plant has $G(s)=(s+z)/[(s+a)(s+b)]$ with $0<a<b$ and real $z$. Analyze causal zero-state responses.
@@ -20730,7 +18844,7 @@ Its derivative is $e^{-at}[A+B e^{-(b-a)t}]$. The bracket interpolates between o
 **Topic:**
 Competing real modes in a step response
 
-### Q3-023
+### Q3-022
 
 **Question:**
 A stable strictly proper plant has $G(s)=(s+z)/[(s+a)(s+b)]$ with $0<a<b$ and real $z$. Analyze causal zero-state responses.
@@ -20743,7 +18857,7 @@ The derivative begins at one and ends negative. Its sole zero solves $e^{-(b-a)t
 **Topic:**
 Competing real modes in a step response
 
-### Q3-024
+### Q3-023
 
 **Question:**
 A continuous scalar plant satisfies $\dot x=-ax+bu$ with $a,b>0$. A command is held constant on each interval of duration $T>0$. Set $p=e^{-aT},g=b(1-p)/a$.
@@ -20756,7 +18870,7 @@ The multiplier is $p-gK$. Require $0\le p-gK<1$, hence $(p-1)/g<K\le p/g$. The r
 **Topic:**
 Two-rate hold and a scalar plant
 
-### Q3-025
+### Q3-024
 
 **Question:**
 A stable continuous-time two-state real plant has propagator $F(t)=e^{At}$. In a calibration with $x(0)=(1,0)^T$, an exact state-plane trace (both axes dimensionless, time in seconds) is at $(0,2)$ at $t=1$ and $(-1/4,0)$ at $t=2$. Find every real matrix $A$ consistent with these observations. Does knowing that the initial vertical velocity is positive select a unique generator? Justify completeness without assuming normality.
@@ -20767,7 +18881,7 @@ The semigroup law fixes both columns of $F(1)$ as $(0,2)^T$ and $(-1/8,0)^T$. Th
 **Topic:**
 Continuous generator ambiguity in sampled state-plane calibration
 
-### Q3-026
+### Q3-025
 
 **Question:**
 A nonloading thermal probe measures $y(t)=x(t)+b$ with unknown constant bias. A calibrated heater makes $\dot x=-a x+u$ in normalized units with $a>0$ and time in seconds. On $0<t<1$ the input is zero and on $1<t<2$ it is a known constant $U>0$. A candidate calibration record claims exact values $y(0)=5,y(1)=3,y(2)=4$ and the right-minus-left slope jump at $1$ is $U=3\log2$ units per second. Decide whether the record uniquely determines $a$, and recover every compatible bias and initial state. Prove that the transcendental sample equation has no missed roots.
@@ -20778,7 +18892,7 @@ Put $r=e^{-a}$. Eliminating the bias by differencing gives $1=-2r+U(1-r)/a$, or 
 **Topic:**
 Bias-independent feasibility of switched thermal calibration
 
-### Q3-027
+### Q3-026
 
 **Question:**
 The exact closed-loop step trace of a unity negative-feedback servo is $y(t)=1-(1+2t)e^{-2t}$ for $t\ge0$ in seconds, from rest. Its series controller and plant have forms $C(s)=K(s+z)/s$, $P(s)=1/((s+a)(s+b))$ with positive parameters and $a\le b$. Identify all parameter quadruples, allowing exact cancellation. For each compatible quadruple determine the transfer from an additive disturbance at the plant input to the output. Is the step trace alone enough to predict the disturbance response?
@@ -20789,7 +18903,7 @@ The complementary sensitivity is $T=4/(s+2)^2$, hence the return transfer is $T/
 **Topic:**
 Disturbance-channel ambiguity after closed-loop step identification
 
-### Q3-028
+### Q3-027
 
 **Question:**
 A continuous-time servo has error signal $e(t)=Ae^{-t}+Be^{-2t}+Ce^{-3t}$ in volts, with $t$ in seconds. A signed-error chart gives exact total area zero and exact time-weighted area zero: $\int_0^\infty e(t)\,dt=\int_0^\infty t e(t)\,dt=0$. Its initial ordinate is $1$ volt. Determine the number, direction and exact times of all zero crossings on $t>0$, proving that the two zero-area statements alone would force at least two sign changes for any nonzero continuous exponentially decaying error with finitely many zeros.
@@ -20800,7 +18914,7 @@ The linear equations are $A+B+C=1$, $A+B/2+C/3=0$, $A+B/4+C/9=0$. Solving gives 
 **Topic:**
 Oscillation constraints from signed tracking-error moments
 
-### Q3-029
+### Q3-028
 
 **Question:**
 A cascade of three stable first-order lags has positive time constants and unit DC gain. On a normalized Bode magnitude plot the exact inverse squared magnitudes are $100$ at $1$ rad/s and $8500$ at $2$ rad/s. Independent measurement gives the product of time constants as $6$ seconds cubed. Recover the unordered time constants, or prove the measurements incompatible. Explain whether arbitrary ordering of a feasible triple could change either measurement.
@@ -20811,7 +18925,7 @@ Let $u=\omega^2$. The inverse squared magnitude is $\prod_i(1+u\tau_i^2)=1+e_1u+
 **Topic:**
 Consistency of magnitude samples with a positive lag cascade
 
-### Q3-030
+### Q3-029
 
 **Question:**
 A unity negative-feedback servo has strictly proper plant $P(s)=1/[s(s+1)]$ and proportional gain $K>0$. Its reference is a step with unknown positive amplitude $R$. An exact plot of command torque $u(t)=K(R-y(t))$ from rest shows initial ordinate $12$ and first zero crossing with downward slope at time $t_0>0$. At the first negative minimum the ordinate is $-12e^{-\pi/(2\sqrt{15})}$. Recover $K,R$ and give the predicted $t_0$, proving uniqueness even if an overdamped response was initially possible. Time is in seconds.
@@ -20822,7 +18936,7 @@ The torque is $12$ times the zero-input displacement of $\ddot v+\dot v+Kv=0$ wi
 **Topic:**
 Recovering gain and reference amplitude from control-effort undershoot
 
-### Q3-031
+### Q3-030
 
 **Question:**
 For $\dot x=v,\dot v=u$ starting at $(0,0)$ and ending at $(1,0)$ at time one, an actuator must be silent throughout one interval $[a,a+1/3]$, $0\le a\le2/3$. The scheduler chooses its position and a real square-integrable command. Find all optimal blackout positions minimizing $\int_0^1u^2dt$ and the attained minimum. Prove why moving the blackout either way from an optimum cannot improve the cost.
@@ -20833,7 +18947,7 @@ On the available times $E$, the velocity and position moments are $\int u=0$ and
 **Topic:**
 Optimal location of an actuator blackout
 
-### Q3-032
+### Q3-031
 
 **Question:**
 Two stable SISO plants $P_1=(s+1)/(s+3)$ and $P_2=(s+2)/(s+3)$ may each receive a separate stable proper feedforward controller $F_i$ such that $P_iF_i=M$. Demand real rational strictly proper common $M$ of DC gain one and additionally require that $F_i$ have no poles except at $-4$. Find the least possible McMillan degree of $M$ and characterize all models at that degree. Count poles of $M$ after cancellation.
@@ -20844,7 +18958,7 @@ Because $F_i=M(s+3)/(s+i)$, each plant zero $-1,-2$ must be a zero of $M$. A str
 **Topic:**
 Common reference prefilter for two shifting plant zeros
 
-### Q3-033
+### Q3-032
 
 **Question:**
 A unit mass is acted on by force $u=-k v_n$ held constant over each sampling interval of length $h>0$; $v_n$ is its exact initial velocity on the interval. Find all $k>0$ making the kinetic energy nonincreasing at every instant for every initial velocity. Contrast this with the full range giving strictly decreasing energy between ticks for nonzero tick velocity, proving the boundary behavior.
@@ -20855,7 +18969,7 @@ At elapsed time $\tau$, $v=(1-k\tau)v_n$ and $\dot E=-k(1-k\tau)v_n^2$. Monotoni
 **Topic:**
 Energy dissipated by a sampled velocity damper
 
-### Q3-034
+### Q3-033
 
 **Question:**
 In normalized time a real linear oscillator has unknown decay $\sigma>0$ and angular frequency $\omega>0$. A unit sample interval gives exact eigenvalues $e^{-1}e^{\pm i\pi/3}$. An independent sampler at interval $3/2$ gives an exact unordered eigenvalue pair $\{+ie^{-3/2},-ie^{-3/2}\}$. Find all compatible frequencies and decide whether this additional experiment separates any alias left by the first.
@@ -20866,7 +18980,7 @@ Magnitudes force $\sigma=1$. The first pair requires $\omega=2\pi n\pm\pi/3>0$ f
 **Topic:**
 Dual-rate pole ambiguity from a real modal pair
 
-### Q3-035
+### Q3-034
 
 **Question:**
 A normalized closed-loop error after a command change is $e(t)=4e^{-2t}-3e^{-t}$ for $t\ge0$. For each $0<\delta<1$, determine the least $T$ for which $|e(t)|\le\delta$ for every $t\ge T$. Resolve the tolerance at which a later boundary contact ceases to determine settling.
@@ -20877,7 +18991,7 @@ With $r=e^{-t}$ the parabola $4r^2-3r$ descends from $1$ to $-9/16$ at $r=3/8$ t
 **Topic:**
 Absolute settling after a sign reversal
 
-### Q3-036
+### Q3-035
 
 **Question:**
 A unity negative-feedback loop has loop transfer function
@@ -20950,7 +19064,7 @@ A common mistake is to stop at "the table has a zero, so the system is unstable"
 **Topic:**
 Routh epsilon method, quintic root distribution
 
-### Q3-037
+### Q3-036
 
 **Question:**
 A unity negative-feedback loop has loop transfer function
@@ -21008,7 +19122,7 @@ $$
 **Topic:**
 Root-locus gain for 45-degree dominant poles
 
-### Q3-038
+### Q3-037
 
 **Question:**
 A unity negative-feedback loop has loop transfer function $L(s) = K\,L_0(s)$, where
@@ -21076,7 +19190,7 @@ The closed loop is asymptotically stable if and only if $K>6$.
 **Topic:**
 Nyquist with integrator, negative gain
 
-### Q3-039
+### Q3-038
 
 **Question:**
 A unity negative-feedback loop has loop transfer function $L(s) = k\,P(s)$ with a real gain $k > 0$ and
@@ -21171,7 +19285,7 @@ $$
 **Topic:**
 Conditional stability from Nyquist samples
 
-### Q3-040
+### Q3-039
 
 **Question:**
 A plant has transfer function $P(s) = \dfrac{2}{s(s+3)}$. It is controlled by a proportional controller $C(s) = K$, with $K > 0$, in a standard unity negative-feedback loop. The loop transfer function is $L(s) = C(s)P(s) = K P(s)$.
@@ -21207,7 +19321,7 @@ Here $3/\omega_c \approx 0.590217$, and $\arctan(0.590217) \approx 30.5498^\circ
 **Topic:**
 Velocity-constant gain and phase margin
 
-### Q3-041
+### Q3-040
 
 **Question:**
 Two carts move without friction along a horizontal line. From left to right the arrangement is:
@@ -21265,7 +19379,7 @@ If the opposite convention $z = x_2 - x_1$ were used, the signs of the coupling 
 **Topic:**
 Two-mass system in relative coordinates
 
-### Q3-042
+### Q3-041
 
 **Question:**
 A continuous-time controller $C(s)$ is discretized with sampling period $T = 0.1$ s using the bilinear (Tustin) transformation with frequency prewarping at $\omega_0 = 10$ rad/s:
@@ -21316,7 +19430,7 @@ The notch is warped downward, from 20 to about 16.59 rad/s. It still lies inside
 **Topic:**
 Tustin prewarping: matched and warped frequencies
 
-### Q3-043
+### Q3-042
 
 **Question:**
 A block of mass $m_1 = 2$ kg rests on a fixed, frictionless plane inclined at $\theta = 30^\circ$ to the horizontal. A massless, frictionless pulley is mounted at the top of the incline. A linear spring of stiffness $k = 50$ N/m is attached to the block and lies parallel to the incline. Its other end connects to a massless, inextensible rope. The rope runs up the incline, passes over the pulley, and hangs vertically. A mass $m_2 = 1$ kg is attached to the free end of the rope. The hanging mass moves through a fluid that exerts a viscous force of magnitude $c\,|\dot{x}_2|$ opposing its velocity, with $c = 3$ N·s/m. There is no other friction or damping. Gravity is $g = 9.81$ m/s$^2$. Assume the rope stays taut and the masses never reach the pulley.
@@ -21357,7 +19471,7 @@ $A = \begin{bmatrix} 0 & 1 & 0 & 0 \\ -25 & 0 & 25 & 0 \\ 0 & 0 & 0 & 1 \\ 50 & 
 **Topic:**
 Incline-spring-pulley state-space derivation
 
-### Q3-044
+### Q3-043
 
 **Question:**
 Two identical planar pendulums hang from fixed pivots $O_1$ (left) and $O_2$ (right). The pivots are at the same height and a horizontal distance $d = 0.6$ m apart. Each pendulum is a point mass $m = 0.5$ kg on a massless rigid rod of length $L = 1$ m.
@@ -21429,7 +19543,7 @@ $$
 **Topic:**
 Coupled pendulums linearized state-space model
 
-### Q3-045
+### Q3-044
 
 **Question:**
 A stable linear time-invariant system has the transfer function
@@ -21516,7 +19630,7 @@ $$
 **Topic:**
 Third-order step response peak time/value
 
-### Q3-046
+### Q3-045
 
 **Question:**
 A unit-feedback control loop has plant $P(s) = \dfrac{K}{s(s+a)}$ with unknown constants $K > 0$ and $a > 0$, and controller $C(s) = 1$. The loop uses negative feedback: $u = r - y$, and $Y(s) = P(s)U(s)$. The system starts at rest. A unit step $r(t) = 1$ for $t \geq 0$ is applied.
@@ -21575,7 +19689,7 @@ $$
 **Topic:**
 Second-order overshoot identification and prediction
 
-### Q3-047
+### Q3-046
 
 **Question:**
 Consider the stable, linear time-invariant system with transfer function
@@ -21637,7 +19751,7 @@ The second crossing is at $t_2=\ln(4+\sqrt6)\approx 1.8639$.
 **Topic:**
 Step-response sign changes with RHP zeros
 
-### Q3-048
+### Q3-047
 
 **Question:**
 A plant $P(s) = \dfrac{1}{s(s+1)}$ is controlled by a lead-type controller $C(s) = k\,(s+a)$ with $k = 5$ and $a = 2$. The loop is closed with **unity negative feedback**: $u = C(s)\,(r - y)$, where $r$ is the reference and $y$ the plant output. So the closed-loop transfer function from $r$ to $y$ is $T(s) = \dfrac{L(s)}{1 + L(s)}$ with $L(s) = C(s)P(s)$.
@@ -21660,8 +19774,10 @@ The feedback sign matters here. With positive feedback the denominator would be 
 **Step response of $T$.** We have $Y(s) = \dfrac{5(s+2)}{s\,[(s+3)^2+1]} = \dfrac{1}{s} + \dfrac{As + B}{(s+3)^2+1}$.
 
 Matching coefficients in $5(s+2) = (s^2 + 6s + 10) + s(As + B)$ gives $A = -1$ and $B = -1$. Therefore
-$$Y(s) = \frac{1}{s} - \frac{(s+3) - 2}{(s+3)^2 + 1}
-\quad\Rightarrow\quad y(t) = 1 - e^{-3t}(\cos t - 2\sin t).$$
+$$
+Y(s) = \frac{1}{s} - \frac{(s+3) - 2}{(s+3)^2 + 1}
+\quad\Rightarrow\quad y(t) = 1 - e^{-3t}(\cos t - 2\sin t).
+$$
 
 **Peak.** Differentiating:
 $$
@@ -21687,7 +19803,7 @@ The left-half-plane zero at $-2$ lies close to the poles ($\sigma = 3$). It adds
 **Topic:**
 Zero effect on second-order overshoot
 
-### Q3-049
+### Q3-048
 
 **Question:**
 A unity negative-feedback loop has loop transfer function $L(s) = K\,G(s)$, where
@@ -21756,7 +19872,7 @@ There are no other real-axis breakaway or break-in points.
 **Topic:**
 Root-locus breakaway and break-in points
 
-### Q3-050
+### Q3-049
 
 **Question:**
 A plant has the transfer function
@@ -21819,7 +19935,7 @@ Note that the usual 180° rule would give asymptotes at $\pm60^\circ$ and $180^\
 **Topic:**
 RHP pole count as gain tends to infinity
 
-### Q3-051
+### Q3-050
 
 **Question:**
 Consider the unity negative-feedback loop with loop transfer function
@@ -21869,7 +19985,7 @@ $$
 **Topic:**
 Gain margin with time delay
 
-### Q3-052
+### Q3-051
 
 **Question:**
 A unity negative-feedback loop has the plant
@@ -21945,7 +20061,7 @@ Cross-check with the Routh test: the characteristic polynomial $s^3 + 9s^2 + 23s
 **Topic:**
 Proportional gain for 45° phase margin
 
-### Q3-053
+### Q3-052
 
 **Question:**
 A unity negative-feedback loop has loop transfer function
@@ -22013,7 +20129,7 @@ For comparison, $|T(0)| = 1$, so this is a genuine resonance.
 **Topic:**
 Resonant peak of third-order closed loop
 
-### Q3-054
+### Q3-053
 
 **Question:**
 Consider the single-input, single-output linear system $\dot x = Ax + Bu$, $y = Cx$ with state $x \in \mathbb{R}^4$, written in block upper-triangular form
@@ -22077,7 +20193,7 @@ Final result:
 **Topic:**
 PBH controllability and observability of eigenvalues
 
-### Q3-055
+### Q3-054
 
 **Question:**
 A plant has the transfer function
@@ -22142,7 +20258,7 @@ $$
 **Topic:**
 Filtered PID pole placement, first-order plant
 
-### Q3-056
+### Q3-055
 
 **Question:**
 A first-order plant has the scalar state equation
@@ -22251,7 +20367,7 @@ Final results:
 **Topic:**
 Integral state feedback, load disturbance peak
 
-### Q3-057
+### Q3-056
 
 **Question:**
 A continuous-time plant has transfer function $G(s) = \dfrac{4}{s(s+1)}$. It is controlled by a computer with sampling period $T = 0.5$ s. A zero-order hold (ZOH) applies the control and an ideal sampler measures the output. The discrete-time proportional controller is $u[k] = K\,(r[k] - y[k])$ with $K > 0$. Negative unity feedback is used, and there are no other delays.
@@ -22321,7 +20437,7 @@ At this gain the poles are $z \approx 0.7673 \pm 0.2803j$. Here $\rho = 0.81693$
 **Topic:**
 Discrete P gain for equivalent damping
 
-### Q3-058
+### Q3-057
 
 **Question:**
 A continuous-time plant has transfer function
@@ -22385,14 +20501,17 @@ The common mistakes would give $K_d = 2$ (the DC gain) or $K_d = 4$ (the continu
 
 **Final result.**
 
-(a) $$G_d(z) = \frac{(1-e^{-0.5})(1-e^{-2})}{1-e^{-1}}\cdot\frac{(z+1)(z-e^{-1})}{(z-e^{-0.5})(z-e^{-2})}$$
+(a)
+$$
+G_d(z) = \frac{(1-e^{-0.5})(1-e^{-2})}{1-e^{-1}}\cdot\frac{(z+1)(z-e^{-1})}{(z-e^{-0.5})(z-e^{-2})}
+$$
 
 (b) $K_d \approx 0.5382$
 
 **Topic:**
 Matched pole-zero discretization gain
 
-### Q3-059
+### Q3-058
 
 **Question:**
 Consider a unity negative-feedback loop with nominal plant and static controller
@@ -22456,106 +20575,7 @@ The left endpoint $0$ is excluded because $\gamma>0$ is required. The right endp
 **Topic:**
 Small-gain bound, additive uncertainty, endpoint inclusion
 
-### Q3-060
-
-**Question:**
-A plant has transfer function
-
-$$
-G(s) = \frac{8s}{(s+1)^4}
-$$
-
-with input $u$ and output $y$. It is connected to an ideal relay of output level $d = 2$ in a loop with reference $r = 0$.
-
-**Sign convention (read carefully).** The sensor and relay introduce no sign inversion anywhere in the loop. The relay acts directly on the plant output:
-
-$$
-u(t) = +d\,\operatorname{sgn}\big(y(t)\big),
-$$
-
-where $\operatorname{sgn}(y) = +1$ for $y > 0$ and $-1$ for $y < 0$. There is no summing junction with a minus sign. In other words, this is positive feedback through the relay.
-
-Use the describing-function method:
-
-- The ideal relay is replaced by its describing function $N(a) = \dfrac{4d}{\pi a}$, where $a > 0$ is the amplitude of the sinusoid $y(t) \approx a\sin(\omega t)$ at the relay input.
-- A predicted limit cycle $(\omega_0, a_0)$ with $\omega_0 > 0$ must satisfy harmonic balance *for the loop exactly as stated above*.
-- A predicted limit cycle is called **stable** if two conditions hold when the relay is replaced by the constant gain $N(a)$:
-  - for $a$ slightly larger than $a_0$, the resulting linear closed loop is asymptotically stable;
-  - for $a$ slightly smaller than $a_0$, the resulting linear closed loop is unstable.
-
-(a) Find all frequencies $\omega_0 > 0$ in rad/s and the corresponding amplitudes $a_0$ at which the describing-function method predicts an oscillation. Give each as an exact closed-form expression.
-
-(b) For each predicted oscillation, state whether it is a stable limit cycle according to the definition above.
-
-**Correct Answer:**
-**Harmonic balance for this loop.** With $y = a\sin\omega t$, the first harmonic of $u$ is $N(a)\,y$ with no sign change. Around the loop, $y = G(j\omega)\,N(a)\,y$, so
-
-$$
-1 - N(a)\,G(j\omega) = 0 \quad\Longleftrightarrow\quad G(j\omega) = \frac{1}{N(a)} = \frac{\pi a}{4d}.
-$$
-
-The right-hand side is real and positive. We therefore need crossings of the **positive** real axis by $G(j\omega)$. This is not the usual negative-real-axis crossing used for negative feedback.
-
-**Phase condition.** The phase of $G$ is
-
-$$
-\arg G(j\omega) = 90^\circ - 4\arctan\omega.
-$$
-
-For $\omega > 0$ this decreases monotonically from $90^\circ$ to $-270^\circ$. It equals $0^\circ$ (mod $360^\circ$) only when $\arctan\omega = 22.5^\circ$. Hence there is exactly one crossing:
-
-$$
-\omega_0 = \tan 22.5^\circ = \sqrt2 - 1 \approx 0.4142 \text{ rad/s}.
-$$
-
-(For comparison, negative feedback would instead select the $-180^\circ$ crossing at $\omega = \sqrt2 + 1$.)
-
-**Magnitude condition.** At $\omega_0$:
-
-- $1 + \omega_0^2 = 1/\cos^2 22.5^\circ = \dfrac{4}{2+\sqrt2}$
-- $(1+\omega_0^2)^2 = \dfrac{16}{6+4\sqrt2}$
-
-So
-
-$$
-G(j\omega_0) = \frac{8(\sqrt2-1)(6+4\sqrt2)}{16} = \frac{8(2+2\sqrt2)}{16} = 1+\sqrt2.
-$$
-
-Setting $1+\sqrt2 = \dfrac{\pi a_0}{4d} = \dfrac{\pi a_0}{8}$ gives
-
-$$
-a_0 = \frac{8(1+\sqrt2)}{\pi} \approx 6.148.
-$$
-
-**Stability.** Replace the relay by the gain $N > 0$ and let $g = NK = 8N$. The closed-loop characteristic polynomial is
-
-$$
-(s+1)^4 - g\,s = s^4 + 4s^3 + 6s^2 + (4-g)s + 1.
-$$
-
-The Routh array has first-column entries $1,\ 4,\ \tfrac{20+g}{4},\ 4 - g - \tfrac{64}{20+g},\ 1$. With $g > 0$, all of these are positive if and only if
-
-$$
-(20+g)(4-g) > 64 \iff g^2 + 16g - 64 < 0 \iff g < 8(\sqrt2-1).
-$$
-
-The critical gain $g = 8(\sqrt2-1)$ corresponds to $N = \sqrt2-1 = 1/(1+\sqrt2)$, which is exactly $N(a_0)$. This is consistent with the harmonic-balance result.
-
-- If $a > a_0$, then $N < N(a_0)$, so $g < 8(\sqrt2-1)$ and the loop is asymptotically stable.
-- If $a < a_0$, then $N > N(a_0)$ and the loop is unstable.
-
-The predicted limit cycle is therefore stable.
-
-**Final result.**
-
-(a) There is exactly one predicted oscillation: $\omega_0 = \sqrt2 - 1$ rad/s with amplitude $a_0 = \dfrac{8(1+\sqrt2)}{\pi}$ (≈ 0.4142 rad/s and ≈ 6.148).
-
-(b) It is a stable limit cycle.
-
-**Topic:**
-Relay describing function, positive-feedback limit cycle
-
-### Q3-061
+### Q3-059
 
 **Question:**
 A unity negative-feedback loop has open-loop transfer function
@@ -22610,7 +20630,7 @@ Final result:
 **Topic:**
 Root locus departure angle, complex pole
 
-### Q3-062
+### Q3-060
 
 **Question:**
 A plant is controlled by a computer with sampling period $h = 0.1$ s. The control signal is applied through a zero-order hold, so $u(t) = u(k)$ for $kh \leq t < (k+1)h$, and the output is sampled as $y(k) = y(kh)$.
@@ -22718,7 +20738,7 @@ The control stays at $u(k) = 7/20$ for all $k \geq 3$. This equals $A(1)/B'(1)$,
 **Topic:**
 Ripple-free deadbeat control with delay
 
-### Q3-063
+### Q3-061
 
 **Question:**
 A unity-gain negative-feedback loop has loop transfer function

@@ -36,5 +36,7 @@ api_reasoning_effort: high
 # Models that reviewed the whole submitted set (2026-12-04 final checks,
 # q2/reviews/openai_full_2026-12-04/final); disclosed by tools/submission.py.
 set_reviewers:
-  - model: GPT-5.4 (OpenAI API, reasoning high; well-formedness and answer audit of the final set, official diversity prompt)
+  - model: GPT-5.4 (OpenAI API, reasoning high; well-formedness, answer and course-scope audit of the final set, official diversity prompt)
     version: gpt-5.4-2026-03-05
+  - model: Claude Opus 5.5 (claude -p; official diversity prompt on the final set)
+    version: claude-opus-5-5

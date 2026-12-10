@@ -25,5 +25,5 @@ baseline_versions:
 # Models that reviewed the whole submitted set (final checks 2026-12-08 and 2026-12-09,
 # q3/reviews/final_2026-12-0*); disclosed by tools/submission.py.
 set_reviewers:
-  - model: GPT-5.4 (OpenAI API, reasoning high; well-formedness audit, neutral adjudication, official diversity prompt)
+  - model: GPT-5.4 (OpenAI API, reasoning high; well-formedness and course-scope audit, neutral adjudication, official diversity prompt)
     version: gpt-5.4-2026-03-05

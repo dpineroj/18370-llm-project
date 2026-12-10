@@ -11,13 +11,13 @@ off for every malformed question.
 
 ![How the whole system fits together: course inputs, the three pipelines, shared machinery and the submission build](docs/pipeline/overview.svg)
 
-## Final submission (December 9, 2026)
+## Final submission (December 9, 2026, revised)
 
 | Part | Task | Submitted | Course threshold |
 |---|---|---|---|
 | **Q1** Model as solver (25 pts) | Answer the assigned problem set | **147 / 147** answers, all verified | 80 |
-| **Q2** Model as student (30 pts) | Our questions with a model's correct, single-shot answer | **537** question–answer pairs | 60 |
-| **Q3** Model as adversary (45 pts) | Well-formed questions the baseline model answers wrongly | **63** questions | 30 |
+| **Q2** Model as student (30 pts) | Our questions with a model's correct, single-shot answer | **458** question–answer pairs | 60 |
+| **Q3** Model as adversary (45 pts) | Well-formed questions the baseline model answers wrongly | **61** questions | 30 |
 
 The submitted file is [`submission_claude_fc.md`](submission_claude_fc.md).
 Pre-submission checks on that exact file:
@@ -25,9 +25,14 @@ Pre-submission checks on that exact file:
 - **Format:** template headings and field labels intact, all IDs unique and in order,
   no images or links. All three validators report 0 errors (Q1 147 records,
   Q2 632, Q3 290).
-- **Diversity (official course prompt):** Q2 PASS. Q3 PASS in 2 of 3 runs; the
-  failing run tripped the rule capping one difficulty label, which is the set's
-  weakest point.
+- **Course scope (criterion (a)):** every Q2 and Q3 question was checked against the
+  class syllabus, the official topic list and the assigned problem set
+  ([`config/scope_audit_2026-12-09/`](config/scope_audit_2026-12-09/decision.md)).
+  44 Q2 and 2 Q3 questions on untaught topics (mostly nonlinear and time-varying
+  systems) were withdrawn, then 35 easy numeric Q2 questions to keep the task-type mix
+  balanced.
+- **Diversity (official course prompt):** Q2 PASS in 2 of 2 runs on the final 458
+  (Claude Opus 5.5; GPT-5.4 credits had run out). Q3 PASS in 2 of 3 GPT-5.4 runs; the failing run found too many near-duplicate Nyquist-table questions.
 - **Well-formedness:** an independent GPT-5.4 audit passed every Q2 question. For
   Q3 it flagged 9 of 66. Neutral adjudication withdrew one and completed one
   answer key; the rest stood.
@@ -96,8 +101,8 @@ created only if the two agree on 20 variants. It is then frozen, reviewed (red
 team plus blind solve), sent **once** in a fresh conversation, and graded against
 the verified reference answer. The reply is stored verbatim in `q2/raw/`.
 
-The 537 accepted answers came from Claude Sonnet 5.5 (253), gpt-6.2-astra (191),
-GPT-6.2 Sol (81) and GPT-4.1 (12). New candidates were screened with the official
+The 458 accepted answers came from Claude Sonnet 5.5 (230), gpt-6.2-astra (156),
+GPT-6.2 Sol (63) and GPT-4.1 (9). New candidates were screened with the official
 diversity prompt before acceptance, so no topic or difficulty label could take
 over the set.
 
@@ -113,12 +118,12 @@ question qualified when the stand-in was wrong on at least 2 of 3 tries. Every
 qualifier then went through the same review as Q2: red team, blind solve by a
 stronger model, and an independent check script for the reference answer.
 
-The final 63 come from two sources:
+The final 61 come from two sources:
 
 | Source | Count | Where |
 |---|---|---|
 | Generator-based questions (original pipeline, [diagram](docs/pipeline/q3.svg)) | 9 | `q3/items/` |
-| Hard-question bank and targeted authoring rounds 2–4 | 54 | `q3/proof_bank/`, `q3/round2..4/` |
+| Hard-question bank and targeted authoring rounds 2–4 | 52 | `q3/proof_bank/`, `q3/round2..4/` |
 
 Selection and hash pins: `q3/proof_bank/submission_selection.json`. Final checks:
 `q3/reviews/final_2026-12-09/SUMMARY.md`.
