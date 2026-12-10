@@ -33,3 +33,6 @@ verify/**/plots/
 
 # Send receipts (local paths, session ids); kept on disk, purged from history on master 2026-12-03
 logs/
+
+# Personal notes, kept local
+submission_details.md

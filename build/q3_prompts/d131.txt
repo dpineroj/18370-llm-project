@@ -1,1 +1,0 @@
-The plant $P(s)=\dfrac{1}{s+1}$ (time in seconds) is driven through a zero-order hold and sampled every $T=0.1$ s. A discrete proportional controller $u[k]=K\,e[k]$ with $e[k]=r[k]-y[k]$ closes the loop. Find the gain $K$ that places the closed-loop pole at $z=0.4$. Give $K$ as an exact expression.

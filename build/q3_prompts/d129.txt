@@ -1,1 +1,0 @@
-Claim: replacing the proportional controller $C(s)=k_{p}$ by $C(s)=k_{p}+k_{d}s$ (same $k_{p}>0$, with $k_{d}>0$) in a stable unity-feedback loop around $P(s)=\dfrac{6}{s(s+1)}$ leaves the steady-state error to a unit ramp unchanged, provided the loop remains stable. Is the claim true or false? Answer true or false.
