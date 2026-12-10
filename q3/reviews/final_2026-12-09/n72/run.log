@@ -1,0 +1,95 @@
+div1: done (gpt-5.4-2026-03-05, finish stop)
+== div1
+VERDICT: FAIL
+
+COUNTS
+  N = 72
+  Axis A: A6=16, A3=13, A9=11, A1=8, A7=7, A8=6, A5=4, A2=3, A10=3, A4=1
+  Axis B: B2=24, B1=19, B4=17, B5=9, B3=3
+  Axis C: C3=49, C2=22, C1=1
+  Axis D: D1=46, D3=16, D2=8, D4=2
+
+RULES
+  R1 PASS — 10 distinct Axis A labels
+  R2 PASS — 16/72 = 22.22%
+  R3 PASS — 24/72 = 33.33%
+  R4 FAIL — most common Axis C share = 49/72 = 68.06%; C3 share = 49/72 = 68.06%
+  R5 PASS — 4 distinct Axis D labels
+  R6 FAIL — 8/72 = 11.11% in near-duplicate clusters; largest cluster size = 3
+
+NEAR-DUPLICATE CLUSTERS
+  1, 2, 7
+  all ask for the continuous-time Nyquist closed-loop RHP pole count Z from a tabulated locus of L(jω)
+
+  3, 63
+  both ask for the log-sensitivity integral ∫_0^∞ ln|S(jω)| dω for a unity-feedback loop
+
+  38, 39, 69
+  all ask for closed-loop stability / Z over gain intervals using Nyquist as the gain varies
+
+WHAT TO ADD
+div3: done (gpt-5.4-2026-03-05, finish stop)
+wf_new: done (gpt-5.4-2026-03-05, finish stop)
+div2: done (gpt-5.4-2026-03-05, finish stop)
+== div2
+VERDICT: FAIL
+
+COUNTS
+  N = 72
+  Axis A: A6=18, A3=14, A9=11, A1=7, A7=7, A8=7, A5=4, A2=2, A4=1, A10=1
+  Axis B: B1=22, B2=19, B4=16, B5=10, B3=5
+  Axis C: C3=42, C2=29, C1=1
+  Axis D: D1=46, D3=14, D2=6, D4=6
+
+RULES
+  R1 PASS — 10 distinct Axis A labels
+  R2 PASS — 18/72 = 25.0%
+  R3 PASS — 22/72 = 30.6%
+  R4 PASS — most common Axis C share = 42/72 = 58.3%; C3 share = 42/72 = 58.3%
+  R5 PASS — 4 distinct Axis D labels
+  R6 FAIL — 8/72 = 11.1% in near-duplicate clusters; largest cluster size = 3
+
+NEAR-DUPLICATE CLUSTERS
+  1, 2, 7
+    same A6/B1 template: continuous-time Nyquist-table problem asking for Z, the number of closed-loop poles in the open right half-plane
+  3, 63
+    same A6/B1 template: exact evaluation of the sensitivity integral involving ln|S(jω)|
+  38, 39, 69
+    same A6/B4 template: Nyquist-based determination of stability/gain intervals in K together with Z or N/Z by interval
+
+WHAT TO ADD
+  Add about 8 new questions that are not Nyquist-counting, Nyquist gain-range, or sensitivity-integral variants; this is enough to bring the clustered-share down to 10% or less if the new questions are all unique.
+  Aim those additions at underused topics: about 2 in A2, about 2 split across A4 and A5, about 2 in A7/A8, and about 2 in A10 or other clearly non-A6 areas.
+== div3
+VERDICT: PASS
+
+COUNTS
+  N = 72
+  Axis A: A6=15, A3=14, A9=12, A1=8, A7=7, A8=6, A5=4, A10=3, A2=2, A4=1
+  Axis B: B1=18, B2=18, B4=17, B5=10, B3=9
+  Axis C: C3=43, C2=28, C1=1
+  Axis D: D1=45, D3=11, D4=9, D2=7
+
+RULES
+  R1 PASS — 10 distinct Axis A labels
+  R2 PASS — 15/72 = 20.83%
+  R3 PASS — 18/72 = 25.00%
+  R4 PASS — most common Axis C label = 43/72 = 59.72%; C3 = 43/72 = 59.72%
+  R5 PASS — 4 distinct Axis D labels
+  R6 PASS — 6/72 = 8.33% in near-duplicate clusters; largest cluster size = 3
+
+NEAR-DUPLICATE CLUSTERS
+  1, 2, 7
+  continuous-time Nyquist-table questions asking for Z, the number of closed-loop poles in the open right half-plane
+  38, 39, 69
+  Nyquist gain-sweep questions asking for piecewise closed-loop stability / Z as a function of real gain K
+== wf_new
+Q3-064: NONE
+Q3-065: NONE
+Q3-066: NONE
+Q3-067: NONE
+Q3-068: NONE
+Q3-069: NONE
+Q3-070: NONE
+Q3-071: NONE
+Q3-072: NONE

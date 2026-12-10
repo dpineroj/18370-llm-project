@@ -1365,9 +1365,9 @@
     }
   ],
   "extra_banks": {
-    "q3/round2/questions.md": "5bddd6a93bc010efbde3bff2ed6be8ee8bd467cde312e6dc0256ad123d9f4643",
-    "q3/round3/questions.md": "f5d66e1326752a9e339a1ea3c03bdb21b72a50f2f257c54b18f2f888b1beb1af",
-    "q3/round4/questions.md": "a8849b7613492bba135a3176bfbe6bfd28b5f8990403fc31d0daa3ee8f161631"
+    "q3/round2/questions.md": "b7156030f290fd8cd87ff490b4ea25e4231013e8b098f69ad8b8ef9b8dd2721d",
+    "q3/round3/questions.md": "2cd791fae852783584ae5f37c516c9d38ce8320169f4a23b9156fcbc31aeabdb",
+    "q3/round4/questions.md": "6da3d06c22ebeb45cb161cef4c4e2d9eb5fffc8553aebb900236b3759a94b2fe"
   },
   "withdrawn": [
     {
@@ -1560,5 +1560,9 @@
       "date": "2026-12-09",
       "reason": "last-digit miss (does not count toward threshold) dropped to keep the official B1 share under 35% (R3) after Q3-628 was withdrawn"
     }
+  ],
+  "withdrawn_notes": [
+    "R5-036 not added (2026-12-09 evening): official diversity runs on the 72-set placed it in a near-duplicate cluster with Q3-038/Q3-039 (Nyquist gain sweep), pushing R6 over 10%.",
+    "Round 5 not added (2026-12-09 evening): official diversity 3 runs each: 63-set 2/3 PASS, 72-set 1/3, 71-set 1/3. The 71-entry selection is kept at q3/round5/submission_selection_71.json."
   ]
 }

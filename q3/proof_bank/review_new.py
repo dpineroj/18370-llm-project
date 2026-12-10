@@ -12,6 +12,7 @@ Usage: review_new.py [--bank FILE --out DIR] Q3-045 Q3-046 ...
 """
 
 import importlib.util
+import os
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -76,7 +77,7 @@ def main():
         except Exception as exc:  # noqa: BLE001 - one failure must not stop the rest
             return bid, f"ERROR {exc}", ""
 
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(int(os.environ.get("REVIEW_WORKERS", "4"))) as pool:
         for bid, red, judge in pool.map(safe, args):
             blind = "blind agrees" if judge.startswith("SOLVED") else f"BLIND: {judge[:90]}"
             print(f"{bid}: {red[:120]} | {blind}", flush=True)

@@ -5,11 +5,15 @@
 **Question:**
 A unity negative-feedback loop has loop transfer function
 
-$$L(s) = \frac{K}{s\,(s^2 + 5s + 6)},$$
+$$
+L(s) = \frac{K}{s\,(s^2 + 5s + 6)},
+$$
 
 where the gain $K$ is a real number that may be positive, zero or negative. The closed-loop characteristic polynomial is therefore
 
-$$p(s) = s^3 + 5s^2 + 6s + K.$$
+$$
+p(s) = s^3 + 5s^2 + 6s + K.
+$$
 
 Use these definitions:
 
@@ -62,7 +66,7 @@ This gives exactly two candidates.
 
 No other $K$ places a root on the imaginary axis, so no other $K$ is marginally stable.
 
-**Final result:**
+Final result:
 
 (a) The loop is asymptotically stable if and only if $K \in (0, 30)$. Both endpoints are excluded.
 
@@ -93,7 +97,9 @@ Consider all integer pairs $(a, K)$ with $-3 \leq a \leq 8$ and $-5 \leq K \leq 
 
 The closed-loop poles satisfy $1 + P(s)C(s) = 0$. Multiplying through by $s(s+1)(s+3)$ gives:
 
-$$p(s) = s(s+1)(s+3) + K(s+a) = s^3 + 4s^2 + (K+3)s + Ka.$$
+$$
+p(s) = s(s+1)(s+3) + K(s+a) = s^3 + 4s^2 + (K+3)s + Ka.
+$$
 
 **(b) Hurwitz conditions.**
 
@@ -141,7 +147,9 @@ Integer stability region for PI-controlled plant
 **Question:**
 A discrete-time plant has the transfer function
 
-$$G(z) = \frac{z + 0.5}{z^2 - z + 0.5}.$$
+$$
+G(z) = \frac{z + 0.5}{z^2 - z + 0.5}.
+$$
 
 It is controlled by a static gain $K \in \mathbb{R}$ (which may be positive or negative) in a unity negative-feedback loop: $u[k] = K\,(r[k] - y[k])$, where $Y(z) = G(z)U(z)$. The closed loop is called asymptotically stable if every closed-loop pole satisfies $|z| < 1$ strictly. A pole with $|z| = 1$ does not count as asymptotically stable.
 
@@ -154,7 +162,9 @@ It is controlled by a static gain $K \in \mathbb{R}$ (which may be positive or n
 **Correct Answer:**
 **(a) Characteristic polynomial.** With negative feedback, the closed-loop poles are the roots of $1 + K G(z) = 0$:
 
-$$z^2 - z + 0.5 + K(z + 0.5) = z^2 + (K-1)\,z + (0.5 + 0.5K).$$
+$$
+z^2 - z + 0.5 + K(z + 0.5) = z^2 + (K-1)\,z + (0.5 + 0.5K).
+$$
 
 So $P(z) = z^2 + a_1 z + a_0$, with $a_1 = K - 1$ and $a_0 = 0.5 + 0.5K$.
 
@@ -183,11 +193,15 @@ Jury test, second-order discrete gain range
 **Question:**
 Consider the standard unity-feedback loop with a load disturbance $d$ entering at the process input and measurement noise $n$ added to the process output. The signals satisfy
 
-$$y = P(s)\,\big(u + d\big), \qquad u = -C(s)\,\big(y + n\big),$$
+$$
+y = P(s)\,\big(u + d\big), \qquad u = -C(s)\,\big(y + n\big),
+$$
 
 where $y$ is the process output, $u$ is the controller output, and the reference is zero. The process and controller are
 
-$$P(s) = \frac{s-2}{(s-1)(s+3)}, \qquad C(s) = \frac{6\,(s-1)}{(s-2)(s+5)}.$$
+$$
+P(s) = \frac{s-2}{(s-1)(s+3)}, \qquad C(s) = \frac{6\,(s-1)}{(s-2)(s+5)}.
+$$
 
 For signals $a$ and $b$, define $G_{ab}(s)$ as the closed-loop transfer function from input $b$ to output $a$, with the other external input set to zero. This gives the four transfer functions $G_{yd}$, $G_{yn}$, $G_{ud}$ and $G_{un}$. Note that $G_{ud}$ is the transfer function from the load disturbance to the **controller output** $u$, not from the noise.
 
@@ -204,15 +218,21 @@ The loop is **internally stable** if all four transfer functions $G_{yd}, G_{yn}
 
 Substitute $u = -C(y+n)$ into $y = P(u+d)$:
 
-$$y = -PC\,y - PC\,n + P\,d,$$
+$$
+y = -PC\,y - PC\,n + P\,d,
+$$
 
 so
 
-$$y = PS\,d - T\,n.$$
+$$
+y = PS\,d - T\,n.
+$$
 
 Then
 
-$$u = -C(y+n) = -CPS\,d - CS\,n = -T\,d - CS\,n.$$
+$$
+u = -C(y+n) = -CPS\,d - CS\,n = -T\,d - CS\,n.
+$$
 
 This gives:
 - $G_{yd} = PS$
@@ -222,11 +242,15 @@ This gives:
 
 **Loop transfer function.** In $L = PC$, the factors $(s-1)$ and $(s-2)$ cancel:
 
-$$L = \frac{6}{(s+3)(s+5)}.$$
+$$
+L = \frac{6}{(s+3)(s+5)}.
+$$
 
 Then
 
-$$1 + L = \frac{s^2 + 8s + 21}{(s+3)(s+5)}.$$
+$$
+1 + L = \frac{s^2 + 8s + 21}{(s+3)(s+5)}.
+$$
 
 The roots of $s^2 + 8s + 21$ are $-4 \pm j\sqrt5$, which are stable.
 
@@ -240,9 +264,11 @@ The roots of $s^2 + 8s + 21$ are $-4 \pm j\sqrt5$, which are stable.
 
 The full closed-loop characteristic polynomial is
 
-$$(s-1)(s-2)(s^2+8s+21).$$
+$$
+(s-1)(s-2)(s^2+8s+21).
+$$
 
-**Final result:**
+Final result:
 
 (a)
 - $G_{yd}$: $\{1\}$
@@ -280,20 +306,24 @@ $p(s) = s^5 + 3s^4 + 2s^3 + 6s^2 + 6s + 9$.
 
 **(b) Routh table.**
 
-```
-s^5 :  1                 2      6
-s^4 :  3                 6      9
-s^3 :  (3*2-1*6)/3 = 0   (3*6-1*9)/3 = 3
-```
+$$
+\begin{array}{l|ll}
+s^5 & 1 & 2 \quad 6 \\
+s^4 & 3 & 6 \quad 9 \\
+s^3 & \dfrac{3\cdot 2-1\cdot 6}{3} = 0 & \dfrac{3\cdot 6-1\cdot 9}{3} = 3
+\end{array}
+$$
 
 The $s^3$ row is $[0,\ 3]$. Only its first entry is zero, so this is not a zero row. Replace the 0 with $\epsilon$:
 
-```
-s^3 :  eps                         3
-s^2 :  (6*eps - 3*3)/eps = 6 - 9/eps     9
-s^1 :  3 - 9*eps/(6 - 9/eps) = 3 - 9*eps^2/(6*eps - 9)
-s^0 :  9
-```
+$$
+\begin{array}{l|ll}
+s^3 & \epsilon & 3 \\
+s^2 & \dfrac{6\epsilon - 3\cdot 3}{\epsilon} = 6 - \dfrac{9}{\epsilon} & 9 \\
+s^1 & 3 - \dfrac{9\epsilon}{6 - 9/\epsilon} = 3 - \dfrac{9\epsilon^2}{6\epsilon - 9} & \\
+s^0 & 9 &
+\end{array}
+$$
 
 Take the limit $\epsilon \to 0^+$:
 - The $s^2$ entry $6 - 9/\epsilon \to -\infty$, so it is negative.
@@ -329,7 +359,9 @@ Routh epsilon method, quintic root distribution
 **Question:**
 Consider the characteristic polynomial
 
-$$p(s) = s^6 + 2s^5 + 8s^4 + 6s^3 + 11s^2 - 8s - 20.$$
+$$
+p(s) = s^6 + 2s^5 + 8s^4 + 6s^3 + 11s^2 - 8s - 20.
+$$
 
 (a) Construct the Routh array for $p(s)$. An entire row of zeros will appear. Identify the row where this happens, form the auxiliary polynomial from the row above it, and continue the array by replacing the zero row with the coefficients of the derivative of the auxiliary polynomial. Give the complete first column of the array.
 
@@ -364,7 +396,9 @@ The $s^3$ row is therefore an entire zero row.
 
 The auxiliary polynomial comes from the $s^4$ row:
 
-$$A(s) = 5s^4 + 15s^2 - 20 = 5(s^4 + 3s^2 - 4).$$
+$$
+A(s) = 5s^4 + 15s^2 - 20 = 5(s^4 + 3s^2 - 4).
+$$
 
 Its derivative is $A'(s) = 20s^3 + 30s$. The $s^3$ row is replaced by $20,\ 30$.
 
@@ -380,7 +414,9 @@ There is exactly one sign change, from $250/3$ to $-20$.
 
 **(b)** Factor the auxiliary polynomial:
 
-$$s^4 + 3s^2 - 4 = (s^2 + 4)(s^2 - 1).$$
+$$
+s^4 + 3s^2 - 4 = (s^2 + 4)(s^2 - 1).
+$$
 
 Its roots are $\pm 2j$ and $\pm 1$. They are roots of $p(s)$ as well, because $A$ divides $p$. Only $\pm 2j$ lie on the imaginary axis.
 
@@ -388,7 +424,9 @@ The set of imaginary-axis roots is $\{2j, -2j\}$.
 
 **(c)** Divide $p$ by the auxiliary factor:
 
-$$p(s) = (s^4 + 3s^2 - 4)(s^2 + 2s + 5).$$
+$$
+p(s) = (s^4 + 3s^2 - 4)(s^2 + 2s + 5).
+$$
 
 The quadratic factor has roots $-1 \pm 2j$, both in the LHP.
 
@@ -398,7 +436,7 @@ This agrees with the Routh array in two ways:
 - The single sign change in the first column gives one RHP root.
 - The symmetric roots of $A(s)$ are one RHP, one LHP and two imaginary-axis roots.
 
-**Final result:**
+Final result:
 - Imaginary-axis roots: $\{2j, -2j\}$
 - Counts (RHP, imaginary axis, LHP) = **(1, 2, 3)**
 - First column: $1, 2, 5, 20, 15/2, 250/3, -20$
@@ -411,7 +449,9 @@ Routh array with zero row
 **Question:**
 Consider the scalar linear delay-differential equation
 
-$$\dot{x}(t) = -a\,x(t-\tau), \qquad a = 2,$$
+$$
+\dot{x}(t) = -a\,x(t-\tau), \qquad a = 2,
+$$
 
 where the delay satisfies $\tau \geq 0$. For $\tau > 0$ the initial data is an arbitrary continuous function $\phi$ on $[-\tau, 0]$ with $x(t)=\phi(t)$ there. For $\tau = 0$ the equation is the ordinary differential equation $\dot{x} = -2x$.
 
@@ -434,10 +474,14 @@ Definitions:
 - Imaginary part: $\omega = a\sin\omega\tau$.
 
 Since $\omega>0$, this forces $\sin\omega\tau = 1$, so $\omega = a = 2$ and $\omega\tau = \pi/2 + 2k\pi$. The smallest positive crossing delay is
-$$\tau^\star = \frac{\pi}{2a} = \frac{\pi}{4}.$$
+$$
+\tau^\star = \frac{\pi}{2a} = \frac{\pi}{4}.
+$$
 
 **Crossing direction.** Differentiate implicitly. Using $a e^{-s\tau} = -s$,
-$$\frac{ds}{d\tau} = \frac{-a s e^{-s\tau}}{-(1 - a\tau e^{-s\tau})}\;\Rightarrow\; \frac{ds}{d\tau} = \frac{-s^2}{1+\tau s}.$$
+$$
+\frac{ds}{d\tau} = \frac{-a s e^{-s\tau}}{-(1 - a\tau e^{-s\tau})}\;\Rightarrow\; \frac{ds}{d\tau} = \frac{-s^2}{1+\tau s}.
+$$
 At $s=j\omega$ this is $\dfrac{\omega^2}{1+j\omega\tau}$, whose real part is $\dfrac{\omega^2}{1+\omega^2\tau^2}>0$. So roots cross from left to right, at this and every later crossing.
 
 Consequences:
@@ -447,7 +491,9 @@ Consequences:
 **Boundary $\tau=\pi/4$.**
 - The roots $s=\pm 2j$ are simple, because $1+\tau s \neq 0$. All other roots have $\operatorname{Re}s<0$, so every solution stays bounded.
 - However, $x(t)=\sin 2t$ is a solution:
-$$-2\sin\!\big(2(t-\tfrac{\pi}{4})\big) = -2\sin(2t-\tfrac{\pi}{2}) = 2\cos 2t = \dot{x}(t).$$
+$$
+-2\sin\!\big(2(t-\tfrac{\pi}{4})\big) = -2\sin(2t-\tfrac{\pi}{2}) = 2\cos 2t = \dot{x}(t).
+$$
 - This solution does not tend to zero. Hence the equation is stable but not asymptotically stable.
 
 **Final result.**
@@ -462,7 +508,9 @@ Delay range for scalar delay equation stability
 **Question:**
 A loop transfer function is given by
 
-$$L(s) = K\,\frac{N(s)}{D(s)} = K\,\frac{2 - s}{(s+1)(s+2)(s+3)},$$
+$$
+L(s) = K\,\frac{N(s)}{D(s)} = K\,\frac{2 - s}{(s+1)(s+2)(s+3)},
+$$
 
 where $K$ is a real gain that may be positive, negative or zero.
 
@@ -481,13 +529,19 @@ Find the complete set of real values of $K$ for which this positive-feedback clo
 **Characteristic polynomial.** With positive feedback, $1 - L(s) = 0$ gives $D(s) - K N(s) = 0$.
 
 Expand the denominator:
-$$D(s) = (s+1)(s+2)(s+3) = s^3 + 6s^2 + 11s + 6.$$
+$$
+D(s) = (s+1)(s+2)(s+3) = s^3 + 6s^2 + 11s + 6.
+$$
 
 The numerator term is $-K N(s) = -K(2 - s) = Ks - 2K$. Therefore
-$$p(s) = s^3 + 6s^2 + (11 + K)s + (6 - 2K).$$
+$$
+p(s) = s^3 + 6s^2 + (11 + K)s + (6 - 2K).
+$$
 
 **Routh–Hurwitz for a cubic.** For $s^3 + a_2 s^2 + a_1 s + a_0$, all roots lie in the open left half-plane if and only if
-$$a_2 > 0, \quad a_1 > 0, \quad a_0 > 0, \quad a_2 a_1 > a_0.$$
+$$
+a_2 > 0, \quad a_1 > 0, \quad a_0 > 0, \quad a_2 a_1 > a_0.
+$$
 
 Apply each condition:
 
@@ -507,8 +561,10 @@ Both endpoints are therefore excluded.
 
 For comparison, the negative-feedback convention would give $-3 < K < 15/2$. The stated positive-feedback convention is what fixes the answer.
 
-**Final result:**
-$$-\tfrac{15}{2} < K < 3, \quad \text{i.e. } K \in (-7.5,\ 3), \text{ both endpoints excluded.}$$
+Final result:
+$$
+-\tfrac{15}{2} < K < 3, \quad \text{i.e. } K \in (-7.5,\ 3), \text{ both endpoints excluded.}
+$$
 
 **Topic:**
 Positive-feedback gain range for stability
@@ -518,7 +574,9 @@ Positive-feedback gain range for stability
 **Question:**
 A design parameter $k \in \mathbb{R}$ enters the closed-loop characteristic polynomial of a feedback system as
 
-$$p(s) = s^4 + 2s^3 + 10s^2 + k\,s + (k^2 - 6k + 8).$$
+$$
+p(s) = s^4 + 2s^3 + 10s^2 + k\,s + (k^2 - 6k + 8).
+$$
 
 The closed-loop system is called asymptotically stable when $p(s)$ is Hurwitz, meaning all four roots have strictly negative real parts. A root on the imaginary axis, including a root at $s = 0$, counts as not stable.
 
@@ -561,7 +619,9 @@ None of these four values gives a Hurwitz polynomial.
 
 **Final result**
 
-$$\left\{k : p \text{ Hurwitz}\right\} = \left(\tfrac{4}{5},\, 2\right) \cup \left(4,\, 8\right),$$
+$$
+\left\{k : p \text{ Hurwitz}\right\} = \left(\tfrac{4}{5},\, 2\right) \cup \left(4,\, 8\right),
+$$
 
 with all endpoints excluded. Values in $[2, 4]$ are not stable: for $2 < k < 4$ there is a positive real root, since $a_0 < 0$.
 
@@ -617,7 +677,9 @@ Discrete PI on sampled integrator stability
 **Question:**
 Consider the standard negative-feedback loop with the open-loop transfer function
 
-$$L(s) = K\,G(s), \qquad G(s) = \frac{1}{s(s+1)(s+2)(s+3)},$$
+$$
+L(s) = K\,G(s), \qquad G(s) = \frac{1}{s(s+1)(s+2)(s+3)},
+$$
 
 where the gain satisfies $K > 0$. The closed-loop poles are the roots of $1 + K G(s) = 0$, which is equivalent to $s(s+1)(s+2)(s+3) + K = 0$. The positive-gain root locus is the set of these roots as $K$ ranges over $(0, \infty)$.
 
@@ -630,15 +692,21 @@ Give each point $\sigma$ as an exact closed-form expression and each correspondi
 **Correct Answer:**
 **Step 1: Gain along the real axis.** On the real axis, the closed-loop condition gives
 
-$$K(\sigma) = -D(\sigma), \qquad D(s) = s(s+1)(s+2)(s+3) = s^4 + 6s^3 + 11s^2 + 6s.$$
+$$
+K(\sigma) = -D(\sigma), \qquad D(s) = s(s+1)(s+2)(s+3) = s^4 + 6s^3 + 11s^2 + 6s.
+$$
 
 **Step 2: Candidate points.** Breakaway and break-in candidates satisfy $dK/d\sigma = 0$, which is the same as $D'(\sigma) = 0$:
 
-$$D'(s) = 4s^3 + 18s^2 + 22s + 6 = 2(2s+3)(s^2+3s+1).$$
+$$
+D'(s) = 4s^3 + 18s^2 + 22s + 6 = 2(2s+3)(s^2+3s+1).
+$$
 
 The candidates are therefore
 
-$$\sigma = -\tfrac{3}{2}, \qquad \sigma = \frac{-3 \pm \sqrt{5}}{2} \approx -0.382,\ -2.618.$$
+$$
+\sigma = -\tfrac{3}{2}, \qquad \sigma = \frac{-3 \pm \sqrt{5}}{2} \approx -0.382,\ -2.618.
+$$
 
 **Step 3: Which segments belong to the positive-gain locus.** A real point is on the positive-gain locus when an odd number of real poles and zeros lie to its right. With poles at $0, -1, -2, -3$, the locus segments are $[-1, 0]$ and $[-3, -2]$.
 
@@ -649,7 +717,9 @@ $$\sigma = -\tfrac{3}{2}, \qquad \sigma = \frac{-3 \pm \sqrt{5}}{2} \approx -0.3
 
 **Step 5: Confirm the double roots.** At $K = 1$,
 
-$$D(s) + 1 = s^4 + 6s^3 + 11s^2 + 6s + 1 = (s^2+3s+1)^2,$$
+$$
+D(s) + 1 = s^4 + 6s^3 + 11s^2 + 6s + 1 = (s^2+3s+1)^2,
+$$
 
 so both points are double roots at the same gain.
 
@@ -675,7 +745,9 @@ Root locus breakaway points and gains
 **Question:**
 Consider the unity-feedback loop whose closed-loop poles are the roots of the characteristic equation
 
-$$1 + K\,G(s) = 0, \qquad G(s) = \frac{(2-s)(s+4)}{s\,(s+1)\,(s+6)},$$
+$$
+1 + K\,G(s) = 0, \qquad G(s) = \frac{(2-s)(s+4)}{s\,(s+1)\,(s+6)},
+$$
 
 where $K$ is a real gain. Note that the factor $(2-s)$ appears in the numerator exactly as written. It is **not** $(s-2)$.
 
@@ -686,7 +758,9 @@ Determine the portion of this closed complementary root locus that lies on the r
 **Correct Answer:**
 **Rewrite in standard form.** Since $(2-s) = -(s-2)$,
 
-$$K\,G(s) = (-K)\,\hat G(s), \qquad \hat G(s) = \frac{(s-2)(s+4)}{s(s+1)(s+6)}.$$
+$$
+K\,G(s) = (-K)\,\hat G(s), \qquad \hat G(s) = \frac{(s-2)(s+4)}{s(s+1)(s+6)}.
+$$
 
 $\hat G$ is monic in numerator and denominator. For $K<0$ we have $\tilde K = -K > 0$, so the requested locus is the ordinary positive-gain root locus of $\hat G$.
 
@@ -712,8 +786,10 @@ $\hat G$ is monic in numerator and denominator. For $K<0$ we have $\tilde K = -K
 - The pole at $-1$ travels to the zero at $-4$.
 - The pole at $-6$ travels to $-\infty$. There is one asymptote, since $3-2=1$, and its angle is $0°$ relative to $\hat G$ with positive gain, so the branch goes along the negative real axis.
 
-**Final result:**
-$$(-\infty,\,-6]\;\cup\;[-4,\,-1]\;\cup\;[0,\,2].$$
+Final result:
+$$
+(-\infty,\,-6]\;\cup\;[-4,\,-1]\;\cup\;[0,\,2].
+$$
 
 **Topic:**
 Complementary root locus real-axis segments
@@ -723,7 +799,9 @@ Complementary root locus real-axis segments
 **Question:**
 A unity-feedback loop has the plant
 
-$$G(s) = \frac{3 - s}{(s+1)(s+2)(s+4)}$$
+$$
+G(s) = \frac{3 - s}{(s+1)(s+2)(s+4)}
+$$
 
 and a static gain controller $C(s) = K$, where $K$ is a real constant that may be positive, zero, or negative. The feedback is negative, so the closed-loop poles are the roots of $1 + K\,G(s) = 0$.
 
@@ -740,11 +818,15 @@ Define the closed loop as **asymptotically stable** if every closed-loop pole ha
 **Correct Answer:**
 **Characteristic polynomial.** Multiply $1 + K G(s) = 0$ through by the denominator:
 
-$$(s+1)(s+2)(s+4) + K(3 - s) = 0.$$
+$$
+(s+1)(s+2)(s+4) + K(3 - s) = 0.
+$$
 
 Since $(s+1)(s+2)(s+4) = s^3 + 7s^2 + 14s + 8$, this becomes
 
-$$p(s) = s^3 + 7s^2 + (14 - K)s + (8 + 3K).$$
+$$
+p(s) = s^3 + 7s^2 + (14 - K)s + (8 + 3K).
+$$
 
 **Routh array.**
 
@@ -763,7 +845,9 @@ The coefficient condition $14 - K > 0$ is implied by $K < 9$.
 
 **(a) Nonzero-frequency crossing.** The $s^1$ row vanishes at $K = 9$. The auxiliary polynomial from the $s^2$ row is then
 
-$$7s^2 + (8 + 27) = 7(s^2 + 5),$$
+$$
+7s^2 + (8 + 27) = 7(s^2 + 5),
+$$
 
 so the crossing points are $s = \pm j\sqrt{5}$.
 
@@ -779,7 +863,9 @@ Result: $K_c = 9$, $\omega_c = \sqrt{5}$ rad/s.
 
 **(b) Pole at the origin.** $p(0) = 8 + 3K = 0$, so $K_0 = -8/3$. At this gain,
 
-$$p(s) = s(s^2 + 7s + 50/3),$$
+$$
+p(s) = s(s^2 + 7s + 50/3),
+$$
 
 so exactly one pole sits at $s = 0$ and the other two are in the left half-plane.
 
@@ -790,7 +876,7 @@ so exactly one pole sits at $s = 0$ and the other two are in the left half-plane
 - For $K < -8/3$, the constant coefficient is negative, so the loop is unstable.
 - For $K > 9$, the $s^1$ entry is negative, so the loop is unstable.
 
-**Final result:**
+Final result:
 - $K_c = 9$ and $\omega_c = \sqrt{5}$ rad/s.
 - $K_0 = -8/3$.
 - The closed loop is asymptotically stable exactly for $K \in (-8/3,\ 9)$, the open interval, with both endpoints excluded.
@@ -803,7 +889,9 @@ Root locus axis crossings and stable gain interval
 **Question:**
 A unity negative-feedback loop has the controller and plant
 
-$$C(s) = \frac{K(s+2)}{s(s+5)}, \qquad P(s) = \frac{1}{(s+2)(s+3)},$$
+$$
+C(s) = \frac{K(s+2)}{s(s+5)}, \qquad P(s) = \frac{1}{(s+2)(s+3)},
+$$
 
 with real gain $K \geq 0$. The reference $r$ enters as $e = r - y$, the controller output $u$ drives the plant, and $y$ is the plant output. The factor $(s+2)$ cancels exactly in the loop transfer function $L(s) = C(s)P(s)$.
 
@@ -814,20 +902,26 @@ For $K = 18$, give the complete set of closed-loop poles in this sense. Give it 
 **Correct Answer:**
 Write $n_c = K(s+2)$, $d_c = s(s+5)$, $n_p = 1$ and $d_p = (s+2)(s+3)$. The characteristic polynomial of the full interconnection is
 
-$$\Delta(s) = s(s+5)(s+2)(s+3) + K(s+2) = (s+2)\left[s(s+5)(s+3) + K\right] = (s+2)\left(s^3 + 8s^2 + 15s + K\right).$$
+$$
+\Delta(s) = s(s+5)(s+2)(s+3) + K(s+2) = (s+2)\left[s(s+5)(s+3) + K\right] = (s+2)\left(s^3 + 8s^2 + 15s + K\right).
+$$
 
 The factor $(s+2)$ does not depend on $K$. The cancelled pole at $s=-2$ is therefore a closed-loop pole for every $K$. It is uncontrollable or unobservable from the loop, and the root locus of the reduced $L(s) = K/(s(s+3)(s+5))$ does not show it.
 
 At $K = 18$, try $s = -6$: $-216 + 288 - 90 + 18 = 0$. So $s=-6$ is a root. Dividing gives
 
-$$s^3 + 8s^2 + 15s + 18 = (s+6)(s^2 + 2s + 3),$$
+$$
+s^3 + 8s^2 + 15s + 18 = (s+6)(s^2 + 2s + 3),
+$$
 
 and $s^2 + 2s + 3 = 0$ gives $s = -1 \pm j\sqrt{2}$.
 
 The reduced $T(s)$ has only the three poles $\{-6, -1 \pm j\sqrt2\}$. That set is the nearby but incomplete answer.
 
 **Final result:** the closed-loop poles at $K=18$ are
-$$\{-2,\ -6,\ -1 + j\sqrt{2},\ -1 - j\sqrt{2}\},$$
+$$
+\{-2,\ -6,\ -1 + j\sqrt{2},\ -1 - j\sqrt{2}\},
+$$
 each with multiplicity 1.
 
 **Topic:**
@@ -838,7 +932,9 @@ Root locus with exact pole-zero cancellation
 **Question:**
 Consider the standard negative unity-feedback loop with loop transfer function
 
-$$L(s) = K\,G(s), \qquad G(s) = \frac{(s+1)(s+3)}{s\,(s+5)\,(s+6)\,(s^2+4s+8)},$$
+$$
+L(s) = K\,G(s), \qquad G(s) = \frac{(s+1)(s+3)}{s\,(s+5)\,(s+6)\,(s^2+4s+8)},
+$$
 
 where the gain $K$ is real and satisfies $K \geq 0$. The closed-loop poles are the roots of $1 + K\,G(s) = 0$. The root locus is the set of these roots as $K$ increases from $0$.
 
@@ -851,36 +947,46 @@ Find $\theta_d$ for the pole $p = -2+2j$. Give two forms:
 **Correct Answer:**
 **Angle condition.** A point $s$ on the locus with $K>0$ satisfies $\angle G(s) = 180^\circ \pmod{360^\circ}$. Let $s$ lie very close to $p$. The term $(s-p)$ then has angle $\theta_d$. Every other factor can be evaluated at $p$. This gives
 
-$$\theta_d = 180^\circ + \sum_{\text{zeros } z_i}\angle(p - z_i) - \sum_{\text{other poles } p_k}\angle(p-p_k) \pmod{360^\circ}.$$
+$$
+\theta_d = 180^\circ + \sum_{\text{zeros } z_i}\angle(p - z_i) - \sum_{\text{other poles } p_k}\angle(p-p_k) \pmod{360^\circ}.
+$$
 
 **Zero angles**, with $p=-2+2j$:
 - Zero at $-1$: $p+1 = -1+2j$, so the angle is $180^\circ - \arctan 2$.
 - Zero at $-3$: $p+3 = 1+2j$, so the angle is $\arctan 2$.
 - Sum of zero angles: $180^\circ$.
 
-**Other pole angles:**
+Other pole angles:
 - Pole at $0$: $p = -2+2j$, so the angle is $135^\circ$.
 - Pole at $-5$: $p+5 = 3+2j$, so the angle is $\arctan(2/3)$.
 - Pole at $-6$: $p+6 = 4+2j$, so the angle is $\arctan(1/2)$.
 - Pole at $-2-2j$: $p - \bar p = 4j$, so the angle is $90^\circ$.
 
 **Simplify the pole angles.**
-$$\arctan\tfrac23 + \arctan\tfrac12 = \arctan\frac{2/3+1/2}{1-1/3} = \arctan\frac{7}{4}.$$
+$$
+\arctan\tfrac23 + \arctan\tfrac12 = \arctan\frac{2/3+1/2}{1-1/3} = \arctan\frac{7}{4}.
+$$
 
 The product $\tfrac23\cdot\tfrac12$ is less than 1, so no branch correction is needed. The sum of the pole angles is therefore $225^\circ + \arctan(7/4)$.
 
 **Combine.**
-$$\theta_d = 180^\circ + 180^\circ - 225^\circ - \arctan\tfrac74 = 135^\circ - \arctan\tfrac74.$$
+$$
+\theta_d = 180^\circ + 180^\circ - 225^\circ - \arctan\tfrac74 = 135^\circ - \arctan\tfrac74.
+$$
 
 Next, write $135^\circ - \arctan\tfrac74 = 180^\circ - \left(45^\circ + \arctan\tfrac74\right)$. Using the addition formula:
-$$\tan\left(45^\circ + \arctan\tfrac74\right) = \frac{1+7/4}{1-7/4} = -\frac{11}{3}.$$
+$$
+\tan\left(45^\circ + \arctan\tfrac74\right) = \frac{1+7/4}{1-7/4} = -\frac{11}{3}.
+$$
 
 The angle $45^\circ + \arctan\tfrac74$ lies in $(90^\circ, 135^\circ)$. Its value is therefore $180^\circ - \arctan\tfrac{11}{3}$. It follows that $\theta_d = \arctan\tfrac{11}{3}$.
 
 **Numerical check.** $\arctan(7/4) \approx 60.2551^\circ$, so $\theta_d \approx 135^\circ - 60.2551^\circ = 74.7449^\circ$.
 
-**Final result:**
-$$\theta_d = \arctan\!\left(\tfrac{11}{3}\right) = 135^\circ - \arctan\!\left(\tfrac{7}{4}\right) \approx 74.74^\circ.$$
+Final result:
+$$
+\theta_d = \arctan\!\left(\tfrac{11}{3}\right) = 135^\circ - \arctan\!\left(\tfrac{7}{4}\right) \approx 74.74^\circ.
+$$
 
 **Topic:**
 Root locus angle of departure
@@ -890,11 +996,15 @@ Root locus angle of departure
 **Question:**
 Consider the plant
 
-$$G(s) = \frac{1}{s(s+1)(s+2)}$$
+$$
+G(s) = \frac{1}{s(s+1)(s+2)}
+$$
 
 in a unity negative-feedback loop with a static real gain $K$ in the forward path. The closed-loop poles are therefore the roots of
 
-$$1 + K\,G(s) = 0.$$
+$$
+1 + K\,G(s) = 0.
+$$
 
 $K$ may be any real number, positive, negative, or zero. A closed-loop pole is *repeated* if it is a root of the closed-loop characteristic polynomial with multiplicity at least 2. Real and complex roots both count.
 
@@ -904,23 +1014,31 @@ Find the **complete set** of all real values of $K$ for which the closed loop ha
 **Characteristic polynomial.**
 Clearing denominators in $1 + K G(s) = 0$ gives
 
-$$p(s) = s(s+1)(s+2) + K = s^3 + 3s^2 + 2s + K.$$
+$$
+p(s) = s(s+1)(s+2) + K = s^3 + 3s^2 + 2s + K.
+$$
 
 **Condition for a repeated root.**
 A repeated root $s_0$ must satisfy both $p(s_0) = 0$ and $p'(s_0) = 0$. Since $p'(s) = 3s^2 + 6s + 2$ does not depend on $K$, the candidate locations are its roots:
 
-$$s_0 = \frac{-6 \pm \sqrt{36 - 24}}{6} = -1 \pm \frac{1}{\sqrt{3}}.$$
+$$
+s_0 = \frac{-6 \pm \sqrt{36 - 24}}{6} = -1 \pm \frac{1}{\sqrt{3}}.
+$$
 
 Both candidates are real. A real cubic also cannot have a repeated complex root, because the conjugate would then be a second double root and the degree would be 4. So these are the only possibilities.
 
 **Gain at each candidate.**
 From $p(s_0) = 0$ we get $K = -s_0(s_0+1)(s_0+2)$. Let $a = 1/\sqrt{3}$ and write $s_0 = -1 + \epsilon a$ with $\epsilon = \pm 1$. Then
 
-$$s_0(s_0+1)(s_0+2) = (\epsilon a - 1)(\epsilon a)(\epsilon a + 1) = \epsilon a(a^2 - 1) = -\tfrac{2}{3}\epsilon a.$$
+$$
+s_0(s_0+1)(s_0+2) = (\epsilon a - 1)(\epsilon a)(\epsilon a + 1) = \epsilon a(a^2 - 1) = -\tfrac{2}{3}\epsilon a.
+$$
 
 Therefore
 
-$$K = \tfrac{2}{3}\epsilon a = \epsilon\,\frac{2}{3\sqrt{3}} = \epsilon\,\frac{2\sqrt{3}}{9}.$$
+$$
+K = \tfrac{2}{3}\epsilon a = \epsilon\,\frac{2}{3\sqrt{3}} = \epsilon\,\frac{2\sqrt{3}}{9}.
+$$
 
 The two cases are:
 
@@ -933,7 +1051,9 @@ The two cases are:
 
 **Final result.**
 
-$$K \in \left\{-\frac{2\sqrt{3}}{9},\ \frac{2\sqrt{3}}{9}\right\}$$
+$$
+K \in \left\{-\frac{2\sqrt{3}}{9},\ \frac{2\sqrt{3}}{9}\right\}
+$$
 
 - At $K = \frac{2\sqrt{3}}{9}$ the double pole is at $s = -1 + \frac{\sqrt{3}}{3}$.
 - At $K = -\frac{2\sqrt{3}}{9}$ the double pole is at $s = -1 - \frac{\sqrt{3}}{3}$.
@@ -946,7 +1066,9 @@ Repeated closed-loop poles over all real gains
 **Question:**
 A unity negative-feedback loop has loop transfer function
 
-$$L(s) = \frac{K}{s(s+1)(s+4)},$$
+$$
+L(s) = \frac{K}{s(s+1)(s+4)},
+$$
 
 where the gain $K$ is a real constant that may be positive, zero, or negative. The closed-loop poles are the roots of $1 + L(s) = 0$, i.e. of the polynomial $s(s+1)(s+4) + K$.
 
@@ -957,31 +1079,43 @@ Find the exact set of all real $K$ for which the closed-loop poles are all real.
 **Correct Answer:**
 **Characteristic polynomial.**
 
-$$p(s) = s(s+1)(s+4) + K = s^3 + 5s^2 + 4s + K.$$
+$$
+p(s) = s(s+1)(s+4) + K = s^3 + 5s^2 + 4s + K.
+$$
 
 **Route 1: discriminant.** For a real cubic $s^3 + a s^2 + b s + c$, all roots are real (with multiplicity) if and only if
 
-$$\Delta = 18abc - 4a^3c + a^2b^2 - 4b^3 - 27c^2 \geq 0.$$
+$$
+\Delta = 18abc - 4a^3c + a^2b^2 - 4b^3 - 27c^2 \geq 0.
+$$
 
 $\Delta > 0$ gives three distinct real roots. $\Delta = 0$ gives a repeated root, and for a real cubic a repeated root is necessarily real. $\Delta < 0$ gives one real root and a complex-conjugate pair.
 
 With $a = 5$, $b = 4$, $c = K$:
 
-$$\Delta = 360K - 500K + 400 - 256 - 27K^2 = -27K^2 - 140K + 144.$$
+$$
+\Delta = 360K - 500K + 400 - 256 - 27K^2 = -27K^2 - 140K + 144.
+$$
 
 So we need $27K^2 + 140K - 144 \leq 0$. The roots of $27K^2 + 140K - 144 = 0$ are
 
-$$K = \frac{-140 \pm \sqrt{140^2 + 4\cdot 27\cdot 144}}{54} = \frac{-140 \pm \sqrt{35152}}{54}.$$
+$$
+K = \frac{-140 \pm \sqrt{140^2 + 4\cdot 27\cdot 144}}{54} = \frac{-140 \pm \sqrt{35152}}{54}.
+$$
 
 Since $35152 = 16\cdot 13^3$, we have $\sqrt{35152} = 52\sqrt{13}$. Therefore
 
-$$K = \frac{-70 \pm 26\sqrt{13}}{27}.$$
+$$
+K = \frac{-70 \pm 26\sqrt{13}}{27}.
+$$
 
 The parabola opens upward, so the inequality holds between the roots, endpoints included.
 
 **Route 2: root-locus breakaway check.** Write $K = -(s^3 + 5s^2 + 4s)$. Setting $dK/ds = -(3s^2 + 10s + 4) = 0$ gives
 
-$$s = \frac{-5 \pm \sqrt{13}}{3}.$$
+$$
+s = \frac{-5 \pm \sqrt{13}}{3}.
+$$
 
 - At $s_1 = \frac{-5 + \sqrt{13}}{3} \approx -0.4648$: $K = \frac{-70 + 26\sqrt{13}}{27} \approx 0.8794$. This is the break-away point between the poles at $0$ and $-1$ for $K > 0$.
 - At $s_2 = \frac{-5 - \sqrt{13}}{3} \approx -2.869$: $K = \frac{-70 - 26\sqrt{13}}{27} \approx -6.065$. This is the break-away point between $-1$ and $-4$ on the $K < 0$ (complementary) locus.
@@ -994,7 +1128,9 @@ $$s = \frac{-5 \pm \sqrt{13}}{3}.$$
 
 **Final result.**
 
-$$\left[\frac{-70 - 26\sqrt{13}}{27},\ \frac{-70 + 26\sqrt{13}}{27}\right] \approx [-6.065,\ 0.8794],$$
+$$
+\left[\frac{-70 - 26\sqrt{13}}{27},\ \frac{-70 + 26\sqrt{13}}{27}\right] \approx [-6.065,\ 0.8794],
+$$
 
 a closed interval with both endpoints included.
 
@@ -1006,7 +1142,9 @@ Real closed-loop poles: exact gain range
 **Question:**
 A unity negative-feedback loop has the open-loop transfer function $K\,L(s)$ with
 
-$$L(s) = \frac{s+2}{s\,(s+1)\,(s+5)\,(s+6)\,(s+9)},$$
+$$
+L(s) = \frac{s+2}{s\,(s+1)\,(s+5)\,(s+6)\,(s+9)},
+$$
 
 so the closed-loop poles are the roots of $1 + K\,L(s) = 0$. Here $K$ is a real gain restricted to **negative values**, $K \in (-\infty, 0)$. This is the complementary, or "negative-gain", root locus.
 
@@ -1028,7 +1166,9 @@ Give the answer as: number of asymptotes, set of angles, exact value of $\sigma_
 As $|K| \to \infty$, one branch ends on the finite zero. The other $n - m = 4$ branches go to infinity, so there are **4 asymptotes**.
 
 **Angle condition for $K < 0$.** From $1 + K L(s) = 0$ we get $L(s) = -1/K = 1/|K|$. This is a positive real number, so points on the locus satisfy
-$$\angle L(s) = 0^\circ + 360^\circ \ell, \qquad \ell \in \mathbb{Z}.$$
+$$
+\angle L(s) = 0^\circ + 360^\circ \ell, \qquad \ell \in \mathbb{Z}.
+$$
 
 Far from the origin, $L(s) \approx 1/s^{4}$, so $\angle L(s) \approx -4\theta$, where $\theta = \angle s$. Setting $-4\theta = 360^\circ \ell$ gives $\theta = 90^\circ \ell$.
 
@@ -1037,11 +1177,13 @@ Over $\ell = 0, 1, 2, 3$ this produces all four distinct angles in $[0^\circ, 36
 Giving only one of these angles is incomplete. Using the positive-gain formula $(180^\circ + 360^\circ \ell)/4$ is wrong here: it gives $\{45^\circ, 135^\circ, 225^\circ, 315^\circ\}$, which belongs to $K > 0$.
 
 **Centroid.** The centroid is
-$$\sigma_a = \frac{\sum p_i - \sum z_j}{n - m} = \frac{(0 - 1 - 5 - 6 - 9) - (-2)}{4} = \frac{-21 + 2}{4} = -\frac{19}{4}.$$
+$$
+\sigma_a = \frac{\sum p_i - \sum z_j}{n - m} = \frac{(0 - 1 - 5 - 6 - 9) - (-2)}{4} = \frac{-21 + 2}{4} = -\frac{19}{4}.
+$$
 
 This value does not depend on the sign of $K$.
 
-**Final result:**
+Final result:
 - Number of asymptotes: **4**.
 - Angles: $\{0^\circ, 90^\circ, 180^\circ, 270^\circ\}$.
 - Centroid: $\sigma_a = -19/4 = -4.75$.
@@ -1054,7 +1196,9 @@ Negative-gain root locus asymptotes
 **Question:**
 A unity negative-feedback loop has loop transfer function
 
-$$L(s) = \frac{K}{s(s+2)(s+6)}, \qquad K > 0.$$
+$$
+L(s) = \frac{K}{s(s+2)(s+6)}, \qquad K > 0.
+$$
 
 The closed-loop transfer function is $T(s) = L(s)/(1+L(s))$. The closed-loop characteristic polynomial is therefore cubic. For a complex-conjugate pole pair $s = -\sigma \pm j\omega_d$ with $\sigma > 0$, the damping ratio is $\zeta = \sigma/\sqrt{\sigma^2+\omega_d^2}$.
 
@@ -1067,11 +1211,15 @@ Give both results as exact closed-form expressions involving square roots. Also 
 
 The closed-loop characteristic polynomial is
 
-$$s(s+2)(s+6) + K = s^3 + 8s^2 + 12s + K.$$
+$$
+s(s+2)(s+6) + K = s^3 + 8s^2 + 12s + K.
+$$
 
 $\zeta = 1/\sqrt{2}$ means $\omega_d = \sigma$, so the complex pair is $s = -\sigma \pm j\sigma$ with $\sigma > 0$. Its quadratic factor is $s^2 + 2\sigma s + 2\sigma^2$. Let the third pole be $s = -p$. Then
 
-$$(s^2 + 2\sigma s + 2\sigma^2)(s+p) = s^3 + (p+2\sigma)s^2 + (2\sigma^2 + 2\sigma p)s + 2\sigma^2 p.$$
+$$
+(s^2 + 2\sigma s + 2\sigma^2)(s+p) = s^3 + (p+2\sigma)s^2 + (2\sigma^2 + 2\sigma p)s + 2\sigma^2 p.
+$$
 
 **Matching coefficients**
 
@@ -1088,7 +1236,9 @@ $$(s^2 + 2\sigma s + 2\sigma^2)(s+p) = s^3 + (p+2\sigma)s^2 + (2\sigma^2 + 2\sig
 
 First, $\sigma^2 = (4-\sqrt{10})^2 = 26 - 8\sqrt{10}$. Then
 
-$$K = 2\sigma^2 p = 2(26 - 8\sqrt{10})(2\sqrt{10}) = 4\sqrt{10}(26 - 8\sqrt{10}) = 104\sqrt{10} - 320.$$
+$$
+K = 2\sigma^2 p = 2(26 - 8\sqrt{10})(2\sqrt{10}) = 4\sqrt{10}(26 - 8\sqrt{10}) = 104\sqrt{10} - 320.
+$$
 
 **Final result**
 
@@ -1105,7 +1255,9 @@ Root-locus gain for 45-degree dominant poles
 A plant $P(s) = \dfrac{2}{s(s+4)}$ is controlled by a proportional controller $C(s) = K$, where $K$ is a real constant that may be positive, zero, or negative. The loop uses unity negative feedback, so the closed-loop transfer function from reference $r$ to output $y$ is $\dfrac{P(s)C(s)}{1+P(s)C(s)}$. The closed-loop poles are the roots of the closed-loop characteristic polynomial $s(s+4) + 2K$.
 
 **Damping ratio of a pole.** For a nonzero pole $p$, define its damping ratio as
-$$\zeta(p) = \frac{-\operatorname{Re}(p)}{|p|}.$$
+$$
+\zeta(p) = \frac{-\operatorname{Re}(p)}{|p|}.
+$$
 Under this definition:
 - a negative real pole has $\zeta = 1$;
 - a positive real pole has $\zeta = -1$;
@@ -1145,7 +1297,9 @@ Gain range for minimum damping ratio
 **Question:**
 A unity negative-feedback loop has the loop transfer function
 
-$$L(s) = \frac{K e^{-sT}}{s(s+1)}, \qquad K = 2,\; T = 0.2\ \text{s}.$$
+$$
+L(s) = \frac{K e^{-sT}}{s(s+1)}, \qquad K = 2,\; T = 0.2\ \text{s}.
+$$
 
 The gain crossover frequency $\omega_{gc} > 0$ is the frequency where $|L(i\omega_{gc})| = 1$. You may use without proof that it is unique for this $L$. The phase of $L(i\omega)$ is the continuous phase curve, which tends to $-90^\circ$ as $\omega \to 0^+$. The phase margin is defined as $\varphi_m = 180^\circ + \arg L(i\omega_{gc})$, in degrees.
 
@@ -1157,11 +1311,15 @@ The gain crossover frequency $\omega_{gc} > 0$ is the frequency where $|L(i\omeg
 **Magnitude condition.** The delay has unit magnitude, so
 $|L(i\omega)| = \dfrac{K}{\omega\sqrt{1+\omega^2}}$. Setting this equal to 1 gives $\omega^2(1+\omega^2) = K^2 = 4$, which is $\omega^4 + \omega^2 - 4 = 0$. This is a quadratic in $\omega^2$, and its positive root is
 
-$$\omega_{gc}^2 = \frac{-1+\sqrt{17}}{2} \approx 1.561553, \qquad \omega_{gc} = \sqrt{\frac{\sqrt{17}-1}{2}} \approx 1.249621\ \text{rad/s}.$$
+$$
+\omega_{gc}^2 = \frac{-1+\sqrt{17}}{2} \approx 1.561553, \qquad \omega_{gc} = \sqrt{\frac{\sqrt{17}-1}{2}} \approx 1.249621\ \text{rad/s}.
+$$
 
 **Phase.** On the continuous branch,
 
-$$\arg L(i\omega) = -90^\circ - \arctan\omega - \omega T\cdot\frac{180^\circ}{\pi}.$$
+$$
+\arg L(i\omega) = -90^\circ - \arctan\omega - \omega T\cdot\frac{180^\circ}{\pi}.
+$$
 
 At $\omega_{gc}$ each term evaluates to:
 - $\arctan(1.249621) \approx 51.33172^\circ$
@@ -1169,9 +1327,11 @@ At $\omega_{gc}$ each term evaluates to:
 
 **Phase margin.**
 
-$$\varphi_m = 180^\circ - 90^\circ - 51.33172^\circ - 14.31960^\circ \approx 24.34867^\circ.$$
+$$
+\varphi_m = 180^\circ - 90^\circ - 51.33172^\circ - 14.31960^\circ \approx 24.34867^\circ.
+$$
 
-**Final result:**
+Final result:
 (a) $\omega_{gc} = \sqrt{(\sqrt{17}-1)/2} \approx 1.2496$ rad/s.
 (b) $\varphi_m \approx 24.35^\circ$.
 
@@ -1183,7 +1343,9 @@ Phase margin with time delay
 **Question:**
 A unity negative-feedback loop has loop transfer function $L(s) = K\,L_0(s)$, where
 
-$$L_0(s) = \frac{s+1}{s(s-1)(s+4)}$$
+$$
+L_0(s) = \frac{s+1}{s(s-1)(s+4)}
+$$
 
 and $K$ is a real gain that may be positive or negative. The closed-loop poles are the roots of $1 + K L_0(s) = 0$.
 
@@ -1198,7 +1360,9 @@ Use the Nyquist criterion with a standard clockwise Nyquist contour: up the imag
 
 **Frequency response.** Write the denominator as $j\omega(j\omega-1)(j\omega+4) = -3\omega^2 - j\omega(\omega^2+4)$. Multiplying numerator and denominator by the conjugate of the denominator gives
 
-$$L_0(j\omega)=\frac{-(\omega^4+7\omega^2)+j\,\omega(4-2\omega^2)}{9\omega^4+\omega^2(\omega^2+4)^2}.$$
+$$
+L_0(j\omega)=\frac{-(\omega^4+7\omega^2)+j\,\omega(4-2\omega^2)}{9\omega^4+\omega^2(\omega^2+4)^2}.
+$$
 
 - The real part is negative for all $\omega\neq0$.
 - As $\omega\to0^+$, $L_0 \to -7/16 + j\infty$.
@@ -1232,7 +1396,7 @@ The small lobe between $-1/6$ and $0$ is therefore traversed counterclockwise. T
 
 At $K=6$ the polynomial factors as $(s+3)(s^2+2)$, giving poles at $\pm j\sqrt2$. At $K=0$ there is a pole at the origin.
 
-**Final result:**
+Final result:
 - $K\in(-\infty,0)$: $Z=1$
 - $K\in(0,6)$: $Z=2$
 - $K\in(6,\infty)$: $Z=0$
@@ -1247,13 +1411,17 @@ Nyquist with integrator, negative gain
 **Question:**
 A unity negative-feedback loop has the loop transfer function
 
-$$L(s) = \frac{16}{s(s+4)},$$
+$$
+L(s) = \frac{16}{s(s+4)},
+$$
 
 so the closed-loop transfer function from reference $r$ to output $y$ is $T(s) = \dfrac{L(s)}{1+L(s)}$.
 
 For this question, the **closed-loop $-3$ dB bandwidth** $\omega_B$ is defined as the frequency $\omega_B > 0$ (in rad/s) at which
 
-$$|T(j\omega_B)| = \frac{1}{\sqrt{2}}\,|T(0)|.$$
+$$
+|T(j\omega_B)| = \frac{1}{\sqrt{2}}\,|T(0)|.
+$$
 
 Do **not** use the gain crossover frequency of $L(s)$, which is the frequency where $|L(j\omega)| = 1$. Do **not** use the undamped natural frequency of $T(s)$ either. Neither one equals $\omega_B$ in general.
 
@@ -1264,7 +1432,9 @@ Do **not** use the gain crossover frequency of $L(s)$, which is the frequency wh
 **Correct Answer:**
 **(a)** Using $T = L/(1+L)$:
 
-$$T(s) = \frac{16}{s^2 + 4s + 16}.$$
+$$
+T(s) = \frac{16}{s^2 + 4s + 16}.
+$$
 
 Matching this to $\dfrac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$ gives:
 - $\omega_n^2 = 16$, so $\omega_n = 4$ rad/s.
@@ -1274,27 +1444,39 @@ The DC gain is $T(0) = 1$.
 
 **(b)** On the imaginary axis,
 
-$$|T(j\omega)|^2 = \frac{256}{(16-\omega^2)^2 + 16\omega^2}.$$
+$$
+|T(j\omega)|^2 = \frac{256}{(16-\omega^2)^2 + 16\omega^2}.
+$$
 
 Set this equal to $\tfrac12 |T(0)|^2 = \tfrac12$:
 
-$$(16-\omega^2)^2 + 16\omega^2 = 512.$$
+$$
+(16-\omega^2)^2 + 16\omega^2 = 512.
+$$
 
 Let $x = \omega^2$. The equation becomes
 
-$$x^2 - 16x - 256 = 0,$$
+$$
+x^2 - 16x - 256 = 0,
+$$
 
 so
 
-$$x = 8 \pm \sqrt{64+256} = 8 \pm 8\sqrt5.$$
+$$
+x = 8 \pm \sqrt{64+256} = 8 \pm 8\sqrt5.
+$$
 
 The root $8 - 8\sqrt5$ is negative, so it is rejected. The other root, $x = 8 + 8\sqrt5$, is the only positive one. It gives exactly one $\omega > 0$:
 
-$$\omega_B = \sqrt{8(1+\sqrt5)} = 4\sqrt{\frac{1+\sqrt5}{2}}\ \text{rad/s}.$$
+$$
+\omega_B = \sqrt{8(1+\sqrt5)} = 4\sqrt{\frac{1+\sqrt5}{2}}\ \text{rad/s}.
+$$
 
 This agrees with the general formula
 
-$$\omega_B = \omega_n\sqrt{1-2\zeta^2+\sqrt{4\zeta^4-4\zeta^2+2}}$$
+$$
+\omega_B = \omega_n\sqrt{1-2\zeta^2+\sqrt{4\zeta^4-4\zeta^2+2}}
+$$
 
 evaluated at $\zeta = 0.5$.
 
@@ -1302,9 +1484,11 @@ The other two frequencies are different:
 - **Gain crossover of $L$:** $\omega^2(\omega^2+16) = 256$ gives $\omega_c = \sqrt{8(\sqrt5-1)} \approx 3.145$ rad/s.
 - **Natural frequency:** $\omega_n = 4$ rad/s.
 
-**Final result:**
+Final result:
 
-$$\omega_B = \sqrt{8(1+\sqrt5)} = 4\sqrt{(1+\sqrt5)/2} \approx 5.088\ \text{rad/s}.$$
+$$
+\omega_B = \sqrt{8(1+\sqrt5)} = 4\sqrt{(1+\sqrt5)/2} \approx 5.088\ \text{rad/s}.
+$$
 
 **Topic:**
 Closed-loop -3 dB bandwidth, second order
@@ -1314,7 +1498,9 @@ Closed-loop -3 dB bandwidth, second order
 **Question:**
 A unity negative-feedback system has the loop transfer function
 
-$$L(s) = \frac{3\,(s-2)\,e^{-0.5 s}}{s\,(s+1)\,(s+4)},$$
+$$
+L(s) = \frac{3\,(s-2)\,e^{-0.5 s}}{s\,(s+1)\,(s+4)},
+$$
 
 with time in seconds. The plant contains a right-half-plane zero at $s = 2$ and a pure time delay of $0.5$ s.
 
@@ -1330,11 +1516,15 @@ Compute $\varphi(\omega)$ in degrees at $\omega = 2$ rad/s. Give an exact closed
 **Correct Answer:**
 **Low-frequency limit.** As $\omega \to 0^+$,
 
-$$L(j\omega) \approx \frac{3(-2)}{4\,j\omega} = \frac{-1.5}{j\omega} = j\,\frac{1.5}{\omega}.$$
+$$
+L(j\omega) \approx \frac{3(-2)}{4\,j\omega} = \frac{-1.5}{j\omega} = j\,\frac{1.5}{\omega}.
+$$
 
 This lies on the positive imaginary axis, so its angle is $+90^\circ$ modulo $360^\circ$. The normalization $-360^\circ < \varphi(0^+) \leq 0^\circ$ selects
 
-$$\varphi(0^+) = -270^\circ.$$
+$$
+\varphi(0^+) = -270^\circ.
+$$
 
 **Phase changes from $0^+$ to $\omega$.** The phase of a product is the sum of the factor phases. Track how each factor's angle changes continuously as $\omega$ increases from $0^+$:
 
@@ -1347,7 +1537,9 @@ $$\varphi(0^+) = -270^\circ.$$
 
 Each term is continuous in $\omega$, so the total is the continuous phase:
 
-$$\varphi(\omega) = -270^\circ - \arctan\frac{\omega}{2} - \arctan\omega - \arctan\frac{\omega}{4} - \frac{90\,\omega}{\pi}\ \text{(degrees)}.$$
+$$
+\varphi(\omega) = -270^\circ - \arctan\frac{\omega}{2} - \arctan\omega - \arctan\frac{\omega}{4} - \frac{90\,\omega}{\pi}\ \text{(degrees)}.
+$$
 
 **Evaluate at $\omega = 2$.**
 
@@ -1357,11 +1549,15 @@ $$\varphi(\omega) = -270^\circ - \arctan\frac{\omega}{2} - \arctan\omega - \arct
 
 Therefore
 
-$$\varphi(2) = -270^\circ - 45^\circ - 90^\circ - \frac{180^\circ}{\pi} = -405^\circ - \frac{180^\circ}{\pi}.$$
+$$
+\varphi(2) = -270^\circ - 45^\circ - 90^\circ - \frac{180^\circ}{\pi} = -405^\circ - \frac{180^\circ}{\pi}.
+$$
 
-**Final result:**
+Final result:
 
-$$\varphi(2) = -\left(405 + \frac{180}{\pi}\right)^\circ \approx -462.3^\circ.$$
+$$
+\varphi(2) = -\left(405 + \frac{180}{\pi}\right)^\circ \approx -462.3^\circ.
+$$
 
 **Topic:**
 Unwrapped phase with RHP zero and delay
@@ -1371,7 +1567,9 @@ Unwrapped phase with RHP zero and delay
 **Question:**
 A unity negative-feedback loop has loop transfer function
 
-$$L(s) = \frac{16}{s(s+c)},$$
+$$
+L(s) = \frac{16}{s(s+c)},
+$$
 
 where $c$ is a real parameter. The closed-loop transfer function from reference to output is $T(s) = \dfrac{L(s)}{1+L(s)}$.
 
@@ -1397,11 +1595,15 @@ Give the final answer as: the set from (a) in interval notation, and the exact $
 
 **Magnitude.** Write $|T(i\omega)|^2 = 256 / D(\omega)$, where
 
-$$D(\omega) = (16-\omega^2)^2 + c^2\omega^2.$$
+$$
+D(\omega) = (16-\omega^2)^2 + c^2\omega^2.
+$$
 
 Substituting $x = \omega^2 \geq 0$:
 
-$$D = x^2 + (c^2 - 32)x + 256.$$
+$$
+D = x^2 + (c^2 - 32)x + 256.
+$$
 
 $|T|$ is largest where $D$ is smallest. Since $D'(x) = 2x + (c^2 - 32)$, the minimum of $D$ over $x \geq 0$ falls in one of two cases:
 
@@ -1412,13 +1614,15 @@ $|T|$ is largest where $D$ is smallest. Since $D'(x) = 2x + (c^2 - 32)$, the min
 
 **(a) Result.** Combining stability ($c > 0$) with the peak condition ($c < 4\sqrt2$), the set is
 
-$$0 < c < 4\sqrt2, \quad\text{equivalently } 0 < \zeta < 1/\sqrt2.$$
+$$
+0 < c < 4\sqrt2, \quad\text{equivalently } 0 < \zeta < 1/\sqrt2.
+$$
 
 **(b) $c = 4$, so $\zeta = 1/2$.**
 - $\omega_r^2 = x^\ast = (32 - 16)/2 = 8$, so $\omega_r = 2\sqrt2$ rad/s. (This matches $\omega_n\sqrt{1 - 2\zeta^2} = 4\sqrt{1/2}$.)
 - $D(x^\ast) = 256 - 16^2/4 = 192$, so $M_r = 16/\sqrt{192} = 2/\sqrt3 = 2\sqrt3/3 \approx 1.155$. (This matches $1/(2\zeta\sqrt{1-\zeta^2})$.)
 
-**Final answer:**
+Final answer:
 - (a) $c \in (0, 4\sqrt2)$. Both endpoints are excluded: $c = 0$ is not asymptotically stable, and at $c = 4\sqrt2$ the maximum of $|T|$ occurs only at $\omega = 0$.
 - (b) $\omega_r = 2\sqrt2$ rad/s and $M_r = 2/\sqrt3 \approx 1.155$.
 
@@ -1430,7 +1634,9 @@ Resonant peak existence for second-order T
 **Question:**
 Consider the unity negative-feedback loop with loop transfer function
 
-$$L(s) = \frac{K(s+1)}{s^2(s+10)}, \qquad K = 16\sqrt{3}.$$
+$$
+L(s) = \frac{K(s+1)}{s^2(s+10)}, \qquad K = 16\sqrt{3}.
+$$
 
 A gain-crossover frequency is any real frequency $\omega > 0$ (in rad/s) at which $|L(j\omega)| = 1$.
 
@@ -1439,31 +1645,45 @@ Find the complete set of gain-crossover frequencies of this loop. Give every mem
 **Correct Answer:**
 **Magnitude condition.** For $\omega > 0$,
 
-$$|L(j\omega)|^2 = \frac{K^2(\omega^2+1)}{\omega^4(\omega^2+100)}.$$
+$$
+|L(j\omega)|^2 = \frac{K^2(\omega^2+1)}{\omega^4(\omega^2+100)}.
+$$
 
 Setting $|L(j\omega)| = 1$ and substituting $x = \omega^2 > 0$ gives
 
-$$x^2(x+100) = K^2(x+1).$$
+$$
+x^2(x+100) = K^2(x+1).
+$$
 
 **Rearrange.** This is equivalent to $p(x) = 0$, where
 
-$$p(x) = x^3 + 100x^2 - K^2 x - K^2.$$
+$$
+p(x) = x^3 + 100x^2 - K^2 x - K^2.
+$$
 
 With $K = 16\sqrt{3}$ we have $K^2 = 768$, so
 
-$$p(x) = x^3 + 100x^2 - 768x - 768.$$
+$$
+p(x) = x^3 + 100x^2 - 768x - 768.
+$$
 
 **Find the roots.** Try $x = 8$:
 
-$$512 + 6400 - 6144 - 768 = 0.$$
+$$
+512 + 6400 - 6144 - 768 = 0.
+$$
 
 So $x = 8$ is a root. Polynomial division gives
 
-$$p(x) = (x-8)(x^2 + 108x + 96).$$
+$$
+p(x) = (x-8)(x^2 + 108x + 96).
+$$
 
 The quadratic factor has roots
 
-$$x = -54 \pm \sqrt{2916 - 96} = -54 \pm \sqrt{2820}.$$
+$$
+x = -54 \pm \sqrt{2916 - 96} = -54 \pm \sqrt{2820}.
+$$
 
 Since $\sqrt{2820} \approx 53.1 < 54$, both of these roots are negative. A negative $x$ cannot equal $\omega^2$ for real $\omega$, so neither gives a frequency.
 
@@ -1471,7 +1691,9 @@ Since $\sqrt{2820} \approx 53.1 < 54$, both of these roots are negative. A negat
 
 **Completeness, second argument.** The positive root can also be shown to be unique by monotonicity. Define $g(x) = \dfrac{x^2(x+100)}{x+1}$. Its derivative is
 
-$$g'(x) = \frac{2x^3 + 103x^2 + 200x}{(x+1)^2},$$
+$$
+g'(x) = \frac{2x^3 + 103x^2 + 200x}{(x+1)^2},
+$$
 
 which is positive for all $x > 0$. Hence $1/|L(j\omega)|^2 = g(\omega^2)/K^2$ is strictly increasing in $\omega$. The magnitude $|L(j\omega)|$ is therefore strictly decreasing and crosses the value 1 exactly once.
 
@@ -1487,11 +1709,15 @@ Exact gain-crossover set of a loop
 **Question:**
 A unity negative-feedback loop has the loop transfer function
 
-$$L(s) = \frac{5s}{2(s+1)^2},$$
+$$
+L(s) = \frac{5s}{2(s+1)^2},
+$$
 
 with time in seconds. The closed loop $1/(1+L(s))$ is asymptotically stable. A pure time delay $e^{-s\tau}$, $\tau \geq 0$, is now inserted in series with $L(s)$. The closed-loop characteristic equation becomes
 
-$$1 + L(s)\,e^{-s\tau} = 0.$$
+$$
+1 + L(s)\,e^{-s\tau} = 0.
+$$
 
 Define the **delay margin** $\tau_d$ as the smallest $\tau > 0$ for which this equation has a root on the imaginary axis $s = j\omega$, $\omega \in \mathbb{R}$. This is the delay at which closed-loop stability is first lost.
 
@@ -1501,7 +1727,9 @@ Find $\tau_d$. Give it as an exact closed-form expression, and also as a decimal
 
 **Correct Answer:**
 **Gain crossovers.** For $\omega > 0$,
-$$|L(j\omega)| = \frac{(5/2)\,\omega}{1+\omega^2}.$$
+$$
+|L(j\omega)| = \frac{(5/2)\,\omega}{1+\omega^2}.
+$$
 Setting $|L(j\omega)| = 1$ gives $\omega^2 - \tfrac52\omega + 1 = 0$. The roots are $\omega_1 = \tfrac12$ and $\omega_2 = 2$, so there are two gain crossovers.
 
 At $\omega = 0$ we have $L = 0$, so $s = 0$ is never a root. An imaginary-axis root $s = j\omega$ therefore requires $|L(j\omega)| = 1$, which means $\omega \in \{1/2,\, 2\}$.
@@ -1509,33 +1737,49 @@ At $\omega = 0$ we have $L = 0$, so $s = 0$ is never a root. An imaginary-axis r
 **Phases.** The phase of the loop is $\angle L(j\omega) = \tfrac{\pi}{2} - 2\arctan\omega$.
 
 - At $\omega_1 = 1/2$:
-  $$L(j/2) = \frac{1.25j}{(1+0.5j)^2} = 0.8 + 0.6j,$$
+$$
+L(j/2) = \frac{1.25j}{(1+0.5j)^2} = 0.8 + 0.6j,
+$$
   so $\angle L = +\arctan(3/4) \approx 36.87^\circ$.
 - At $\omega_2 = 2$:
-  $$L(2j) = \frac{5j}{(1+2j)^2} = \frac{5j}{-3+4j} = 0.8 - 0.6j,$$
+$$
+L(2j) = \frac{5j}{(1+2j)^2} = \frac{5j}{-3+4j} = 0.8 - 0.6j,
+$$
   so $\angle L = -\arctan(3/4) \approx -36.87^\circ$.
 
 **Delay needed at each crossover.** An imaginary-axis root at $\omega_i$ needs $\angle L(j\omega_i) - \omega_i\tau = -\pi \pmod{2\pi}$. The smallest positive solution is
-$$\tau_i = \frac{\pi + \angle L(j\omega_i)}{\omega_i},$$
+$$
+\tau_i = \frac{\pi + \angle L(j\omega_i)}{\omega_i},
+$$
 where $\angle L$ is taken in $(-\pi, \pi]$. Here $\pi + \angle L$ is the phase margin at that crossover.
 
 - At $\omega_1 = 1/2$: the phase margin is $216.87^\circ$, and
-  $$\tau_1 = \frac{\pi + \arctan(3/4)}{1/2} = 2\pi + 2\arctan(3/4) \approx 7.570\ \text{s}.$$
+$$
+\tau_1 = \frac{\pi + \arctan(3/4)}{1/2} = 2\pi + 2\arctan(3/4) \approx 7.570\ \text{s}.
+$$
 - At $\omega_2 = 2$: the phase margin is $143.13^\circ$, and
-  $$\tau_2 = \frac{\pi - \arctan(3/4)}{2} \approx 1.249\ \text{s}.$$
+$$
+\tau_2 = \frac{\pi - \arctan(3/4)}{2} \approx 1.249\ \text{s}.
+$$
 
 **Delay margin.** The delay margin is the smaller of the two values:
-$$\tau_d = \min(\tau_1, \tau_2) = \tau_2 = \frac{\pi}{2} - \frac12\arctan\frac34.$$
+$$
+\tau_d = \min(\tau_1, \tau_2) = \tau_2 = \frac{\pi}{2} - \frac12\arctan\frac34.
+$$
 
 This simplifies. Since $\tan\!\big(2\arctan\tfrac13\big) = \dfrac{2/3}{1 - 1/9} = \dfrac34$, we have $\tfrac12\arctan\tfrac34 = \arctan\tfrac13$. Therefore
-$$\tau_d = \frac{\pi}{2} - \arctan\frac13 = \arctan 3.$$
+$$
+\tau_d = \frac{\pi}{2} - \arctan\frac13 = \arctan 3.
+$$
 
 **Common errors.**
 - Using only the lowest crossover gives $\approx 7.570$ s, which is wrong.
 - Reporting the phase margin $143.13^\circ$, or dividing degrees by rad/s, is also wrong.
 
-**Final result:**
-$$\tau_d = \arctan 3 = \frac{\pi}{2} - \frac12\arctan\frac34 \approx 1.249\ \text{s}.$$
+Final result:
+$$
+\tau_d = \arctan 3 = \frac{\pi}{2} - \frac12\arctan\frac34 \approx 1.249\ \text{s}.
+$$
 
 **Topic:**
 Delay margin with two gain crossovers
@@ -1545,11 +1789,15 @@ Delay margin with two gain crossovers
 **Question:**
 A plant has transfer function
 
-$$P(s) = \frac{2}{(s-1)(s+2)(s+3)}.$$
+$$
+P(s) = \frac{2}{(s-1)(s+2)(s+3)}.
+$$
 
 It is controlled by a static gain controller with the law
 
-$$u(t) = K\,\big(y(t) - r(t)\big),$$
+$$
+u(t) = K\,\big(y(t) - r(t)\big),
+$$
 
 where $r$ is the reference, $y$ is the plant output, $u$ is the plant input, and $K \in \mathbb{R}$ may be positive, negative or zero. Note the sign: the controller acts on $y - r$, not on $r - y$.
 
@@ -1562,7 +1810,9 @@ Determine the set of all real $K$ for which the closed loop from $r$ to $y$ is a
 
 Substitute $u = K(y-r)$ into $Y = PU$:
 
-$$Y = PK\,Y - PK\,R \;\Rightarrow\; (1 - KP)\,Y = -KP\,R.$$
+$$
+Y = PK\,Y - PK\,R \;\Rightarrow\; (1 - KP)\,Y = -KP\,R.
+$$
 
 So the closed-loop poles are the roots of $1 - K P(s) = 0$. This is positive feedback with gain $K$, which is the same as negative feedback with gain $-K$.
 
@@ -1578,7 +1828,9 @@ $P$ has one RHP pole at $s = 1$, so $P_+ = 1$. Stability requires $Z = 0$, which
 
 The denominator on the imaginary axis is
 
-$$D(j\omega) = (j\omega)^3 + 4(j\omega)^2 + j\omega - 6 = (-4\omega^2 - 6) + j(\omega - \omega^3).$$
+$$
+D(j\omega) = (j\omega)^3 + 4(j\omega)^2 + j\omega - 6 = (-4\omega^2 - 6) + j(\omega - \omega^3).
+$$
 
 Real-axis crossings occur where $\omega - \omega^3 = 0$, that is at $\omega = 0$ and $\omega = \pm 1$, and in the limit $\omega \to \pm\infty$:
 
@@ -1633,11 +1885,15 @@ Nyquist stability, unstable pole, gain sign
 **Question:**
 Consider the unity negative-feedback loop with loop transfer function
 
-$$L(s) = \frac{k}{s(s+1)}, \qquad k = 2,$$
+$$
+L(s) = \frac{k}{s(s+1)}, \qquad k = 2,
+$$
 
 so that the sensitivity function is $S(s) = \dfrac{1}{1+L(s)}$. The peak sensitivity magnitude is defined as
 
-$$M_s = \max_{\omega \geq 0} |S(j\omega)|.$$
+$$
+M_s = \max_{\omega \geq 0} |S(j\omega)|.
+$$
 
 First confirm that the closed loop is asymptotically stable. Then compute $M_s$ exactly, without reading it from a plot. Give the exact value of $M_s^2$ in simplest radical form, and give $M_s$ as a decimal to 4 significant figures.
 
@@ -1646,29 +1902,41 @@ First confirm that the closed loop is asymptotically stable. Then compute $M_s$ 
 
 **Sensitivity magnitude.** The sensitivity function is
 
-$$S(s) = \frac{s(s+1)}{s^2+s+2}.$$
+$$
+S(s) = \frac{s(s+1)}{s^2+s+2}.
+$$
 
 Evaluating at $s = j\omega$ gives
 
-$$|S(j\omega)|^2 = \frac{\omega^2(1+\omega^2)}{(2-\omega^2)^2+\omega^2}.$$
+$$
+|S(j\omega)|^2 = \frac{\omega^2(1+\omega^2)}{(2-\omega^2)^2+\omega^2}.
+$$
 
 Let $x = \omega^2 \geq 0$. Then
 
-$$f(x) = \frac{x^2+x}{x^2-3x+4}.$$
+$$
+f(x) = \frac{x^2+x}{x^2-3x+4}.
+$$
 
 For general $k$ the denominator is $x^2-(2k-1)x+k^2$.
 
 **Stationary point.** Set $N'D - ND' = 0$, where $N = x^2+x$ and $D = x^2-(2k-1)x+k^2$:
 
-$$(2x+1)\big(x^2-(2k-1)x+k^2\big) - (x^2+x)\big(2x-(2k-1)\big) = 0.$$
+$$
+(2x+1)\big(x^2-(2k-1)x+k^2\big) - (x^2+x)\big(2x-(2k-1)\big) = 0.
+$$
 
 Expanding, the $x^3$ terms cancel. The $x^2$ coefficient is $-2k$, the $x$ coefficient is $2k^2$, and the constant is $k^2$. The condition becomes
 
-$$2x^2 - 2kx - k = 0 \;\Rightarrow\; x^* = \frac{k+\sqrt{k^2+2k}}{2}.$$
+$$
+2x^2 - 2kx - k = 0 \;\Rightarrow\; x^* = \frac{k+\sqrt{k^2+2k}}{2}.
+$$
 
 This is the positive root. With $k = 2$:
 
-$$x^* = \frac{2+\sqrt{8}}{2} = 1+\sqrt2 \approx 2.41421.$$
+$$
+x^* = \frac{2+\sqrt{8}}{2} = 1+\sqrt2 \approx 2.41421.
+$$
 
 This point is the global maximum. We have $f(0) = 0$ and $f(x) \to 1$ as $x \to \infty$, $x^*$ is the only stationary point with $x > 0$, and $f(x^*) > 1$ (shown below).
 
@@ -1679,11 +1947,15 @@ This point is the global maximum. We have $f(0) = 0$ and $f(x) \to 1$ as $x \to 
 
 Then
 
-$$M_s^2 = \frac{4+3\sqrt2}{4-\sqrt2} = \frac{(4+3\sqrt2)(4+\sqrt2)}{14} = \frac{22+16\sqrt2}{14} = \frac{11+8\sqrt2}{7} \approx 3.187673.$$
+$$
+M_s^2 = \frac{4+3\sqrt2}{4-\sqrt2} = \frac{(4+3\sqrt2)(4+\sqrt2)}{14} = \frac{22+16\sqrt2}{14} = \frac{11+8\sqrt2}{7} \approx 3.187673.
+$$
 
-**Final result:**
+Final result:
 
-$$M_s^2 = \frac{11+8\sqrt2}{7}, \qquad M_s = \sqrt{\frac{11+8\sqrt2}{7}} \approx 1.785,$$
+$$
+M_s^2 = \frac{11+8\sqrt2}{7}, \qquad M_s = \sqrt{\frac{11+8\sqrt2}{7}} \approx 1.785,
+$$
 
 attained at $\omega = \sqrt{1+\sqrt2} \approx 1.554$ rad/s.
 
@@ -1695,22 +1967,27 @@ Peak sensitivity of a second-order loop
 **Question:**
 A unity negative-feedback loop has loop transfer function $L(s) = k\,P(s)$ with a real gain $k > 0$ and
 
-$$P(s) = \frac{s^2 + 3s + 12}{s^3 - 9}.$$
+$$
+P(s) = \frac{s^2 + 3s + 12}{s^3 - 9}.
+$$
 
 The closed-loop poles are the roots of $1 + kP(s) = 0$, which is the same as $s^3 + k s^2 + 3k s + (12k - 9) = 0$.
 
 The following table gives exact values of $P(j\omega)$ for several $\omega \geq 0$. Use $P(-j\omega) = \overline{P(j\omega)}$ for negative frequencies.
 
-```
- omega      P(j omega)
- 0          -4/3
- 1          -51/41 - (8/41) j
- sqrt(3)    -1
- 2          -24/29 + (2/29) j
- 3          -1/3
- 4          -732/4177 - (364/4177) j
- -> inf     -> 0  (approaches 0 from below, P(j omega) ~ -j/omega)
-```
+$$
+\begin{array}{c|c}
+\omega & P(j\omega) \\
+\hline
+0 & -\tfrac{4}{3} \\
+1 & -\tfrac{51}{41} - \tfrac{8}{41}\,j \\
+\sqrt{3} & -1 \\
+2 & -\tfrac{24}{29} + \tfrac{2}{29}\,j \\
+3 & -\tfrac{1}{3} \\
+4 & -\tfrac{732}{4177} - \tfrac{364}{4177}\,j \\
+\to\infty & \to 0 \ \text{(approaches 0 from below, } P(j\omega) \sim -j/\omega\text{)}
+\end{array}
+$$
 
 Use these conventions:
 - The Nyquist contour is the imaginary axis traversed from $\omega = -\infty$ to $+\infty$, closed by a large semicircle in the right half-plane. $P$ has no poles on the imaginary axis, so no indentation is needed.
@@ -1729,7 +2006,9 @@ Final answer: give the complete set of $k > 0$ for which the closed loop is asym
 
 **Real-axis crossings.** Multiply the numerator and denominator by $\overline{D(j\omega)} = -9 + j\omega^3$:
 
-$$P(j\omega) = \frac{(-108 + 9\omega^2 - 3\omega^4) + j\,(-\omega)(\omega^4 - 12\omega^2 + 27)}{81 + \omega^6}.$$
+$$
+P(j\omega) = \frac{(-108 + 9\omega^2 - 3\omega^4) + j\,(-\omega)(\omega^4 - 12\omega^2 + 27)}{81 + \omega^6}.
+$$
 
 The imaginary part is $\operatorname{Im} P = -\omega(\omega^2 - 3)(\omega^2 - 9)/(81 + \omega^6)$. For $\omega \geq 0$ it vanishes only at $\omega = 0, \sqrt{3}, 3$ (and as $\omega \to \infty$). The real parts there are:
 - $\omega = 0$: $-108/81 = -4/3$.
@@ -1746,7 +2025,7 @@ The sign of $\operatorname{Im} P$ for $\omega > 0$ is:
 
 This agrees with the table entries at $\omega = 1, 2, 4$. $\operatorname{Im} P$ is odd in $\omega$, so the signs flip for negative frequencies.
 
-**Crossings of the full closed curve ($\omega$ from $-\infty$ to $\infty$), with direction:**
+Crossings of the full closed curve ($\omega$ from $-\infty$ to $\infty$), with direction:
 - At $-1/3$: crossed at $\omega = -3$ and $\omega = +3$. Both crossings go downward (Im changes from $+$ to $-$).
 - At $-1$: crossed at $\omega = -\sqrt{3}$ and $\omega = +\sqrt{3}$. Both crossings go upward.
 - At $-4/3$: crossed once, at $\omega = 0$, going downward.
@@ -1770,8 +2049,10 @@ As a consistency check, the Routh–Hurwitz conditions for $s^3 + ks^2 + 3ks + 1
 
 The system is conditionally stable: there are two disjoint stable gain ranges. Answering only $k > 3$, or only $3/4 < k < 1$, is incomplete.
 
-**Final answer:**
-$$\{k > 0 : \text{closed loop asymptotically stable}\} = \left(\tfrac{3}{4},\, 1\right) \cup \left(3,\, \infty\right).$$
+Final answer:
+$$
+\{k > 0 : \text{closed loop asymptotically stable}\} = \left(\tfrac{3}{4},\, 1\right) \cup \left(3,\, \infty\right).
+$$
 
 **Topic:**
 Conditional stability from Nyquist samples
@@ -1835,7 +2116,7 @@ Traversing $\omega$ from $-\infty$ to $+\infty$:
 3. Through the lower half-plane rightward back to $-1/12$.
 4. Through the upper half-plane back to the origin.
 
-**Encirclement count by region:**
+Encirclement count by region:
 
 | Location of $-1/k$ | Gain range | Encirclements $N$ | $Z = N + 1$ | Result |
 |---|---|---|---|---|
@@ -1856,7 +2137,9 @@ Traversing $\omega$ from $-\infty$ to $+\infty$:
 This agrees with the Nyquist result.
 
 **Final result:** The closed loop is stable exactly for
-$$k \in \left(\tfrac{3}{2},\, 12\right),$$
+$$
+k \in \left(\tfrac{3}{2},\, 12\right),
+$$
 an open interval. Both endpoints are excluded.
 
 **Topic:**
@@ -1867,7 +2150,9 @@ Nyquist stable gain range, unstable plant
 **Question:**
 Consider the single-input linear system $\dot{x} = A x + B u$ with state $x \in \mathbb{R}^3$, scalar input $u$, and a real parameter $k$:
 
-$$A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -6 & -11 & -6 \end{pmatrix}, \qquad B = \begin{pmatrix} 1 \\ k \\ 1 \end{pmatrix}.$$
+$$
+A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -6 & -11 & -6 \end{pmatrix}, \qquad B = \begin{pmatrix} 1 \\ k \\ 1 \end{pmatrix}.
+$$
 
 The pair $(A,B)$ is called controllable if the controllability matrix $W_c = \begin{pmatrix} B & AB & A^2B \end{pmatrix}$ has rank 3.
 
@@ -1882,7 +2167,9 @@ $AB = (k,\ 1,\ -6 - 11k - 6)^T = (k,\ 1,\ -12 - 11k)^T$.
 
 $A^2B = A(AB) = (1,\ -12 - 11k,\ -6k - 11 - 6(-12 - 11k))^T = (1,\ -12 - 11k,\ 60k + 61)^T$.
 
-$$W_c = \begin{pmatrix} 1 & k & 1 \\ k & 1 & -12-11k \\ 1 & -12-11k & 60k+61 \end{pmatrix}$$
+$$
+W_c = \begin{pmatrix} 1 & k & 1 \\ k & 1 & -12-11k \\ 1 & -12-11k & 60k+61 \end{pmatrix}
+$$
 
 **Step 2: Compute the determinant.** Expand along the first row:
 
@@ -1892,11 +2179,15 @@ $$W_c = \begin{pmatrix} 1 & k & 1 \\ k & 1 & -12-11k \\ 1 & -12-11k & 60k+61 \en
 
 Summing the three terms:
 
-$$\det W_c = -60k^3 - 204k^2 - 228k - 84 = -12\,(5k^3 + 17k^2 + 19k + 7).$$
+$$
+\det W_c = -60k^3 - 204k^2 - 228k - 84 = -12\,(5k^3 + 17k^2 + 19k + 7).
+$$
 
 Since $k = -1$ is a root, the cubic factors as $(k+1)(5k^2 + 12k + 7) = (k+1)^2(5k+7)$. Therefore
 
-$$\det W_c = -12\,(k+1)^2\,(5k+7).$$
+$$
+\det W_c = -12\,(k+1)^2\,(5k+7).
+$$
 
 The determinant vanishes only at $k = -1$ (a double root) and $k = -7/5$.
 
@@ -1917,7 +2208,9 @@ A mode is uncontrollable exactly when $wB = 0$:
 
 **Final result:** $(A,B)$ is not controllable if and only if
 
-$$k \in \{-7/5,\ -1\}.$$
+$$
+k \in \{-7/5,\ -1\}.
+$$
 
 At $k = -7/5$ the uncontrollable eigenvalue is $-1$. At $k = -1$ the uncontrollable eigenvalues are $-2$ and $-3$.
 
@@ -1929,15 +2222,21 @@ Parameter values causing loss of controllability
 **Question:**
 Consider the single-output linear system
 
-$$\dot{x} = A x, \qquad y = C x,$$
+$$
+\dot{x} = A x, \qquad y = C x,
+$$
 
 with $x \in \mathbb{R}^3$, real parameters $a, b$, and
 
-$$A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -6 & -11 & -6 \end{pmatrix}, \qquad C = \begin{pmatrix} a & b & 1 \end{pmatrix}.$$
+$$
+A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -6 & -11 & -6 \end{pmatrix}, \qquad C = \begin{pmatrix} a & b & 1 \end{pmatrix}.
+$$
 
 The pair $(A,C)$ is called observable if the observability matrix
 
-$$W_o = \begin{pmatrix} C \\ CA \\ CA^2 \end{pmatrix}$$
+$$
+W_o = \begin{pmatrix} C \\ CA \\ CA^2 \end{pmatrix}
+$$
 
 has rank $3$. Otherwise it is unobservable.
 
@@ -1946,7 +2245,9 @@ Find the set of all real pairs $(a,b)$ for which $(A,C)$ is unobservable. Give y
 **Correct Answer:**
 **Eigenvalues.** $A$ is in companion form, so its characteristic polynomial is
 
-$$p(s) = s^3 + 6s^2 + 11s + 6 = (s+1)(s+2)(s+3).$$
+$$
+p(s) = s^3 + 6s^2 + 11s + 6 = (s+1)(s+2)(s+3).
+$$
 
 The eigenvalues are $\lambda \in \{-1,-2,-3\}$. They are distinct, so $A$ is diagonalizable.
 
@@ -1954,7 +2255,9 @@ The eigenvalues are $\lambda \in \{-1,-2,-3\}$. They are distinct, so $A$ is dia
 
 **PBH test.** $(A,C)$ is unobservable if and only if $C v = 0$ for some eigenvector $v$ of $A$. Each eigenvalue is simple, so each eigenspace is one-dimensional, and
 
-$$C v(\lambda) = a + b\lambda + \lambda^2 =: q(\lambda).$$
+$$
+C v(\lambda) = a + b\lambda + \lambda^2 =: q(\lambda).
+$$
 
 So $(A,C)$ is unobservable exactly when $q(s) = s^2 + bs + a$ has a root at $-1$, $-2$ or $-3$:
 
@@ -1970,7 +2273,9 @@ So $(A,C)$ is unobservable exactly when $q(s) = s^2 + bs + a$ has a root at $-1$
 
 Expanding gives
 
-$$\det W_o = (a-b+1)(a-2b+4)(a-3b+9).$$
+$$
+\det W_o = (a-b+1)(a-2b+4)(a-3b+9).
+$$
 
 As a spot check, at $(a,b)=(0,0)$ both sides equal $36$. The rank is less than $3$ exactly when this product vanishes, which confirms that the three lines are the whole set and nothing else.
 
@@ -1982,9 +2287,11 @@ Finding only one of the lines, for example $a = b-1$, is incomplete. The three l
 
 At these points two modes are unobservable and $\operatorname{rank} W_o = 1$.
 
-**Final result:**
+Final result:
 
-$$\{(a,b)\in\mathbb{R}^2 : (a-b+1)(a-2b+4)(a-3b+9)=0\},$$
+$$
+\{(a,b)\in\mathbb{R}^2 : (a-b+1)(a-2b+4)(a-3b+9)=0\},
+$$
 
 which is the union of the three lines $a = b-1$, $a = 2b-4$ and $a = 3b-9$.
 
@@ -2059,7 +2366,9 @@ Stabilizable but not controllable parameter values
 **Question:**
 Consider the autonomous linear system $\dot{x} = A x$ with state $x \in \mathbb{R}^3$ and
 
-$$A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -k & -2 & -3 \end{pmatrix},$$
+$$
+A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -k & -2 & -3 \end{pmatrix},
+$$
 
 where $k$ is a real parameter. This matrix could arise, for example, as the closed-loop dynamics matrix of the plant $1/(s(s+1)(s+2))$ under proportional output feedback of gain $k$ written in controllable canonical form. You should not, however, assume that $k \geq 0$.
 
@@ -2073,11 +2382,15 @@ Determine the complete set of real values of $k$ for which $A$ is not diagonaliz
 **Correct Answer:**
 **Step 1: Characteristic polynomial.**
 $A$ is in companion (controllable canonical) form, so
-$$p(s) = \det(sI - A) = s^3 + 3s^2 + 2s + k.$$
+$$
+p(s) = \det(sI - A) = s^3 + 3s^2 + 2s + k.
+$$
 
 **Step 2: Geometric multiplicity is always 1.**
 For any complex $\lambda$, the first two rows of $A - \lambda I$ are $(-\lambda,\ 1,\ 0)$ and $(0,\ -\lambda,\ 1)$. Their $2\times 2$ minor in columns 2 and 3 is
-$$\det\begin{pmatrix}1 & 0\\ -\lambda & 1\end{pmatrix} = 1 \neq 0.$$
+$$
+\det\begin{pmatrix}1 & 0\\ -\lambda & 1\end{pmatrix} = 1 \neq 0.
+$$
 So $\operatorname{rank}(A - \lambda I) \geq 2$ for every $\lambda$. Each eigenvalue therefore has geometric multiplicity exactly 1.
 
 It follows that $A$ is diagonalizable if and only if all three eigenvalues are distinct. Equivalently, $A$ is non-diagonalizable if and only if $p$ has a repeated root.
@@ -2086,18 +2399,24 @@ It follows that $A$ is diagonalizable if and only if all three eigenvalues are d
 A repeated root $s_0$ must satisfy $p(s_0) = 0$ and $p'(s_0) = 0$.
 
 The derivative is $p'(s) = 3s^2 + 6s + 2$. Setting it to zero gives
-$$s_0 = -1 \pm \tfrac{\sqrt{3}}{3}.$$
+$$
+s_0 = -1 \pm \tfrac{\sqrt{3}}{3}.
+$$
 
 Since $p(s_0) = 0$ means $k = -s_0(s_0+1)(s_0+2)$, we evaluate at each root.
 
 For $s_0 = -1 + \tfrac{\sqrt3}{3}$:
-$$k = \left(1-\tfrac{1}{\sqrt3}\right)\tfrac{1}{\sqrt3}\left(1+\tfrac{1}{\sqrt3}\right) = \tfrac{1}{\sqrt3}\left(1 - \tfrac13\right) = \tfrac{2\sqrt3}{9}.$$
+$$
+k = \left(1-\tfrac{1}{\sqrt3}\right)\tfrac{1}{\sqrt3}\left(1+\tfrac{1}{\sqrt3}\right) = \tfrac{1}{\sqrt3}\left(1 - \tfrac13\right) = \tfrac{2\sqrt3}{9}.
+$$
 The double eigenvalue is $-1+\tfrac{\sqrt3}{3}$ and the simple one is $-1-\tfrac{2\sqrt3}{3}$.
 
 For $s_0 = -1 - \tfrac{\sqrt3}{3}$, the same computation gives $k = -\tfrac{2\sqrt3}{9}$. The double eigenvalue is $-1-\tfrac{\sqrt3}{3}$ and the simple one is $-1+\tfrac{2\sqrt3}{3}$.
 
 As a cross-check, the discriminant of $s^3+3s^2+2s+k$ is
-$$\Delta = 18\cdot3\cdot2\,k - 4\cdot27\,k + 9\cdot4 - 4\cdot8 - 27k^2 = 4 - 27k^2.$$
+$$
+\Delta = 18\cdot3\cdot2\,k - 4\cdot27\,k + 9\cdot4 - 4\cdot8 - 27k^2 = 4 - 27k^2.
+$$
 It vanishes exactly when $k = \pm\tfrac{2}{3\sqrt3} = \pm\tfrac{2\sqrt3}{9}$.
 
 A triple root is impossible. It would require $p(s) = (s+1)^3 = s^3+3s^2+3s+1$, but the $s$-coefficient of $p$ is 2, not 3.
@@ -2117,7 +2436,9 @@ Non-diagonalizable companion matrix parameter values
 **Question:**
 Consider the linear time-invariant system $\dot{x}(t) = A x(t)$ with
 
-$$A = \begin{pmatrix} -1 & 1 & 2 \\ 0 & -1 & 1 \\ 0 & 0 & -3 \end{pmatrix}.$$
+$$
+A = \begin{pmatrix} -1 & 1 & 2 \\ 0 & -1 & 1 \\ 0 & 0 & -3 \end{pmatrix}.
+$$
 
 Here $e^{At}$ is the matrix exponential, defined by $e^{At} = \sum_{k=0}^{\infty} \frac{(At)^k}{k!}$. It is the state-transition matrix, so $x(t) = e^{At}x(0)$. Rows and columns are numbered $1,2,3$ from the top left. Note that $A$ has the repeated eigenvalue $-1$.
 
@@ -2128,18 +2449,26 @@ Find the entry in row 1, column 3 of $e^{A t}$ evaluated at $t = 1$, that is, $\
 
 **Step 1. Set up the resolvent.**
 
-$$sI - A = \begin{pmatrix} s+1 & -1 & -2 \\ 0 & s+1 & -1 \\ 0 & 0 & s+3 \end{pmatrix}, \qquad \det(sI-A) = (s+1)^2(s+3).$$
+$$
+sI - A = \begin{pmatrix} s+1 & -1 & -2 \\ 0 & s+1 & -1 \\ 0 & 0 & s+3 \end{pmatrix}, \qquad \det(sI-A) = (s+1)^2(s+3).
+$$
 
 **Step 2. Find the (1,3) entry of the inverse.** The (1,3) entry of the inverse is the (3,1) cofactor divided by the determinant. The (3,1) cofactor is
 
-$$\det\begin{pmatrix} -1 & -2 \\ s+1 & -1 \end{pmatrix} = 1 + 2(s+1) = 2s+3.$$
+$$
+\det\begin{pmatrix} -1 & -2 \\ s+1 & -1 \end{pmatrix} = 1 + 2(s+1) = 2s+3.
+$$
 
 So
-$$\left[(sI-A)^{-1}\right]_{13} = \frac{2s+3}{(s+1)^2(s+3)}.$$
+$$
+\left[(sI-A)^{-1}\right]_{13} = \frac{2s+3}{(s+1)^2(s+3)}.
+$$
 
 **Step 3. Partial fractions, including the repeated pole.** Write
 
-$$\frac{2s+3}{(s+1)^2(s+3)} = \frac{a}{s+1} + \frac{b}{(s+1)^2} + \frac{c}{s+3}.$$
+$$
+\frac{2s+3}{(s+1)^2(s+3)} = \frac{a}{s+1} + \frac{b}{(s+1)^2} + \frac{c}{s+3}.
+$$
 
 - $c = \left.\frac{2s+3}{(s+1)^2}\right|_{s=-3} = \frac{-3}{4} = -\frac{3}{4}$.
 - $b = \left.\frac{2s+3}{s+3}\right|_{s=-1} = \frac{1}{2}$.
@@ -2149,7 +2478,9 @@ Consistency check: the $s^2$ coefficient of the numerator is $a + c = 0$, which 
 
 **Step 4. Inverse Laplace transform.**
 
-$$\left[e^{At}\right]_{13} = \tfrac{3}{4}e^{-t} + \tfrac{1}{2}t e^{-t} - \tfrac{3}{4}e^{-3t}.$$
+$$
+\left[e^{At}\right]_{13} = \tfrac{3}{4}e^{-t} + \tfrac{1}{2}t e^{-t} - \tfrac{3}{4}e^{-3t}.
+$$
 
 Two checks:
 - At $t=0$ the value is $\tfrac34 + 0 - \tfrac34 = 0$. This matches $[I]_{13} = 0$.
@@ -2157,7 +2488,9 @@ Two checks:
 
 **Step 5. Evaluate at $t = 1$.**
 
-$$\left[e^{A}\right]_{13} = \tfrac34 e^{-1} + \tfrac12 e^{-1} - \tfrac34 e^{-3} = \tfrac{5}{4}e^{-1} - \tfrac{3}{4}e^{-3}.$$
+$$
+\left[e^{A}\right]_{13} = \tfrac34 e^{-1} + \tfrac12 e^{-1} - \tfrac34 e^{-3} = \tfrac{5}{4}e^{-1} - \tfrac{3}{4}e^{-3}.
+$$
 
 Numerically, $1.25 \times 0.367879 - 0.75 \times 0.049787 = 0.459849 - 0.037340$.
 
@@ -2171,11 +2504,15 @@ Matrix exponential entry, repeated eigenvalue
 **Question:**
 Consider the single-input, single-output linear time-invariant system
 
-$$\dot x = A x + B u,\qquad y = C x,$$
+$$
+\dot x = A x + B u,\qquad y = C x,
+$$
 
 with $x\in\mathbb{R}^3$, a real parameter $k$, and
 
-$$A=\begin{bmatrix}-1 & 1 & 0\\ 0 & -2 & 1\\ 0 & 0 & -3\end{bmatrix},\qquad B=\begin{bmatrix}0\\0\\1\end{bmatrix},\qquad C=\begin{bmatrix}3-k & k-3 & 1\end{bmatrix},\qquad D=0.$$
+$$
+A=\begin{bmatrix}-1 & 1 & 0\\ 0 & -2 & 1\\ 0 & 0 & -3\end{bmatrix},\qquad B=\begin{bmatrix}0\\0\\1\end{bmatrix},\qquad C=\begin{bmatrix}3-k & k-3 & 1\end{bmatrix},\qquad D=0.
+$$
 
 A realization $(A,B,C)$ is called minimal if no state-space realization of the same transfer function $G(s)=C(sI-A)^{-1}B$ has fewer states. Equivalently, it is minimal if and only if it is both reachable and observable.
 
@@ -2188,7 +2525,9 @@ State your answer as a set of exact pairs $(k,\ n_{\min})$, with $k$ given as an
 
 $AB=[0,\,1,\,-3]^T$ and $A^2B=[1,\,-5,\,9]^T$, so
 
-$$W_r=\begin{bmatrix}0&0&1\\0&1&-5\\1&-3&9\end{bmatrix}.$$
+$$
+W_r=\begin{bmatrix}0&0&1\\0&1&-5\\1&-3&9\end{bmatrix}.
+$$
 
 Its determinant is $\det W_r=-1\neq 0$. The system is therefore reachable for every $k$. Non-minimality can only come from a loss of observability, which happens exactly when a pole of $A$ is cancelled in $G(s)$.
 
@@ -2200,11 +2539,15 @@ Its determinant is $\det W_r=-1\neq 0$. The system is therefore reachable for ev
 
 This gives
 
-$$G(s)=\frac{c_1+c_2(s+1)+c_3(s+1)(s+2)}{(s+1)(s+2)(s+3)}=\frac{N(s)}{(s+1)(s+2)(s+3)}.$$
+$$
+G(s)=\frac{c_1+c_2(s+1)+c_3(s+1)(s+2)}{(s+1)(s+2)(s+3)}=\frac{N(s)}{(s+1)(s+2)(s+3)}.
+$$
 
 With $c_1=3-k$, $c_2=k-3$ and $c_3=1$, the numerator is
 
-$$N(s)=s^2+ks+2.$$
+$$
+N(s)=s^2+ks+2.
+$$
 
 The poles $-1,-2,-3$ are distinct and the system is reachable. So the realization is non-minimal exactly when $N$ vanishes at one of these poles:
 
@@ -2218,15 +2561,19 @@ As a check, $C=[0,0,1]$, $CA=[0,0,-3]$ and $CA^2=[0,0,9]$, so the observability 
 
 **Case $k=11/3$.** Here $N(s)=(s+3)(s+\tfrac23)$, so
 
-$$G(s)=\dfrac{s+2/3}{(s+1)(s+2)}.$$
+$$
+G(s)=\dfrac{s+2/3}{(s+1)(s+2)}.
+$$
 
 No further cancellation occurs, because $-2/3\notin\{-1,-2\}$. The minimal order is $2$.
 
 **Every other real $k$.** No pole is cancelled, so the realization is minimal with order 3.
 
-**Final result:**
+Final result:
 
-$$\{(k,n_{\min})\}=\{(3,\ 1),\ (11/3,\ 2)\}$$
+$$
+\{(k,n_{\min})\}=\{(3,\ 1),\ (11/3,\ 2)\}
+$$
 
 That is, the realization is non-minimal only for $k=3$, where the minimal order is 1, and for $k=11/3$, where the minimal order is 2.
 
@@ -2279,7 +2626,7 @@ Since $u = -r$, we have $U(s) = -R(s)$, so $G_{ry}(s) = -G_{uy}(s)$.
 
 The poles are the roots of $s^2+6s+11$, namely $s = -3 \pm j\sqrt{2}$, so the system is stable. The DC gain is $G_{ry}(0) = -17/11$.
 
-**Final result:**
+Final result:
 
 $G_{ry}(s) = \dfrac{-3s^2 - 13s - 17}{s^2 + 6s + 11}$
 
@@ -2291,11 +2638,15 @@ State-space to transfer function with feedthrough
 **Question:**
 Consider the linear time-invariant system $\dot{x} = A(k)\,x$ with real scalar parameter $k$ and
 
-$$A(k) = \begin{pmatrix} 0 & 1 \\ 1-k & k-3 \end{pmatrix}.$$
+$$
+A(k) = \begin{pmatrix} 0 & 1 \\ 1-k & k-3 \end{pmatrix}.
+$$
 
 Consider the Lyapunov equation
 
-$$A(k)^T P + P\,A(k) = -I,$$
+$$
+A(k)^T P + P\,A(k) = -I,
+$$
 
 where $I$ is the $2\times 2$ identity and $P$ is an unknown real symmetric $2\times 2$ matrix. "Positive definite" means $x^T P x > 0$ for all nonzero $x \in \mathbb{R}^2$.
 
@@ -2310,7 +2661,9 @@ Write $a_0 = k-1$ and $a_1 = 3-k$, so that $A = \begin{pmatrix} 0 & 1 \\ -a_0 & 
 
 First compute
 
-$$A^T P = \begin{pmatrix} -a_0 p_2 & -a_0 p_3 \\ p_1 - a_1 p_2 & p_2 - a_1 p_3 \end{pmatrix}.$$
+$$
+A^T P = \begin{pmatrix} -a_0 p_2 & -a_0 p_3 \\ p_1 - a_1 p_2 & p_2 - a_1 p_3 \end{pmatrix}.
+$$
 
 Adding its transpose and setting the result equal to $-I$ gives three equations:
 - Entry (1,1): $-2a_0 p_2 = -1$.
@@ -2319,13 +2672,17 @@ Adding its transpose and setting the result equal to $-I$ gives three equations:
 
 If $a_0 \neq 0$ and $a_1 \neq 0$, the solution is unique:
 
-$$p_2 = \frac{1}{2a_0}, \qquad p_3 = \frac{1+a_0}{2a_0a_1}, \qquad p_1 = \frac{a_1}{2a_0} + \frac{1+a_0}{2a_1}.$$
+$$
+p_2 = \frac{1}{2a_0}, \qquad p_3 = \frac{1+a_0}{2a_0a_1}, \qquad p_1 = \frac{a_1}{2a_0} + \frac{1+a_0}{2a_1}.
+$$
 
 **Step 2: Positive definiteness away from the endpoints.**
 
 For a $2\times 2$ symmetric matrix, $P$ is positive definite if and only if $p_3 > 0$ and $\det P > 0$. A direct computation gives
 
-$$\det P = p_1p_3 - p_2^2 = \frac{a_1^2 + (1+a_0)^2}{4a_0a_1^2}.$$
+$$
+\det P = p_1p_3 - p_2^2 = \frac{a_1^2 + (1+a_0)^2}{4a_0a_1^2}.
+$$
 
 - The numerator is positive and $a_1^2 > 0$, so $\det P > 0$ if and only if $a_0 > 0$.
 - Given $a_0 > 0$, $p_3 > 0$ if and only if $a_1 > 0$.
@@ -2353,7 +2710,9 @@ Lyapunov equation positive definiteness parameter range
 **Question:**
 Consider the autonomous linear system $\dot{x} = A x$, $x(0) = x_0 \in \mathbb{R}^3$, with
 
-$$A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 2 & 1 & -2 \end{pmatrix}.$$
+$$
+A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 2 & 1 & -2 \end{pmatrix}.
+$$
 
 There is no input. Call the free response $x(t) = e^{At}x_0$ *bounded* if there is a constant $M < \infty$ such that $\|x(t)\| \leq M$ for all $t \geq 0$.
 
@@ -2366,7 +2725,9 @@ Give $\mathcal{S}$ in the form $\mathcal{S} = \{x_0 \in \mathbb{R}^3 : a_1 x_{0,
 **Correct Answer:**
 **(a)** $A$ is in companion form. Its last row is $(2, 1, -2)$, so the characteristic polynomial is
 
-$$\det(sI - A) = s^3 + 2s^2 - s - 2.$$
+$$
+\det(sI - A) = s^3 + 2s^2 - s - 2.
+$$
 
 This factors as $s^2(s+2) - (s+2) = (s+2)(s-1)(s+1)$.
 
@@ -2374,13 +2735,17 @@ The eigenvalues are therefore $\lambda_1 = 1$, $\lambda_2 = -1$ and $\lambda_3 =
 
 **(b)** Use the right eigenvectors $v_i$ and the left eigenvectors $w_i^T$. Normalize them so that $w_i^T v_j = \delta_{ij}$. Then the free response is
 
-$$x(t) = \sum_i e^{\lambda_i t} v_i \,(w_i^T x_0).$$
+$$
+x(t) = \sum_i e^{\lambda_i t} v_i \,(w_i^T x_0).
+$$
 
 The terms for $\lambda = -1$ and $\lambda = -2$ decay for every $x_0$. The term $e^{t} v_1 (w_1^T x_0)$ grows without bound unless $w_1^T x_0 = 0$. So $x(t)$ is bounded if and only if $x_0$ has no component along the unstable mode.
 
 Find the left eigenvector for $\lambda_1 = 1$ from $w^T A = w^T$, with $w = (w_1, w_2, w_3)$:
 
-$$w^T A = (2w_3,\; w_1 + w_3,\; w_2 - 2w_3).$$
+$$
+w^T A = (2w_3,\; w_1 + w_3,\; w_2 - 2w_3).
+$$
 
 Setting this equal to $(w_1, w_2, w_3)$ gives:
 - $w_1 = 2w_3$
@@ -2395,8 +2760,10 @@ A single stable eigenvector such as $(1, -1, 1)^T$ is only one member of the set
 
 For every $x_0 \in \mathcal{S}$, $x(t) = c_2 e^{-t} v_2 + c_3 e^{-2t} v_3 \to 0$ as $t \to \infty$. The decay is exponential, so the response is not merely bounded.
 
-**Final result:**
-$$\mathcal{S} = \{x_0 \in \mathbb{R}^3 : 2x_{0,1} + 3x_{0,2} + x_{0,3} = 0\},$$
+Final result:
+$$
+\mathcal{S} = \{x_0 \in \mathbb{R}^3 : 2x_{0,1} + 3x_{0,2} + x_{0,3} = 0\},
+$$
 so $(a_1, a_2, a_3) = (2, 3, 1)$. This set is the plane spanned by $(1,-1,1)^T$ and $(1,-2,4)^T$, and on it $x(t) \to 0$ exponentially.
 
 **Topic:**
@@ -2407,19 +2774,27 @@ Bounded free response with unstable mode
 **Question:**
 Consider the continuous-time plant
 
-$$\dot{x} = A x + B u, \qquad y = C x,$$
+$$
+\dot{x} = A x + B u, \qquad y = C x,
+$$
 
 with
 
-$$A = \begin{bmatrix} 0 & 1 \\ 2 & -1 \end{bmatrix}, \qquad B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \qquad C = \begin{bmatrix} 1 & 0 \end{bmatrix}.$$
+$$
+A = \begin{bmatrix} 0 & 1 \\ 2 & -1 \end{bmatrix}, \qquad B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \qquad C = \begin{bmatrix} 1 & 0 \end{bmatrix}.
+$$
 
 A state observer is built with the following sign convention. The output prediction error (innovation) is defined as $\nu = C\hat{x} - y$, that is, predicted output minus measured output. The observer is
 
-$$\dot{\hat{x}} = A\hat{x} + B u + L\,\nu = A\hat{x} + Bu + L\,(C\hat{x} - y),$$
+$$
+\dot{\hat{x}} = A\hat{x} + B u + L\,\nu = A\hat{x} + Bu + L\,(C\hat{x} - y),
+$$
 
 with the given gain
 
-$$L = \begin{bmatrix} 3 \\ 4 \end{bmatrix}.$$
+$$
+L = \begin{bmatrix} 3 \\ 4 \end{bmatrix}.
+$$
 
 Define the estimation error as $e = x - \hat{x}$.
 
@@ -2432,19 +2807,27 @@ Define the estimation error as $e = x - \hat{x}$.
 **Correct Answer:**
 **(a) Error dynamics.** Subtract the observer equation from the plant equation:
 
-$$\dot{e} = \dot{x} - \dot{\hat{x}} = Ax + Bu - A\hat{x} - Bu - L(C\hat{x} - Cx) = A e + L C (x - \hat{x}) = (A + LC)\,e.$$
+$$
+\dot{e} = \dot{x} - \dot{\hat{x}} = Ax + Bu - A\hat{x} - Bu - L(C\hat{x} - Cx) = A e + L C (x - \hat{x}) = (A + LC)\,e.
+$$
 
 The innovation is defined as $C\hat{x} - y$, the reverse of the common $y - C\hat{x}$. Because of this, the error matrix is $M = A + LC$, not $A - LC$. The input term cancels, so $u$ has no effect on $e$.
 
-$$LC = \begin{bmatrix} 3 & 0 \\ 4 & 0 \end{bmatrix}, \qquad M = A + LC = \begin{bmatrix} 3 & 1 \\ 6 & -1 \end{bmatrix}.$$
+$$
+LC = \begin{bmatrix} 3 & 0 \\ 4 & 0 \end{bmatrix}, \qquad M = A + LC = \begin{bmatrix} 3 & 1 \\ 6 & -1 \end{bmatrix}.
+$$
 
 **(b) Eigenvalues.**
 
-$$\det(sI - M) = (s-3)(s+1) - 6 = s^2 - 2s - 9.$$
+$$
+\det(sI - M) = (s-3)(s+1) - 6 = s^2 - 2s - 9.
+$$
 
 The roots are
 
-$$s = 1 \pm \sqrt{10} \approx 4.162,\ -2.162.$$
+$$
+s = 1 \pm \sqrt{10} \approx 4.162,\ -2.162.
+$$
 
 **(c) Convergence.** The eigenvalue $1 + \sqrt{10}$ has positive real part. For any initial error with a nonzero component along its eigenvector, $\|e(t)\|$ grows like $e^{(1+\sqrt{10})t}$, so the estimate does not converge for every initial condition.
 
@@ -2460,11 +2843,15 @@ Observer error dynamics with innovation sign convention
 **Question:**
 A plant is described by the ODE
 
-$$\ddot y(t) + 3\dot y(t) - 4y(t) = 2u(t),$$
+$$
+\ddot y(t) + 3\dot y(t) - 4y(t) = 2u(t),
+$$
 
 where $u$ is the plant input and $y$ is the measured output. It is controlled by a PI controller in a unity negative-feedback loop with reference $r$. The controller is implemented with an explicit integrator state $z$:
 
-$$e(t) = r(t) - y(t), \qquad \dot z(t) = e(t), \qquad u(t) = k_p\, e(t) + k_i\, z(t).$$
+$$
+e(t) = r(t) - y(t), \qquad \dot z(t) = e(t), \qquad u(t) = k_p\, e(t) + k_i\, z(t).
+$$
 
 The proportional gain is fixed at $k_p = 5$. The integral gain $k_i$ is a real number and may be positive, zero or negative.
 
@@ -2475,15 +2862,21 @@ Determine the exact set of all real values of $k_i$ for which the closed loop is
 **Correct Answer:**
 **State equations.** Take $x_1 = y$, $x_2 = \dot y$ and $x_3 = z$, and set $r = 0$ for the stability analysis. Then $e = -x_1$ and $u = -k_p x_1 + k_i x_3$, which gives
 
-$$\dot x = \begin{pmatrix} 0 & 1 & 0 \\ 4 - 2k_p & -3 & 2k_i \\ -1 & 0 & 0 \end{pmatrix} x.$$
+$$
+\dot x = \begin{pmatrix} 0 & 1 & 0 \\ 4 - 2k_p & -3 & 2k_i \\ -1 & 0 & 0 \end{pmatrix} x.
+$$
 
 **Characteristic polynomial.** Expanding $\det(sI - A)$ gives
 
-$$p(s) = s^3 + 3s^2 + (2k_p - 4)s + 2k_i.$$
+$$
+p(s) = s^3 + 3s^2 + (2k_p - 4)s + 2k_i.
+$$
 
 This is the same as $s(s^2+3s-4) + 2(k_p s + k_i)$. With $k_p = 5$:
 
-$$p(s) = s^3 + 3s^2 + 6s + 2k_i.$$
+$$
+p(s) = s^3 + 3s^2 + 6s + 2k_i.
+$$
 
 **Routh–Hurwitz.** A cubic $s^3 + a_2 s^2 + a_1 s + a_0$ has all its roots in the open left half-plane if and only if $a_2 > 0$, $a_0 > 0$ and $a_2 a_1 > a_0$.
 
@@ -2497,9 +2890,11 @@ $$p(s) = s^3 + 3s^2 + 6s + 2k_i.$$
 - **At $k_i = 9$:** $p(s) = s^3 + 3s^2 + 6s + 18 = (s+3)(s^2+6)$, so there are eigenvalues at $\pm j\sqrt6$. The loop is not asymptotically stable, so $k_i = 9$ is excluded.
 - **Outside the interval:** for $k_i < 0$ there is a real positive root, because $a_0 < 0$. For $k_i > 9$, the Routh array has two sign changes, so there are two right-half-plane roots.
 
-**Final result:**
+Final result:
 
-$$\{\,k_i \in \mathbb{R} : 0 < k_i < 9\,\} = (0,\,9).$$
+$$
+\{\,k_i \in \mathbb{R} : 0 < k_i < 9\,\} = (0,\,9).
+$$
 
 Both endpoints are excluded.
 
@@ -2518,15 +2913,21 @@ A plant has transfer function $P(s) = \dfrac{1}{s(s+3)}$. It is controlled by an
 **Correct Answer:**
 **Characteristic polynomial.** With unity negative feedback, $1 + \dfrac{k_p + k_d s}{s(s+3)} = 0$ gives
 
-$$s^2 + (3 + k_d)s + k_p = 0.$$
+$$
+s^2 + (3 + k_d)s + k_p = 0.
+$$
 
 **Double root.** A quadratic has a double root exactly when its discriminant is zero:
 
-$$(3 + k_d)^2 - 4k_p = 0 \quad\Longleftrightarrow\quad k_p = \frac{(3 + k_d)^2}{4}.$$
+$$
+(3 + k_d)^2 - 4k_p = 0 \quad\Longleftrightarrow\quad k_p = \frac{(3 + k_d)^2}{4}.
+$$
 
 The double root is then
 
-$$s^* = -\frac{3 + k_d}{2}.$$
+$$
+s^* = -\frac{3 + k_d}{2}.
+$$
 
 **Stability.** A second-order polynomial with real coefficients is asymptotically stable exactly when both coefficients are positive. This requires $3 + k_d > 0$ and $k_p > 0$. Equivalently, the double pole must satisfy $s^* < 0$, which gives $k_d > -3$. When $k_d > -3$, the condition $k_p = (3+k_d)^2/4 > 0$ holds automatically.
 
@@ -2540,9 +2941,13 @@ The family has infinitely many members. Any single pair, for example one chosen 
 
 **Final result.**
 (a) The set is
-$$\left\{(k_p, k_d) : k_p = \tfrac{(3 + k_d)^2}{4},\ k_d > -3\right\}.$$
+$$
+\left\{(k_p, k_d) : k_p = \tfrac{(3 + k_d)^2}{4},\ k_d > -3\right\}.
+$$
 The double closed-loop pole is at
-$$s^* = -\tfrac{3 + k_d}{2} = -\sqrt{k_p}.$$
+$$
+s^* = -\tfrac{3 + k_d}{2} = -\sqrt{k_p}.
+$$
 (b) $k_p = 25$, $k_d = 7$.
 
 **Topic:**
@@ -2564,23 +2969,33 @@ The reference is the ramp $r(t) = 3t$ for $t \geq 0$ ($r(t) = 0$ for $t < 0$).
 Define the **true tracking error** as $e(t) = r(t) - y(t)$. This is the difference between the reference and the actual process output. It is **not** the measured error $r(t) - y_m(t)$.
 
 First confirm that the closed loop is asymptotically stable. Then find the steady-state true tracking error
-$$e_{ss} = \lim_{t\to\infty} \big(r(t) - y(t)\big).$$
+$$
+e_{ss} = \lim_{t\to\infty} \big(r(t) - y(t)\big).
+$$
 
 Give $e_{ss}$ as an exact number. A decimal to 3 significant figures is also acceptable.
 
 **Correct Answer:**
 **Loop gain.** Let $G(s) = C(s)P(s) = \dfrac{4}{s(s+2)}$. The closed-loop transfer function from $r$ to $y$ is
-$$T(s) = \frac{G}{1+GH} = \frac{4(0.1s+1)}{s(s+2)(0.1s+1) + 4}.$$
+$$
+T(s) = \frac{G}{1+GH} = \frac{4(0.1s+1)}{s(s+2)(0.1s+1) + 4}.
+$$
 
 **Stability.** The characteristic polynomial is
-$$s(s+2)(0.1s+1) + 4 = 0.1s^3 + 1.2s^2 + 2s + 4.$$
+$$
+s(s+2)(0.1s+1) + 4 = 0.1s^3 + 1.2s^2 + 2s + 4.
+$$
 All coefficients are positive. The third-order Routh condition requires $1.2\cdot 2 = 2.4 > 0.1\cdot 4 = 0.4$, which holds. The closed loop is therefore asymptotically stable, and the final value theorem may be used.
 
 **True error transfer function.**
-$$\frac{E(s)}{R(s)} = 1 - T(s) = \frac{s(s+2)(0.1s+1) + 4 - 4(0.1s+1)}{s(s+2)(0.1s+1)+4} = \frac{s\,\big[(s+2)(0.1s+1) - 0.4\big]}{0.1s^3+1.2s^2+2s+4}.$$
+$$
+\frac{E(s)}{R(s)} = 1 - T(s) = \frac{s(s+2)(0.1s+1) + 4 - 4(0.1s+1)}{s(s+2)(0.1s+1)+4} = \frac{s\,\big[(s+2)(0.1s+1) - 0.4\big]}{0.1s^3+1.2s^2+2s+4}.
+$$
 
 **Final value.** With $R(s) = 3/s^2$:
-$$e_{ss} = \lim_{s\to 0} sE(s) = \lim_{s\to0} \frac{3\big[(s+2)(0.1s+1) - 0.4\big]}{0.1s^3+1.2s^2+2s+4} = \frac{3(2 - 0.4)}{4} = 1.2.$$
+$$
+e_{ss} = \lim_{s\to 0} sE(s) = \lim_{s\to0} \frac{3\big[(s+2)(0.1s+1) - 0.4\big]}{0.1s^3+1.2s^2+2s+4} = \frac{3(2 - 0.4)}{4} = 1.2.
+$$
 
 In general, $e_{ss} = A\left(\dfrac{a}{K} - \tau\right)$, where $A=3$ is the ramp slope, $a = 2$, $K = 4$ and $\tau = 0.1$.
 
@@ -2611,11 +3026,15 @@ Definitions:
 **(b)** With $K = 15$ the loop transfer function is $L(s) = \dfrac{30}{s(s+3)}$.
 
 *Gain crossover.* The magnitude is $|L(j\omega)| = \dfrac{30}{\omega\sqrt{\omega^2+9}}$. Setting it equal to 1 gives $\omega^2(\omega^2+9) = 900$. Let $x = \omega^2$. Then $x^2 + 9x - 900 = 0$, and the positive root is
-$$x = \frac{-9 + \sqrt{81 + 3600}}{2} = \frac{-9+\sqrt{3681}}{2} \approx \frac{-9 + 60.671245}{2} = 25.835623.$$
+$$
+x = \frac{-9 + \sqrt{81 + 3600}}{2} = \frac{-9+\sqrt{3681}}{2} \approx \frac{-9 + 60.671245}{2} = 25.835623.
+$$
 So $\omega_c = \sqrt{x} \approx 5.082876$ rad/s. The magnitude is strictly decreasing in $\omega$, so this crossover is unique.
 
 *Phase.* $\arg L(j\omega) = -90^\circ - \arctan(\omega/3)$, so
-$$\varphi_m = 180^\circ - 90^\circ - \arctan(\omega_c/3) = \arctan\!\left(\frac{3}{\omega_c}\right).$$
+$$
+\varphi_m = 180^\circ - 90^\circ - \arctan(\omega_c/3) = \arctan\!\left(\frac{3}{\omega_c}\right).
+$$
 Here $3/\omega_c \approx 0.590217$, and $\arctan(0.590217) \approx 30.5498^\circ$.
 
 **Final result:** $K = 15$, and the phase margin is $\varphi_m \approx 30.55^\circ$, with $\omega_c \approx 5.083$ rad/s.
@@ -2628,15 +3047,21 @@ Velocity-constant gain and phase margin
 **Question:**
 A two-state plant with two inputs is described by
 
-$$\dot x_1 = -x_1 + 3x_2 + u_1,\qquad \dot x_2 = -9x_1 + 2x_2 + u_2,\qquad y = x_1 .$$
+$$
+\dot x_1 = -x_1 + 3x_2 + u_1,\qquad \dot x_2 = -9x_1 + 2x_2 + u_2,\qquad y = x_1 .
+$$
 
 To get zero steady-state error for constant references $r$, an integrator state is added:
 
-$$\dot z = y - r .$$
+$$
+\dot z = y - r .
+$$
 
 The controller has a decentralized structure. Input $u_1$ uses $x_1$ and the integrator state, and input $u_2$ uses only $x_2$:
 
-$$u_1 = -k_1 x_1 - k_i z,\qquad u_2 = -k_2 x_2 ,$$
+$$
+u_1 = -k_1 x_1 - k_i z,\qquad u_2 = -k_2 x_2 ,
+$$
 
 where $k_1, k_2, k_i$ are real constant gains. The closed-loop system has state $(x_1, x_2, z)$ and is third order.
 
@@ -2647,30 +3072,44 @@ Give your answer as a set of exact triples $(k_1, k_2, k_i)$. A complete answer 
 **Correct Answer:**
 **Closed-loop matrix.** Set $r=0$, since $r$ does not affect the characteristic polynomial. Then
 
-$$\dot x_1 = (-1-k_1)x_1 + 3x_2 - k_i z,\quad \dot x_2 = -9x_1 + (2-k_2)x_2,\quad \dot z = x_1 .$$
+$$
+\dot x_1 = (-1-k_1)x_1 + 3x_2 - k_i z,\quad \dot x_2 = -9x_1 + (2-k_2)x_2,\quad \dot z = x_1 .
+$$
 
 Define the shifted gains $\alpha = k_1 + 1$ and $\beta = k_2 - 2$.
 
 **Characteristic polynomial.** We have
 
-$$sI - M = \begin{pmatrix} s+\alpha & -3 & k_i \\ 9 & s+\beta & 0 \\ -1 & 0 & s\end{pmatrix}.$$
+$$
+sI - M = \begin{pmatrix} s+\alpha & -3 & k_i \\ 9 & s+\beta & 0 \\ -1 & 0 & s\end{pmatrix}.
+$$
 
 Expanding the determinant along the first row:
 
-$$\det(sI-M) = (s+\alpha)(s+\beta)s + 3(9s) + k_i(s+\beta)$$
-$$= s^3 + (\alpha+\beta)s^2 + (\alpha\beta + 27 + k_i)s + k_i\beta .$$
+$$
+\det(sI-M) = (s+\alpha)(s+\beta)s + 3(9s) + k_i(s+\beta)
+$$
+$$
+= s^3 + (\alpha+\beta)s^2 + (\alpha\beta + 27 + k_i)s + k_i\beta .
+$$
 
-**Coefficient matching with $(s+2)^3 = s^3 + 6s^2 + 12s + 8$:**
+Coefficient matching with $(s+2)^3 = s^3 + 6s^2 + 12s + 8$:
 
-$$\alpha + \beta = 6,\qquad \alpha\beta + 27 + k_i = 12,\qquad k_i\beta = 8 .$$
+$$
+\alpha + \beta = 6,\qquad \alpha\beta + 27 + k_i = 12,\qquad k_i\beta = 8 .
+$$
 
 The last equation forces $\beta \neq 0$, so $k_i = 8/\beta$. Substituting $\alpha = 6-\beta$ into the middle equation gives
 
-$$(6-\beta)\beta + 27 + \frac{8}{\beta} = 12 .$$
+$$
+(6-\beta)\beta + 27 + \frac{8}{\beta} = 12 .
+$$
 
 Multiplying by $\beta$ and rearranging:
 
-$$\beta^3 - 6\beta^2 - 15\beta - 8 = 0 \;\Longleftrightarrow\; (\beta - 8)(\beta + 1)^2 = 0 .$$
+$$
+\beta^3 - 6\beta^2 - 15\beta - 8 = 0 \;\Longleftrightarrow\; (\beta - 8)(\beta + 1)^2 = 0 .
+$$
 
 So $\beta = 8$ or $\beta = -1$. The second is a double root, but it gives only one gain triple. Both values are admissible because they are nonzero.
 
@@ -2681,8 +3120,10 @@ So $\beta = 8$ or $\beta = -1$. The second is a double root, but it gives only o
 
 The gains enter the polynomial nonlinearly through the product $\alpha\beta$. That is why the solution is not unique. A student who finds only one root of the cubic has an incomplete answer.
 
-**Final answer:**
-$$\{(k_1,k_2,k_i)\} = \{(-3,\,10,\,1),\ (6,\,1,\,-8)\}.$$
+Final answer:
+$$
+\{(k_1,k_2,k_i)\} = \{(-3,\,10,\,1),\ (6,\,1,\,-8)\}.
+$$
 
 **Topic:**
 Structured pole placement with integral action
@@ -2692,7 +3133,9 @@ Structured pole placement with integral action
 **Question:**
 A plant has transfer function
 
-$$P(s) = \frac{8}{(s+1)(s+7)}.$$
+$$
+P(s) = \frac{8}{(s+1)(s+7)}.
+$$
 
 It is controlled by a static proportional controller $u = K\,(r - y)$ in a unity negative feedback loop. Here $r$ is the reference, $y$ is the plant output, $u$ is the plant input, and $K$ is a real gain that may be positive, zero or negative.
 
@@ -2707,11 +3150,15 @@ Find the complete set of admissible real gains $K$. Give your answer as an inter
 **Correct Answer:**
 **Closed loop.** With unity negative feedback the closed-loop transfer function is
 
-$$T(s) = \frac{KP(s)}{1+KP(s)} = \frac{8K}{(s+1)(s+7) + 8K}.$$
+$$
+T(s) = \frac{KP(s)}{1+KP(s)} = \frac{8K}{(s+1)(s+7) + 8K}.
+$$
 
 Its characteristic polynomial is
 
-$$s^2 + 8s + (7 + 8K).$$
+$$
+s^2 + 8s + (7 + 8K).
+$$
 
 **Stability.** A monic second-order polynomial is Hurwitz if and only if both coefficients are positive. The coefficient of $s$ is $8 > 0$, so the closed loop is stable if and only if $7 + 8K > 0$, that is $K > -7/8$.
 
@@ -2719,7 +3166,9 @@ At $K = -7/8$ the polynomial is $s(s+8)$. It has a pole at $s = 0$, so the close
 
 **Damping.** For $K > -7/8$ we match coefficients with $s^2 + 2\zeta\omega_n s + \omega_n^2$:
 
-$$\omega_n = \sqrt{7+8K}, \qquad 2\zeta\omega_n = 8 \;\Rightarrow\; \zeta = \frac{4}{\sqrt{7+8K}}.$$
+$$
+\omega_n = \sqrt{7+8K}, \qquad 2\zeta\omega_n = 8 \;\Rightarrow\; \zeta = \frac{4}{\sqrt{7+8K}}.
+$$
 
 The condition $\zeta \geq 1$ is equivalent to $\sqrt{7+8K} \leq 4$. This gives $7 + 8K \leq 16$, so $K \leq 9/8$.
 
@@ -2729,9 +3178,11 @@ For $K > 9/8$ the poles are complex with $\zeta < 1$, so those gains are not adm
 
 **Interior gains.** Every $K$ with $-7/8 < K \leq 9/8$ is admissible, including $K = 0$. There the poles are $-1$ and $-7$ and $\zeta = 4/\sqrt{7} > 1$. Negative gains in this range give real poles $-4 \pm \sqrt{9 - 8K}$. Both are negative because $\sqrt{9-8K} < 4$ when $K > -7/8$.
 
-**Final result:**
+Final result:
 
-$$K \in \left(-\tfrac{7}{8},\ \tfrac{9}{8}\right]$$
+$$
+K \in \left(-\tfrac{7}{8},\ \tfrac{9}{8}\right]
+$$
 
 The left endpoint $-7/8$ is excluded and the right endpoint $9/8$ is included.
 
@@ -2743,13 +3194,17 @@ Proportional gain range for no overshoot
 **Question:**
 A plant has transfer function
 
-$$P(s) = \frac{2}{s+3}.$$
+$$
+P(s) = \frac{2}{s+3}.
+$$
 
 The loop uses unity negative feedback: $u = C(s)\,(r - y)$. A load disturbance $d$ adds to the control signal at the plant input, so $y = P(s)\,(u + d)$. Take $r = 0$ throughout.
 
 The controller is required to have the form
 
-$$C(s) = \frac{b_1 s + b_0}{s^2 + a_1 s + a_0},$$
+$$
+C(s) = \frac{b_1 s + b_0}{s^2 + a_1 s + a_0},
+$$
 
 with real constants $a_1, a_0, b_1, b_0$. This is a strictly proper controller of order two. It must satisfy both of the following:
 
@@ -2758,7 +3213,9 @@ with real constants $a_1, a_0, b_1, b_0$. This is a strictly proper controller o
 
 For this controller, define the **load-disturbance DC gain**
 
-$$G_{yd}(0) = \lim_{t\to\infty} y(t)$$
+$$
+G_{yd}(0) = \lim_{t\to\infty} y(t)
+$$
 
 when $r = 0$ and $d(t)$ is a unit step. This is the zero-frequency value of the transfer function from $d$ to $y$. It is **not** the sensitivity function $S = 1/(1+PC)$ evaluated at $s = 0$.
 
@@ -2767,7 +3224,9 @@ Determine $a_1$, $a_0$, $b_1$ and $b_0$. Then give $G_{yd}(0)$ as an exact numbe
 **Correct Answer:**
 **Transfer function from $d$ to $y$.** With $r = 0$ we have $u = -Cy$. Substituting into $y = P(u+d)$ gives
 
-$$G_{yd}(s) = \frac{P}{1+PC}.$$
+$$
+G_{yd}(s) = \frac{P}{1+PC}.
+$$
 
 **Rejection condition.** The disturbance $d(t) = D\sin(2t)$ has poles at $s = \pm 2j$. For $y \to 0$ with a stable closed loop, $G_{yd}$ must vanish at $s = \pm 2j$.
 
@@ -2779,7 +3238,9 @@ The controller denominator is therefore $s^2 + 4$, which gives $a_1 = 0$ and $a_
 
 **Pole placement.** The closed-loop characteristic polynomial is
 
-$$(s+3)(s^2+4) + 2(b_1 s + b_0) = s^3 + 3s^2 + (4 + 2b_1)s + (12 + 2b_0).$$
+$$
+(s+3)(s^2+4) + 2(b_1 s + b_0) = s^3 + 3s^2 + (4 + 2b_1)s + (12 + 2b_0).
+$$
 
 The $s^2$ coefficient is fixed at 3, which matches $(s+1)^3 = s^3 + 3s^2 + 3s + 1$. Matching the remaining coefficients:
 
@@ -2788,15 +3249,21 @@ The $s^2$ coefficient is fixed at 3, which matches $(s+1)^3 = s^3 + 3s^2 + 3s + 
 
 The controller is
 
-$$C(s) = \frac{-\tfrac12 s - \tfrac{11}{2}}{s^2 + 4}.$$
+$$
+C(s) = \frac{-\tfrac12 s - \tfrac{11}{2}}{s^2 + 4}.
+$$
 
 **Load-disturbance gain.** Multiplying numerator and denominator by $(s+3)(s^2+4)$:
 
-$$G_{yd}(s) = \frac{P}{1+PC} = \frac{2(s^2+4)}{(s+3)(s^2+4) + 2(b_1 s + b_0)} = \frac{2(s^2+4)}{(s+1)^3}.$$
+$$
+G_{yd}(s) = \frac{P}{1+PC} = \frac{2(s^2+4)}{(s+3)(s^2+4) + 2(b_1 s + b_0)} = \frac{2(s^2+4)}{(s+1)^3}.
+$$
 
 As required, this vanishes at $s = \pm 2j$. The closed loop is stable, so the final value theorem applies to a unit step in $d$:
 
-$$G_{yd}(0) = \frac{2\cdot 4}{1} = 8.$$
+$$
+G_{yd}(0) = \frac{2\cdot 4}{1} = 8.
+$$
 
 For comparison, the sensitivity function is $S(s) = \dfrac{(s+3)(s^2+4)}{(s+1)^3}$, so $S(0) = 12$. That is the quantity the question warns against.
 
@@ -2810,7 +3277,9 @@ Internal model sinusoidal input disturbance rejection
 **Question:**
 Consider the unity negative-feedback loop shown below. The reference is $r$, the error is $e = r - y$, the controller is a pure proportional gain $u = K e$ with $K$ a real number, and the plant has transfer function
 
-$$P(s) = \frac{5}{(s+1)(s+3)(s+4)}.$$
+$$
+P(s) = \frac{5}{(s+1)(s+3)(s+4)}.
+$$
 
 The closed-loop transfer function from $r$ to $y$ is therefore $\dfrac{K P(s)}{1 + K P(s)}$.
 
@@ -2835,7 +3304,9 @@ First expand the plant denominator:
 
 The closed-loop poles are the roots of $1 + K P(s) = 0$:
 
-$$s^3 + 8s^2 + 19s + (12 + 5K) = 0.$$
+$$
+s^3 + 8s^2 + 19s + (12 + 5K) = 0.
+$$
 
 **Routh–Hurwitz.**
 
@@ -2846,17 +3317,23 @@ For a cubic $s^3 + a_2 s^2 + a_1 s + a_0$, every root lies in the open left half
 
 So the loop is stable for $-12/5 < K < 28$. The smallest positive $K$ at which stability is lost is the boundary $a_2 a_1 = a_0$:
 
-$$K_u = \frac{152 - 12}{5} = 28.$$
+$$
+K_u = \frac{152 - 12}{5} = 28.
+$$
 
 **Crossing frequency.**
 
 At $K = 28$ the $s^1$ row of the Routh array vanishes. The auxiliary polynomial from the $s^2$ row is
 
-$$8s^2 + 152 = 0 \quad\Longrightarrow\quad s^2 = -19 \quad\Longrightarrow\quad s = \pm j\sqrt{19}.$$
+$$
+8s^2 + 152 = 0 \quad\Longrightarrow\quad s^2 = -19 \quad\Longrightarrow\quad s = \pm j\sqrt{19}.
+$$
 
 The third pole is found by factoring:
 
-$$s^3 + 8s^2 + 19s + 152 = (s+8)(s^2+19).$$
+$$
+s^3 + 8s^2 + 19s + 152 = (s+8)(s^2+19).
+$$
 
 It sits at $s = -8$, in the left half-plane, so the system is indeed marginally stable.
 
@@ -2869,11 +3346,15 @@ The imaginary part gives $\omega^2 = 19$. Then the real part gives $5K = 152 - 1
 
 **Ultimate period.**
 
-$$\omega_u = \sqrt{19} \approx 4.35890\ \text{rad/s},$$
+$$
+\omega_u = \sqrt{19} \approx 4.35890\ \text{rad/s},
+$$
 
-$$T_u = \frac{2\pi}{\sqrt{19}} \approx \frac{6.283185}{4.358899} \approx 1.44146\ \text{s}.$$
+$$
+T_u = \frac{2\pi}{\sqrt{19}} \approx \frac{6.283185}{4.358899} \approx 1.44146\ \text{s}.
+$$
 
-**Final result:**
+Final result:
 
 - $K_u = 28$
 - $T_u = \dfrac{2\pi}{\sqrt{19}}$ s
@@ -2887,7 +3368,9 @@ Ultimate gain and period, third-order plant
 **Question:**
 A unity-feedback loop has the plant
 
-$$P(s) = \frac{4}{(s+1)(s+2)}$$
+$$
+P(s) = \frac{4}{(s+1)(s+2)}
+$$
 
 and a proportional controller $u(t) = k\,e(t)$ with $k = 3$. The error is $e(t) = r(t) - y_m(t)$, where $y_m$ is the measured output, which equals the true output $y$ (no sensor noise). The reference is held at $r(t) = 0$. All initial conditions are zero.
 
@@ -2901,31 +3384,43 @@ First verify that the closed loop is asymptotically stable. Then find the steady
 **Correct Answer:**
 **Stability.** The loop transfer function is $L(s) = kP(s) = \dfrac{12}{(s+1)(s+2)}$. The closed-loop characteristic polynomial is
 
-$$(s+1)(s+2) + 12 = s^2 + 3s + 14.$$
+$$
+(s+1)(s+2) + 12 = s^2 + 3s + 14.
+$$
 
 Every coefficient of this second-order polynomial is positive, so both roots lie in the open left half-plane and the closed loop is asymptotically stable. The final value theorem therefore applies.
 
 **Scenario A.** With $r = 0$ we have $U = -kY$ and $V = U - D_i = -kY - D_i$. Then
 
-$$Y = P(-kY - D_i) \;\Rightarrow\; Y(s) = -\frac{P(s)}{1 + kP(s)}\,D_i(s).$$
+$$
+Y = P(-kY - D_i) \;\Rightarrow\; Y(s) = -\frac{P(s)}{1 + kP(s)}\,D_i(s).
+$$
 
 For a unit step input, the final value equals the DC gain. Since $P(0) = 4/2 = 2$ and $kP(0) = 6$,
 
-$$y_A(\infty) = -\frac{2}{1 + 6} = -\frac{2}{7}.$$
+$$
+y_A(\infty) = -\frac{2}{1 + 6} = -\frac{2}{7}.
+$$
 
 **Scenario B.** Here $U = -kY$, so
 
-$$Y = P(-kY) + D_o \;\Rightarrow\; Y(s) = \frac{1}{1 + kP(s)}\,D_o(s).$$
+$$
+Y = P(-kY) + D_o \;\Rightarrow\; Y(s) = \frac{1}{1 + kP(s)}\,D_o(s).
+$$
 
 This gives
 
-$$y_B(\infty) = \frac{1}{1 + 6} = \frac{1}{7}.$$
+$$
+y_B(\infty) = \frac{1}{1 + 6} = \frac{1}{7}.
+$$
 
 The input disturbance is amplified by $P(0) = 2$ and its sign is reversed by the subtraction convention. The output disturbance is only attenuated by the sensitivity function at DC, $1/(1+6)$.
 
-**Final result:**
+Final result:
 
-$$\big(y_A(\infty),\, y_B(\infty)\big) = \left(-\tfrac{2}{7},\ \tfrac{1}{7}\right).$$
+$$
+\big(y_A(\infty),\, y_B(\infty)\big) = \left(-\tfrac{2}{7},\ \tfrac{1}{7}\right).
+$$
 
 **Topic:**
 Input vs output disturbance steady state
@@ -2935,7 +3430,9 @@ Input vs output disturbance steady state
 **Question:**
 A plant output $y$ is affected by a control input $u$ and a measurable disturbance $d$ according to
 
-$$Y(s) = P(s)\,U(s) + P_d(s)\,D(s), \qquad P(s) = \frac{s-a}{(s+1)(s+3)}, \qquad P_d(s) = \frac{s-2}{(s+1)(s+4)},$$
+$$
+Y(s) = P(s)\,U(s) + P_d(s)\,D(s), \qquad P(s) = \frac{s-a}{(s+1)(s+3)}, \qquad P_d(s) = \frac{s-2}{(s+1)(s+4)},
+$$
 
 where $a$ is a real parameter. The disturbance $d$ is measured and fed forward through a filter $F(s)$, so that $U(s) = F(s)\,D(s) + U_{fb}(s)$. Here $U_{fb}$ is the output of a feedback controller, which plays no role in this question. The feedforward is required to be exact: the transfer function from $D$ to $Y$, which is $P(s)F(s) + P_d(s)$, must be identically zero.
 
@@ -2949,7 +3446,9 @@ Use the following definitions. A rational transfer function is first written in 
 **(a) The exact feedforward.**
 Requiring $P F + P_d \equiv 0$ gives $F = -P_d/P$:
 
-$$F(s) = -\frac{(s-2)}{(s+1)(s+4)}\cdot\frac{(s+1)(s+3)}{(s-a)} = -\frac{(s-2)(s+3)}{(s-a)(s+4)}.$$
+$$
+F(s) = -\frac{(s-2)}{(s+1)(s+4)}\cdot\frac{(s+1)(s+3)}{(s-a)} = -\frac{(s-2)(s+3)}{(s-a)(s+4)}.
+$$
 
 The factor $(s+1)$ always cancels.
 
@@ -2966,13 +3465,17 @@ The candidate poles of $F$ are $s=-4$ and $s=a$, and we must check for cancellat
 
 A quick answer of "$a<0$" misses this isolated point. When $a=2$, the right-half-plane zero of $P$ also appears in $P_d$. The disturbance path therefore has the same non-minimum-phase factor, and exact cancellation needs no unstable inverse.
 
-**Final result:**
+Final result:
 
-$$F(s) = -\frac{(s-2)(s+3)}{(s-a)(s+4)}.$$
+$$
+F(s) = -\frac{(s-2)(s+3)}{(s-a)(s+4)}.
+$$
 
 It is causal and stable exactly for
 
-$$a \in (-\infty,\,0)\ \cup\ \{2\}.$$
+$$
+a \in (-\infty,\,0)\ \cup\ \{2\}.
+$$
 
 **Topic:**
 Exact disturbance feedforward causality and stability
@@ -2982,13 +3485,17 @@ Exact disturbance feedforward causality and stability
 **Question:**
 A stable linear time-invariant system has input $u$ and output $y$, related by the transfer function
 
-$$G(s) = \frac{Y(s)}{U(s)} = \frac{3(s+2)}{s^2 + 2s + 5}.$$
+$$
+G(s) = \frac{Y(s)}{U(s)} = \frac{3(s+2)}{s^2 + 2s + 5}.
+$$
 
 There is no feedback; $G(s)$ is the complete input-output map. The system starts at rest ($y(0^-)=\dot y(0^-)=0$), and a unit step $u(t)=1$ for $t \geq 0$ is applied.
 
 Let $y_{\infty} = \lim_{t\to\infty} y(t)$ and $y_{\max} = \max_{t \geq 0} y(t)$. Define the percent overshoot relative to the final value as
 
-$$M_p = \frac{y_{\max} - y_{\infty}}{y_{\infty}} \times 100\%.$$
+$$
+M_p = \frac{y_{\max} - y_{\infty}}{y_{\infty}} \times 100\%.
+$$
 
 This is overshoot measured relative to the steady-state value $y_{\infty}$. It is not measured relative to the step amplitude 1, and it is not the value from the standard pole-only (no-zero) second-order overshoot formula.
 
@@ -3000,23 +3507,33 @@ This is overshoot measured relative to the steady-state value $y_{\infty}$. It i
 **Final value.** $y_\infty = G(0) = \frac{3\cdot 2}{5} = \frac{6}{5}$.
 
 **Step response.** The step response is
-$$Y(s) = \frac{3(s+2)}{s\,(s^2+2s+5)}.$$
+$$
+Y(s) = \frac{3(s+2)}{s\,(s^2+2s+5)}.
+$$
 The poles of $G$ are $-1 \pm 2j$.
 
 Write the partial fractions as
-$$Y(s) = \frac{A}{s} + \frac{Bs+C}{s^2+2s+5}.$$
+$$
+Y(s) = \frac{A}{s} + \frac{Bs+C}{s^2+2s+5}.
+$$
 Matching coefficients:
 - $A = 6/5$
 - $B = -6/5$
 - $C = 3 - 2A = 3/5$
 
 Rewrite the numerator as $Bs + C = -\tfrac65(s+1) + \tfrac95$. Then
-$$Y(s) = \frac{6/5}{s} - \frac{6}{5}\,\frac{s+1}{(s+1)^2+4} + \frac{9}{10}\,\frac{2}{(s+1)^2+4},$$
+$$
+Y(s) = \frac{6/5}{s} - \frac{6}{5}\,\frac{s+1}{(s+1)^2+4} + \frac{9}{10}\,\frac{2}{(s+1)^2+4},
+$$
 so
-$$y(t) = \frac65 - e^{-t}\left(\frac65\cos 2t - \frac{9}{10}\sin 2t\right).$$
+$$
+y(t) = \frac65 - e^{-t}\left(\frac65\cos 2t - \frac{9}{10}\sin 2t\right).
+$$
 
 **Peak time.** The derivative of the step response is the impulse response:
-$$\dot y(t) = g(t) = \mathcal{L}^{-1}\left\{\frac{3[(s+1)+1]}{(s+1)^2+4}\right\} = 3e^{-t}\left(\cos 2t + \tfrac12\sin 2t\right).$$
+$$
+\dot y(t) = g(t) = \mathcal{L}^{-1}\left\{\frac{3[(s+1)+1]}{(s+1)^2+4}\right\} = 3e^{-t}\left(\cos 2t + \tfrac12\sin 2t\right).
+$$
 
 - $\dot y > 0$ from $t=0$ until $\cos 2t + \tfrac12 \sin 2t = 0$ first holds.
 - That condition is $\tan 2t = -2$, whose first positive solution has $2t$ in the second quadrant: $2t_p = \pi - \arctan 2$.
@@ -3024,17 +3541,21 @@ $$\dot y(t) = g(t) = \mathcal{L}^{-1}\left\{\frac{3[(s+1)+1]}{(s+1)^2+4}\right\}
 - The envelope $e^{-t}$ decays, so the later peaks are smaller and this first peak is the global maximum.
 
 **Peak value.** At $2t_p$ we have $\cos 2t_p = -1/\sqrt5$ and $\sin 2t_p = 2/\sqrt5$. Substituting:
-$$y_{\max} = \frac65 + e^{-t_p}\left(\frac{6}{5\sqrt5} + \frac{9}{5\sqrt5}\right) = \frac65 + \frac{3}{\sqrt5}\,e^{-t_p}.$$
+$$
+y_{\max} = \frac65 + e^{-t_p}\left(\frac{6}{5\sqrt5} + \frac{9}{5\sqrt5}\right) = \frac65 + \frac{3}{\sqrt5}\,e^{-t_p}.
+$$
 
 **Overshoot relative to final value.**
-$$M_p = \frac{(3/\sqrt5)\,e^{-t_p}}{6/5}\times 100\% = \frac{\sqrt5}{2}\,e^{-(\pi-\arctan 2)/2}\times 100\%.$$
+$$
+M_p = \frac{(3/\sqrt5)\,e^{-t_p}}{6/5}\times 100\% = \frac{\sqrt5}{2}\,e^{-(\pi-\arctan 2)/2}\times 100\%.
+$$
 Numerically, $e^{-1.01722} \approx 0.36160$, and multiplying by $1.11803$ gives $0.40428$.
 
-**Values that are easy to confuse with $M_p$ (both incorrect here):**
+Values that are easy to confuse with $M_p$ (both incorrect here):
 - Overshoot measured above the step amplitude: $y_{\max} - 1 \approx 0.685$, i.e. 68.5%.
 - Pole-only formula: with $\zeta = 1/\sqrt5$, $e^{-\pi\zeta/\sqrt{1-\zeta^2}} = e^{-\pi/2}$, i.e. 20.8%.
 
-**Final result:**
+Final result:
 
 (a) $M_p = \dfrac{\sqrt5}{2}\,e^{-(\pi-\arctan 2)/2}\times 100\%$
 
@@ -3048,7 +3569,9 @@ Overshoot relative to final value with zero
 **Question:**
 A unity-DC-gain plant has the transfer function
 
-$$G(s) = \frac{5(s+2)}{s^2 + 2s + 10}.$$
+$$
+G(s) = \frac{5(s+2)}{s^2 + 2s + 10}.
+$$
 
 The input is a unit step, $u(t) = 1$ for $t \geq 0$. The system starts at rest, so all initial conditions are zero at $t = 0^-$. Let $y(t)$ be the output. Its final value is $y(\infty) = G(0) = 1$.
 
@@ -3063,7 +3586,9 @@ Your answer must cover every crossing time, not only the first one.
 
 The Laplace transform of the output is
 
-$$Y(s) = \frac{5(s+2)}{s(s^2+2s+10)} = \frac{1}{s} + \frac{as+b}{s^2+2s+10}.$$
+$$
+Y(s) = \frac{5(s+2)}{s(s^2+2s+10)} = \frac{1}{s} + \frac{as+b}{s^2+2s+10}.
+$$
 
 Matching numerators gives $5s+10 = (s^2+2s+10) + s(as+b)$.
 
@@ -3072,11 +3597,15 @@ Matching numerators gives $5s+10 = (s^2+2s+10) + s(as+b)$.
 
 Since $s^2+2s+10 = (s+1)^2+9$, the second term splits as
 
-$$\frac{-s+3}{(s+1)^2+9} = -\frac{s+1}{(s+1)^2+9} + \frac{4}{3}\cdot\frac{3}{(s+1)^2+9}.$$
+$$
+\frac{-s+3}{(s+1)^2+9} = -\frac{s+1}{(s+1)^2+9} + \frac{4}{3}\cdot\frac{3}{(s+1)^2+9}.
+$$
 
 Taking inverse transforms:
 
-$$y(t) = 1 + e^{-t}\left(-\cos 3t + \tfrac{4}{3}\sin 3t\right), \quad t \geq 0.$$
+$$
+y(t) = 1 + e^{-t}\left(-\cos 3t + \tfrac{4}{3}\sin 3t\right), \quad t \geq 0.
+$$
 
 As a sanity check, $y(0)=0$. Also $\dot y(0^+) = \lim_{s\to\infty} sG(s) = 5$, which matches $1 + 3\cdot\tfrac43 = 5$.
 
@@ -3084,11 +3613,15 @@ As a sanity check, $y(0)=0$. Also $\dot y(0^+) = \lim_{s\to\infty} sG(s) = 5$, w
 
 Let $\varphi = \arctan(3/4)$, so $\cos\varphi = 4/5$ and $\sin\varphi = 3/5$. Then
 
-$$-\cos 3t + \tfrac43 \sin 3t = \tfrac53\left(\sin 3t\cos\varphi - \cos 3t \sin\varphi\right) = \tfrac53 \sin(3t-\varphi).$$
+$$
+-\cos 3t + \tfrac43 \sin 3t = \tfrac53\left(\sin 3t\cos\varphi - \cos 3t \sin\varphi\right) = \tfrac53 \sin(3t-\varphi).
+$$
 
 This gives
 
-$$y(t) - 1 = \tfrac{5}{3}e^{-t}\sin(3t - \varphi).$$
+$$
+y(t) - 1 = \tfrac{5}{3}e^{-t}\sin(3t - \varphi).
+$$
 
 **Find the crossings.**
 
@@ -3098,7 +3631,9 @@ Equivalently, the crossing times are the positive solutions of $\tan 3t = 3/4$.
 
 **(a)** The full set of times is
 
-$$t_k = \frac{\arctan(3/4) + k\pi}{3}, \qquad k = 0, 1, 2, \dots$$
+$$
+t_k = \frac{\arctan(3/4) + k\pi}{3}, \qquad k = 0, 1, 2, \dots
+$$
 
 Consecutive crossings are spaced $\pi/3$ apart.
 
@@ -3118,7 +3653,9 @@ Step-response final-value crossing times
 **Question:**
 A stable plant has the transfer function
 
-$$G(s) = \frac{4(s+0.5)}{(s+1)(s+2)}.$$
+$$
+G(s) = \frac{4(s+0.5)}{(s+1)(s+2)}.
+$$
 
 It is driven open loop (no feedback) by a unit step $u(t) = 1$ for $t \geq 0$. All initial conditions are zero. Let $y(t)$ be the output, and let $y_\infty = \lim_{t\to\infty} y(t)$.
 
@@ -3163,17 +3700,23 @@ The error behaves as follows as $x$ falls:
 
 The error is positive throughout $x < 2/3$. So the last time the band is left is the final entry of $e$ into it from above, on the branch $x < 1/3$:
 
-$$2x - 3x^2 = 0.02 \;\Longleftrightarrow\; 150x^2 - 100x + 1 = 0 \;\Longrightarrow\; x = \frac{100 \pm \sqrt{10000 - 600}}{300} = \frac{10 \pm \sqrt{94}}{30}.$$
+$$
+2x - 3x^2 = 0.02 \;\Longleftrightarrow\; 150x^2 - 100x + 1 = 0 \;\Longrightarrow\; x = \frac{100 \pm \sqrt{10000 - 600}}{300} = \frac{10 \pm \sqrt{94}}{30}.
+$$
 
 Take the root with $x < 1/3$:
 
-$$x^* = \frac{10 - \sqrt{94}}{30} \approx 0.0101547.$$
+$$
+x^* = \frac{10 - \sqrt{94}}{30} \approx 0.0101547.
+$$
 
 For $0 < x < x^*$ we have $0 < e < 0.02$, so the output stays inside the band for all later time.
 
 Then
 
-$$T_s = -\ln x^* = \ln\frac{30}{10 - \sqrt{94}} = \ln\frac{30(10+\sqrt{94})}{100-94} = \ln\!\left(50 + 5\sqrt{94}\right).$$
+$$
+T_s = -\ln x^* = \ln\frac{30}{10 - \sqrt{94}} = \ln\frac{30(10+\sqrt{94})}{100-94} = \ln\!\left(50 + 5\sqrt{94}\right).
+$$
 
 Numerically, $50 + 5\sqrt{94} \approx 98.4768$, so $T_s \approx 4.5898$ s.
 
@@ -3187,7 +3730,9 @@ Exact settling time, real poles with zero
 **Question:**
 A plant is described by the transfer function
 
-$$G(s) = \frac{6\,(s-2)}{(s+1)(s+3)}$$
+$$
+G(s) = \frac{6\,(s-2)}{(s+1)(s+3)}
+$$
 
 from input $u$ to output $y$. The system is at rest for $t < 0$ (all initial conditions zero), and a unit step $u(t) = 1$ for $t \geq 0$ is applied. There is no feedback; this is the open-loop response.
 
@@ -3205,19 +3750,25 @@ Find:
 **Correct Answer:**
 **Initial slope.** The output transform is $Y(s) = G(s)/s$. By the initial value theorem applied to $\dot y$:
 
-$$\dot y(0^+) = \lim_{s\to\infty} s\,[sY(s)] = \lim_{s\to\infty} s\,G(s) = \lim_{s\to\infty}\frac{6s(s-2)}{(s+1)(s+3)} = 6.$$
+$$
+\dot y(0^+) = \lim_{s\to\infty} s\,[sY(s)] = \lim_{s\to\infty} s\,G(s) = \lim_{s\to\infty}\frac{6s(s-2)}{(s+1)(s+3)} = 6.
+$$
 
 So $\dot y(0^+) = +6$.
 
 **Final value.** The plant is stable, so the final value theorem applies:
 
-$$y_\infty = G(0) = \frac{6(-2)}{3} = -4.$$
+$$
+y_\infty = G(0) = \frac{6(-2)}{3} = -4.
+$$
 
 Since $y_\infty < 0$ and $\dot y(0^+) > 0$, the output first moves in the positive direction. This happens because of the right-half-plane zero at $s = 2$. Under the stated convention, the undershoot is therefore $M_u = \max_t y(t)$, the positive peak.
 
 **Time response.** Expand $Y(s)$ in partial fractions:
 
-$$Y(s) = \frac{6(s-2)}{s(s+1)(s+3)} = \frac{-4}{s} + \frac{9}{s+1} - \frac{5}{s+3}.$$
+$$
+Y(s) = \frac{6(s-2)}{s(s+1)(s+3)} = \frac{-4}{s} + \frac{9}{s+1} - \frac{5}{s+3}.
+$$
 
 The residues are:
 
@@ -3227,21 +3778,27 @@ The residues are:
 
 Hence
 
-$$y(t) = -4 + 9e^{-t} - 5e^{-3t}.$$
+$$
+y(t) = -4 + 9e^{-t} - 5e^{-3t}.
+$$
 
 As a check, $y(0) = 0$ and $\dot y(0) = -9 + 15 = 6$.
 
 **Peak.** Set the derivative to zero:
 
-$$\dot y = -9e^{-t} + 15e^{-3t} = 0 \;\Rightarrow\; e^{-2t^*} = \tfrac35 \;\Rightarrow\; t^* = \tfrac12\ln\tfrac53 \approx 0.2554.$$
+$$
+\dot y = -9e^{-t} + 15e^{-3t} = 0 \;\Rightarrow\; e^{-2t^*} = \tfrac35 \;\Rightarrow\; t^* = \tfrac12\ln\tfrac53 \approx 0.2554.
+$$
 
 At this time $e^{-t^*} = \sqrt{3/5}$. Substituting:
 
-$$y(t^*) = -4 + 9\sqrt{3/5} - 5\,(3/5)\sqrt{3/5} = -4 + 6\sqrt{3/5} = \frac{6\sqrt{15}}{5} - 4.$$
+$$
+y(t^*) = -4 + 9\sqrt{3/5} - 5\,(3/5)\sqrt{3/5} = -4 + 6\sqrt{3/5} = \frac{6\sqrt{15}}{5} - 4.
+$$
 
 This value is positive. It is the only stationary point, and $y \to -4$ afterwards, so it is the maximum of $-\operatorname{sgn}(y_\infty)\,y = y$.
 
-**Final result:**
+Final result:
 
 (a) $\dot y(0^+) = 6$
 
@@ -3268,27 +3825,43 @@ Give $T(s)$ as an exact ratio of polynomials in $s$ with integer coefficients. T
 
 **Correct Answer:**
 **Inner loop.** From $X = \frac{1}{s+1}(U - 3X)$ we get $X(s+1+3) = U$, so
-$$X = \frac{U}{s+4}.$$
+$$
+X = \frac{U}{s+4}.
+$$
 Therefore
-$$Y = \frac{X}{s} = P(s)\,U, \qquad P(s) = \frac{1}{s(s+4)}.$$
+$$
+Y = \frac{X}{s} = P(s)\,U, \qquad P(s) = \frac{1}{s(s+4)}.
+$$
 
 **Outer loop with sensor and feedforward.**
-$$U = C\,(R - H Y) + F R = (C+F)R - C H Y.$$
+$$
+U = C\,(R - H Y) + F R = (C+F)R - C H Y.
+$$
 Substituting $Y = PU$:
-$$Y\,(1 + C P H) = P\,(C+F)\,R,$$
+$$
+Y\,(1 + C P H) = P\,(C+F)\,R,
+$$
 so
-$$T(s) = \frac{P(C+F)}{1 + CPH}.$$
+$$
+T(s) = \frac{P(C+F)}{1 + CPH}.
+$$
 
 **Numbers.** We have $C + F = s + 5$ and $CPH = \dfrac{10}{s(s+4)(s+2)}$. Multiply numerator and denominator by $s(s+4)(s+2)$:
-$$T(s) = \frac{(s+5)(s+2)}{s(s+4)(s+2) + 10} = \frac{s^2+7s+10}{s^3+6s^2+8s+10}.$$
+$$
+T(s) = \frac{(s+5)(s+2)}{s(s+4)(s+2) + 10} = \frac{s^2+7s+10}{s^3+6s^2+8s+10}.
+$$
 
 **Coprimeness.** The numerator roots are $-2$ and $-5$. The denominator at those points is $10$ and $-5$, neither of which is zero, so no factor cancels.
 
 **Note on the likely confusion.** The transfer function to the measured output is a different expression:
-$$\frac{Y_m}{R} = H\,T = \frac{2(s+5)}{s^3+6s^2+8s+10}.$$
+$$
+\frac{Y_m}{R} = H\,T = \frac{2(s+5)}{s^3+6s^2+8s+10}.
+$$
 
-**Final result:**
-$$T(s) = \frac{Y(s)}{R(s)} = \frac{s^2+7s+10}{s^3+6s^2+8s+10}$$
+Final result:
+$$
+T(s) = \frac{Y(s)}{R(s)} = \frac{s^2+7s+10}{s^3+6s^2+8s+10}
+$$
 
 **Topic:**
 Two-loop block diagram with feedforward
@@ -3298,7 +3871,9 @@ Two-loop block diagram with feedforward
 **Question:**
 Consider the transfer function
 
-$$G(s) = \frac{N(s)}{D(s)} = \frac{s^2 + a\,s + (3a - 1)}{s^3 + 3s^2 + 7s + 5},$$
+$$
+G(s) = \frac{N(s)}{D(s)} = \frac{s^2 + a\,s + (3a - 1)}{s^3 + 3s^2 + 7s + 5},
+$$
 
 where $a$ is a real parameter. A pole-zero cancellation occurs when $N(s)$ and $D(s)$, as written above and before any simplification, have at least one common root. The common root may be real or complex.
 
@@ -3309,17 +3884,23 @@ Find the set of all real values of $a$ for which a pole-zero cancellation occurs
 
 Try $s=-1$: $D(-1) = -1 + 3 - 7 + 5 = 0$, so $(s+1)$ is a factor. Dividing gives
 
-$$D(s) = (s+1)(s^2 + 2s + 5).$$
+$$
+D(s) = (s+1)(s^2 + 2s + 5).
+$$
 
 The poles are $s = -1$ and $s = -1 \pm 2j$.
 
 **Step 2: Cancellation at the real pole $s=-1$.**
 
-$$N(-1) = 1 - a + 3a - 1 = 2a.$$
+$$
+N(-1) = 1 - a + 3a - 1 = 2a.
+$$
 
 So $N(-1)=0$ exactly when $a = 0$. With $a=0$, $N(s) = s^2 - 1 = (s-1)(s+1)$, and
 
-$$G(s) = \frac{s-1}{s^2+2s+5}.$$
+$$
+G(s) = \frac{s-1}{s^2+2s+5}.
+$$
 
 **Step 3: Cancellation at the complex poles $s=-1\pm 2j$.**
 
@@ -3327,17 +3908,23 @@ $N$ has real coefficients, so if it has the root $-1+2j$ it also has the root $-
 
 The same result follows by direct evaluation. With $r=-1+2j$, $r^2 = -3-4j$, so
 
-$$N(r) = (-3-4j) + a(-1+2j) + 3a - 1 = (2a-4)(1+j).$$
+$$
+N(r) = (-3-4j) + a(-1+2j) + 3a - 1 = (2a-4)(1+j).
+$$
 
 This is zero exactly when $a=2$. With $a=2$,
 
-$$G(s) = \frac{s^2+2s+5}{(s+1)(s^2+2s+5)} = \frac{1}{s+1}.$$
+$$
+G(s) = \frac{s^2+2s+5}{(s+1)(s^2+2s+5)} = \frac{1}{s+1}.
+$$
 
 **Step 4: Cross-check with the resultant.**
 
 The resultant of $N$ and $D$ is the product of $N$ evaluated at each root of $D$:
 
-$$N(-1)\,|N(-1+2j)|^2 = 2a \cdot 2(2a-4)^2 = 16\,a\,(a-2)^2.$$
+$$
+N(-1)\,|N(-1+2j)|^2 = 2a \cdot 2(2a-4)^2 = 16\,a\,(a-2)^2.
+$$
 
 Its only real zeros are $a=0$ and $a=2$, so there are no other cancellation values. If you only check the real pole you find $a=0$ alone, which is incomplete.
 
@@ -3388,16 +3975,22 @@ Give the final answer as one ratio of polynomials in $s$, with a monic denominat
 There are no other cycles. $L_1$ and $L_2$ share nodes $x_1$ and $x_2$, so they touch. There are therefore no pairs of non-touching loops.
 
 **Determinant.**
-$$\Delta = 1 - (L_1 + L_2) = 1 + \frac{12}{s(s+2)} - \frac{4}{s+2}.$$
+$$
+\Delta = 1 - (L_1 + L_2) = 1 + \frac{12}{s(s+2)} - \frac{4}{s+2}.
+$$
 
 **Forward paths.**
 
 - $P_1$: $R \to x_1 \to x_2 \to x_3 \to Y$, with $P_1 = \frac{4}{s(s+2)}$. It touches both loops, so $\Delta_1 = 1$.
 - $P_2$: $R \to x_3 \to Y$, with $P_2 = 2$. It touches $L_1$ at node $x_3$. It does not touch $L_2$, which uses only nodes $x_1$ and $x_2$. So
-$$\Delta_2 = 1 - L_2 = \frac{s-2}{s+2}.$$
+$$
+\Delta_2 = 1 - L_2 = \frac{s-2}{s+2}.
+$$
 
 **Mason's formula.**
-$$T = \frac{P_1\Delta_1 + P_2\Delta_2}{\Delta}.$$
+$$
+T = \frac{P_1\Delta_1 + P_2\Delta_2}{\Delta}.
+$$
 
 Multiply the numerator and denominator by $s(s+2)$.
 
@@ -3406,8 +3999,10 @@ Multiply the numerator and denominator by $s(s+2)$.
 
 The roots of the numerator are $1 \pm j$. The roots of the denominator are $1 \pm j\sqrt{11}$. They share no factor, so the fraction is already reduced.
 
-**Final result:**
-$$T(s) = \frac{Y(s)}{R(s)} = \frac{2s^2 - 4s + 4}{s^2 - 2s + 12}.$$
+Final result:
+$$
+T(s) = \frac{Y(s)}{R(s)} = \frac{2s^2 - 4s + 4}{s^2 - 2s + 12}.
+$$
 
 **Topic:**
 Mason gain with positive feedback loop
@@ -3417,7 +4012,9 @@ Mason gain with positive feedback loop
 **Question:**
 Let
 
-$$F(s) = \frac{50}{s\,(s^2+2s+5)^2}.$$
+$$
+F(s) = \frac{50}{s\,(s^2+2s+5)^2}.
+$$
 
 Find the causal time function $f(t)$, for $t \geq 0$, whose (one-sided) Laplace transform is $F(s)$.
 
@@ -3433,7 +4030,9 @@ You must derive any transform of the form $1/(\cdot)^2$ or $(s+a)/(\cdot)^2$ tha
 
 Give the answer as an exact expression in the form
 
-$$f(t) = c_0 + e^{-t}\Big[(a_1 + a_2 t)\cos 2t + (b_1 + b_2 t)\sin 2t\Big], \qquad t \geq 0,$$
+$$
+f(t) = c_0 + e^{-t}\Big[(a_1 + a_2 t)\cos 2t + (b_1 + b_2 t)\sin 2t\Big], \qquad t \geq 0,
+$$
 
 with $c_0, a_1, a_2, b_1, b_2$ stated as exact rational numbers.
 
@@ -3444,11 +4043,15 @@ Let $Q(s) = s^2+2s+5 = (s+1)^2+4$, so $Q^2 = s^4+4s^3+14s^2+20s+25$.
 
 **2. Remainder.** Subtract the $2/s$ term:
 
-$$\frac{50 - 2Q^2}{sQ^2} = \frac{-2s^4-8s^3-28s^2-40s}{sQ^2} = -\frac{2s^3+8s^2+28s+40}{Q^2}.$$
+$$
+\frac{50 - 2Q^2}{sQ^2} = \frac{-2s^4-8s^3-28s^2-40s}{sQ^2} = -\frac{2s^3+8s^2+28s+40}{Q^2}.
+$$
 
 Divide $2s^3+8s^2+28s+40$ by $Q$. The quotient is $2s+4$ and the remainder is $10s+20$. Therefore
 
-$$F(s) = \frac{2}{s} - \frac{2s+4}{Q} - \frac{10s+20}{Q^2}.$$
+$$
+F(s) = \frac{2}{s} - \frac{2s+4}{Q} - \frac{10s+20}{Q^2}.
+$$
 
 Rewrite the numerators in terms of $s+1$:
 
@@ -3457,7 +4060,9 @@ Rewrite the numerators in terms of $s+1$:
 
 **3. Simple quadratic terms.**
 
-$$-\frac{2(s+1)}{Q} - \frac{2}{Q} \;\leftrightarrow\; -2e^{-t}\cos 2t - e^{-t}\sin 2t.$$
+$$
+-\frac{2(s+1)}{Q} - \frac{2}{Q} \;\leftrightarrow\; -2e^{-t}\cos 2t - e^{-t}\sin 2t.
+$$
 
 **4. Derive the squared-quadratic transforms.**
 
@@ -3473,13 +4078,19 @@ Second transform:
 
 **5. Squared terms.**
 
-$$-\frac{10(s+1)}{Q^2} \leftrightarrow -\tfrac52\, te^{-t}\sin 2t,$$
+$$
+-\frac{10(s+1)}{Q^2} \leftrightarrow -\tfrac52\, te^{-t}\sin 2t,
+$$
 
-$$-\frac{10}{Q^2} \leftrightarrow -\tfrac58 e^{-t}\sin 2t + \tfrac54\, te^{-t}\cos 2t.$$
+$$
+-\frac{10}{Q^2} \leftrightarrow -\tfrac58 e^{-t}\sin 2t + \tfrac54\, te^{-t}\cos 2t.
+$$
 
 **6. Sum.** Adding the terms from steps 1, 3 and 5:
 
-$$f(t) = 2 + e^{-t}\Big[\big(-2 + \tfrac54 t\big)\cos 2t + \big(-\tfrac{13}{8} - \tfrac52 t\big)\sin 2t\Big], \quad t \geq 0.$$
+$$
+f(t) = 2 + e^{-t}\Big[\big(-2 + \tfrac54 t\big)\cos 2t + \big(-\tfrac{13}{8} - \tfrac52 t\big)\sin 2t\Big], \quad t \geq 0.
+$$
 
 Sanity checks:
 
@@ -3496,7 +4107,9 @@ Inverse Laplace, repeated complex poles
 **Question:**
 A unity negative-feedback loop has reference $r$, error $e = r - y$, controller output $u = C(s)\,e$ and plant output $y = P(s)\,u$, where
 
-$$P(s) = \frac{2s}{(s+1)^3}, \qquad C(s) = \frac{k}{s},$$
+$$
+P(s) = \frac{2s}{(s+1)^3}, \qquad C(s) = \frac{k}{s},
+$$
 
 and $k$ is a real gain. Negative values of $k$ are allowed.
 
@@ -3512,15 +4125,21 @@ Give the answer as an exact set, written as a union of intervals with rational e
 
 **Correct Answer:**
 **Loop transfer function.** The factor $s$ cancels:
-$$L(s) = P(s)C(s) = \frac{2s}{(s+1)^3}\cdot\frac{k}{s} = \frac{2k}{(s+1)^3}.$$
+$$
+L(s) = P(s)C(s) = \frac{2s}{(s+1)^3}\cdot\frac{k}{s} = \frac{2k}{(s+1)^3}.
+$$
 The loop gain therefore has no integrator, and its DC value is finite: $L(0) = 2k$.
 
 **Reduced closed loop.**
-$$T(s) = \frac{2k}{(s+1)^3 + 2k}.$$
+$$
+T(s) = \frac{2k}{(s+1)^3 + 2k}.
+$$
 For $k \neq 0$, the numerator is a nonzero constant, so this is already in lowest terms. For $k=0$, $T \equiv 0$, so $T(0)=0$, which fails the gain condition anyway.
 
 The characteristic polynomial is
-$$s^3 + 3s^2 + 3s + (1+2k).$$
+$$
+s^3 + 3s^2 + 3s + (1+2k).
+$$
 
 **Stability (Routh–Hurwitz for a cubic $s^3+a_2s^2+a_1s+a_0$).** All roots lie in the open left half-plane if and only if $a_2>0$, $a_0>0$ and $a_2a_1 > a_0$. Here:
 
@@ -3535,16 +4154,20 @@ Both inequalities are strict, so the endpoints must be checked directly:
 The stable range is therefore $-\tfrac12 < k < 4$.
 
 **DC gain.**
-$$T(0) = \frac{2k}{1+2k},$$
+$$
+T(0) = \frac{2k}{1+2k},
+$$
 and $1+2k>0$ throughout the stable range.
 
 - **Case $k>0$:** The condition is $\frac{2k}{1+2k} \geq \frac12$. This gives $4k \geq 1+2k$, so $k \geq \tfrac12$. Equality holds at $k = \tfrac12$, so that endpoint is included.
 - **Case $-\tfrac12<k<0$:** Here $T(0)<0$, so the condition is $\frac{-2k}{1+2k} \geq \frac12$. This gives $-4k \geq 1+2k$, so $k \leq -\tfrac16$. Equality holds at $k = -\tfrac16$, where $T(0) = -\tfrac12$, so that endpoint is included.
 - **Case $k=0$:** $T(0) = 0$, which fails.
 
-**Intersecting with the stable range:**
+Intersecting with the stable range:
 
-$$\boxed{\,k \in \left(-\tfrac12,\ -\tfrac16\right] \ \cup\ \left[\tfrac12,\ 4\right)\,}$$
+$$
+\boxed{\,k \in \left(-\tfrac12,\ -\tfrac16\right] \ \cup\ \left[\tfrac12,\ 4\right)\,}
+$$
 
 The endpoints $-\tfrac12$ and $4$ are excluded because the loop is not stable there. The endpoints $-\tfrac16$ and $\tfrac12$ are included because $|T(0)| = \tfrac12$ exactly there.
 
@@ -3556,13 +4179,17 @@ DC gain with origin zero–integrator cancellation
 **Question:**
 A stable linear time-invariant system has the transfer function
 
-$$G(s) = \frac{10(1-s)}{(s+2)(s^2+2s+5)}.$$
+$$
+G(s) = \frac{10(1-s)}{(s+2)(s^2+2s+5)}.
+$$
 
 The input is $u(t) = 3\sin(2t)$ for $t \geq 0$, where $t$ is in seconds. The initial conditions are arbitrary.
 
 After all transients have died out, the output has the form
 
-$$y_{ss}(t) = A\sin(2t + \varphi),$$
+$$
+y_{ss}(t) = A\sin(2t + \varphi),
+$$
 
 with $A > 0$ and the phase $\varphi$ chosen in the interval $(-180^\circ, 180^\circ]$.
 
@@ -3575,40 +4202,58 @@ Find $A$ and $\varphi$.
 **Correct Answer:**
 **Stability.** The poles are $s=-2$ and $s=-1\pm 2j$. All lie in the open left half-plane, so the system is stable. The steady-state output is therefore $y_{ss}(t) = 3|G(2j)|\sin(2t + \angle G(2j))$.
 
-**Evaluate each factor at $s = 2j$:**
+Evaluate each factor at $s = 2j$:
 - Numerator: $10(1-2j)$.
 - $(s+2)$ becomes $2+2j$.
 - $(s^2+2s+5)$ becomes $-4+4j+5 = 1+4j$.
 - Denominator product: $(2+2j)(1+4j) = 2+8j+2j-8 = -6+10j$.
 
-**Rationalize:**
-$$G(2j) = \frac{10(1-2j)}{-6+10j} = \frac{10(1-2j)(-6-10j)}{36+100}.$$
+Rationalize:
+$$
+G(2j) = \frac{10(1-2j)}{-6+10j} = \frac{10(1-2j)(-6-10j)}{36+100}.
+$$
 
 Expand the product in the numerator:
-$$(1-2j)(-6-10j) = -6-10j+12j-20 = -26+2j.$$
+$$
+(1-2j)(-6-10j) = -6-10j+12j-20 = -26+2j.
+$$
 
 So
-$$G(2j) = \frac{10(-26+2j)}{136} = \frac{-65+5j}{34}... $$
+$$
+G(2j) = \frac{10(-26+2j)}{136} = \frac{-65+5j}{34}...
+$$
 
 Simplifying $\frac{10}{136} = \frac{5}{68}$ gives
-$$G(2j) = \frac{5(-26+2j)}{68} = \frac{-65+5j}{34}.$$
+$$
+G(2j) = \frac{5(-26+2j)}{68} = \frac{-65+5j}{34}.
+$$
 
-**Magnitude:**
-$$|G(2j)| = \frac{\sqrt{65^2+5^2}}{34} = \frac{\sqrt{4250}}{34} = \frac{5\sqrt{170}}{34} \approx 1.9174.$$
+Magnitude:
+$$
+|G(2j)| = \frac{\sqrt{65^2+5^2}}{34} = \frac{\sqrt{4250}}{34} = \frac{5\sqrt{170}}{34} \approx 1.9174.
+$$
 
 **Phase.** The real part is negative and the imaginary part is positive, so $G(2j)$ lies in the second quadrant. Taking the principal value in $(-180^\circ, 180^\circ]$:
-$$\angle G(2j) = 180^\circ - \arctan\!\left(\tfrac{5}{65}\right) = 180^\circ - \arctan\!\left(\tfrac{1}{13}\right).$$
+$$
+\angle G(2j) = 180^\circ - \arctan\!\left(\tfrac{5}{65}\right) = 180^\circ - \arctan\!\left(\tfrac{1}{13}\right).
+$$
 
 Since $\arctan(1/13) \approx 4.3987^\circ$, this gives $\angle G(2j) \approx 175.6^\circ$.
 
 A naive $\arctan(\text{Im}/\text{Re})$ would give the wrong quadrant here.
 
-**Steady-state response:**
-$$A = 3\cdot\frac{5\sqrt{170}}{34} = \frac{15\sqrt{170}}{34} \approx 5.752,$$
-$$\varphi = 180^\circ - \arctan\!\left(\tfrac{1}{13}\right) \approx 175.6^\circ.$$
+Steady-state response:
+$$
+A = 3\cdot\frac{5\sqrt{170}}{34} = \frac{15\sqrt{170}}{34} \approx 5.752,
+$$
+$$
+\varphi = 180^\circ - \arctan\!\left(\tfrac{1}{13}\right) \approx 175.6^\circ.
+$$
 
-**Final result:**
-$$A = \frac{15\sqrt{170}}{34} \approx 5.752, \qquad \varphi = 180^\circ - \arctan(1/13) \approx 175.6^\circ.$$
+Final result:
+$$
+A = \frac{15\sqrt{170}}{34} \approx 5.752, \qquad \varphi = 180^\circ - \arctan(1/13) \approx 175.6^\circ.
+$$
 
 Equivalently, $y_{ss}(t) = 5.752\,\sin(2t + 175.6^\circ)$.
 
@@ -3629,30 +4274,48 @@ Give the matrix $A$ **exactly**, with every entry as an integer or a reduced fra
 **Correct Answer:**
 **Kinematics.** The tip position is $(p - \ell\sin\theta,\ \ell\cos\theta)$.
 
-**Kinetic energy:**
-$$T = \tfrac12 (M+m)\dot p^2 - m\ell\cos\theta\,\dot p\dot\theta + \tfrac12 m\ell^2\dot\theta^2$$
+Kinetic energy:
+$$
+T = \tfrac12 (M+m)\dot p^2 - m\ell\cos\theta\,\dot p\dot\theta + \tfrac12 m\ell^2\dot\theta^2
+$$
 
-**Potential energy:**
-$$V = mg\ell\cos\theta$$
+Potential energy:
+$$
+V = mg\ell\cos\theta
+$$
 
 **Generalized forces:** $Q_p = F - b\dot p$ and $Q_\theta = 0$.
 
-**Lagrange's equations:**
-$$(M+m)\ddot p - m\ell\cos\theta\,\ddot\theta + m\ell\sin\theta\,\dot\theta^2 = F - b\dot p$$
-$$m\ell^2\ddot\theta - m\ell\cos\theta\,\ddot p - mg\ell\sin\theta = 0$$
+Lagrange's equations:
+$$
+(M+m)\ddot p - m\ell\cos\theta\,\ddot\theta + m\ell\sin\theta\,\dot\theta^2 = F - b\dot p
+$$
+$$
+m\ell^2\ddot\theta - m\ell\cos\theta\,\ddot p - mg\ell\sin\theta = 0
+$$
 
 **Linearize** about $\theta = 0$ by setting $\cos\theta \approx 1$ and $\sin\theta \approx \theta$, and dropping $\dot\theta^2$:
-$$(M+m)\ddot p - m\ell\ddot\theta = F - b\dot p$$
-$$\ell\ddot\theta - \ddot p - g\theta = 0$$
+$$
+(M+m)\ddot p - m\ell\ddot\theta = F - b\dot p
+$$
+$$
+\ell\ddot\theta - \ddot p - g\theta = 0
+$$
 
 The second equation gives $\ddot p = \ell\ddot\theta - g\theta$. Substituting into the first:
-$$M\ell\ddot\theta = (M+m)g\theta - b\dot p + F$$
+$$
+M\ell\ddot\theta = (M+m)g\theta - b\dot p + F
+$$
 
 This gives the two accelerations:
-$$\ddot\theta = \frac{(M+m)g}{M\ell}\theta - \frac{b}{M\ell}\dot p + \frac{F}{M\ell}$$
-$$\ddot p = \frac{mg}{M}\theta - \frac{b}{M}\dot p + \frac{F}{M}$$
+$$
+\ddot\theta = \frac{(M+m)g}{M\ell}\theta - \frac{b}{M\ell}\dot p + \frac{F}{M\ell}
+$$
+$$
+\ddot p = \frac{mg}{M}\theta - \frac{b}{M}\dot p + \frac{F}{M}
+$$
 
-**Numbers:**
+Numbers:
 - $\frac{mg}{M} = \frac{4.9}{2} = \frac{49}{20}$
 - $\frac{b}{M} = \frac15$
 - $\frac{(M+m)g}{M\ell} = \frac{2.5 \cdot 9.8}{1.6} = \frac{245}{16}$
@@ -3660,8 +4323,10 @@ $$\ddot p = \frac{mg}{M}\theta - \frac{b}{M}\dot p + \frac{F}{M}$$
 
 The convention matters. If $\theta$ were taken positive clockwise, the signs of $A_{32}$ and $A_{43}$ would flip relative to the other entries, and the input entries would change sign.
 
-**Final result:**
-$$A = \begin{pmatrix} 0 & 0 & 1 & 0\\ 0 & 0 & 0 & 1\\ 0 & \tfrac{49}{20} & -\tfrac15 & 0\\ 0 & \tfrac{245}{16} & -\tfrac14 & 0\end{pmatrix}$$
+Final result:
+$$
+A = \begin{pmatrix} 0 & 0 & 1 & 0\\ 0 & 0 & 0 & 1\\ 0 & \tfrac{49}{20} & -\tfrac15 & 0\\ 0 & \tfrac{245}{16} & -\tfrac14 & 0\end{pmatrix}
+$$
 
 For reference, the input matrix is $B = (0,\ 0,\ \tfrac12,\ \tfrac58)^T$.
 
@@ -3673,7 +4338,9 @@ Cart-pendulum linearization with angle sign convention
 **Question:**
 Consider the second-order nonlinear system with state $x = (x_1, x_2)$ and scalar input $u$:
 
-$$\dot x_1 = x_2, \qquad \dot x_2 = -x_1^3 + 7x_1 - x_2 + u.$$
+$$
+\dot x_1 = x_2, \qquad \dot x_2 = -x_1^3 + 7x_1 - x_2 + u.
+$$
 
 The input is held constant at $u(t) = u_0 = 6$ for all $t \geq 0$.
 
@@ -3688,17 +4355,23 @@ Give your final answer as a set of exact equilibrium points, with each point lab
 **Correct Answer:**
 **Equilibria.** Setting $\dot x_1 = 0$ gives $x_2 = 0$. Setting $\dot x_2 = 0$ with $x_2 = 0$ and $u_0 = 6$ gives
 
-$$-x_1^3 + 7x_1 + 6 = 0 \iff x_1^3 - 7x_1 - 6 = 0.$$
+$$
+-x_1^3 + 7x_1 + 6 = 0 \iff x_1^3 - 7x_1 - 6 = 0.
+$$
 
 Test integer divisors of 6. $x_1 = -1$ gives $-1 + 7 - 6 = 0$, so it is a root. Dividing out the factor gives
 
-$$x_1^3 - 7x_1 - 6 = (x_1 + 1)(x_1^2 - x_1 - 6) = (x_1 + 1)(x_1 - 3)(x_1 + 2).$$
+$$
+x_1^3 - 7x_1 - 6 = (x_1 + 1)(x_1^2 - x_1 - 6) = (x_1 + 1)(x_1 - 3)(x_1 + 2).
+$$
 
 So $x_1 \in \{-2, -1, 3\}$, and there are three equilibria: $(-2, 0)$, $(-1, 0)$ and $(3, 0)$.
 
 **Linearization.** The Jacobian is
 
-$$A(x_1) = \begin{pmatrix} 0 & 1 \\ 7 - 3x_1^2 & -1 \end{pmatrix}.$$
+$$
+A(x_1) = \begin{pmatrix} 0 & 1 \\ 7 - 3x_1^2 & -1 \end{pmatrix}.
+$$
 
 Its characteristic polynomial is $\lambda^2 + \lambda + (3x_1^2 - 7) = 0$. Its trace is $-1$ and its determinant is $d = 3x_1^2 - 7$.
 
@@ -3710,9 +4383,11 @@ Its characteristic polynomial is $\lambda^2 + \lambda + (3x_1^2 - 7) = 0$. Its t
 
 Note that finding only one equilibrium, for example by guessing $x_1 = 3$, is incomplete. The cubic has three real roots.
 
-**Final result:**
+Final result:
 
-$$\{(-2,0)\ \text{asymptotically stable},\ (-1,0)\ \text{unstable},\ (3,0)\ \text{asymptotically stable}\}$$
+$$
+\{(-2,0)\ \text{asymptotically stable},\ (-1,0)\ \text{unstable},\ (3,0)\ \text{asymptotically stable}\}
+$$
 
 **Topic:**
 Multiple equilibria and their local stability
@@ -3734,35 +4409,49 @@ Definitions and sign conventions:
 - $i_C(t)$ is the current through the capacitor **only** (not through $R_2$, and not the inductor current), positive flowing from node $a$ into the capacitor toward ground. With this convention, $i_C = C\,\dfrac{dv_C}{dt}$.
 
 Find the transfer function
-$$G(s) = \frac{I_C(s)}{V_s(s)},$$
+$$
+G(s) = \frac{I_C(s)}{V_s(s)},
+$$
 where $I_C(s)$ and $V_s(s)$ are the Laplace transforms of $i_C(t)$ and $v_s(t)$.
 
 Give $G(s)$ as an exact rational function of $s$, with the numerator and denominator written as polynomials in $s$ and the denominator monic.
 
 **Correct Answer:**
 **Impedance of the parallel combination.** The capacitor and $R_2$ are in parallel between node $a$ and ground, so their combined impedance is
-$$Z_p(s) = \frac{R_2}{1 + R_2 C s} = \frac{1}{1 + 0.5 s} = \frac{2}{s+2}.$$
+$$
+Z_p(s) = \frac{R_2}{1 + R_2 C s} = \frac{1}{1 + 0.5 s} = \frac{2}{s+2}.
+$$
 
 **Inductor (source) current.**
-$$I_L = \frac{V_s}{R_1 + Ls + Z_p} = \frac{V_s}{2 + s + \frac{2}{s+2}} = \frac{(s+2)\,V_s}{(s+2)^2 + 2} = \frac{(s+2)\,V_s}{s^2 + 4s + 6}.$$
+$$
+I_L = \frac{V_s}{R_1 + Ls + Z_p} = \frac{V_s}{2 + s + \frac{2}{s+2}} = \frac{(s+2)\,V_s}{(s+2)^2 + 2} = \frac{(s+2)\,V_s}{s^2 + 4s + 6}.
+$$
 
 **Capacitor voltage.**
-$$V_C = Z_p I_L = \frac{2\,V_s}{s^2 + 4s + 6}.$$
+$$
+V_C = Z_p I_L = \frac{2\,V_s}{s^2 + 4s + 6}.
+$$
 
 **Capacitor current.**
-$$I_C = C s V_C = 0.5\,s \cdot \frac{2\,V_s}{s^2+4s+6} = \frac{s\,V_s}{s^2+4s+6}.$$
+$$
+I_C = C s V_C = 0.5\,s \cdot \frac{2\,V_s}{s^2+4s+6} = \frac{s\,V_s}{s^2+4s+6}.
+$$
 
 **Consistency check by KCL.** At node $a$, $I_C = I_L - V_C/R_2$:
-$$I_C = \frac{(s+2) - 2}{s^2+4s+6}\,V_s = \frac{s}{s^2+4s+6}\,V_s.$$
+$$
+I_C = \frac{(s+2) - 2}{s^2+4s+6}\,V_s = \frac{s}{s^2+4s+6}\,V_s.
+$$
 The two routes agree.
 
-**Things this quantity should not be confused with:**
+Things this quantity should not be confused with:
 
 - The inductor (source) current, $\dfrac{s+2}{s^2+4s+6}$, has nonzero DC gain $1/3$. The capacitor current has a zero at $s=0$, so its DC gain is zero, as it must be for a capacitor.
 - The capacitor voltage is $\dfrac{2}{s^2+4s+6}$.
 
-**Final result:**
-$$G(s) = \frac{I_C(s)}{V_s(s)} = \frac{s}{s^2 + 4s + 6}.$$
+Final result:
+$$
+G(s) = \frac{I_C(s)}{V_s(s)} = \frac{s}{s^2 + 4s + 6}.
+$$
 
 **Topic:**
 RLC circuit capacitor-current transfer function
@@ -3772,7 +4461,9 @@ RLC circuit capacitor-current transfer function
 **Question:**
 A nonlinear second-order plant has state $x = (x_1, x_2)$, with physical state space restricted to $x_1 > 0$ ($x_2$ is any real number). It is driven by a scalar input $u$:
 
-$$\dot x_1 = x_2, \qquad \dot x_2 = -2x_2 - 4x_1 e^{-x_1/2} + u .$$
+$$
+\dot x_1 = x_2, \qquad \dot x_2 = -2x_2 - 4x_1 e^{-x_1/2} + u .
+$$
 
 An equilibrium for a constant input $u = \bar u$ is a point $(\bar x_1, \bar x_2)$ with $\bar x_1 > 0$ at which $\dot x_1 = \dot x_2 = 0$ when $u \equiv \bar u$.
 
@@ -3782,11 +4473,15 @@ An equilibrium for a constant input $u = \bar u$ is a point $(\bar x_1, \bar x_2
 
 **Correct Answer:**
 **Equilibrium conditions.** Setting $\dot x_1 = 0$ gives $\bar x_2 = 0$. Substituting into $\dot x_2 = 0$ gives
-$$\bar u = g(\bar x_1), \qquad g(x) = 4x e^{-x/2}, \qquad x > 0.$$
+$$
+\bar u = g(\bar x_1), \qquad g(x) = 4x e^{-x/2}, \qquad x > 0.
+$$
 So $\mathcal U$ is the range of $g$ on $(0,\infty)$.
 
 **Range of $g$.** Differentiate:
-$$g'(x) = 4e^{-x/2}\left(1 - \tfrac{x}{2}\right).$$
+$$
+g'(x) = 4e^{-x/2}\left(1 - \tfrac{x}{2}\right).
+$$
 - $g' > 0$ on $(0,2)$, so $g$ is strictly increasing there.
 - $g' < 0$ on $(2,\infty)$, so $g$ is strictly decreasing there.
 - The global maximum on $(0,\infty)$ is $g(2) = 8e^{-1} = 8/e \approx 2.943$, and it is attained.
@@ -3808,7 +4503,7 @@ By continuity and the intermediate value theorem, $g$ attains every value in $(0
 
 **(b)** At $\bar u = 8/e$, the two equilibria merge at the maximum of $g$. This is a tangency: $g(2) = 8/e$ and $g'(2) = 0$. Since $g < 8/e$ for every $x \neq 2$, the equilibrium is unique.
 
-**Final result:**
+Final result:
 - (a) $\mathcal U = (0,\, 8/e]$, with $0$ excluded and $8/e$ included.
 - (b) At $\bar u = 8/e$ there is exactly one equilibrium, $(\bar x_1, \bar x_2) = (2, 0)$.
 
@@ -3830,7 +4525,9 @@ Parameters: $m_1 = 2$ kg, $m_2 = 1$ kg, $k_1 = 6$ N/m, $c_1 = 2$ N·s/m, $k_2 = 
 Let $x_1$ and $x_2$ be the displacements of carts 1 and 2 from the equilibrium at $u = 0$. Both are measured positive to the right. Both springs are linear and are unstretched at equilibrium.
 
 The model uses a relative coordinate with this sign convention:
-$$z = x_1 - x_2.$$
+$$
+z = x_1 - x_2.
+$$
 So $z > 0$ when cart 1 is to the right of its equilibrium position relative to cart 2, which means spring 2 is compressed.
 
 The state vector is $\xi = \begin{bmatrix} x_1 & z & \dot x_1 & \dot z \end{bmatrix}^T$, in exactly this order. The input is $u$. The model is $\dot\xi = A\xi + Bu$.
@@ -3841,18 +4538,30 @@ Give the exact $4\times 4$ matrix $A$ and the exact $4\times 1$ matrix $B$, with
 **Forces.** The elongation of spring 2 is $x_2 - x_1 = -z$, and its rate is $\dot x_2 - \dot x_1 = -\dot z$.
 
 Newton's law for each cart:
-$$m_1\ddot x_1 = -k_1x_1 - c_1\dot x_1 + k_2(x_2-x_1) + c_2(\dot x_2-\dot x_1) = -k_1x_1 - c_1\dot x_1 - k_2 z - c_2\dot z,$$
-$$m_2\ddot x_2 = -k_2(x_2-x_1) - c_2(\dot x_2-\dot x_1) + u = k_2 z + c_2\dot z + u.$$
+$$
+m_1\ddot x_1 = -k_1x_1 - c_1\dot x_1 + k_2(x_2-x_1) + c_2(\dot x_2-\dot x_1) = -k_1x_1 - c_1\dot x_1 - k_2 z - c_2\dot z,
+$$
+$$
+m_2\ddot x_2 = -k_2(x_2-x_1) - c_2(\dot x_2-\dot x_1) + u = k_2 z + c_2\dot z + u.
+$$
 
 **Relative acceleration.** Subtract the second acceleration from the first:
-$$\ddot z = \ddot x_1 - \ddot x_2 = \frac{1}{m_1}\left(-k_1x_1 - c_1\dot x_1 - k_2z - c_2\dot z\right) - \frac{1}{m_2}\left(k_2z + c_2\dot z + u\right).$$
+$$
+\ddot z = \ddot x_1 - \ddot x_2 = \frac{1}{m_1}\left(-k_1x_1 - c_1\dot x_1 - k_2z - c_2\dot z\right) - \frac{1}{m_2}\left(k_2z + c_2\dot z + u\right).
+$$
 
 **Substitute the numbers.**
-$$\ddot x_1 = -3x_1 - 2z - \dot x_1 - 0.5\,\dot z,$$
-$$\ddot z = -3x_1 - (2+4)z - \dot x_1 - (0.5+1)\dot z - u = -3x_1 - 6z - \dot x_1 - 1.5\,\dot z - u.$$
+$$
+\ddot x_1 = -3x_1 - 2z - \dot x_1 - 0.5\,\dot z,
+$$
+$$
+\ddot z = -3x_1 - (2+4)z - \dot x_1 - (0.5+1)\dot z - u = -3x_1 - 6z - \dot x_1 - 1.5\,\dot z - u.
+$$
 
 **Result.** With $\xi = [x_1,\ z,\ \dot x_1,\ \dot z]^T$:
-$$A = \begin{bmatrix} 0 & 0 & 1 & 0\\ 0 & 0 & 0 & 1\\ -3 & -2 & -1 & -0.5\\ -3 & -6 & -1 & -1.5 \end{bmatrix},\qquad B = \begin{bmatrix} 0\\ 0\\ 0\\ -1\end{bmatrix}.$$
+$$
+A = \begin{bmatrix} 0 & 0 & 1 & 0\\ 0 & 0 & 0 & 1\\ -3 & -2 & -1 & -0.5\\ -3 & -6 & -1 & -1.5 \end{bmatrix},\qquad B = \begin{bmatrix} 0\\ 0\\ 0\\ -1\end{bmatrix}.
+$$
 
 If the opposite convention $z = x_2 - x_1$ were used, the signs of the coupling entries and of $B$ would change. The stated convention fixes the answer above.
 
@@ -3864,11 +4573,15 @@ Two-mass system in relative coordinates
 **Question:**
 A unity negative-feedback loop has reference $r$, error $e = r - y$, control $u = C(s)\,e$ and output $y = P(s)\,u$. The plant is
 
-$$P(s) = \frac{2s+1}{s+4},$$
+$$
+P(s) = \frac{2s+1}{s+4},
+$$
 
 and the controller is a PD controller with a first-order derivative filter,
 
-$$C(s) = k_p + \frac{k_d\, s}{\tau s + 1}, \qquad \tau = 0.1,$$
+$$
+C(s) = k_p + \frac{k_d\, s}{\tau s + 1}, \qquad \tau = 0.1,
+$$
 
 where $k_p$ and $k_d$ are arbitrary real gains, which may be negative.
 
@@ -3889,11 +4602,15 @@ A quick answer that treats $C(\infty)$ as just $k_p$ finds only the single point
 
 **(a)** The loop is ill-posed when $1 + DK = 0$:
 
-$$1 + 2(k_p + 10k_d) = 0 \iff k_p + 10k_d = -\tfrac12.$$
+$$
+1 + 2(k_p + 10k_d) = 0 \iff k_p + 10k_d = -\tfrac12.
+$$
 
 We must also rule out $1 + PC \equiv 0$. Write $C = \frac{(0.1k_p + k_d)s + k_p}{0.1s+1}$. Then the numerator of $1 + PC$ is
 
-$$N(s) = (s+4)(0.1s+1) + (2s+1)\big((0.1k_p + k_d)s + k_p\big)$$
+$$
+N(s) = (s+4)(0.1s+1) + (2s+1)\big((0.1k_p + k_d)s + k_p\big)
+$$
 
 with coefficients:
 
@@ -3910,19 +4627,23 @@ For $N \equiv 0$ the constant term forces $k_p = -4$. The $s^1$ term then forces
 
 **(b)** On the line, substitute $k_p = -\tfrac12 - 10k_d$ into the $s^1$ coefficient:
 
-$$1.4 + 2.1\left(-\tfrac12 - 10k_d\right) + k_d = 0.35 - 20k_d.$$
+$$
+1.4 + 2.1\left(-\tfrac12 - 10k_d\right) + k_d = 0.35 - 20k_d.
+$$
 
 This vanishes when $k_d = \tfrac{7}{400}$, which gives $k_p = -\tfrac12 - \tfrac{7}{40} = -\tfrac{27}{40}$.
 
 At this point $N(s) = 4 + k_p = \tfrac{133}{40}$, a nonzero constant, so
 
-$$S(s) = \tfrac{40}{133}(s+4)(0.1s+1).$$
+$$
+S(s) = \tfrac{40}{133}(s+4)(0.1s+1).
+$$
 
 Its excess is 2.
 
 Everywhere else on the line, $N$ has degree exactly 1. Any cancellation with $(s+4)$ or $(0.1s+1)$ lowers both degrees equally, so the excess stays 1.
 
-**Final result:**
+Final result:
 
 (a) $\{(k_p, k_d) \in \mathbb{R}^2 : k_p + 10k_d = -\tfrac12\}$
 
@@ -3936,7 +4657,9 @@ Well-posedness with filtered derivative feedthrough
 **Question:**
 A plant has an input time delay and is modeled by
 
-$$\dot y(t) = b\,v(t-\tau), \qquad b = 5,\quad \tau = 0.05\ \text{s},$$
+$$
+\dot y(t) = b\,v(t-\tau), \qquad b = 5,\quad \tau = 0.05\ \text{s},
+$$
 
 where $v(t)$ is the plant input and $y(t)$ is the output. The plant is controlled digitally with sampling period $h$ (seconds):
 
@@ -3958,21 +4681,29 @@ Find the exact set of all sampling periods $h$ with $h \geq \tau$ for which the 
 
 Integrating $\dot y = b\,v(t-\tau)$ over the interval gives
 
-$$y[k+1] = y[k] + b(h-\tau)\,u[k] + b\tau\,u[k-1].$$
+$$
+y[k+1] = y[k] + b(h-\tau)\,u[k] + b\tau\,u[k-1].
+$$
 
 This also holds at $h=\tau$, where the $u[k]$ term vanishes.
 
 Taking z-transforms gives the plant pulse transfer function
 
-$$H(z) = \frac{b(h-\tau)z + b\tau}{z(z-1)}.$$
+$$
+H(z) = \frac{b(h-\tau)z + b\tau}{z(z-1)}.
+$$
 
 **Closed loop.** With $u = K(r-y)$, the characteristic polynomial is
 
-$$z(z-1) + Kb\big((h-\tau)z + \tau\big) = z^2 + a_1 z + a_0,$$
+$$
+z(z-1) + Kb\big((h-\tau)z + \tau\big) = z^2 + a_1 z + a_0,
+$$
 
 where
 
-$$a_1 = Kb(h-\tau) - 1, \qquad a_0 = Kb\tau.$$
+$$
+a_1 = Kb(h-\tau) - 1, \qquad a_0 = Kb\tau.
+$$
 
 With $Kb = 10$ and $\tau = 0.05$, this gives $a_0 = 0.5$ and $a_1 = 10h - 1.5$.
 
@@ -3989,9 +4720,11 @@ Equivalently, the upper bound is $h < \dfrac{2}{Kb} + 2\tau = 0.2 + 0.1 = 0.3$.
 - **$h = 0.05$ (included).** The polynomial is $z^2 - z + 0.5$. Its roots are $0.5 \pm 0.5j$ with $|z| = 1/\sqrt2 < 1$, so the loop is stable.
 - **$h = 0.3$ (excluded).** The polynomial is $z^2 + 1.5z + 0.5 = (z+1)(z+0.5)$. The pole at $z=-1$ lies on the unit circle, so the loop is only marginally stable, not asymptotically stable.
 
-**Final result:**
+Final result:
 
-$$\{h : 0.05 \leq h < 0.3\} = [0.05,\ 0.3)\ \text{s}.$$
+$$
+\{h : 0.05 \leq h < 0.3\} = [0.05,\ 0.3)\ \text{s}.
+$$
 
 The lower endpoint is included and the upper endpoint is excluded.
 
@@ -4006,25 +4739,37 @@ A continuous-time plant has transfer function $G(s) = \dfrac{1}{s(s+1)}$. It is 
 Using the $z$-transform convention $Y(z) = \sum_{k=0}^{\infty} y(kh)\, z^{-k}$, find the exact pulse transfer function $H(z) = Y(z)/U(z)$ from the sampled input $u(kh)$ to the sampled output $y(kh)$.
 
 Give your answer in the form
-$$H(z) = \frac{b_1 z + b_0}{z^2 + a_1 z + a_0}.$$
+$$
+H(z) = \frac{b_1 z + b_0}{z^2 + a_1 z + a_0}.
+$$
 State $b_1, b_0, a_1, a_0$ as exact expressions, which may involve $\ln 2$. Then give $b_1$ and $b_0$ as decimals to 4 significant figures.
 
 **Correct Answer:**
 **Step 1. ZOH formula.** The step-invariant (ZOH) discretization is
-$$H(z) = (1 - z^{-1})\, \mathcal{Z}\left\{ \frac{G(s)}{s} \right\},$$
+$$
+H(z) = (1 - z^{-1})\, \mathcal{Z}\left\{ \frac{G(s)}{s} \right\},
+$$
 where $\mathcal{Z}\{\cdot\}$ is the $z$-transform of the samples of the step response.
 
 **Step 2. Step response.** Use partial fractions:
-$$\frac{G(s)}{s} = \frac{1}{s^2(s+1)} = \frac{1}{s^2} - \frac{1}{s} + \frac{1}{s+1}.$$
+$$
+\frac{G(s)}{s} = \frac{1}{s^2(s+1)} = \frac{1}{s^2} - \frac{1}{s} + \frac{1}{s+1}.
+$$
 The step response is therefore $y_{\text{step}}(t) = t - 1 + e^{-t}$ for $t \geq 0$.
 
 **Step 3. Sample and transform.** Let $a = e^{-h}$. The samples are $y_{\text{step}}(kh) = kh - 1 + a^k$, so
-$$\mathcal{Z}\{y_{\text{step}}\} = \frac{h z}{(z-1)^2} - \frac{z}{z-1} + \frac{z}{z-a}.$$
+$$
+\mathcal{Z}\{y_{\text{step}}\} = \frac{h z}{(z-1)^2} - \frac{z}{z-1} + \frac{z}{z-a}.
+$$
 
 **Step 4. Multiply by $(1 - z^{-1}) = (z-1)/z$.**
-$$H(z) = \frac{h}{z-1} - 1 + \frac{z-1}{z-a}.$$
+$$
+H(z) = \frac{h}{z-1} - 1 + \frac{z-1}{z-a}.
+$$
 Put everything over the common denominator $(z-1)(z-a)$. The numerator is
-$$h(z-a) - (z-1)(z-a) + (z-1)^2 = (h - 1 + a)\,z + (1 - a - ha).$$
+$$
+h(z-a) - (z-1)(z-a) + (z-1)^2 = (h - 1 + a)\,z + (1 - a - ha).
+$$
 The $z^2$ terms cancel, which leaves a first-order numerator.
 
 **Step 5. Insert $h = \ln 2$ and $a = 1/2$.**
@@ -4034,8 +4779,10 @@ The $z^2$ terms cancel, which leaves a first-order numerator.
 
 **Sanity check.** Near $z = 1$, $H(z) \approx \dfrac{b_1 + b_0}{(1/2)(z-1)} = \dfrac{\ln 2}{z-1} = \dfrac{h}{z-1}$. This matches the integrator in the plant, whose DC gain is 1.
 
-**Final result:**
-$$H(z) = \frac{\left(\ln 2 - \tfrac12\right) z + \tfrac{1 - \ln 2}{2}}{z^2 - \tfrac32 z + \tfrac12}.$$
+Final result:
+$$
+H(z) = \frac{\left(\ln 2 - \tfrac12\right) z + \tfrac{1 - \ln 2}{2}}{z^2 - \tfrac32 z + \tfrac12}.
+$$
 - $b_1 = \ln 2 - \tfrac12 \approx 0.1931$
 - $b_0 = \tfrac{1 - \ln 2}{2} \approx 0.1534$
 - $a_1 = -\tfrac32$
@@ -4049,7 +4796,9 @@ ZOH pulse transfer function, integrator plus lag
 **Question:**
 A continuous-time signal $u(t) = \cos(2\pi f t)$ with unknown frequency $f$ (in Hz, $f \geq 0$) is sampled by an ideal sampler with sampling period $h = 0.01$ s, giving the sequence $y[k] = u(kh)$ for $k = 0, 1, 2, \dots$ The recorded samples are
 
-$$y[k] = \cos(0.6\pi k), \qquad k = 0, 1, 2, \dots$$
+$$
+y[k] = \cos(0.6\pi k), \qquad k = 0, 1, 2, \dots
+$$
 
 Find every frequency $f$ in the closed interval $0 \leq f \leq 400$ Hz for which sampling $u(t)$ produces exactly this sequence for all integers $k \geq 0$. Give your answer as a complete set of exact values in Hz, listed in increasing order. An answer that lists only one frequency is not sufficient if more exist.
 
@@ -4059,14 +4808,20 @@ The sampled continuous signal is $y[k] = \cos(2\pi f h k) = \cos(\omega k)$, whe
 We need $\cos(\omega k) = \cos(0.6\pi k)$ for all integers $k \geq 0$.
 
 **Necessity.** At $k = 1$ the condition is $\cos\omega = \cos(0.6\pi)$. This requires
-$$\omega = \pm 0.6\pi + 2\pi m, \qquad m \in \mathbb{Z}.$$
+$$
+\omega = \pm 0.6\pi + 2\pi m, \qquad m \in \mathbb{Z}.
+$$
 
 **Sufficiency.** If $\omega = \pm 0.6\pi + 2\pi m$, then for every integer $k$:
-$$\cos(\omega k) = \cos(\pm 0.6\pi k + 2\pi m k) = \cos(0.6\pi k).$$
+$$
+\cos(\omega k) = \cos(\pm 0.6\pi k + 2\pi m k) = \cos(0.6\pi k).
+$$
 This holds because cosine is even and $2\pi$-periodic. So the condition at $k=1$ is both necessary and sufficient.
 
 **Convert to Hz.** With $f = \omega / (2\pi h) = 50\,\omega/\pi$ and sampling frequency $f_s = 1/h = 100$ Hz:
-$$f = 30 + 100m \quad \text{or} \quad f = -30 + 100m = 70 + 100(m-1).$$
+$$
+f = 30 + 100m \quad \text{or} \quad f = -30 + 100m = 70 + 100(m-1).
+$$
 So the solutions are $f \in \{30 + 100m\} \cup \{70 + 100m\}$ for integer $m$.
 
 **Restrict to $[0, 400]$.**
@@ -4075,8 +4830,10 @@ So the solutions are $f \in \{30 + 100m\} \cup \{70 + 100m\}$ for integer $m$.
 
 Neither $0$ nor $400$ is a solution: $f=0$ gives $y[k]=1$, and $f = 400$ gives $\omega = 8\pi$, so again $y[k]=1$.
 
-**Final answer:**
-$$f \in \{30,\ 70,\ 130,\ 170,\ 230,\ 270,\ 330,\ 370\}\ \text{Hz} \quad (8\ \text{frequencies}).$$
+Final answer:
+$$
+f \in \{30,\ 70,\ 130,\ 170,\ 230,\ 270,\ 330,\ 370\}\ \text{Hz} \quad (8\ \text{frequencies}).
+$$
 
 **Topic:**
 Aliasing: all frequencies matching sampled sinusoid
@@ -4086,17 +4843,23 @@ Aliasing: all frequencies matching sampled sinusoid
 **Question:**
 A digital unity-feedback loop runs with sampling period $T = 0.1$ s. The loop transfer function is the controller cascaded with the plant (zero-order-hold discretization already included):
 
-$$L(z) = C(z)P(z) = \frac{0.4\,(z - 0.2)}{(z - 1)(z - 0.6)}.$$
+$$
+L(z) = C(z)P(z) = \frac{0.4\,(z - 0.2)}{(z - 1)(z - 0.6)}.
+$$
 
 The feedback is negative and unity. The controller input is the error $e[k] = r[k] - y[k]$, and $Y(z) = L(z)E(z)$. All signals and initial conditions are zero for $k < 0$.
 
 The reference is a ramp in physical time with slope $2$ output-units per second, sampled at $t = kT$:
 
-$$r[k] = 2\,(kT) = 0.2\,k, \quad k \geq 0.$$
+$$
+r[k] = 2\,(kT) = 0.2\,k, \quad k \geq 0.
+$$
 
 Define the steady-state ramp error as
 
-$$e_{ss} = \lim_{k \to \infty} e[k] = \lim_{k\to\infty}\big(r[k] - y[k]\big),$$
+$$
+e_{ss} = \lim_{k \to \infty} e[k] = \lim_{k\to\infty}\big(r[k] - y[k]\big),
+$$
 
 measured in output units. This is the actual limiting error sample. It is not the velocity error constant $K_v$, and it is not the error for a ramp that rises 1 unit per sample.
 
@@ -4111,10 +4874,14 @@ Its roots are $z = 0.6 \pm 0.4j$, with $|z|^2 = 0.36 + 0.16 = 0.52 < 1$. Both ro
 **Error transform.** With unity negative feedback, $E(z) = \dfrac{R(z)}{1 + L(z)}$. The input is $r[k] = 0.2k$, so $R(z) = \dfrac{0.2\,z}{(z-1)^2}$. This transform has a double pole at $z = 1$.
 
 **Final value theorem.**
-$$e_{ss} = \lim_{z\to 1}(z-1)E(z) = \lim_{z\to1}\frac{0.2\,z}{(z-1)\,[1+L(z)]} = \lim_{z\to 1}\frac{0.2\,z}{(z-1) + \dfrac{0.4(z-0.2)}{z-0.6}}.$$
+$$
+e_{ss} = \lim_{z\to 1}(z-1)E(z) = \lim_{z\to1}\frac{0.2\,z}{(z-1)\,[1+L(z)]} = \lim_{z\to 1}\frac{0.2\,z}{(z-1) + \dfrac{0.4(z-0.2)}{z-0.6}}.
+$$
 
 At $z=1$ the denominator is $0 + \dfrac{0.4\cdot 0.8}{0.4} = 0.8$. Therefore
-$$e_{ss} = \frac{0.2}{0.8} = 0.25.$$
+$$
+e_{ss} = \frac{0.2}{0.8} = 0.25.
+$$
 
 **Cross-check using the velocity constant.**
 $K_v = \lim_{z\to1}\dfrac{(z-1)L(z)}{Tz} = \dfrac{0.8}{0.1} = 8\ \text{s}^{-1}$.
@@ -4133,7 +4900,9 @@ Discrete steady-state ramp error with sampling
 
 **Question:**
 A continuous-time controller $C(s)$ is discretized with sampling period $T = 0.1$ s using the bilinear (Tustin) transformation with frequency prewarping at $\omega_0 = 10$ rad/s:
-$$s = c\,\frac{z-1}{z+1}, \qquad c = \frac{\omega_0}{\tan(\omega_0 T/2)}.$$
+$$
+s = c\,\frac{z-1}{z+1}, \qquad c = \frac{\omega_0}{\tan(\omega_0 T/2)}.
+$$
 The discrete controller is $C_d(z) = C\!\left(c\,\frac{z-1}{z+1}\right)$, and its frequency response at the real frequency $\omega$ (rad/s) is $C_d(e^{j\omega T})$.
 
 Say that a frequency $\omega$ is *exactly matched* if the substitution sends the unit-circle point $z = e^{j\omega T}$ to the imaginary-axis point $s = j\omega$, with the same $\omega$. When this holds, $C_d(e^{j\omega T}) = C(j\omega)$ for every rational $C$. Here $s = \infty$ does not count as $j\omega$ for any finite $\omega$.
@@ -4146,13 +4915,17 @@ Give your final answer as the set $S$ (exact) together with $\omega_d$ (4 signif
 
 **Correct Answer:**
 **Frequency map.** Put $z = e^{j\omega T}$:
-$$\frac{z-1}{z+1} = \frac{e^{j\omega T/2}-e^{-j\omega T/2}}{e^{j\omega T/2}+e^{-j\omega T/2}} = j\tan(\omega T/2).$$
+$$
+\frac{z-1}{z+1} = \frac{e^{j\omega T/2}-e^{-j\omega T/2}}{e^{j\omega T/2}+e^{-j\omega T/2}} = j\tan(\omega T/2).
+$$
 So the point maps to $s = j\,\Omega(\omega)$, where $\Omega(\omega) = c\tan(\omega T/2)$. This holds for $0 \leq \omega < \pi/T$.
 
 The constants are $\omega_0 T/2 = 0.5$, $\tan 0.5 = 0.546302$, and $c = 10/0.546302 = 18.3049$ s$^{-1}$.
 
 **(a)** We need $c\tan(\omega T/2) = \omega$. Let $x = \omega T/2 \in [0, \pi/2)$. The condition becomes
-$$\frac{\tan x}{x} = \frac{2}{cT} = \frac{\tan 0.5}{0.5},$$
+$$
+\frac{\tan x}{x} = \frac{2}{cT} = \frac{\tan 0.5}{0.5},
+$$
 for $x > 0$.
 
 - **Interior points.** The function $\tan x / x$ is strictly increasing on $(0, \pi/2)$, since $\frac{d}{dx}\frac{\tan x}{x} = \frac{x - \sin x\cos x}{x^2\cos^2 x} > 0$. So the only positive solution is $x = 0.5$, which gives $\omega = 10$ rad/s. This is the prewarping frequency, as intended.
@@ -4162,7 +4935,9 @@ for $x > 0$.
 So $S = \{0,\ 10\}$ rad/s.
 
 **(b)** The discrete zero lies where $\Omega(\omega_d) = 20$:
-$$\omega_d = \frac{2}{T}\arctan\frac{20}{c} = 20\arctan\frac{20\tan 0.5}{10} = 20\arctan(1.092605).$$
+$$
+\omega_d = \frac{2}{T}\arctan\frac{20}{c} = 20\arctan\frac{20\tan 0.5}{10} = 20\arctan(1.092605).
+$$
 Evaluating, $\arctan(1.092605) = 0.829623$, so $\omega_d = 16.5925$ rad/s.
 
 The notch is warped downward, from 20 to about 16.59 rad/s. It still lies inside $(0, \pi/T) = (0, 31.42)$.
@@ -4224,13 +4999,17 @@ Deadbeat feedback, uncontrollable two-state system
 **Question:**
 A discrete-time system has the transfer function
 
-$$G(z) = \frac{Y(z)}{U(z)} = \frac{z + 0.6}{z^2 - 0.7z + 0.1}.$$
+$$
+G(z) = \frac{Y(z)}{U(z)} = \frac{z + 0.6}{z^2 - 0.7z + 0.1}.
+$$
 
 The system starts at rest: $y[k] = 0$ and $u[k] = 0$ for all $k < 0$. The input is the unit step: $u[k] = 1$ for $k \geq 0$ and $u[k] = 0$ for $k < 0$. The $z$-transform is defined as $X(z) = \sum_{k=0}^{\infty} x[k] z^{-k}$.
 
 Find the output $y[k]$ in closed form, valid for all integers $k \geq 0$. Write it as
 
-$$y[k] = A + B\left(\tfrac{1}{2}\right)^k + C\left(\tfrac{1}{5}\right)^k,$$
+$$
+y[k] = A + B\left(\tfrac{1}{2}\right)^k + C\left(\tfrac{1}{5}\right)^k,
+$$
 
 and give $A$, $B$ and $C$ as exact rational numbers.
 
@@ -4241,11 +5020,15 @@ $z^2 - 0.7z + 0.1 = (z - \tfrac12)(z - \tfrac15)$, because $\tfrac12 + \tfrac15 
 **Step response transform.**
 The step input has $U(z) = \frac{z}{z-1}$. Therefore
 
-$$Y(z) = \frac{z\,(z + \tfrac35)}{(z-1)(z-\tfrac12)(z-\tfrac15)}.$$
+$$
+Y(z) = \frac{z\,(z + \tfrac35)}{(z-1)(z-\tfrac12)(z-\tfrac15)}.
+$$
 
 **Partial fractions of $Y(z)/z$.**
 
-$$\frac{Y(z)}{z} = \frac{z + \tfrac35}{(z-1)(z-\tfrac12)(z-\tfrac15)} = \frac{A}{z-1} + \frac{B}{z-\tfrac12} + \frac{C}{z-\tfrac15}.$$
+$$
+\frac{Y(z)}{z} = \frac{z + \tfrac35}{(z-1)(z-\tfrac12)(z-\tfrac15)} = \frac{A}{z-1} + \frac{B}{z-\tfrac12} + \frac{C}{z-\tfrac15}.
+$$
 
 This expression is strictly proper and has no pole at $z = 0$. So there is no impulse term, and the closed form holds for every $k \geq 0$.
 
@@ -4256,7 +5039,9 @@ This expression is strictly proper and has no pole at $z = 0$. So there is no im
 **Invert the transform.**
 Each term $\frac{z}{z-p}$ corresponds to $p^k$ for $k \geq 0$. This gives
 
-$$y[k] = 4 - \frac{22}{3}\left(\tfrac12\right)^k + \frac{10}{3}\left(\tfrac15\right)^k, \quad k \geq 0.$$
+$$
+y[k] = 4 - \frac{22}{3}\left(\tfrac12\right)^k + \frac{10}{3}\left(\tfrac15\right)^k, \quad k \geq 0.
+$$
 
 **Sanity checks.**
 - $y[0] = 4 - \tfrac{22}{3} + \tfrac{10}{3} = 0$. This is correct, since $G$ is strictly proper.
@@ -4353,8 +5138,10 @@ By conjugate symmetry, on $(\pi,2\pi)$ the signs are mirrored:
 
 A common mistake is to stop at the first stable interval. The middle region $(-3,-2)$ has winding number $-1$, which separates the two stable intervals.
 
-**Final answer:**
-$$K \in \left(\tfrac{1}{5},\,\tfrac{1}{3}\right) \cup \left(\tfrac{1}{2},\,\tfrac{2}{3}\right)$$
+Final answer:
+$$
+K \in \left(\tfrac{1}{5},\,\tfrac{1}{3}\right) \cup \left(\tfrac{1}{2},\,\tfrac{2}{3}\right)
+$$
 
 **Topic:**
 Discrete Nyquist count, disjoint stabilizing gains
@@ -4384,27 +5171,37 @@ Give both as decimals to 3 significant figures.
 **Correct Answer:**
 **Describing function.** Let the input be $e=a\sin\theta$ with $\theta=\omega t$. The relay switches to $+d$ at $\theta_1=\arcsin(\varepsilon/a)$. It switches to $-d$ at $\theta_1+\pi$. The output is therefore a square wave delayed by $\theta_1$, and its fundamental is $\frac{4d}{\pi}\sin(\theta-\theta_1)$. This gives
 
-$$N(a)=\frac{4d}{\pi a}e^{-i\theta_1}=\frac{4d}{\pi a}\left(\sqrt{1-\varepsilon^2/a^2}-i\,\frac{\varepsilon}{a}\right).$$
+$$
+N(a)=\frac{4d}{\pi a}e^{-i\theta_1}=\frac{4d}{\pi a}\left(\sqrt{1-\varepsilon^2/a^2}-i\,\frac{\varepsilon}{a}\right).
+$$
 
 Taking the reciprocal:
 
-$$-\frac{1}{N(a)}=-\frac{\pi}{4d}\left(\sqrt{a^2-\varepsilon^2}+i\varepsilon\right).$$
+$$
+-\frac{1}{N(a)}=-\frac{\pi}{4d}\left(\sqrt{a^2-\varepsilon^2}+i\varepsilon\right).
+$$
 
 This is a horizontal half-line at $\operatorname{Im}=-\pi\varepsilon/(4d)$.
 
 **Plant frequency response.**
 
-$$G(i\omega)=\frac{1}{i\omega(1+i\omega)}=-\frac{1}{1+\omega^2}-i\,\frac{1}{\omega(1+\omega^2)}.$$
+$$
+G(i\omega)=\frac{1}{i\omega(1+i\omega)}=-\frac{1}{1+\omega^2}-i\,\frac{1}{\omega(1+\omega^2)}.
+$$
 
 **Imaginary parts (gives $\omega$).** Setting the imaginary parts of $G(i\omega)$ and $-1/N(a)$ equal:
 
-$$\frac{1}{\omega(1+\omega^2)}=\frac{\pi\varepsilon}{4d}=0.05\pi.$$
+$$
+\frac{1}{\omega(1+\omega^2)}=\frac{\pi\varepsilon}{4d}=0.05\pi.
+$$
 
 So $\omega^3+\omega-20/\pi=0$. The left side is monotone in $\omega$, so there is a unique root, $\omega\approx1.67413$ rad/s.
 
 **Real parts (gives $a$).**
 
-$$\frac{1}{1+\omega^2}=\frac{\pi}{4d}\sqrt{a^2-\varepsilon^2}.$$
+$$
+\frac{1}{1+\omega^2}=\frac{\pi}{4d}\sqrt{a^2-\varepsilon^2}.
+$$
 
 With $1+\omega^2=3.80271$ the left side is $0.262971$. Then $\sqrt{a^2-\varepsilon^2}=0.334827$, so $a^2=0.112109+0.04=0.152109$ and $a\approx0.39001$.
 
@@ -4419,16 +5216,24 @@ Relay with hysteresis limit cycle prediction
 
 **Question:**
 Consider the feedback loop below. The linear part is
-$$G(s)=\frac{1}{(s+1)^3}$$
+$$
+G(s)=\frac{1}{(s+1)^3}
+$$
 and the loop is closed through a memoryless, possibly time-varying nonlinearity $\varphi(t,y)$:
-$$y = G(s)\,u,\qquad u(t) = -\varphi\big(t,y(t)\big),\qquad r=0 .$$
+$$
+y = G(s)\,u,\qquad u(t) = -\varphi\big(t,y(t)\big),\qquad r=0 .
+$$
 This is negative feedback, so a linear gain $\varphi(t,y)=k\,y$ gives the closed-loop characteristic equation $1+kG(s)=0$.
 
 The nonlinearity is said to lie in the sector $[0,k]$, with $k>0$, if
-$$0 \leq \varphi(t,y)\,y \leq k\,y^2 \quad \text{for all } t \text{ and all } y.$$
+$$
+0 \leq \varphi(t,y)\,y \leq k\,y^2 \quad \text{for all } t \text{ and all } y.
+$$
 
 Use the following form of the circle criterion. $G$ is Hurwitz, so the closed loop is guaranteed globally asymptotically stable for every nonlinearity in the sector $[0,k]$ if
-$$\mathrm{Re}\big[\,1+k\,G(j\omega)\,\big] > 0 \quad \text{for all } \omega\in[0,\infty].$$
+$$
+\mathrm{Re}\big[\,1+k\,G(j\omega)\,\big] > 0 \quad \text{for all } \omega\in[0,\infty].
+$$
 The inequality is strict and must hold at every frequency, including $\omega=\infty$. Geometrically, the Nyquist plot of $G$ must lie strictly to the right of the vertical line $\mathrm{Re}\,s=-1/k$.
 
 Determine the exact set of all $k>0$ for which this condition holds. Give your answer as an interval with exact endpoints, and state explicitly whether each endpoint is included.
@@ -4437,39 +5242,57 @@ Determine the exact set of all $k>0$ for which this condition holds. Give your a
 **Step 1: real part of $G(j\omega)$.**
 
 Multiply numerator and denominator by the conjugate:
-$$G(j\omega)=\frac{1}{(1+j\omega)^3}=\frac{(1-j\omega)^3}{(1+\omega^2)^3}.$$
+$$
+G(j\omega)=\frac{1}{(1+j\omega)^3}=\frac{(1-j\omega)^3}{(1+\omega^2)^3}.
+$$
 
 Expand the numerator:
-$$(1-j\omega)^3 = 1-3j\omega-3\omega^2+j\omega^3.$$
+$$
+(1-j\omega)^3 = 1-3j\omega-3\omega^2+j\omega^3.
+$$
 
 Its real part is $1-3\omega^2$. With $x=\omega^2\geq 0$:
-$$\mathrm{Re}\,G(j\omega)=f(x)=\frac{1-3x}{(1+x)^3}.$$
+$$
+\mathrm{Re}\,G(j\omega)=f(x)=\frac{1-3x}{(1+x)^3}.
+$$
 
 **Step 2: minimum of the real part.**
 
 Differentiate:
-$$f'(x)=\frac{-3(1+x)-3(1-3x)}{(1+x)^4}=\frac{6(x-1)}{(1+x)^4}.$$
+$$
+f'(x)=\frac{-3(1+x)-3(1-3x)}{(1+x)^4}=\frac{6(x-1)}{(1+x)^4}.
+$$
 
 So $f$ decreases on $[0,1)$ and increases for $x>1$. Its global minimum on $x\geq 0$ is at $x=1$, i.e. $\omega=1$:
-$$\min_\omega \mathrm{Re}\,G(j\omega)=f(1)=\frac{-2}{8}=-\frac14.$$
+$$
+\min_\omega \mathrm{Re}\,G(j\omega)=f(1)=\frac{-2}{8}=-\frac14.
+$$
 
 This minimum is attained at a finite frequency. At $\omega=0$ we have $\mathrm{Re}\,G=1$, and as $\omega\to\infty$ we have $\mathrm{Re}\,G\to 0$.
 
 **Step 3: the condition on $k$.**
 
 For $k>0$:
-$$\mathrm{Re}[1+kG(j\omega)] = 1+k f(\omega^2).$$
+$$
+\mathrm{Re}[1+kG(j\omega)] = 1+k f(\omega^2).
+$$
 
 This is positive for all $\omega$ exactly when
-$$1+k\min f>0 \iff 1-\frac{k}{4}>0 \iff k<4.$$
+$$
+1+k\min f>0 \iff 1-\frac{k}{4}>0 \iff k<4.
+$$
 
 Equivalently, clear the denominator. The condition becomes
-$$N_k(x)=(1+x)^3+k(1-3x)>0 \quad \text{for all } x\geq 0.$$
+$$
+N_k(x)=(1+x)^3+k(1-3x)>0 \quad \text{for all } x\geq 0.
+$$
 
 **Step 4: the endpoint.**
 
 At $k=4$:
-$$N_4(x)=x^3+3x^2-9x+5=(x-1)^2(x+5).$$
+$$
+N_4(x)=x^3+3x^2-9x+5=(x-1)^2(x+5).
+$$
 
 This vanishes at $x=1$. So $\mathrm{Re}[1+4G(j1)]=0$, the strict inequality fails, and $k=4$ is excluded.
 
@@ -4479,8 +5302,10 @@ The lower endpoint $k=0$ is excluded because the question requires $k>0$. Every 
 
 For comparison, the Nyquist plot crosses the negative real axis at $\omega=\sqrt3$, where $G=-1/8$. That would allow constant linear gains up to $8$. The circle criterion is more conservative and only guarantees the sector up to $4$.
 
-**Final answer:**
-$$\{k: 0<k<4\} = (0,4).$$
+Final answer:
+$$
+\{k: 0<k<4\} = (0,4).
+$$
 Both endpoints are excluded. The supremum $k=4$ is not included.
 
 **Topic:**
@@ -4491,17 +5316,23 @@ Circle criterion sector bound with endpoints
 **Question:**
 A scalar plant is described by
 
-$$\dot{x}(t) = x(t) + 2\,u(t),$$
+$$
+\dot{x}(t) = x(t) + 2\,u(t),
+$$
 
 where $x \in \mathbb{R}$ is the state and $u \in \mathbb{R}$ is the input. Choose $u$ to minimize the infinite-horizon cost, which includes a state–input cross term:
 
-$$J = \int_0^{\infty} \left( 5\,x(t)^2 + 2\,x(t)\,u(t) + u(t)^2 \right) dt .$$
+$$
+J = \int_0^{\infty} \left( 5\,x(t)^2 + 2\,x(t)\,u(t) + u(t)^2 \right) dt .
+$$
 
 Use the following standard facts for $\dot{x} = Ax + Bu$ with cost $\int_0^\infty (x^T Q x + 2 x^T N u + u^T R u)\,dt$, where $R > 0$:
 
 - The optimal control is the state feedback $u = -Kx$, with $K = R^{-1}(B^T P + N^T)$.
 - $P$ is the unique symmetric, positive definite, stabilizing solution of the algebraic Riccati equation
-$$A^T P + P A + Q - (P B + N) R^{-1} (B^T P + N^T) = 0 .$$
+$$
+A^T P + P A + Q - (P B + N) R^{-1} (B^T P + N^T) = 0 .
+$$
 - The minimum cost is $J^* = x(0)^T P\, x(0)$.
 
 Here "stabilizing" means the closed-loop system $\dot{x} = (A - BK)x$ is asymptotically stable.
@@ -4520,35 +5351,49 @@ The problem is well posed because $Q - N^2/R = 4 > 0$.
 
 **(a) Riccati equation.** In the scalar case the Riccati equation becomes
 
-$$2AP + Q - \frac{(BP + N)^2}{R} = 0 \;\Rightarrow\; 2P + 5 - (2P + 1)^2 = 0 .$$
+$$
+2AP + Q - \frac{(BP + N)^2}{R} = 0 \;\Rightarrow\; 2P + 5 - (2P + 1)^2 = 0 .
+$$
 
 Expanding gives $2P + 5 - 4P^2 - 4P - 1 = 0$, so $-4P^2 - 2P + 4 = 0$, which simplifies to
 
-$$2P^2 + P - 2 = 0 .$$
+$$
+2P^2 + P - 2 = 0 .
+$$
 
 The roots are
 
-$$P = \frac{-1 \pm \sqrt{1 + 16}}{4} = \frac{-1 \pm \sqrt{17}}{4}.$$
+$$
+P = \frac{-1 \pm \sqrt{1 + 16}}{4} = \frac{-1 \pm \sqrt{17}}{4}.
+$$
 
 The positive (stabilizing) root is
 
-$$P = \frac{\sqrt{17} - 1}{4} \approx 0.7808 .$$
+$$
+P = \frac{\sqrt{17} - 1}{4} \approx 0.7808 .
+$$
 
 **(b) Gain.**
 
-$$K = R^{-1}(BP + N) = 2P + 1 = \frac{\sqrt{17} - 1}{2} + 1 = \frac{1 + \sqrt{17}}{2} \approx 2.5616 .$$
+$$
+K = R^{-1}(BP + N) = 2P + 1 = \frac{\sqrt{17} - 1}{2} + 1 = \frac{1 + \sqrt{17}}{2} \approx 2.5616 .
+$$
 
 **(c) Closed-loop pole.**
 
-$$A - BK = 1 - 2 \cdot \frac{1 + \sqrt{17}}{2} = 1 - 1 - \sqrt{17} = -\sqrt{17} \approx -4.1231 .$$
+$$
+A - BK = 1 - 2 \cdot \frac{1 + \sqrt{17}}{2} = 1 - 1 - \sqrt{17} = -\sqrt{17} \approx -4.1231 .
+$$
 
 The pole is negative, which confirms the chosen root is stabilizing. The other root would give $K = (1 - \sqrt{17})/2$ and pole $+\sqrt{17}$, which is unstable.
 
 **(d) Minimum cost.**
 
-$$J^* = P\,x(0)^2 = 4 \cdot \frac{\sqrt{17} - 1}{4} = \sqrt{17} - 1 \approx 3.1231 .$$
+$$
+J^* = P\,x(0)^2 = 4 \cdot \frac{\sqrt{17} - 1}{4} = \sqrt{17} - 1 \approx 3.1231 .
+$$
 
-**Final results:**
+Final results:
 
 - $P = \dfrac{\sqrt{17} - 1}{4}$
 - $K = \dfrac{1 + \sqrt{17}}{2}$
@@ -4586,7 +5431,7 @@ The closed-loop dynamics are $\dot{x} = f(x) = 2x + \mathrm{sat}_4(5(1-x))$. The
 
 Neither saturated equilibrium sits on a region boundary, so the linearizations are valid. One consequence: the stable equilibrium's region of attraction is only the interval $(-2, 2)$.
 
-**Final result:**
+Final result:
 $\{(-2,\ \text{unstable}),\ (5/3,\ \text{locally asymptotically stable}),\ (2,\ \text{unstable})\}$
 
 **Topic:**
@@ -4601,13 +5446,17 @@ A stable plant has nominal transfer function $P_0(s) = \dfrac{1}{(s+1)^2}$. It i
 
 The true plant has multiplicative uncertainty:
 
-$$P(s) = P_0(s)\,\big(1 + \Delta(s)\big).$$
+$$
+P(s) = P_0(s)\,\big(1 + \Delta(s)\big).
+$$
 
 Here $\Delta(s)$ is any stable, proper, real-rational transfer function satisfying $|\Delta(i\omega)| < \delta$ for all $\omega \in \mathbb{R}$.
 
 For this positive-feedback loop, define the complementary sensitivity as the closed-loop transfer function from $r$ to $y$ for the nominal plant:
 
-$$T(s) = \dfrac{P_0(s)C(s)}{1 - P_0(s)C(s)}.$$
+$$
+T(s) = \dfrac{P_0(s)C(s)}{1 - P_0(s)C(s)}.
+$$
 
 (a) Verify that the nominal closed loop is stable.
 
@@ -4618,11 +5467,15 @@ Give $\delta^\ast$ as an exact closed-form expression. Also give it as a decimal
 **Correct Answer:**
 **Nominal loop.** The loop product is
 
-$$P_0C = -\dfrac{3}{(s+1)^2}.$$
+$$
+P_0C = -\dfrac{3}{(s+1)^2}.
+$$
 
 With positive feedback the closed-loop characteristic equation is $1 - P_0 C = 0$:
 
-$$1 + \frac{3}{(s+1)^2} = 0 \;\Rightarrow\; (s+1)^2 + 3 = s^2 + 2s + 4 = 0.$$
+$$
+1 + \frac{3}{(s+1)^2} = 0 \;\Rightarrow\; (s+1)^2 + 3 = s^2 + 2s + 4 = 0.
+$$
 
 The roots are $s = -1 \pm i\sqrt{3}$. Both lie in the open left half-plane, so the nominal loop is stable.
 
@@ -4630,39 +5483,55 @@ The roots are $s = -1 \pm i\sqrt{3}$. Both lie in the open left half-plane, so t
 
 The complementary sensitivity is
 
-$$T(s) = \frac{P_0C}{1 - P_0C} = \frac{-3}{s^2 + 2s + 4}.$$
+$$
+T(s) = \frac{P_0C}{1 - P_0C} = \frac{-3}{s^2 + 2s + 4}.
+$$
 
 **Robust stability condition.** With $P = P_0(1+\Delta)$, the return difference factors as
 
-$$1 - PC = (1 - P_0C)\,\big(1 - T\Delta\big).$$
+$$
+1 - PC = (1 - P_0C)\,\big(1 - T\Delta\big).
+$$
 
 Both $P_0$ and $\Delta$ are stable, so the number of open-loop unstable poles is unchanged. By the small-gain (Nyquist) argument, the closed loop stays stable for all admissible $\Delta$ if and only if
 
-$$|T(i\omega)|\,|\Delta(i\omega)| < 1 \quad \text{for all } \omega.$$
+$$
+|T(i\omega)|\,|\Delta(i\omega)| < 1 \quad \text{for all } \omega.
+$$
 
 Therefore
 
-$$\delta^\ast = \frac{1}{\sup_\omega |T(i\omega)|}.$$
+$$
+\delta^\ast = \frac{1}{\sup_\omega |T(i\omega)|}.
+$$
 
 This bound is tight: a stable $\Delta$ with $\|\Delta\|_\infty = 1/\|T\|_\infty$ can be built that puts a closed-loop pole on the imaginary axis.
 
 **Peak of $|T|$.** We have
 
-$$|T(i\omega)|^2 = \frac{9}{(4-\omega^2)^2 + 4\omega^2}.$$
+$$
+|T(i\omega)|^2 = \frac{9}{(4-\omega^2)^2 + 4\omega^2}.
+$$
 
 Let $x = \omega^2$. Then
 
-$$f(x) = (4-x)^2 + 4x = x^2 - 4x + 16.$$
+$$
+f(x) = (4-x)^2 + 4x = x^2 - 4x + 16.
+$$
 
 Setting $f'(x) = 2x - 4 = 0$ gives $x = 2$, i.e. $\omega = \sqrt2$. At that point $f = 12$.
 
 So the peak is
 
-$$\|T\|_\infty = \frac{3}{\sqrt{12}} = \frac{\sqrt3}{2} \approx 0.8660.$$
+$$
+\|T\|_\infty = \frac{3}{\sqrt{12}} = \frac{\sqrt3}{2} \approx 0.8660.
+$$
 
-**Final result:**
+Final result:
 
-$$\delta^\ast = \frac{2}{\sqrt3} = \frac{2\sqrt3}{3} \approx 1.155.$$
+$$
+\delta^\ast = \frac{2}{\sqrt3} = \frac{2\sqrt3}{3} \approx 1.155.
+$$
 
 **Topic:**
 Robust stability, multiplicative uncertainty, positive feedback
@@ -4710,7 +5579,7 @@ $M_\infty = (1-K_\infty)P_\infty = \dfrac{P_\infty}{P_\infty+1} = \dfrac{1+\sqrt
 
 As a consistency check, $4M_\infty + 1 = (1+\sqrt5)+1 = 2+\sqrt5 = P_\infty$.
 
-**Final result:**
+Final result:
 
 - $P_\infty = 2+\sqrt{5} \approx 4.236$
 - $K_\infty = \dfrac{1+\sqrt{5}}{4} \approx 0.8090$
@@ -4724,7 +5593,9 @@ Steady-state scalar Kalman filter
 **Question:**
 Consider the stable, strictly proper transfer function
 
-$$G(s) = \frac{1}{(s+1)^2}.$$
+$$
+G(s) = \frac{1}{(s+1)^2}.
+$$
 
 Use these definitions exactly as stated:
 
@@ -4739,7 +5610,9 @@ Find the ordered triple $\left( \|G\|_2,\; J,\; \|G\|_\infty \right)$. Give each
 
 The impulse response is $g(t) = \mathcal{L}^{-1}\{1/(s+1)^2\} = t e^{-t}$ for $t \geq 0$. By Parseval,
 
-$$\|G\|_2^2 = \int_0^\infty g(t)^2\,dt = \int_0^\infty t^2 e^{-2t}\,dt = \frac{2!}{2^3} = \frac{1}{4}.$$
+$$
+\|G\|_2^2 = \int_0^\infty g(t)^2\,dt = \int_0^\infty t^2 e^{-2t}\,dt = \frac{2!}{2^3} = \frac{1}{4}.
+$$
 
 So $\|G\|_2 = \tfrac{1}{2}$.
 
@@ -4747,11 +5620,15 @@ So $\|G\|_2 = \tfrac{1}{2}$.
 
 From the definition of $\|G\|_2$,
 
-$$\int_{-\infty}^{\infty} |G(j\omega)|^2\,d\omega = 2\pi \|G\|_2^2 = \frac{\pi}{2}.$$
+$$
+\int_{-\infty}^{\infty} |G(j\omega)|^2\,d\omega = 2\pi \|G\|_2^2 = \frac{\pi}{2}.
+$$
 
 Since $|G(j\omega)|^2 = 1/(1+\omega^2)^2$ is even in $\omega$,
 
-$$J = \frac{1}{2} \cdot \frac{\pi}{2} = \frac{\pi}{4}.$$
+$$
+J = \frac{1}{2} \cdot \frac{\pi}{2} = \frac{\pi}{4}.
+$$
 
 As a direct check: $\int_0^\infty \frac{d\omega}{(1+\omega^2)^2} = \int_0^{\pi/2} \cos^2\theta\, d\theta = \pi/4$, using $\omega = \tan\theta$.
 
@@ -4759,13 +5636,17 @@ As a direct check: $\int_0^\infty \frac{d\omega}{(1+\omega^2)^2} = \int_0^{\pi/2
 
 $|G(j\omega)| = 1/(1+\omega^2)$ decreases monotonically in $|\omega|$, so its supremum is at $\omega = 0$:
 
-$$\|G\|_\infty = 1.$$
+$$
+\|G\|_\infty = 1.
+$$
 
 This is not the impulse-response peak $g(1) = 1/e$.
 
-**Final result:**
+Final result:
 
-$$\left( \|G\|_2,\; J,\; \|G\|_\infty \right) = \left( \tfrac{1}{2},\; \tfrac{\pi}{4},\; 1 \right).$$
+$$
+\left( \|G\|_2,\; J,\; \|G\|_\infty \right) = \left( \tfrac{1}{2},\; \tfrac{\pi}{4},\; 1 \right).
+$$
 
 **Topic:**
 H2 and H-infinity norms, exact
@@ -4775,13 +5656,17 @@ H2 and H-infinity norms, exact
 **Question:**
 Consider the stable linear time-invariant system with transfer function
 
-$$G(s) = \frac{2s + 3}{4s + 1},$$
+$$
+G(s) = \frac{2s + 3}{4s + 1},
+$$
 
 with time in seconds. The input is a unit step, $u(t) = 1$ for $t \geq 0$ and $u(t) = 0$ for $t < 0$. The system is at rest for $t < 0$. Let $y(t)$ denote the step response for $t > 0$, and let $y_\infty = \lim_{t\to\infty} y(t)$.
 
 For $p \in (0,1)$, define
 
-$$t_p = \inf\{\, t > 0 : y(t) \geq p\, y_\infty \,\}.$$
+$$
+t_p = \inf\{\, t > 0 : y(t) \geq p\, y_\infty \,\}.
+$$
 
 The **10–90 % rise time** is defined as $T_r = t_{0.9} - t_{0.1}$. Use exactly this definition. Do not use any approximate rise-time formula or the rise-time formula for a pure first-order lag $1/(\tau s+1)$.
 
@@ -4792,13 +5677,17 @@ Find $T_r$. Give it as an exact closed-form expression and also as a decimal to 
 
 **Step response.** Use partial fractions:
 
-$$\frac{G(s)}{s} = \frac{2s+3}{s(4s+1)} = \frac{3}{s} - \frac{10}{4s+1}.$$
+$$
+\frac{G(s)}{s} = \frac{2s+3}{s(4s+1)} = \frac{3}{s} - \frac{10}{4s+1}.
+$$
 
 Check: $3(4s+1) - 10s = 2s + 3$. ✓
 
 Taking the inverse transform, for $t > 0$:
 
-$$y(t) = 3 - \tfrac{10}{4}e^{-t/4} = 3 - \tfrac{5}{2}e^{-t/4}.$$
+$$
+y(t) = 3 - \tfrac{10}{4}e^{-t/4} = 3 - \tfrac{5}{2}e^{-t/4}.
+$$
 
 Normalising by the final value gives $y(t)/y_\infty = 1 - \tfrac{5}{6}e^{-t/4}$.
 
@@ -4808,11 +5697,15 @@ Normalising by the final value gives $y(t)/y_\infty = 1 - \tfrac{5}{6}e^{-t/4}$.
 
 **Finding $t_{0.9}$.** The response is monotonically increasing, so solve
 
-$$1 - \tfrac{5}{6}e^{-t/4} = 0.9 \;\Rightarrow\; e^{-t/4} = \tfrac{0.1 \cdot 6}{5} = \tfrac{3}{25} \;\Rightarrow\; t_{0.9} = 4\ln\tfrac{25}{3}.$$
+$$
+1 - \tfrac{5}{6}e^{-t/4} = 0.9 \;\Rightarrow\; e^{-t/4} = \tfrac{0.1 \cdot 6}{5} = \tfrac{3}{25} \;\Rightarrow\; t_{0.9} = 4\ln\tfrac{25}{3}.
+$$
 
 **Rise time.**
 
-$$T_r = t_{0.9} - t_{0.1} = 4\ln\frac{25}{3} - 0 = 4\ln\frac{25}{3} \approx 8.481\ \text{s}.$$
+$$
+T_r = t_{0.9} - t_{0.1} = 4\ln\frac{25}{3} - 0 = 4\ln\frac{25}{3} \approx 8.481\ \text{s}.
+$$
 
 Two values to avoid:
 - The pure first-order-lag value $\tau\ln 9 = 4\ln 9 \approx 8.789$ s is wrong here. The zero causes the jump at $t=0^+$, and that jump skips the 10 % crossing.
@@ -4828,7 +5721,9 @@ Exact rise time, lag with zero
 **Question:**
 Consider the open-loop transfer function, where $a$ is a real parameter:
 
-$$G(s) = \frac{s^2 + (a^2 - 4a + 3)\,s + (a^2 + 3a + 2)}{(s+1)(s+4)(s+6)}.$$
+$$
+G(s) = \frac{s^2 + (a^2 - 4a + 3)\,s + (a^2 + 3a + 2)}{(s+1)(s+4)(s+6)}.
+$$
 
 The zeros of $G$ are the roots of the numerator polynomial (with multiplicity), whether or not they coincide with a pole. A zero lies in the right half plane (RHP) if its real part is strictly positive, $\operatorname{Re}(s) > 0$. Zeros on the imaginary axis, including $s = 0$, are **not** in the RHP.
 
@@ -4851,7 +5746,7 @@ So $G$ has an RHP zero if and only if $b < 0$ or $c < 0$.
 
 **Condition $c < 0$:** $(a+1)(a+2) < 0$ gives $-2 < a < -1$.
 
-**Endpoints, all excluded:**
+Endpoints, all excluded:
 - $a = 1$: $N = s^2 + 6$, zeros $\pm j\sqrt{6}$, on the imaginary axis.
 - $a = 3$: $N = s^2 + 20$, zeros $\pm j\sqrt{20}$, on the imaginary axis.
 - $a = -1$: $N = s^2 + 8s$, zeros $0$ and $-8$.
@@ -4989,7 +5884,7 @@ The interior points satisfy these conditions, and points outside $[1/2, 2]$ have
 
 Hence $S_{\text{L}} = [1/2,\, 2]$.
 
-**Final result:**
+Final result:
 
 - (a) $S_{\text{as}} = (1/2,\, 2)$, open, with both endpoints excluded.
 - (b) $S_{\text{L}} = [1/2,\, 2]$, closed, with both endpoints included.
@@ -5002,7 +5897,9 @@ Output-feedback gain range and endpoint stability
 **Question:**
 A discrete-time system has the pulse transfer function
 
-$$H(z) = \frac{z + 0.81}{z^2 + 0.81}.$$
+$$
+H(z) = \frac{z + 0.81}{z^2 + 0.81}.
+$$
 
 It starts at rest ($y[k] = 0$ and $u[k] = 0$ for $k < 0$). A unit step $u[k] = 1$ for $k \geq 0$ is applied at its input.
 
@@ -5010,7 +5907,9 @@ It starts at rest ($y[k] = 0$ and $u[k] = 0$ for $k < 0$). A unit step $u[k] = 1
 
 (b) Define the **settling index** $K$ as the smallest nonnegative integer such that
 
-$$|y[k] - 1| < 0.02 \quad \text{for all integers } k \geq K.$$
+$$
+|y[k] - 1| < 0.02 \quad \text{for all integers } k \geq K.
+$$
 
 The inequality must hold for every sample from $K$ onward. It is not enough for the response to enter the band once. $K$ is also not defined by when the decaying envelope of the error drops below $0.02$.
 
@@ -5019,7 +5918,9 @@ Give $K$ as an exact integer.
 **Correct Answer:**
 **(a) Step response.** With $U(z) = \frac{z}{z-1}$:
 
-$$\frac{Y(z)}{z} = \frac{z + 0.81}{(z-1)(z^2+0.81)} = \frac{A}{z-1} + \frac{Bz + C}{z^2 + 0.81}.$$
+$$
+\frac{Y(z)}{z} = \frac{z + 0.81}{(z-1)(z^2+0.81)} = \frac{A}{z-1} + \frac{Bz + C}{z^2 + 0.81}.
+$$
 
 - At $z = 1$: $A = \frac{1.81}{1.81} = 1$.
 - Write $z + 0.81 = (z^2 + 0.81) + (Bz + C)(z - 1)$ and compare coefficients.
@@ -5029,11 +5930,15 @@ $$\frac{Y(z)}{z} = \frac{z + 0.81}{(z-1)(z^2+0.81)} = \frac{A}{z-1} + \frac{Bz +
 
 So
 
-$$Y(z) = \frac{z}{z-1} - \frac{z^2}{z^2 + 0.81}.$$
+$$
+Y(z) = \frac{z}{z-1} - \frac{z^2}{z^2 + 0.81}.
+$$
 
 The pair $r^k \cos(\pi k/2) \leftrightarrow \frac{z^2}{z^2 + r^2}$ holds because $z^2 - 2r\cos(\pi/2)\,z + r^2 = z^2 + r^2$. Using it with $r = 0.9$:
 
-$$y[k] = 1 - 0.9^k \cos\!\left(\frac{\pi k}{2}\right), \qquad k \geq 0.$$
+$$
+y[k] = 1 - 0.9^k \cos\!\left(\frac{\pi k}{2}\right), \qquad k \geq 0.
+$$
 
 Check against the difference equation $y[k] = -0.81\,y[k-2] + u[k-1] + 0.81\,u[k-2]$:
 
@@ -5052,7 +5957,9 @@ Check against the difference equation $y[k] = -0.81\,y[k-2] + u[k-1] + 0.81\,u[k
 
 So the condition can only fail at even $k$, and it fails exactly when $0.9^k \geq 0.02$, i.e.
 
-$$k \leq \frac{\ln 0.02}{\ln 0.9} \approx 37.13.$$
+$$
+k \leq \frac{\ln 0.02}{\ln 0.9} \approx 37.13.
+$$
 
 The largest even $k$ that violates the band is $k = 36$, since $0.9^{36} \approx 0.02253 \geq 0.02$. The next even sample is fine: $0.9^{38} \approx 0.01824 < 0.02$. Sample $k = 37$ is odd, so its error is $0$. Every sample $k \geq 37$ therefore satisfies $|e[k]| < 0.02$, while $k = 36$ does not.
 

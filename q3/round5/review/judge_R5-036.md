@@ -1,0 +1,1 @@
+SOLVED: All required results match the reference. The arc runs clockwise from −12.53° to 167.5°, N and Z are correct for both gains, stability holds for (−2,0), and the Z values per interval are correct.

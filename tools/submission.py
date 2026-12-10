@@ -5,13 +5,42 @@ import re
 
 import yaml
 
-from tools import q1, q2, sync
+from tools import q1, q2, schema, sync
 from tools.paths import RepoPaths
+
+
+def _pair(record):
+    return record["model"], record.get("version") or "unrecorded"
+
+
+def answering_models(paths, scan, cfg):
+    """(model, version) pairs that produced the answers, listed first in the header.
+
+    Q1: the first solved_by entry of each included answer (its original solver).
+    Q2: the single-shot model of each pair. Q3: the baseline stand-in that answered each
+    question (single_shot for proxy records, the Sonnet 5 screen entries for bank entries).
+    """
+    first = {1: set(), 2: set(), 3: set()}
+    for entry in scan.answers.values():
+        sections, _ = schema.answer_sections(entry, "answer")
+        if (entry.meta.get("status") in cfg.build_include_statuses and sections
+                and sections["Final Answer"].text and entry.meta.get("solved_by")):
+            first[1].add(_pair(entry.meta["solved_by"][0]))
+    for n in (2, 3):
+        scoped = RepoPaths(paths.root, f"q{n}")
+        for rec in q2.submission_records(scoped, q2.scan(scoped)):
+            if shot := rec.meta.get("single_shot"):
+                first[n].add(_pair(shot))
+            elif n == 3:
+                first[n].update(_pair(r) for r in rec.meta["solved_by"]
+                                if r["model"].startswith("Claude Sonnet 5 ("))
+    return first
 
 
 def disclosures(paths, scan, cfg):
     text = sync.render_disclosures(scan, cfg)
     groups = {}
+    primary = answering_models(paths, scan, cfg)
     q1_models = [json.loads(line[3:-1]) for line in text.splitlines() if line.startswith("- ")]
     for n in (1, 2, 3):
         records = q1_models
@@ -36,7 +65,8 @@ def disclosures(paths, scan, cfg):
                         {json.dumps(r, sort_keys=True, ensure_ascii=False) for r in records}
                     )
                 )
-        pairs = sorted({(r["model"], r.get("version") or "unrecorded") for r in records})
+        # Answering models first, then reviewers, auditors and other contributors.
+        pairs = sorted({_pair(r) for r in records}, key=lambda p: (p not in primary[n], p))
         groups[f"question_{n}"] = {
             "name": ", ".join(m for m, _ in pairs),
             "version": ", ".join(v for _, v in pairs),
@@ -73,13 +103,10 @@ def build(paths, cfg):
     fence = re.compile(r"^```yaml\n(.*?)^```$", re.M | re.S)
     header = yaml.safe_load(fence.search(template)[1])
     header.update(yaml.safe_load(fence.search(disclosure)[1]))
-    # Keep the template's official headings and include the detailed provenance
-    # under Team and models, outside its machine-readable header.
-    details = fence.sub("", disclosure).splitlines()
-    details = [f"**{line.lstrip('# ')}**" if line.startswith("#") else line for line in details]
-    provenance = "\n".join(details).strip()
+    # Only the template's YAML block goes in the submission (user decision 2026-12-09); the
+    # detailed provenance stays in build/model_disclosures.md.
     header_yaml = yaml.safe_dump(header, sort_keys=False, allow_unicode=True)
-    document = fence.sub(lambda _: f"```yaml\n{header_yaml}```\n\n{provenance}", template, count=1)
+    document = fence.sub(lambda _: f"```yaml\n{header_yaml}```", template, count=1)
     expected = {}
     for n in (1, 2, 3):
         heading = f"## Question {n}\n"

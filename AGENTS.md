@@ -101,7 +101,8 @@ Questions 1, 2 and 3 of the 18-370 F26 LLM project. See README.md and q2/README.
 ## Quick reference
 
 - Submission headings: `### 1.N.easy`, `### 1.N.medium`, `### 1.N.hard`.
-  Numbering restarts per tier; this format is confirmed by the TA.
+  Numbering restarts per tier. NOT TA-confirmed (user, 2026-12-09): it is our choice because
+  plain `### 1.N` would repeat across tiers; the template shows only `### 1.N`.
 - Tier counts: easy 7, medium 68, hard 72 (147 total). The threshold is 80 correct.
 - Files: `problems/<tier>/NN.md` and `q1/<tier>/NN.md` (two digits, e.g. `q1/medium/68.md`).
 - Python: `.\.venv\Scripts\python.exe -m tools <init|rasterize|status|validate|build|packet|sync-progress|disclosures>`.

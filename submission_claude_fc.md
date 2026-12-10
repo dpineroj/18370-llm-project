@@ -19,142 +19,51 @@ models:
       identity unavailable)
     version: unrecorded, claude-opus-5-5, unrecorded, gpt-6-astra, unrecorded, unrecorded
   question_2:
-    name: Claude Opus 5.5 (Claude Code; graded and transferred the record), Claude
-      Opus 5.5 (Claude Code; wrote generator and reference), Claude Opus 5.5 (claude
-      -p; blind solve and red-team review), Claude Sonnet 5.5 (claude -p, no tools,
-      single shot), Claude Sonnet 5.5 (single prompt via Claude Code subagent, no
-      tools), Claude Sonnet 5.5 (single prompt via Claude Code, file write for reply
-      capture), GPT-4.1 (OpenAI Batch API, single shot), GPT-4.1 mini (blind reviewer),
-      GPT-5.4 (OpenAI API, reasoning high; well-formedness and answer audit of the
-      final set, official diversity prompt), GPT-6.2 Astra (blind solve and red-team
-      review), GPT-6.2 Sol (fresh Codex CLI session), OpenAI Codex, OpenAI Codex (author
-      and verifier), gpt-6.2-astra
-    version: claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-sonnet-5-5,
-      claude-sonnet-5-5, claude-sonnet-5-5, gpt-4.1-2025-04-14, gpt-4.1-mini-2025-04-14,
-      gpt-5.4-2026-03-05, gpt-6.2-astra, gpt-6.2-sol, unrecorded, GPT-6, gpt-6.2-astra
+    name: Claude Sonnet 5.5 (claude -p, no tools, single shot), Claude Sonnet 5.5
+      (single prompt via Claude Code subagent, no tools), Claude Sonnet 5.5 (single
+      prompt via Claude Code, file write for reply capture), GPT-4.1 (OpenAI Batch
+      API, single shot), GPT-6.2 Sol (fresh Codex CLI session), gpt-6.2-astra, Claude
+      Opus 5.5 (Claude Code; graded and transferred the record), Claude Opus 5.5 (Claude
+      Code; wrote generator and reference), Claude Opus 5.5 (claude -p; blind solve
+      and red-team review), GPT-4.1 mini (blind reviewer), GPT-5.4 (OpenAI API, reasoning
+      high; well-formedness and answer audit of the final set, official diversity
+      prompt), GPT-6.2 Astra (blind solve and red-team review), OpenAI Codex, OpenAI
+      Codex (author and verifier)
+    version: claude-sonnet-5-5, claude-sonnet-5-5, claude-sonnet-5-5, gpt-4.1-2025-04-14,
+      gpt-6.2-sol, gpt-6.2-astra, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5,
+      gpt-4.1-mini-2025-04-14, gpt-5.4-2026-03-05, gpt-6.2-astra, unrecorded, GPT-6
   question_3:
-    name: 'Claude Opus 5.5 (Claude Code; completed the reference answer and wrote
-      its check script, 2026-12-09), Claude Opus 5.5 (Claude Code; reference correction
-      R3-032, selection, labels and miss tags, 2026-12-08), Claude Opus 5.5 (Claude
-      Code; selection and diversity labels, 2026-12-06), Claude Opus 5.5 (Claude Code;
-      selection and diversity labels, 2026-12-07), Claude Opus 5.5 (Claude Code; selection,
-      labels and miss tags, 2026-12-09), Claude Opus 5.5 (claude -p; blind solve and
-      red-team review), Claude Opus 5.5 (claude -p; final judge, red team, blind solve,
-      2026-12-08), Claude Opus 5.5 (claude -p; final judge, red team, blind solve,
-      2026-12-09), Claude Opus 5.5 (claude -p; round-2 authoring: question, reference
-      answer, independent check script, 2026-12-06/07), Claude Opus 5.5 (claude -p;
-      round-3 authoring: question, reference answer, independent check script, 2026-12-07/08),
-      Claude Opus 5.5 (claude -p; round-4 authoring: question, reference answer, independent
-      check script, 2026-12-09), Claude Opus 5.5 (claude -p; stand-in judge, red team,
-      blind solve, 2026-12-06), Claude Opus 5.5 (claude -p; stand-in judge, red team,
-      blind solve, 2026-12-07), Claude Sonnet 5 (Anthropic Message Batches API, no
-      tools, single shot), Claude Sonnet 5 (Anthropic Message Batches API, thinking
-      disabled, no tools, single shot), Claude Sonnet 5 (Anthropic Message Batches
-      API, thinking disabled; stand-in screen, 3 tries), Claude Sonnet 5 (claude -p,
-      no tools, single shot), Claude Sonnet 5 (claude -p, thinking off via MAX_THINKING_TOKENS=0;
-      stand-in screen, up to 3 tries; first-pass judge), Codex (bank authoring), Codex
-      (independent blind solve), Codex (red team and key review), GPT-5.4 (OpenAI
-      API, reasoning high; well-formedness audit and neutral adjudication that flagged
-      the incomplete key, 2026-12-09), GPT-5.4 (OpenAI API, reasoning high; well-formedness
-      audit, neutral adjudication, official diversity prompt)'
-    version: claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5,
+    name: 'Claude Sonnet 5 (Anthropic Message Batches API, no tools, single shot),
+      Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled, no tools,
+      single shot), Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled;
+      stand-in screen, 3 tries), Claude Sonnet 5 (claude -p, no tools, single shot),
+      Claude Sonnet 5 (claude -p, thinking off via MAX_THINKING_TOKENS=0; stand-in
+      screen, up to 3 tries; first-pass judge), Claude Opus 5.5 (Claude Code; completed
+      the reference answer and wrote its check script, 2026-12-09), Claude Opus 5.5
+      (Claude Code; reference correction R3-032, selection, labels and miss tags,
+      2026-12-08), Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06),
+      Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-07), Claude
+      Opus 5.5 (Claude Code; selection, labels and miss tags, 2026-12-09), Claude
+      Opus 5.5 (claude -p; blind solve and red-team review), Claude Opus 5.5 (claude
+      -p; final judge, red team, blind solve, 2026-12-08), Claude Opus 5.5 (claude
+      -p; final judge, red team, blind solve, 2026-12-09), Claude Opus 5.5 (claude
+      -p; round-2 authoring: question, reference answer, independent check script,
+      2026-12-06/07), Claude Opus 5.5 (claude -p; round-3 authoring: question, reference
+      answer, independent check script, 2026-12-07/08), Claude Opus 5.5 (claude -p;
+      round-4 authoring: question, reference answer, independent check script, 2026-12-09),
+      Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06),
+      Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-07),
+      Codex (bank authoring), Codex (independent blind solve), Codex (red team and
+      key review), GPT-5.4 (OpenAI API, reasoning high; well-formedness audit and
+      neutral adjudication that flagged the incomplete key, 2026-12-09), GPT-5.4 (OpenAI
+      API, reasoning high; well-formedness audit, neutral adjudication, official diversity
+      prompt)'
+    version: claude-sonnet-5, claude-sonnet-5, claude-sonnet-5, claude-sonnet-5, claude-sonnet-5,
       claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5,
-      claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-sonnet-5, claude-sonnet-5,
-      claude-sonnet-5, claude-sonnet-5, claude-sonnet-5, GPT-6, gpt-6.2-sol, gpt-6.2-astra,
+      claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, claude-opus-5-5,
+      claude-opus-5-5, claude-opus-5-5, claude-opus-5-5, GPT-6, gpt-6.2-sol, gpt-6.2-astra,
       gpt-5.4-2026-03-05, gpt-5.4-2026-03-05
 ```
-
-**Model disclosures**
-
-Recorded provenance for included answers; null means not recorded.
-
-- `{"effort": "medium", "model": "GPT-6 Astra", "tools": ["source-image mathematical audit", "Python symbolic and numerical checks", "submission correction"], "version": "gpt-6-astra"}`
-- `{"effort": "medium", "model": "GPT-6 Astra", "tools": ["source-image mathematical audit"], "version": "gpt-6-astra"}`
-- `{"effort": null, "model": "Claude Opus 4.6 (Thinking)", "tools": ["python", "numpy", "scipy", "python-control"], "version": null}`
-- `{"effort": null, "model": "Claude Opus 4.6 (Thinking)", "tools": ["python", "numpy", "scipy", "sympy"], "version": null}`
-- `{"effort": null, "model": "Claude Opus 4.6 (Thinking)", "tools": ["python", "numpy", "scipy"], "version": null}`
-- `{"effort": null, "model": "Claude Opus 4.6 (Thinking)", "tools": ["python", "sympy", "numpy", "scipy"], "version": null}`
-- `{"effort": null, "model": "Claude Opus 5.5", "tools": ["Python", "SymPy", "NumPy", "SciPy", "python-control"], "version": "claude-opus-5-5"}`
-- `{"effort": null, "model": "Claude Opus 5.5", "tools": ["python", "mpmath", "scipy", "python-control"], "version": "claude-opus-5-5"}`
-- `{"effort": null, "model": "Claude Opus 5.5", "tools": ["python", "numpy", "scipy", "sympy"], "version": "claude-opus-5-5"}`
-- `{"effort": null, "model": "Claude Opus 5.5", "tools": ["python", "sympy", "numpy", "python-control"], "version": "claude-opus-5-5"}`
-- `{"effort": null, "model": "Claude Opus 5.5", "tools": ["python", "sympy", "numpy", "scipy", "python-control", "matplotlib"], "version": "claude-opus-5-5"}`
-- `{"effort": null, "model": "Claude Opus 5.5", "tools": ["python", "sympy", "numpy", "scipy", "python-control"], "version": "claude-opus-5-5"}`
-- `{"effort": null, "model": "Claude Opus 5.5", "tools": ["python", "sympy", "numpy", "scipy"], "version": "claude-opus-5-5"}`
-- `{"effort": null, "model": "Claude Opus 5.5", "tools": ["python", "sympy", "numpy"], "version": "claude-opus-5-5"}`
-- `{"effort": null, "model": "Claude Opus 5.5", "tools": ["python", "sympy", "python-control"], "version": "claude-opus-5-5"}`
-- `{"effort": null, "model": "Claude Opus 5.5", "tools": ["python", "sympy", "scipy", "python-control"], "version": "claude-opus-5-5"}`
-- `{"effort": null, "model": "Claude Opus 5.5", "tools": ["python", "sympy"], "version": "claude-opus-5-5"}`
-- `{"effort": null, "model": "Codex (exact runtime model not exposed)", "tools": ["Python", "review and verifier maintenance"], "version": null}`
-- `{"effort": null, "model": "Codex (exact runtime model not exposed)", "tools": ["analytical review", "Python", "SymPy", "NumPy", "SciPy"], "version": null}`
-- `{"effort": null, "model": "Codex (exact runtime model not exposed)", "tools": ["symbolic reasoning", "Python", "SymPy", "NumPy", "SciPy", "python-control"], "version": null}`
-- `{"effort": null, "model": "GPT-6 Astra", "tools": ["Python", "SymPy", "NumPy", "SciPy", "image_view"], "version": "gpt-6-astra"}`
-- `{"effort": null, "model": "GPT-6 Astra", "tools": ["python", "numpy", "scipy", "rendered PDF inspection"], "version": "gpt-6-astra"}`
-- `{"effort": null, "model": "GPT-6 Astra", "tools": ["python", "sympy", "numpy", "scipy", "mpmath"], "version": "gpt-6-astra"}`
-- `{"effort": null, "model": "GPT-6 Astra", "tools": ["python"], "version": "gpt-6-astra"}`
-- `{"effort": null, "model": "Gemini 3.8 Flash", "tools": ["python", "numpy", "scipy", "matplotlib"], "version": null}`
-- `{"effort": null, "model": "Gemini 3.8 Flash", "tools": ["python", "numpy", "scipy", "sympy"], "version": null}`
-- `{"effort": null, "model": "Gemini 3.8 Flash", "tools": ["python", "numpy", "scipy"], "version": null}`
-- `{"effort": null, "model": "Gemini 3.8 Flash", "tools": ["python", "sympy", "numpy", "scipy"], "version": null}`
-- `{"effort": null, "model": "Gemini 3.8 Flash", "tools": ["python", "sympy", "numpy"], "version": null}`
-- `{"effort": null, "model": "OpenAI assistant (exact runtime identity unavailable)", "tools": ["analytical adversarial review", "Python", "SymPy", "SciPy"], "version": null}`
-- `{"effort": null, "model": "OpenAI assistant (exact runtime identity unavailable)", "tools": ["analytical derivation", "rendered problem inspection"], "version": null}`
-- `{"effort": null, "model": "OpenAI assistant (exact runtime identity unavailable)", "tools": ["release evidence audit", "Python verifier execution"], "version": null}`
-
-**Question 2**
-
-- {"effort": "high", "model": "gpt-6.2-astra", "tools": [], "version": "gpt-6.2-astra"}
-- {"effort": "medium", "model": "Claude Opus 5.5 (Claude Code; graded and transferred the record)", "tools": ["Python"], "version": "claude-opus-5-5"}
-- {"effort": "medium", "model": "Claude Opus 5.5 (Claude Code; wrote generator and reference)", "tools": ["Python", "SymPy", "SciPy", "mpmath"], "version": "claude-opus-5-5"}
-- {"effort": "medium", "model": "GPT-6.2 Sol (fresh Codex CLI session)", "tools": [], "version": "gpt-6.2-sol"}
-- {"effort": null, "model": "Claude Opus 5.5 (claude -p; blind solve and red-team review)", "tools": [], "version": "claude-opus-5-5"}
-- {"effort": null, "model": "Claude Sonnet 5.5 (claude -p, no tools, single shot)", "tools": [], "version": "claude-sonnet-5-5"}
-- {"effort": null, "model": "Claude Sonnet 5.5 (single prompt via Claude Code subagent, no tools)", "tools": [], "version": "claude-sonnet-5-5"}
-- {"effort": null, "model": "Claude Sonnet 5.5 (single prompt via Claude Code, file write for reply capture)", "tools": [], "version": "claude-sonnet-5-5"}
-- {"effort": null, "model": "GPT-4.1 (OpenAI Batch API, single shot)", "tools": [], "version": "gpt-4.1-2025-04-14"}
-- {"effort": null, "model": "GPT-4.1 mini (blind reviewer)", "tools": [], "version": "gpt-4.1-mini-2025-04-14"}
-- {"effort": null, "model": "GPT-6.2 Astra (blind solve and red-team review)", "tools": [], "version": "gpt-6.2-astra"}
-- {"effort": null, "model": "GPT-6.2 Sol (fresh Codex CLI session)", "tools": [], "version": "gpt-6.2-sol"}
-- {"effort": null, "model": "OpenAI Codex (author and verifier)", "tools": [], "version": "GPT-6"}
-- {"effort": null, "model": "OpenAI Codex", "tools": ["Python", "SymPy"], "version": null}
-- {"effort": null, "model": "OpenAI Codex", "tools": ["Python"], "version": null}
-- {"effort": null, "model": "OpenAI Codex", "tools": ["SymPy"], "version": null}
-- {"model": "Claude Sonnet 5.5 (claude -p, no tools, single shot)", "version": "claude-sonnet-5-5"}
-- {"model": "Claude Sonnet 5.5 (single prompt via Claude Code subagent, no tools)", "version": "claude-sonnet-5-5"}
-- {"model": "Claude Sonnet 5.5 (single prompt via Claude Code, file write for reply capture)", "version": "claude-sonnet-5-5"}
-- {"model": "GPT-4.1 (OpenAI Batch API, single shot)", "version": "gpt-4.1-2025-04-14"}
-- {"model": "GPT-5.4 (OpenAI API, reasoning high; well-formedness and answer audit of the final set, official diversity prompt)", "version": "gpt-5.4-2026-03-05"}
-- {"model": "GPT-6.2 Sol (fresh Codex CLI session)", "version": "gpt-6.2-sol"}
-- {"model": "gpt-6.2-astra", "version": "gpt-6.2-astra"}
-
-**Question 3**
-
-- {"effort": null, "model": "Claude Opus 5.5 (claude -p; blind solve and red-team review)", "tools": [], "version": "claude-opus-5-5"}
-- {"effort": null, "model": "Claude Sonnet 5 (Anthropic Message Batches API, no tools, single shot)", "tools": [], "version": "claude-sonnet-5"}
-- {"effort": null, "model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled, no tools, single shot)", "tools": [], "version": "claude-sonnet-5"}
-- {"effort": null, "model": "Claude Sonnet 5 (claude -p, no tools, single shot)", "tools": [], "version": "claude-sonnet-5"}
-- {"model": "Claude Opus 5.5 (Claude Code; completed the reference answer and wrote its check script, 2026-12-09)", "version": "claude-opus-5-5"}
-- {"model": "Claude Opus 5.5 (Claude Code; reference correction R3-032, selection, labels and miss tags, 2026-12-08)", "version": "claude-opus-5-5"}
-- {"model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-06)", "version": "claude-opus-5-5"}
-- {"model": "Claude Opus 5.5 (Claude Code; selection and diversity labels, 2026-12-07)", "version": "claude-opus-5-5"}
-- {"model": "Claude Opus 5.5 (Claude Code; selection, labels and miss tags, 2026-12-09)", "version": "claude-opus-5-5"}
-- {"model": "Claude Opus 5.5 (claude -p; final judge, red team, blind solve, 2026-12-08)", "version": "claude-opus-5-5"}
-- {"model": "Claude Opus 5.5 (claude -p; final judge, red team, blind solve, 2026-12-09)", "version": "claude-opus-5-5"}
-- {"model": "Claude Opus 5.5 (claude -p; round-2 authoring: question, reference answer, independent check script, 2026-12-06/07)", "version": "claude-opus-5-5"}
-- {"model": "Claude Opus 5.5 (claude -p; round-3 authoring: question, reference answer, independent check script, 2026-12-07/08)", "version": "claude-opus-5-5"}
-- {"model": "Claude Opus 5.5 (claude -p; round-4 authoring: question, reference answer, independent check script, 2026-12-09)", "version": "claude-opus-5-5"}
-- {"model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-06)", "version": "claude-opus-5-5"}
-- {"model": "Claude Opus 5.5 (claude -p; stand-in judge, red team, blind solve, 2026-12-07)", "version": "claude-opus-5-5"}
-- {"model": "Claude Sonnet 5 (Anthropic Message Batches API, no tools, single shot)", "version": "claude-sonnet-5"}
-- {"model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled, no tools, single shot)", "version": "claude-sonnet-5"}
-- {"model": "Claude Sonnet 5 (Anthropic Message Batches API, thinking disabled; stand-in screen, 3 tries)", "version": "claude-sonnet-5"}
-- {"model": "Claude Sonnet 5 (claude -p, no tools, single shot)", "version": "claude-sonnet-5"}
-- {"model": "Claude Sonnet 5 (claude -p, thinking off via MAX_THINKING_TOKENS=0; stand-in screen, up to 3 tries; first-pass judge)", "version": "claude-sonnet-5"}
-- {"model": "Codex (bank authoring)", "version": "GPT-6"}
-- {"model": "Codex (independent blind solve)", "version": "gpt-6.2-sol"}
-- {"model": "Codex (red team and key review)", "version": "gpt-6.2-astra"}
-- {"model": "GPT-5.4 (OpenAI API, reasoning high; well-formedness audit and neutral adjudication that flagged the incomplete key, 2026-12-09)", "version": "gpt-5.4-2026-03-05"}
-- {"model": "GPT-5.4 (OpenAI API, reasoning high; well-formedness audit, neutral adjudication, official diversity prompt)", "version": "gpt-5.4-2026-03-05"}
 
 ## How to fill in this file
 
@@ -607,7 +516,7 @@ Equivalently, $\phi$ is formed with coprime $(n_p,d_p)$ and $(n_c,d_c)$ and is H
 
 **Closed-loop poles:** $s=-1,\,-1,\,-1$, the roots of $\phi=10(s+1)^3$.
 
-**DC gain from $d$ to $y$:**
+DC gain from $d$ to $y$:
 
 $$
 G_{yd}(s)=\frac{s(s-10)}{10(s+1)^3},\qquad G_{yd}(0)=0 .
@@ -751,7 +660,7 @@ $$
 $$
 This was confirmed by a dense frequency grid on $[10^{-3},10^4]$. $|S|$ crosses 1 at $\omega=8.80$ rad/s.
 
-**Tabulated $|S(j\omega)|$:**
+Tabulated $|S(j\omega)|$:
 
 | $\omega$ | 0.1 | 0.5 | 1 | 2 | 5 | 8.80 | 10 | 17.97 | 25 | 50 | 100 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1463,7 +1372,7 @@ This model approximates the nonlinear system for small $\delta x$ and $\delta u$
 ### 1.31.medium
 
 **Answer:**
-**Headline:**
+Headline:
 - The eigenvalues are $\lambda=\tfrac12\big[a(1+b)\pm\sqrt{a^2(1+b)^2-4ab}\big]$. For $a=0.25$, $b=0.5$ they are $\lambda=\tfrac{3}{16}\pm i\tfrac{\sqrt{23}}{16}\approx0.1875\pm0.2997i$, with $|\lambda|=1/(2\sqrt2)\approx0.354<1$.
 - For $a,b>0$, both eigenvalues have $|\lambda|<1$ iff $a<1$ and $ab<1$.
 - A 10% rise in $G$ moves the equilibrium from $(C,I,Y)=(\tfrac13,0,\tfrac43)G_0$ to $(0.3667,0,1.4667)G_0$. Output rises by $\Delta Y=\tfrac{4}{3}(0.1G_0)\approx0.133G_0$.
@@ -2265,7 +2174,7 @@ In particular $b_1=CB$, $b_2=CAB+a_1CB$, and $b_n=CA^{n-1}B+a_1CA^{n-2}B+\dots+a
 ### 1.47.medium
 
 **Answer:**
-**Headline:**
+Headline:
 
 $$
 G_{yd}=\frac{P}{1+PC},\qquad G_{yn}=\frac{1}{1+PC}.
@@ -2717,7 +2626,7 @@ We compare two integrator update laws starting from $x_I(0) = 0$:
 
 **Simulation Results and Comparison over $0 \le t \le 20$.**
 
-**1. Case $R = 1$ (Linear Regime / Boundary of Saturation):**
+1. Case $R = 1$ (Linear Regime / Boundary of Saturation):
 - At $t = 0$, $e(0) = 1$, $x_I(0) = 0 \implies v(0) = 1$ and $u(0) = 1$.
 - Because $v(t) \le 1$ for all $t \ge 0$, the actuator operates entirely in the linear range ($u(t) = v(t)$).
 - Consequently, $u - v = 0$ identically for all $t$, and the back-calculation term has no effect.
@@ -2726,7 +2635,7 @@ We compare two integrator update laws starting from $x_I(0) = 0$:
   - **Integrator state $x_I(t)$:** Identical. Peaking at $x_{I,\max} = 0.5463$ at $t \approx 1.21$ s.
   - **Control signals $v(t), u(t)$:** Identical throughout ($u(t) = v(t)$). Both reach steady state $u = 0, v = 0, y = 1.0, x_I = 0$.
 
-**2. Case $R = 2$ (Moderate Saturation and Windup):**
+2. Case $R = 2$ (Moderate Saturation and Windup):
 - At $t = 0$, $v(0) = 2.0 > 1$, saturating the control to $u(0) = 1$. The plant moves at maximum velocity $\dot{y} = 1$, so $y(t) = t$.
 - **Ordinary PI:**
   - The integrator accumulates error unconstrained while $u = 1$:
@@ -2742,7 +2651,7 @@ We compare two integrator update laws starting from $x_I(0) = 0$:
   - Peak integrator state is restricted to $x_{I,\max} = 0.8546$.
   - Peak output is dramatically reduced to $y_{\max} = 2.4669$ ($23.34\%$ overshoot, less than half that of ordinary PI). Settling time improves to $t_s \approx 8.09$ s.
 
-**3. Case $R = 3$ (Severe Saturation and Windup):**
+3. Case $R = 3$ (Severe Saturation and Windup):
 - At $t = 0$, $v(0) = 3.0 \gg 1$, saturating $u(0) = 1$. Plant trajectory is $y(t) = t$ for $t \in [0, 3]$.
 - **Ordinary PI:**
   - The integrator winds up to $x_I(3) = \int_0^3 (3 - \tau)\, d\tau = 4.5000$ (exactly $R^2/2 = 9/2$).
@@ -2752,14 +2661,14 @@ We compare two integrator update laws starting from $x_I(0) = 0$:
   - Integrator state remains strictly bounded below $1.0$ ($x_I(t) = 1 - e^{-t} < 1$ while saturated, until $t \approx 2.947$ s), reaching a maximum of only $x_{I,\max} = 0.9489$.
   - Peak output is held down to $y_{\max} = 3.5184$ ($17.28\%$ overshoot, reduced by a factor of nearly $4$). Settling time is $t_s \approx 8.74$ s.
 
-**4. Requested control $v$ versus applied control $u$:**
+4. Requested control $v$ versus applied control $u$:
 - **Ordinary PI:** during saturation $v(t) = (R - t) + Rt - t^2/2$, which keeps rising after $t = 0$ and peaks at $t = R - 1$ with $v_{\max} = (R^2 + 1)/2$, i.e. $2.5$ for $R = 2$ and $5.0$ for $R = 3$. The actuator stays at $u = 1$ until $v$ falls back to $1$, at $t = 1 + \sqrt{3} \approx 2.732$ s ($R = 2$) and $t = 2 + 2\sqrt{2} \approx 4.828$ s ($R = 3$), well after $y$ has passed the setpoint. The wound-up integrator then drives a strong negative correction: for $R = 2$, $u_{\min} = v_{\min} \approx -0.578$; for $R = 3$, $v$ drops to $v_{\min} \approx -1.147$ at $t \approx 6.58$ s, so the actuator also saturates at the lower limit $u = -1$ (for $t \approx 6.04$ to $7.13$ s).
 - **Anti-windup:** the request is largest at $t = 0$, $v_{\max} = R$ ($2$ and $3$), and then decreases. The actuator leaves saturation at $t \approx 1.841$ s ($R = 2$) and $t \approx 2.947$ s ($R = 3$), the roots of $R - t = e^{-t}$, before the output reaches the setpoint. The subsequent negative control is mild, $u_{\min} = v_{\min} \approx -0.255$ ($R = 2$) and $-0.283$ ($R = 3$), and the lower limit is never reached.
 - **$R = 1$:** $v = u$ throughout ($v_{\max} = v(0) = 1$, $u_{\min} \approx -0.163$) for both controllers.
 
 ---
 
-**Summary Table:**
+Summary Table:
 
 | Metric | $R = 1$ (Ord) | $R = 1$ (AW) | $R = 2$ (Ord) | $R = 2$ (AW) | $R = 3$ (Ord) | $R = 3$ (AW) |
 |---|---|---|---|---|---|---|
@@ -3013,7 +2922,7 @@ $$
 k_p = 1, \quad k_s = 1, \quad \omega_0 = 1, \quad \zeta = 0.05, \quad r = 0, \quad d(t) = \sin t \quad (\omega = 1).
 $$
 
-**A. Resonant Controller ($C_{\mathrm{res}}(s)$):**
+A. Resonant Controller ($C_{\mathrm{res}}(s)$):
 - **Controller gain at $\omega = 1$:**
   $$
   |C_{\mathrm{res}}(j\cdot 1)| = 1 + \frac{1}{2(0.05)(1)} = 1 + 10 = 11 \quad (20.83\text{ dB}).
@@ -3030,7 +2939,7 @@ $$
   $$
   where $G_{yd,\mathrm{res}}(j) = 1/(11 + j)$, so $\phi_{\mathrm{res}} = \arctan(1/11) \approx 5.19^\circ$ (the output lags the disturbance by $5.19^\circ$).
 
-**B. Conventional PI Controller ($C_{\mathrm{PI}}(s) = 1 + 1/s$):**
+B. Conventional PI Controller ($C_{\mathrm{PI}}(s) = 1 + 1/s$):
 - **Controller gain at $\omega = 1$:**
   $$
   C_{\mathrm{PI}}(j\cdot 1) = 1 + \frac{1}{j} = 1 - j \implies |C_{\mathrm{PI}}(j)| = \sqrt{1^2 + (-1)^2} = \sqrt{2} \approx 1.4142 \quad (3.01\text{ dB}).
@@ -3048,7 +2957,7 @@ $$
   y_{\mathrm{PI}, \mathrm{ss}}(t) = \sin t.
   $$
 
-**C. Comparison of Disturbance Attenuation:**
+C. Comparison of Disturbance Attenuation:
 - The ratio of output amplitudes is
   $$
   \frac{|y_{\mathrm{PI}}|_{\mathrm{ss}}}{|y_{\mathrm{res}}|_{\mathrm{ss}}} = \frac{1.0}{1/\sqrt{122}} = \sqrt{122} \approx 11.0454 \quad (20.86\text{ dB improvement}).
@@ -3461,7 +3370,7 @@ $$
 
 Thus the assigned pole locations alone do not create a standard unit-gain second-order reference response.
 
-**Comparison of Dominant Step Responses:**
+Comparison of Dominant Step Responses:
 
 1. **For $\omega_n = 1$ rad/s:**
    - The target "dominant" pole pair is located at $s = -0.7 \pm 0.714j$, with magnitude $|s| = 1$ rad/s and real part $-0.7$.
@@ -3475,7 +3384,7 @@ Thus the assigned pole locations alone do not create a standard unit-gain second
    - The slowest decay exponents remain the assigned poles $-7\pm 7.14j$ unless their residues vanish. The zero changes those residues and the early transient rather than replacing the decay rates.
    - Simulation confirms that instead of the well-behaved 4.6% overshoot of a normalized standard $\zeta = 0.7$ second-order response, the unnormalized step response exhibits an enormous early peak, approximately $109.534$ near $0.01176$ s.
 
-**Conclusion on Pole Dominance:**
+Conclusion on Pole Dominance:
 Polynomial pole placement assigns closed-loop poles, but the reference response also depends on zeros, residues, and DC gain. In the $\omega_n=10$ design, the assigned poles are internally stable, yet the fixed zero and large controller coefficients produce a huge early transient and a final value different from one. The plant zero affects amplitudes and response shape; it should not be described as a slow transient mode.
 
 ### 1.1.hard
@@ -17957,41 +17866,6 @@ Integral action and load disturbances
 ### Q2-501
 
 **Question:**
-A closed loop has the standard second-order transfer function $\dfrac{\omega_{n}^{2}}{s^{2}+2\zeta\omega_{n}s+\omega_{n}^{2}}$ with $0<\zeta<1/\sqrt{2}$. The peak of its frequency-response magnitude is $M_{r}=\dfrac{8}{\sqrt{15}}$. What is the percent overshoot of its unit step response? Give the exact value.
-
-**Model answer:**
-Mr = 1/(2ζ√(1-ζ²)) = 8/√15
-
-So 2ζ√(1-ζ²) = √15/8, so 4ζ²(1-ζ²) = 15/64.
-
-Let x = ζ²: x - x² = 15/256, so x² - x + 15/256 = 0.
-
-x = [1 ± √(1 - 60/256)]/2 = [1 ± √(196/256)]/2 = [1 ± 14/16]/2
-
-x = 15/32 or 1/32.
-
-Constraint ζ < 1/√2 means x < 1/2, and both satisfy it. Hmm, so two candidates: ζ² = 15/32 or 1/32.
-
-Check: ζ² = 1/32 gives ζ = 1/(4√2) ≈ 0.177; ζ² = 15/32 gives ζ ≈ 0.685 < 0.707. Both valid, so the answer is ambiguous. Compute both.
-
-Mr = 1/(2ζ√(1-ζ²)): for x=1/32: 2·√(1/32)·√(31/32) = 2√31/32 = √31/16, Mr = 16/√31 ≈ 2.87. That's not 8/√15 ≈ 2.066. Let me recheck: the product ζ²(1-ζ²) should be 15/256: with x=1/32, x(1-x)=31/1024 ≠ 15/256. So my roots are wrong.
-
-Redo: the discriminant is 1 - 4·(15/256) = 1 - 60/256 = 196/256, sqrt = 14/16. x = (1 ± 14/16)/2 = 30/32 or 2/32 → x = 15/16 or 1/16.
-
-So ζ² = 1/16 (ζ = 1/4), since ζ² < 1/2.
-
-Check: 2·(1/4)·√(15/16) = (1/2)(√15/4) = √15/8 ✓.
-
-Percent overshoot = 100·exp(−πζ/√(1−ζ²)) = 100·exp(−π(1/4)/(√15/4)) = 100·exp(−π/√15).
-
-**Percent overshoot = 100·e^(−π/√15) % ≈ 44.5%**
-
-**Topic:**
-Frequency-time correspondence
-
-### Q2-502
-
-**Question:**
 Two masses $m_{1}$ and $m_{2}$ slide without friction and are joined by a spring of stiffness $k$. A force $f$ acts on $m_{1}$, and the output is the position of $m_{1}$. The transfer function from $f$ to that position has a pair of zeros on the imaginary axis at $s=\pm i\omega_{z}$. Give $\omega_{z}$ in rad/s as an expression in $m_{1}$, $m_{2}$ and $k$.
 
 **Model answer:**
@@ -18017,7 +17891,7 @@ This assumes the masses are free to slide with only the spring connecting them (
 **Topic:**
 Two-mass flexible system
 
-### Q2-503
+### Q2-502
 
 **Question:**
 A DC motor speed loop obeys $J\dot{\omega}+b\omega=K_{m}u+T_{L}$, where $J,b,K_{m}>0$ and the constant load torque $T_{L}>0$ aids the motion. The proportional controller is $u=k_{p}(r-\omega)$ with $k_{p}>0$ and a constant reference $r$. Give the steady-state speed error $r-\omega$ as an expression in $J$, $b$, $K_{m}$, $k_{p}$, $r$ and $T_{L}$.
@@ -18050,7 +17924,7 @@ The result does not depend on $J$, since $J$ only affects the transient. Because
 **Topic:**
 Load disturbance under proportional control
 
-### Q2-504
+### Q2-503
 
 **Question:**
 The system $\dot{x}=Ax+Bu$, $y=Cx$ has $A$ with rows $(0,1)$ and $(-2,-3)$, $B=(0,1)^{T}$ and $C=(1,0)$. The control is $u=-Kx+Nr$ with the row vector $K=(4,2)$ and a constant scalar $N$. What value of $N$ makes the closed-loop DC gain from $r$ to $y$ equal to 1? Give the exact value.
@@ -18075,7 +17949,7 @@ DC gain = N/6 = 1, so N = 6.
 **Topic:**
 State feedback with reference scaling
 
-### Q2-505
+### Q2-504
 
 **Question:**
 A two-state system $\dot{x}=Ax+Bu$, $y=x_{1}$, with $B=(0,1)^{T}$, has state transition matrix $e^{At}$ with first row $(2 e^{- t} - e^{- 2 t},\ e^{- t} - e^{- 2 t})$ and second row $(- 2 e^{- t} + 2 e^{- 2 t},\ - e^{- t} + 2 e^{- 2 t})$ for $t\geq0$. Give the transfer function from $u$ to $y$ as an expression in $s$.
@@ -18094,7 +17968,7 @@ Check: A = d/dt e^{At} at t=0. Derivative of the first row: (−2+2, −1+2) = (
 **Topic:**
 State transition matrix
 
-### Q2-506
+### Q2-505
 
 **Question:**
 For the unity negative-feedback loop with $L(s)=\dfrac{K}{(s+a)^{2}}$, where $K>0$ and $a>0$, consider the sensitivity function $S=1/(1+L)$. Claim: for every $K>0$ and $a>0$, $|S(i\omega)|\leq1$ at every frequency $\omega$. Is the claim true or false?
@@ -18122,7 +17996,7 @@ This is expected. L has relative degree 2, so its phase approaches −180° at h
 **Topic:**
 Sensitivity function magnitude
 
-### Q2-507
+### Q2-506
 
 **Question:**
 For the unity negative-feedback loop with $L(s)=\dfrac{K}{s(s+1)}$, $K>0$, choose $K$ so that the phase margin is exactly $45^{\circ}$. With that $K$, what is the steady-state error $e=r-y$ to the unit ramp reference $r(t)=t$? Give the exact value.
@@ -18143,7 +18017,7 @@ The steady-state error to the unit ramp is e_ss = 1/K_v = 1/√2.
 **Topic:**
 Phase-margin design and ramp error
 
-### Q2-508
+### Q2-507
 
 **Question:**
 A stable LTI system has impulse response $g(t)=e^{-t}-e^{-3t}$ for $t\geq0$ (and zero for $t<0$). What is the gain $|G(i\omega)|$ of its frequency response at $\omega=\sqrt{3}$ rad/s? Give the exact value.
@@ -18160,7 +18034,7 @@ At s = iω with ω = √3:
 **Topic:**
 Impulse response and frequency response
 
-### Q2-509
+### Q2-508
 
 **Question:**
 The system $\dot{x}_{1}=x_{2}$, $\dot{x}_{2}=-x_{2}+u\cos x_{1}$ is linearized about the equilibrium $x_{1}=0$, $x_{2}=0$, $u=0$. Is the linearized model controllable? Answer true or false.
@@ -18181,7 +18055,7 @@ Its determinant is 0·(−1) − 1·1 = −1 ≠ 0, so it has full rank 2.
 **Topic:**
 Linearization and controllability
 
-### Q2-510
+### Q2-509
 
 **Question:**
 The closed-loop characteristic polynomial of a system is $s^{3}+(5+a)s^{2}+(6+a)s+2a$, where $a\geq0$ is a design parameter. Rewrite the characteristic equation in the form $1+aL(s)=0$, with $L$ independent of $a$, so that root-locus rules apply to $a$. Give $L(s)$ in lowest terms as an expression in $s$.
@@ -18206,7 +18080,7 @@ The open-loop poles are 0, −2, −3 and the zeros are −1/2 ± j√7/2.
 **Topic:**
 Root locus in a non-gain parameter
 
-### Q2-511
+### Q2-510
 
 **Question:**
 For the characteristic equation $1+KL(s)=0$ with $L(s)=\dfrac{1}{(s+1)(s+2)}$, consider only negative gains $K<0$. Claim: the whole real-axis segment $s<-2$ belongs to the root locus for $K<0$. Is the claim true or false?
@@ -18229,7 +18103,7 @@ The claim is **true**.
 **Topic:**
 Negative-gain root locus
 
-### Q2-512
+### Q2-511
 
 **Question:**
 A discrete-time unity negative-feedback loop has open-loop transfer function $L(z)=\dfrac{K(z+1)}{(z-1)(z-0.5)}$ with sample period $T=0.1$ s, and $K>0$ is small enough that the loop is stable. Give the steady-state error $e[k]=r[k]-y[k]$ to the unit ramp $r[k]=kT$ as an expression in $K$.
@@ -18250,7 +18124,7 @@ Check via the final value theorem: R(z) = Tz/(z−1)², E(z) = R/(1+L), and e_ss
 **Topic:**
 Discrete-time steady-state error
 
-### Q2-513
+### Q2-512
 
 **Question:**
 The system $\dot{x}=Ax+Bu$, $y=Cx+Du$ has $A$ with rows $(0,1)$ and $(-2,-3)$, $B=(0,1)^{T}$, $C=(10,4)$ and $D=1$. Give the zeros of its transfer function from $u$ to $y$ as an ordered pair $(z_{1},z_{2})$ with $z_{1}<z_{2}$.
@@ -18274,7 +18148,7 @@ Poles are at −1 and −2, so there is no cancellation.
 **Topic:**
 Zeros of a state-space model
 
-### Q2-514
+### Q2-513
 
 **Question:**
 A stable unity negative-feedback loop has peak sensitivity $M_{s}=\max_{\omega}|1/(1+L(i\omega))|=2$. Using only this value, give the guaranteed lower bounds on the gain margin (as a ratio, not in dB) and on the phase margin (in degrees) as an ordered pair (gain margin bound, phase margin bound). Give exact values.
@@ -18297,7 +18171,7 @@ Since |1+L(iω)| ≥ 1/Ms for all ω, the Nyquist curve stays outside a circle o
 **Topic:**
 Robustness margins from peak sensitivity
 
-### Q2-515
+### Q2-514
 
 **Question:**
 A motor with rotor inertia $J_{m}=0.005$ kg m$^{2}$ and viscous friction $b_{m}=0.0005$ N m s drives a load with inertia $J_{L}=0.2$ kg m$^{2}$ and viscous friction $b_{L}=0.05$ N m s through an ideal rigid gearbox; the motor turns 5 times for each turn of the load. What is the time constant, in seconds, of the motor speed response to a step in motor torque? Give the exact value.
@@ -18319,7 +18193,7 @@ b_eq = b_m + b_L/n² = 0.0005 + 0.05/25 = 0.0005 + 0.002 = 0.0025 N m s
 **Topic:**
 Gear trains and reflected inertia
 
-### Q2-516
+### Q2-515
 
 **Question:**
 For $\dot{x}=Ax$ with $A$ having rows $(0,1)$ and $(-2,-3)$, and initial state $x(0)=(1,-2)^{T}$, give $x_{1}(t)$ for $t\geq0$ as an expression in $t$.
@@ -18340,7 +18214,7 @@ Check: x2 = x1' = -2e^{-2t}, so x2(0) = -2 ✓, and x2' = 4e^{-2t} = -2e^{-2t} -
 **Topic:**
 Modes and eigenvectors
 
-### Q2-517
+### Q2-516
 
 **Question:**
 A unity negative-feedback loop has a stable plant with DC gain 99 and a controller with constant gain 1. The plant's DC gain then drops by 10%, and the loop remains stable. By what percentage does the closed-loop DC gain change? Give the exact value, negative for a decrease.
@@ -18367,7 +18241,7 @@ So the change is 900/901 − 1 = −1/901.
 **Topic:**
 Sensitivity to plant variation
 
-### Q2-518
+### Q2-517
 
 **Question:**
 For the unity negative-feedback loop with $L(s)=\dfrac{K}{s(s+3)^{2}}$, one value $K>0$ places two of the closed-loop poles at $s=-\frac{1}{2}\pm i\frac{\sqrt{15}}{2}$. Give the third closed-loop pole and that value of $K$ as an ordered pair (pole, $K$). Give exact values.
@@ -18392,7 +18266,7 @@ The third pole is s = -5.
 **Topic:**
 Root-locus pole-sum property
 
-### Q2-519
+### Q2-518
 
 **Question:**
 For the unity negative-feedback loop with $L(s)=\dfrac{K}{s(s+2)}$, $K>0$, the 2% settling time of the closed-loop step response is estimated by $4/\sigma$, where $-\sigma$ is the real part of the slowest closed-loop pole. Let $a=2$. Claim: for $0<K<a^{2}/4$, increasing $K$ lengthens the estimate. Is the claim true or false?
@@ -18413,7 +18287,7 @@ Check: K = 0.75 gives σ = 0.5 and an estimate of 8. K = 0.96 gives σ = 0.8 and
 **Topic:**
 Gain and settling time
 
-### Q2-520
+### Q2-519
 
 **Question:**
 The impulse response of $G(s)=\dfrac{3s+1}{(s+2)(s+4)}$ is $g(t)$. Give $g(0^{+})$ and $\dot{g}(0^{+})$ as an ordered pair. Give exact values.
@@ -18436,7 +18310,7 @@ Check: G(s) is strictly proper with relative degree 1, so g(0⁺) = 3 (the leadi
 **Topic:**
 Initial value theorem
 
-### Q2-521
+### Q2-520
 
 **Question:**
 Two state-space realizations of the same single-input, single-output system are related by the similarity transformation $x=Tz$ with $T$ invertible. Claim: the two realizations have the same characteristic polynomial and the same input matrix $B$. Is the claim true or false?
@@ -18458,7 +18332,7 @@ The claim is half right: the characteristic polynomial (and hence the eigenvalue
 **Topic:**
 Controllability under coordinate change
 
-### Q2-522
+### Q2-521
 
 **Question:**
 For the unity negative-feedback loop with $L(s)=\dfrac{4}{s(s+2)}$ and a unit step reference, give the integral of the squared error $\int_{0}^{\infty}e(t)^{2}\,dt$, where $e=r-y$. Give the exact value.
@@ -18490,7 +18364,7 @@ Sum: 5/16 + 2/16 + 1/16 = 8/16 = 1/2 ✓.
 **Topic:**
 Integral performance indices
 
-### Q2-523
+### Q2-522
 
 **Question:**
 The system $\dot{x}_{1}=x_{2}$, $\dot{x}_{2}=-x_{1}+u$ is sampled with a zero-order hold and sample period $T=1$ s. Is the resulting discrete-time system controllable? Answer true or false.
@@ -18517,7 +18391,7 @@ As a check, B_d is a nonzero vector and not an eigenvector of A_d, because A_d i
 **Topic:**
 Sampling and controllability
 
-### Q2-524
+### Q2-523
 
 **Question:**
 An actuator with a dead zone (zero output for inputs between $-0.5$ and $0.5$, and output equal to input minus $0.5$ in magnitude outside that band) drives the stable plant $P(s)=\dfrac{1}{s+1}$ in a unity negative-feedback loop with a PI controller. The reference is the constant $r=2$. Claim: if the closed loop settles to a constant equilibrium, the steady-state error at that equilibrium is nonzero, because the controller output must exceed the dead zone. Is the claim true or false?
@@ -18539,7 +18413,7 @@ The controller output does have to exceed the dead-zone threshold, but the integ
 **Topic:**
 Dead zone and integral action
 
-### Q2-525
+### Q2-524
 
 **Question:**
 A standard second-order system $\dfrac{\omega_{n}^{2}}{s^{2}+2\zeta\omega_{n}s+\omega_{n}^{2}}$ with $0<\zeta<1$ has an impulse response proportional to $e^{-t}\sin(2t)$ for $t\geq0$. Give $(\zeta,\omega_{n})$ as exact values.
@@ -18565,7 +18439,7 @@ From $\zeta\omega_n = 1$, we get $\zeta = 1/\sqrt{5}$. This lies in $(0,1)$, as 
 **Topic:**
 Second-order parameters from a response
 
-### Q2-526
+### Q2-525
 
 **Question:**
 A mass-spring-damper system released from a displaced position at rest oscillates freely, and the ratio of each displacement peak to the next peak one period later is $e^{2\pi/\sqrt{3}}$. Assuming a linear second-order model with $0<\zeta<1$, what is its damping ratio $\zeta$? Give the exact value.
@@ -18598,7 +18472,7 @@ This satisfies 0 < ζ < 1.
 **Topic:**
 Damping from measured decay
 
-### Q2-527
+### Q2-526
 
 **Question:**
 A sampled drive alternates two update laws indefinitely. At even ticks it uses $x_{k+1}=x_k/2+r$; at odd ticks it uses $x_{k+1}=-x_k/4+2r$, for fixed real command $r$. Find the unique initial state at tick zero that puts the drive immediately on its period-two steady response. Give $x_0$ as a function of $r$.
@@ -18705,7 +18579,7 @@ is the **unique initial state** that immediately puts the sequence on its period
 **Topic:**
 Periodic initialization of an alternating hold
 
-### Q2-528
+### Q2-527
 
 **Question:**
 Two stable experiments use the same unknown positive plant DC gain $p$ and sensor DC gain $h$. The measured physical output is $y$, and at equilibrium the actuator drives the plant with $g(r-hy)$. The measured ratios $y/r$ are $m$ at $g=1$ and $n$ at $g=2$. Both measurements are exact and compatible with finite positive gains. Eliminate $p$ and give $h$ as a function of $m,n$.
@@ -18953,7 +18827,7 @@ $$
 **Topic:**
 Identifying a sensor by switching an actuator gain
 
-### Q2-529
+### Q2-528
 
 **Question:**
 Two signed motor commands produce total force $f=u+v$. A shared power converter permits precisely the commands satisfying $(u-v)^2+(u+2v)^2\leq b^2$, with $b>0$. The reachable forces form the closed interval $[-F,F]$. Derive its positive endpoint $F$ in terms of $b$.
@@ -19099,7 +18973,7 @@ $$
 **Topic:**
 Force authority with coupled motor current limits
 
-### Q2-530
+### Q2-529
 
 **Question:**
 At a manual-to-automatic handoff the PI controller uses $u=2(r-q)+I$, $\dot I=3(r-q)$ and $\dot q=4(y-q)$. At the switching instant $r=2$, $\dot r=-1$ and $y=1$. The manual actuator command is $-1$ and its slope is zero. Both internal states can be initialized independently. Choose the ordered pair $(q(0),I(0))$ giving continuity of both command and first derivative. Give exact values.
@@ -19224,7 +19098,7 @@ $$
 **Topic:**
 Matching the command and slope during PI transfer
 
-### Q2-531
+### Q2-530
 
 **Question:**
 Three free modes have mutually distinct decay rates. Sensors report $y_1=x_1+2x_2$, $y_2=x_2+3x_3$ and $y_3=2x_1+x_3$. Design a static readout $w_1y_1+w_2y_2+w_3y_3$ that reproduces $x_2$ for every initial state and every time. Give the unique ordered triple of weights.
@@ -19425,7 +19299,7 @@ $$
 **Topic:**
 Sensor weights for isolating a physical mode
 
-### Q2-532
+### Q2-531
 
 **Question:**
 A cart moving toward a target has $\dot x=v$ and, under full braking while $v>0$, $\dot v=-a-bv$ with $a,b>0$. The brake is released at the first instant of zero speed. At speed $v_0>0$, how much distance must remain to the target to stop exactly there under full braking? Give the exact distance in terms of $a,b,v_0$.
@@ -19629,7 +19503,7 @@ This is the distance you should remain from the target (at speed $v_0$) to stop 
 **Topic:**
 Stopping surface with viscous drag
 
-### Q2-533
+### Q2-532
 
 **Question:**
 At one frequency the loop value is $L=2\exp(j(\pi/2+\theta))$ with unknown phase error $-\delta\leq\theta\leq\delta$ and $0\leq\delta\leq\pi/2$. The sensitivity is $S=1/(1+L)$. Find the largest half-width $\delta$ for which $|S|\leq1/2$ for every permitted error. Give an exact value in radians.
@@ -19771,457 +19645,7 @@ But the **exact value** is $\boxed{\delta = \arcsin\left(\frac{1}{4}\right)}$.
 **Topic:**
 Phase jitter permitted by a sensitivity cap
 
-### Q2-534
-
-**Question:**
-At even ticks a two-state sampled mechanism updates its state with a matrix whose rows are $(1,h)/2$ and $(0,1)/2$. At odd ticks the rows are $(1,0)/2$ and $(h,1)/2$, with the same real $h$. The products act on column states. Determine the open interval of $h$ for which every initial state approaches zero. Give its two endpoints as an ordered pair.
-
-**Model answer:**
-Let's clarify the mechanism:
-
-- **State space:** two-dimensional (column vectors of length 2)
-- At even ticks ($n$ even), update by matrix:
-  
-$$
-M_0 = \frac{1}{2}\begin{pmatrix}
-    1 & h \\
-    0 & 1
-  \end{pmatrix}
-$$
-
-- At odd ticks ($n$ odd), update by matrix:
-  
-$$
-M_1 = \frac{1}{2}\begin{pmatrix}
-    1 & 0 \\
-    h & 1
-  \end{pmatrix}
-$$
-
-- **Update rule:** If $x_n$ is the state at time $n$, then
-  
-$$
-x_{n+1} = M_n x_n,
-$$
-
-  where $M_n = M_0$ at even $n$, $M_1$ at odd $n$.
-
-We are to find for which real $h$ all initial states converge to zero under iteration.
-
-**Step 1: Analyze the dynamics**
-
-Each full pair of steps is:
-
-$$
-x_{n+2} = M_{n+1} M_n x_n.
-$$
-
-If we start at even $n$, the **two-step matrix** is:
-
-$$
-A = M_1 M_0
-$$
-
-Calculate:
-
-$$
-M_1 M_0 = \frac{1}{2}\begin{pmatrix} 1 & 0 \\ h & 1 \end{pmatrix} \cdot \frac{1}{2}\begin{pmatrix} 1 & h \\ 0 & 1 \end{pmatrix}
-$$
-
-First, multiply inside:
-
-$$
-\begin{pmatrix}
-1 & 0 \\
-h & 1
-\end{pmatrix}
-\begin{pmatrix}
-1 & h \\
-0 & 1
-\end{pmatrix}
-=
-\begin{pmatrix}
-(1)(1)+(0)(0) & (1)(h)+(0)(1) \\
-(h)(1)+(1)(0) & (h)(h)+(1)(1)
-\end{pmatrix} 
-=
-\begin{pmatrix}
-1 & h \\
-h & h^2+1
-\end{pmatrix}
-$$
-
-Each matrix is scaled by $\frac{1}{2}$; so the product is scaled by $\frac{1}{4}$:
-
-$$
-A = \frac{1}{4}\begin{pmatrix}
-1 & h \\
-h & h^2+1
-\end{pmatrix}
-$$
-
-This is the two-step recurrence.
-
-**Step 2: Asymptotic behavior**
-
-All initial conditions approach zero **if and only if** all eigenvalues of $A$ have modulus less than 1:
-
-$$
-\rho(A) < 1
-$$
-
-where $\rho(A)$ is the spectral radius.
-
-**Eigenvalues of $A$**
-
-Set up the characteristic polynomial:
-
-$$
-\det(A - \lambda I) = 0
-$$
-
-Thus,
-
-$$
-A - \lambda I = \frac{1}{4} \begin{pmatrix}
-1 - 4\lambda & h \\
-h & h^2 + 1 - 4\lambda
-\end{pmatrix}
-$$
-
-Compute the determinant:
-
-$$
-\frac{1}{16} \left[ (1 - 4\lambda)(h^2 + 1 - 4\lambda) - h^2 \right] = 0
-$$
-
-So set:
-
-$$
-(1 - 4\lambda)(h^2 + 1 - 4\lambda) - h^2 = 0
-$$
-
-Let’s expand:
-
-$$
-(1 - 4\lambda)(h^2 + 1 - 4\lambda) - h^2 = 
-(1 - 4\lambda)(h^2 + 1 - 4\lambda) - h^2 = 0
-$$
-
-Let $X = h^2 + 1 - 4\lambda$:
-
-$$
-(1 - 4\lambda)X - h^2 = 0
-$$
-
-So
-
-$$
-(1 - 4\lambda)(h^2 + 1 - 4\lambda) - h^2 = 0
-$$
-
-Expand:
-
-$$
-(1 - 4\lambda)(h^2 + 1 - 4\lambda) - h^2 = 0 \\
-(1 - 4\lambda)(h^2 + 1 - 4\lambda) = h^2 \\
-$$
-
-Expand the left:
-
-$$
-(1 - 4\lambda)(h^2 + 1) - (1 - 4\lambda)(4\lambda) = h^2 \\
-(h^2 + 1) - 4\lambda(h^2 + 1) - 4\lambda(h^2 + 1) + 16\lambda^2 = h^2 \\
-$$
-
-Wait, let's do step by step:
-
-$$
-(1 - 4\lambda)(h^2 + 1 - 4\lambda) = \\
-(1 - 4\lambda)(h^2 + 1) - (1 - 4\lambda)4\lambda
-$$
-
-So
-
-$$
-(1 - 4\lambda)(h^2 + 1) - 4\lambda(1 - 4\lambda)
-$$
-
-$$
-= (h^2 + 1) - 4\lambda(h^2 + 1) - 4\lambda + 16\lambda^2
-$$
-
-$$
-= (h^2 + 1) - 4\lambda(h^2 + 1) - 4\lambda + 16\lambda^2
-$$
-
-Subtract $h^2$:
-
-$$
-(h^2 + 1) - 4\lambda(h^2 + 1) - 4\lambda + 16\lambda^2 - h^2 = 0
-$$
-
-$$
-(1) - 4\lambda(h^2 + 1) - 4\lambda + 16\lambda^2 = 0
-$$
-
-So,
-
-$$
-1 - 4\lambda(h^2 + 1) - 4\lambda + 16\lambda^2 = 0
-$$
-
-But this seems off. Let's step back.
-
-Go back to our earlier step:
-
-The matrix is
-
-$$
-A = \frac{1}{4}\begin{pmatrix}
-1 & h \\
-h & h^2 + 1
-\end{pmatrix}
-$$
-
-Characteristic equation:
-
-$$
-\det\left(\frac{1}{4} \begin{pmatrix}
-1 & h \\
-h & h^2 + 1
-\end{pmatrix} - \lambda I\right) = 0
-$$
-
-$$
-\frac{1}{16} \left[ (1 - 4\lambda)(h^2 + 1 - 4\lambda) - h^2 \right ] = 0
-$$
-
-Multiply by 16:
-
-$$
-(1 - 4\lambda)(h^2 + 1 - 4\lambda) - h^2 = 0
-$$
-
-Let's expand:
-
-$$
-(1-4\lambda)(h^2+1-4\lambda) - h^2 = 0
-$$
-
-$$
-= (1-4\lambda)(h^2 + 1 - 4\lambda) - h^2 = 0
-$$
-
-$$
-= (1-4\lambda)(h^2+1) - (1-4\lambda)4\lambda - h^2 = 0
-$$
-
-$$
-= (h^2+1) - 4\lambda(h^2+1) - 4\lambda + 16\lambda^2 - h^2 = 0
-$$
-
-Wait, let's carefully expand $(1-4\lambda)(h^2 + 1 - 4\lambda)$:
-
-$$
-= (1 - 4\lambda)(h^2 + 1) - (1 - 4\lambda)4\lambda
-$$
-
-$$
-= (h^2 + 1) - 4\lambda(h^2 + 1) - 4\lambda + 16\lambda^2
-$$
-
-$$
-= (h^2 + 1) - 4\lambda(h^2 + 2) + 16\lambda^2
-$$
-
-Wait, distributing correctly:
-Actually, $(h^2 + 1) - 4\lambda(h^2 + 1)$ is $(h^2 + 1)(1 - 4\lambda)$.
-Then, $-4\lambda + 16\lambda^2$ is from the $-4\lambda(1 - 4\lambda)$ term.
-
-So,
-
-$$
-(h^2 + 1)(1 - 4\lambda) - 4\lambda(1 - 4\lambda) - h^2 = 0
-$$
-
-Expand:
-
-$$
-(h^2 + 1) - 4\lambda(h^2 + 1) - 4\lambda + 16\lambda^2 - h^2 = 0
-$$
-
-$$
-[(h^2 + 1) - h^2] - 4\lambda(h^2 + 1) - 4\lambda + 16\lambda^2 = 0
-$$
-
-$$
-1 - 4\lambda(h^2 + 1) - 4\lambda + 16\lambda^2 = 0
-$$
-
-$$
-1 - 4\lambda(h^2 + 2) + 16\lambda^2 = 0
-$$
-
-So finally:
-
-$$
-1 - 4(h^2 + 2)\lambda + 16\lambda^2 = 0
-$$
-
-This is a quadratic in $\lambda$:
-
-$$
-16\lambda^2 - 4(h^2 + 2)\lambda + 1 = 0
-$$
-
-**Step 3: Solve for eigenvalues**
-
-The quadratic formula gives
-
-$$
-\lambda = \frac{4(h^2 + 2) \pm \sqrt{(4(h^2 + 2))^2 - 64}}{32}
-$$
-
-$$
-= \frac{4(h^2 + 2) \pm \sqrt{16(h^2 + 2)^2 - 64}}{32}
-$$
-
-$$
-= \frac{4(h^2 + 2) \pm 4\sqrt{(h^2 + 2)^2 - 4}}{32}
-$$
-
-$$
-= \frac{h^2 + 2 \pm \sqrt{(h^2 + 2)^2 - 4}}{8}
-$$
-
-This matches the expression for the eigenvalues.
-
-**Step 4: Condition for both eigenvalues to be < 1 in magnitude**
-
-We want $|\lambda| < 1$ for both.
-
-Set $S = h^2 + 2$, so:
-
-$$
-\lambda_{\pm} = \frac{S \pm \sqrt{S^2 - 4}}{8}
-$$
-
-The sum is $\frac{2S}{8} = \frac{S}{4}$.
-
-The product is:
-
-$$
-\frac{(S + \sqrt{S^2 - 4})(S - \sqrt{S^2 - 4})}{64} = \frac{S^2 - (S^2 - 4)}{64} = \frac{4}{64} = \frac{1}{16}
-$$
-
-So the product is always positive ($1/16$), so both eigenvalues are either real and have the same sign, or complex conjugates with modulus $1/4$.
-
-Let’s see when the magnitude of both is less than 1.
-
-**Case 1: Real eigenvalues**
-
-For real eigenvalues, $S^2 - 4 \geq 0 \implies S \geq 2 \implies h^2 + 2 \geq 2 \implies h^2 \geq 0$, always true.
-
-So the eigenvalues are always real for all $h$.
-
-Note: For the quadratic to have both roots in $(-1, 1)$, the quadratic
-
-$$
-16\lambda^2 - 4S\lambda + 1 = 0
-$$
-
-should have both roots in $(-1, 1)$.
-
-We can use **Jury's criterion** for 2D maps or simply test the inequalities.
-
-The conditions for a real 2x2 matrix to have both eigenvalues less than 1 in modulus are:
-
-1. $|\lambda_{\pm}| < 1$
-2. Given the product of eigenvalues is $1/16$, both positive, both less than 1 in magnitude if and only if both are in $(-1, 1)$.
-
-But let's use standard quadratic root bounds:
-
-For quadratic $x^2 - px + q = 0$, both roots in $(-1, 1)$ if and only if:
-
-- $|q| < 1$
-- $-1 < \frac{p}{2} < 1$
-- $p < 1 + q$
-- $p > - (1 + q)$
-
-But generally the main two are $|q| < 1$ and $|p| < 2(q+1)$, but let's just directly check the endpoints.
-
-Alternatively, it's usually easiest to check the characteristic polynomial at $+1$ and at $-1$:
-
-Given the characteristic polynomial:
-
-$$
-P(\lambda) = 16\lambda^2 - 4S \lambda + 1
-$$
-
-The eigenvalues are both less than 1 in magnitude if and only if:
-
-$$
-P(1) > 0, \quad P(-1) > 0
-$$
-
-AND the leading coefficient positive (which it is: $16 > 0$), and the constant term positive ($+1 > 0$).
-
-Compute:
-
-$$
-P(1) = 16 \cdot 1^2 - 4S \cdot 1 + 1 = 16 - 4S + 1 = 17 - 4S
-$$
-
-So need $17 - 4S > 0$: 
-$$
-S < 17/4 = 4.25
-$$
-
-Recall $S = h^2 + 2$:
-
-$$
-h^2 + 2 < 4.25 \implies h^2 < 2.25 \implies -\sqrt{2.25} < h < \sqrt{2.25} \implies -1.5 < h < 1.5
-$$
-
-Now check $P(-1) > 0$:
-
-$$
-P(-1) = 16 \cdot 1 - 4S(-1) + 1 = 16 + 4S + 1 = 17 + 4S
-$$
-
-So $17 + 4S > 0$ is always true for all real $h$. That is, no further restriction.
-
-Therefore, the solution is
-
-$$
-\boxed{h \in (-1.5, 1.5)}
-$$
-
-**Endpoints as an ordered pair**:
-
-$$
-\boxed{(-1.5, \ 1.5)}
-$$
-
-**Summary**
-
-The open interval of $h$ for which every initial state approaches zero is:
-
-$$
-\boxed{(-1.5,\ 1.5)}
-$$
-
-That is, the ordered pair is:
-
-$$
-\boxed{(-1.5, 1.5)}
-$$
-
-**Topic:**
-Stability under alternating shear maps
-
-### Q2-535
+### Q2-533
 
 **Question:**
 A unity negative feedback loop has $L(s)=K(s+b)/(s+a)^2$, with $b>a>0$. At small $K>0$, let $s_+(K)$ be the closed-loop pole with positive imaginary part. Derive the limit of $(\operatorname{Im}s_+(K))^2/K$ as $K$ decreases to zero. Express it in terms of $a,b$.
@@ -20339,7 +19763,7 @@ $$
 **Topic:**
 Local splitting rate at a repeated open-loop pole
 
-### Q2-536
+### Q2-534
 
 **Question:**
 For a unit mass $\ddot x=u$ on $0\leq t\leq T$, choose a real square-integrable acceleration minimizing $\int_0^T u(t)^2\,dt$. The initial position and velocity are zero; the final position is $d>0$ and the final velocity is zero. Give the unique minimizing waveform $u(t)$ up to equality almost everywhere, in terms of $d,T,t$.
@@ -20519,7 +19943,7 @@ for $0 \leq t \leq T$. This is the unique square-integrable function minimizing 
 **Topic:**
 Minimum-energy rest-to-rest acceleration waveform
 
-### Q2-537
+### Q2-535
 
 **Question:**
 A PI actuator has raw command $v=P+I$, applied command $u=\min(v,U)$, and integrator law $\dot I=-a+b(u-v)$ with constants $a,b>0$. The proportional term $P$ and upper limit $U$ are constant throughout the experiment. Initially $v(0)=U+e$ with $e>0$. Derive the first time at which the raw command reaches $U$, in terms of $a,b,e$.
@@ -20652,7 +20076,7 @@ where
 **Topic:**
 Time to leave saturation with integrator back-calculation
 
-### Q2-538
+### Q2-536
 
 **Question:**
 A digital sensor samples real zero-mean noise $w_k$ with $\mathbb{E}[w_iw_j]=0$ for $i\ne j$ and $\mathbb{E}[w_k^2]=v>0$ for all integer indices. It reports $m_k=(w_k+w_{k-1})/2$. The controller differentiates those reports using $d_k=(m_k-m_{k-1})/T$ with $T>0$. Derive $\mathbb{E}[d_k d_{k-2}]$ as a function of $v,T$.
@@ -20742,7 +20166,7 @@ $$
 **Topic:**
 Noise covariance after an overlapping sensor average
 
-### Q2-539
+### Q2-537
 
 **Question:**
 A linear actuator obeys $\dot x_1=-2x_1+f$, $\dot x_2=-3x_2+f$ and $y=x_1+x_2$. The fault $f$ is an unknown real constant and the initial state is unknown. At one instant the exact output, slope and curvature are $p=y$, $q=\dot y$, and $r=\ddot y$. Eliminate the state and express $f$ solely in terms of $p,q,r$.
@@ -21478,20 +20902,24 @@ $p(s) = s^5 + 3s^4 + 2s^3 + 6s^2 + 6s + 9$.
 
 **(b) Routh table.**
 
-```
-s^5 :  1                 2      6
-s^4 :  3                 6      9
-s^3 :  (3*2-1*6)/3 = 0   (3*6-1*9)/3 = 3
-```
+$$
+\begin{array}{l|ll}
+s^5 & 1 & 2 \quad 6 \\
+s^4 & 3 & 6 \quad 9 \\
+s^3 & \dfrac{3\cdot 2-1\cdot 6}{3} = 0 & \dfrac{3\cdot 6-1\cdot 9}{3} = 3
+\end{array}
+$$
 
 The $s^3$ row is $[0,\ 3]$. Only its first entry is zero, so this is not a zero row. Replace the 0 with $\epsilon$:
 
-```
-s^3 :  eps                         3
-s^2 :  (6*eps - 3*3)/eps = 6 - 9/eps     9
-s^1 :  3 - 9*eps/(6 - 9/eps) = 3 - 9*eps^2/(6*eps - 9)
-s^0 :  9
-```
+$$
+\begin{array}{l|ll}
+s^3 & \epsilon & 3 \\
+s^2 & \dfrac{6\epsilon - 3\cdot 3}{\epsilon} = 6 - \dfrac{9}{\epsilon} & 9 \\
+s^1 & 3 - \dfrac{9\epsilon}{6 - 9/\epsilon} = 3 - \dfrac{9\epsilon^2}{6\epsilon - 9} & \\
+s^0 & 9 &
+\end{array}
+$$
 
 Take the limit $\epsilon \to 0^+$:
 - The $s^2$ entry $6 - 9/\epsilon \to -\infty$, so it is negative.
@@ -21527,7 +20955,9 @@ Routh epsilon method, quintic root distribution
 **Question:**
 A unity negative-feedback loop has loop transfer function
 
-$$L(s) = \frac{K}{s(s+2)(s+6)}, \qquad K > 0.$$
+$$
+L(s) = \frac{K}{s(s+2)(s+6)}, \qquad K > 0.
+$$
 
 The closed-loop transfer function is $T(s) = L(s)/(1+L(s))$. The closed-loop characteristic polynomial is therefore cubic. For a complex-conjugate pole pair $s = -\sigma \pm j\omega_d$ with $\sigma > 0$, the damping ratio is $\zeta = \sigma/\sqrt{\sigma^2+\omega_d^2}$.
 
@@ -21540,11 +20970,15 @@ Give both results as exact closed-form expressions involving square roots. Also 
 
 The closed-loop characteristic polynomial is
 
-$$s(s+2)(s+6) + K = s^3 + 8s^2 + 12s + K.$$
+$$
+s(s+2)(s+6) + K = s^3 + 8s^2 + 12s + K.
+$$
 
 $\zeta = 1/\sqrt{2}$ means $\omega_d = \sigma$, so the complex pair is $s = -\sigma \pm j\sigma$ with $\sigma > 0$. Its quadratic factor is $s^2 + 2\sigma s + 2\sigma^2$. Let the third pole be $s = -p$. Then
 
-$$(s^2 + 2\sigma s + 2\sigma^2)(s+p) = s^3 + (p+2\sigma)s^2 + (2\sigma^2 + 2\sigma p)s + 2\sigma^2 p.$$
+$$
+(s^2 + 2\sigma s + 2\sigma^2)(s+p) = s^3 + (p+2\sigma)s^2 + (2\sigma^2 + 2\sigma p)s + 2\sigma^2 p.
+$$
 
 **Matching coefficients**
 
@@ -21561,7 +20995,9 @@ $$(s^2 + 2\sigma s + 2\sigma^2)(s+p) = s^3 + (p+2\sigma)s^2 + (2\sigma^2 + 2\sig
 
 First, $\sigma^2 = (4-\sqrt{10})^2 = 26 - 8\sqrt{10}$. Then
 
-$$K = 2\sigma^2 p = 2(26 - 8\sqrt{10})(2\sqrt{10}) = 4\sqrt{10}(26 - 8\sqrt{10}) = 104\sqrt{10} - 320.$$
+$$
+K = 2\sigma^2 p = 2(26 - 8\sqrt{10})(2\sqrt{10}) = 4\sqrt{10}(26 - 8\sqrt{10}) = 104\sqrt{10} - 320.
+$$
 
 **Final result**
 
@@ -21577,7 +21013,9 @@ Root-locus gain for 45-degree dominant poles
 **Question:**
 A unity negative-feedback loop has loop transfer function $L(s) = K\,L_0(s)$, where
 
-$$L_0(s) = \frac{s+1}{s(s-1)(s+4)}$$
+$$
+L_0(s) = \frac{s+1}{s(s-1)(s+4)}
+$$
 
 and $K$ is a real gain that may be positive or negative. The closed-loop poles are the roots of $1 + K L_0(s) = 0$.
 
@@ -21592,7 +21030,9 @@ Use the Nyquist criterion with a standard clockwise Nyquist contour: up the imag
 
 **Frequency response.** Write the denominator as $j\omega(j\omega-1)(j\omega+4) = -3\omega^2 - j\omega(\omega^2+4)$. Multiplying numerator and denominator by the conjugate of the denominator gives
 
-$$L_0(j\omega)=\frac{-(\omega^4+7\omega^2)+j\,\omega(4-2\omega^2)}{9\omega^4+\omega^2(\omega^2+4)^2}.$$
+$$
+L_0(j\omega)=\frac{-(\omega^4+7\omega^2)+j\,\omega(4-2\omega^2)}{9\omega^4+\omega^2(\omega^2+4)^2}.
+$$
 
 - The real part is negative for all $\omega\neq0$.
 - As $\omega\to0^+$, $L_0 \to -7/16 + j\infty$.
@@ -21626,7 +21066,7 @@ The small lobe between $-1/6$ and $0$ is therefore traversed counterclockwise. T
 
 At $K=6$ the polynomial factors as $(s+3)(s^2+2)$, giving poles at $\pm j\sqrt2$. At $K=0$ there is a pole at the origin.
 
-**Final result:**
+Final result:
 - $K\in(-\infty,0)$: $Z=1$
 - $K\in(0,6)$: $Z=2$
 - $K\in(6,\infty)$: $Z=0$
@@ -21641,22 +21081,27 @@ Nyquist with integrator, negative gain
 **Question:**
 A unity negative-feedback loop has loop transfer function $L(s) = k\,P(s)$ with a real gain $k > 0$ and
 
-$$P(s) = \frac{s^2 + 3s + 12}{s^3 - 9}.$$
+$$
+P(s) = \frac{s^2 + 3s + 12}{s^3 - 9}.
+$$
 
 The closed-loop poles are the roots of $1 + kP(s) = 0$, which is the same as $s^3 + k s^2 + 3k s + (12k - 9) = 0$.
 
 The following table gives exact values of $P(j\omega)$ for several $\omega \geq 0$. Use $P(-j\omega) = \overline{P(j\omega)}$ for negative frequencies.
 
-```
- omega      P(j omega)
- 0          -4/3
- 1          -51/41 - (8/41) j
- sqrt(3)    -1
- 2          -24/29 + (2/29) j
- 3          -1/3
- 4          -732/4177 - (364/4177) j
- -> inf     -> 0  (approaches 0 from below, P(j omega) ~ -j/omega)
-```
+$$
+\begin{array}{c|c}
+\omega & P(j\omega) \\
+\hline
+0 & -\tfrac{4}{3} \\
+1 & -\tfrac{51}{41} - \tfrac{8}{41}\,j \\
+\sqrt{3} & -1 \\
+2 & -\tfrac{24}{29} + \tfrac{2}{29}\,j \\
+3 & -\tfrac{1}{3} \\
+4 & -\tfrac{732}{4177} - \tfrac{364}{4177}\,j \\
+\to\infty & \to 0 \ \text{(approaches 0 from below, } P(j\omega) \sim -j/\omega\text{)}
+\end{array}
+$$
 
 Use these conventions:
 - The Nyquist contour is the imaginary axis traversed from $\omega = -\infty$ to $+\infty$, closed by a large semicircle in the right half-plane. $P$ has no poles on the imaginary axis, so no indentation is needed.
@@ -21675,7 +21120,9 @@ Final answer: give the complete set of $k > 0$ for which the closed loop is asym
 
 **Real-axis crossings.** Multiply the numerator and denominator by $\overline{D(j\omega)} = -9 + j\omega^3$:
 
-$$P(j\omega) = \frac{(-108 + 9\omega^2 - 3\omega^4) + j\,(-\omega)(\omega^4 - 12\omega^2 + 27)}{81 + \omega^6}.$$
+$$
+P(j\omega) = \frac{(-108 + 9\omega^2 - 3\omega^4) + j\,(-\omega)(\omega^4 - 12\omega^2 + 27)}{81 + \omega^6}.
+$$
 
 The imaginary part is $\operatorname{Im} P = -\omega(\omega^2 - 3)(\omega^2 - 9)/(81 + \omega^6)$. For $\omega \geq 0$ it vanishes only at $\omega = 0, \sqrt{3}, 3$ (and as $\omega \to \infty$). The real parts there are:
 - $\omega = 0$: $-108/81 = -4/3$.
@@ -21692,7 +21139,7 @@ The sign of $\operatorname{Im} P$ for $\omega > 0$ is:
 
 This agrees with the table entries at $\omega = 1, 2, 4$. $\operatorname{Im} P$ is odd in $\omega$, so the signs flip for negative frequencies.
 
-**Crossings of the full closed curve ($\omega$ from $-\infty$ to $\infty$), with direction:**
+Crossings of the full closed curve ($\omega$ from $-\infty$ to $\infty$), with direction:
 - At $-1/3$: crossed at $\omega = -3$ and $\omega = +3$. Both crossings go downward (Im changes from $+$ to $-$).
 - At $-1$: crossed at $\omega = -\sqrt{3}$ and $\omega = +\sqrt{3}$. Both crossings go upward.
 - At $-4/3$: crossed once, at $\omega = 0$, going downward.
@@ -21716,8 +21163,10 @@ As a consistency check, the Routh–Hurwitz conditions for $s^3 + ks^2 + 3ks + 1
 
 The system is conditionally stable: there are two disjoint stable gain ranges. Answering only $k > 3$, or only $3/4 < k < 1$, is incomplete.
 
-**Final answer:**
-$$\{k > 0 : \text{closed loop asymptotically stable}\} = \left(\tfrac{3}{4},\, 1\right) \cup \left(3,\, \infty\right).$$
+Final answer:
+$$
+\{k > 0 : \text{closed loop asymptotically stable}\} = \left(\tfrac{3}{4},\, 1\right) \cup \left(3,\, \infty\right).
+$$
 
 **Topic:**
 Conditional stability from Nyquist samples
@@ -21742,11 +21191,15 @@ Definitions:
 **(b)** With $K = 15$ the loop transfer function is $L(s) = \dfrac{30}{s(s+3)}$.
 
 *Gain crossover.* The magnitude is $|L(j\omega)| = \dfrac{30}{\omega\sqrt{\omega^2+9}}$. Setting it equal to 1 gives $\omega^2(\omega^2+9) = 900$. Let $x = \omega^2$. Then $x^2 + 9x - 900 = 0$, and the positive root is
-$$x = \frac{-9 + \sqrt{81 + 3600}}{2} = \frac{-9+\sqrt{3681}}{2} \approx \frac{-9 + 60.671245}{2} = 25.835623.$$
+$$
+x = \frac{-9 + \sqrt{81 + 3600}}{2} = \frac{-9+\sqrt{3681}}{2} \approx \frac{-9 + 60.671245}{2} = 25.835623.
+$$
 So $\omega_c = \sqrt{x} \approx 5.082876$ rad/s. The magnitude is strictly decreasing in $\omega$, so this crossover is unique.
 
 *Phase.* $\arg L(j\omega) = -90^\circ - \arctan(\omega/3)$, so
-$$\varphi_m = 180^\circ - 90^\circ - \arctan(\omega_c/3) = \arctan\!\left(\frac{3}{\omega_c}\right).$$
+$$
+\varphi_m = 180^\circ - 90^\circ - \arctan(\omega_c/3) = \arctan\!\left(\frac{3}{\omega_c}\right).
+$$
 Here $3/\omega_c \approx 0.590217$, and $\arctan(0.590217) \approx 30.5498^\circ$.
 
 **Final result:** $K = 15$, and the phase margin is $\varphi_m \approx 30.55^\circ$, with $\omega_c \approx 5.083$ rad/s.
@@ -21769,7 +21222,9 @@ Parameters: $m_1 = 2$ kg, $m_2 = 1$ kg, $k_1 = 6$ N/m, $c_1 = 2$ N·s/m, $k_2 = 
 Let $x_1$ and $x_2$ be the displacements of carts 1 and 2 from the equilibrium at $u = 0$. Both are measured positive to the right. Both springs are linear and are unstretched at equilibrium.
 
 The model uses a relative coordinate with this sign convention:
-$$z = x_1 - x_2.$$
+$$
+z = x_1 - x_2.
+$$
 So $z > 0$ when cart 1 is to the right of its equilibrium position relative to cart 2, which means spring 2 is compressed.
 
 The state vector is $\xi = \begin{bmatrix} x_1 & z & \dot x_1 & \dot z \end{bmatrix}^T$, in exactly this order. The input is $u$. The model is $\dot\xi = A\xi + Bu$.
@@ -21780,18 +21235,30 @@ Give the exact $4\times 4$ matrix $A$ and the exact $4\times 1$ matrix $B$, with
 **Forces.** The elongation of spring 2 is $x_2 - x_1 = -z$, and its rate is $\dot x_2 - \dot x_1 = -\dot z$.
 
 Newton's law for each cart:
-$$m_1\ddot x_1 = -k_1x_1 - c_1\dot x_1 + k_2(x_2-x_1) + c_2(\dot x_2-\dot x_1) = -k_1x_1 - c_1\dot x_1 - k_2 z - c_2\dot z,$$
-$$m_2\ddot x_2 = -k_2(x_2-x_1) - c_2(\dot x_2-\dot x_1) + u = k_2 z + c_2\dot z + u.$$
+$$
+m_1\ddot x_1 = -k_1x_1 - c_1\dot x_1 + k_2(x_2-x_1) + c_2(\dot x_2-\dot x_1) = -k_1x_1 - c_1\dot x_1 - k_2 z - c_2\dot z,
+$$
+$$
+m_2\ddot x_2 = -k_2(x_2-x_1) - c_2(\dot x_2-\dot x_1) + u = k_2 z + c_2\dot z + u.
+$$
 
 **Relative acceleration.** Subtract the second acceleration from the first:
-$$\ddot z = \ddot x_1 - \ddot x_2 = \frac{1}{m_1}\left(-k_1x_1 - c_1\dot x_1 - k_2z - c_2\dot z\right) - \frac{1}{m_2}\left(k_2z + c_2\dot z + u\right).$$
+$$
+\ddot z = \ddot x_1 - \ddot x_2 = \frac{1}{m_1}\left(-k_1x_1 - c_1\dot x_1 - k_2z - c_2\dot z\right) - \frac{1}{m_2}\left(k_2z + c_2\dot z + u\right).
+$$
 
 **Substitute the numbers.**
-$$\ddot x_1 = -3x_1 - 2z - \dot x_1 - 0.5\,\dot z,$$
-$$\ddot z = -3x_1 - (2+4)z - \dot x_1 - (0.5+1)\dot z - u = -3x_1 - 6z - \dot x_1 - 1.5\,\dot z - u.$$
+$$
+\ddot x_1 = -3x_1 - 2z - \dot x_1 - 0.5\,\dot z,
+$$
+$$
+\ddot z = -3x_1 - (2+4)z - \dot x_1 - (0.5+1)\dot z - u = -3x_1 - 6z - \dot x_1 - 1.5\,\dot z - u.
+$$
 
 **Result.** With $\xi = [x_1,\ z,\ \dot x_1,\ \dot z]^T$:
-$$A = \begin{bmatrix} 0 & 0 & 1 & 0\\ 0 & 0 & 0 & 1\\ -3 & -2 & -1 & -0.5\\ -3 & -6 & -1 & -1.5 \end{bmatrix},\qquad B = \begin{bmatrix} 0\\ 0\\ 0\\ -1\end{bmatrix}.$$
+$$
+A = \begin{bmatrix} 0 & 0 & 1 & 0\\ 0 & 0 & 0 & 1\\ -3 & -2 & -1 & -0.5\\ -3 & -6 & -1 & -1.5 \end{bmatrix},\qquad B = \begin{bmatrix} 0\\ 0\\ 0\\ -1\end{bmatrix}.
+$$
 
 If the opposite convention $z = x_2 - x_1$ were used, the signs of the coupling entries and of $B$ would change. The stated convention fixes the answer above.
 
@@ -21802,7 +21269,9 @@ Two-mass system in relative coordinates
 
 **Question:**
 A continuous-time controller $C(s)$ is discretized with sampling period $T = 0.1$ s using the bilinear (Tustin) transformation with frequency prewarping at $\omega_0 = 10$ rad/s:
-$$s = c\,\frac{z-1}{z+1}, \qquad c = \frac{\omega_0}{\tan(\omega_0 T/2)}.$$
+$$
+s = c\,\frac{z-1}{z+1}, \qquad c = \frac{\omega_0}{\tan(\omega_0 T/2)}.
+$$
 The discrete controller is $C_d(z) = C\!\left(c\,\frac{z-1}{z+1}\right)$, and its frequency response at the real frequency $\omega$ (rad/s) is $C_d(e^{j\omega T})$.
 
 Say that a frequency $\omega$ is *exactly matched* if the substitution sends the unit-circle point $z = e^{j\omega T}$ to the imaginary-axis point $s = j\omega$, with the same $\omega$. When this holds, $C_d(e^{j\omega T}) = C(j\omega)$ for every rational $C$. Here $s = \infty$ does not count as $j\omega$ for any finite $\omega$.
@@ -21815,13 +21284,17 @@ Give your final answer as the set $S$ (exact) together with $\omega_d$ (4 signif
 
 **Correct Answer:**
 **Frequency map.** Put $z = e^{j\omega T}$:
-$$\frac{z-1}{z+1} = \frac{e^{j\omega T/2}-e^{-j\omega T/2}}{e^{j\omega T/2}+e^{-j\omega T/2}} = j\tan(\omega T/2).$$
+$$
+\frac{z-1}{z+1} = \frac{e^{j\omega T/2}-e^{-j\omega T/2}}{e^{j\omega T/2}+e^{-j\omega T/2}} = j\tan(\omega T/2).
+$$
 So the point maps to $s = j\,\Omega(\omega)$, where $\Omega(\omega) = c\tan(\omega T/2)$. This holds for $0 \leq \omega < \pi/T$.
 
 The constants are $\omega_0 T/2 = 0.5$, $\tan 0.5 = 0.546302$, and $c = 10/0.546302 = 18.3049$ s$^{-1}$.
 
 **(a)** We need $c\tan(\omega T/2) = \omega$. Let $x = \omega T/2 \in [0, \pi/2)$. The condition becomes
-$$\frac{\tan x}{x} = \frac{2}{cT} = \frac{\tan 0.5}{0.5},$$
+$$
+\frac{\tan x}{x} = \frac{2}{cT} = \frac{\tan 0.5}{0.5},
+$$
 for $x > 0$.
 
 - **Interior points.** The function $\tan x / x$ is strictly increasing on $(0, \pi/2)$, since $\frac{d}{dx}\frac{\tan x}{x} = \frac{x - \sin x\cos x}{x^2\cos^2 x} > 0$. So the only positive solution is $x = 0.5$, which gives $\omega = 10$ rad/s. This is the prewarping frequency, as intended.
@@ -21831,7 +21304,9 @@ for $x > 0$.
 So $S = \{0,\ 10\}$ rad/s.
 
 **(b)** The discrete zero lies where $\Omega(\omega_d) = 20$:
-$$\omega_d = \frac{2}{T}\arctan\frac{20}{c} = 20\arctan\frac{20\tan 0.5}{10} = 20\arctan(1.092605).$$
+$$
+\omega_d = \frac{2}{T}\arctan\frac{20}{c} = 20\arctan\frac{20\tan 0.5}{10} = 20\arctan(1.092605).
+$$
 Evaluating, $\arctan(1.092605) = 0.829623$, so $\omega_d = 16.5925$ rad/s.
 
 The notch is warped downward, from 20 to about 16.59 rad/s. It still lies inside $(0, \pi/T) = (0, 31.42)$.
@@ -21876,7 +21351,7 @@ $m_2\ddot{x}_2 = T - m_2 g - c\dot{x}_2$
 $\ddot{x}_1 = -\frac{k}{m_1}(x_1 - x_2) - \frac{1}{m_1}u = -25x_1 + 25x_2 - \tfrac12 u$
 $\ddot{x}_2 = \frac{k}{m_2}(x_1 - x_2) - \frac{c}{m_2}\dot{x}_2 = 50x_1 - 50x_2 - 3\dot{x}_2$
 
-**Final result:**
+Final result:
 $A = \begin{bmatrix} 0 & 1 & 0 & 0 \\ -25 & 0 & 25 & 0 \\ 0 & 0 & 0 & 1 \\ 50 & 0 & -50 & -3 \end{bmatrix}, \quad B = \begin{bmatrix} 0 \\ -\tfrac12 \\ 0 \\ 0 \end{bmatrix}$
 
 **Topic:**
@@ -21921,9 +21396,13 @@ The spring torques are therefore:
 
 **Equations of motion.** The moment of inertia is $J = mL^2 = 0.5$ kg·m², and gravity gives a torque $-mgL\theta_i$. So:
 
-$$mL^2\ddot\theta_1 = -mgL\,\theta_1 - c\dot\theta_1 - ka^2(\theta_1-\theta_2) + u$$
+$$
+mL^2\ddot\theta_1 = -mgL\,\theta_1 - c\dot\theta_1 - ka^2(\theta_1-\theta_2) + u
+$$
 
-$$mL^2\ddot\theta_2 = -mgL\,\theta_2 - c\dot\theta_2 - ka^2(\theta_2-\theta_1)$$
+$$
+mL^2\ddot\theta_2 = -mgL\,\theta_2 - c\dot\theta_2 - ka^2(\theta_2-\theta_1)
+$$
 
 **Coefficients.**
 - $g/L = 9.8$
@@ -21933,13 +21412,19 @@ $$mL^2\ddot\theta_2 = -mgL\,\theta_2 - c\dot\theta_2 - ka^2(\theta_2-\theta_1)$$
 
 Thus:
 
-$$\ddot\theta_1 = -16.2\,\theta_1 - 0.2\,\dot\theta_1 + 6.4\,\theta_2 + 2u$$
+$$
+\ddot\theta_1 = -16.2\,\theta_1 - 0.2\,\dot\theta_1 + 6.4\,\theta_2 + 2u
+$$
 
-$$\ddot\theta_2 = 6.4\,\theta_1 - 16.2\,\theta_2 - 0.2\,\dot\theta_2$$
+$$
+\ddot\theta_2 = 6.4\,\theta_1 - 16.2\,\theta_2 - 0.2\,\dot\theta_2
+$$
 
-**Final result:**
+Final result:
 
-$$A=\begin{bmatrix}0&1&0&0\\-16.2&-0.2&6.4&0\\0&0&0&1\\6.4&0&-16.2&-0.2\end{bmatrix},\qquad B=\begin{bmatrix}0\\2\\0\\0\end{bmatrix}$$
+$$
+A=\begin{bmatrix}0&1&0&0\\-16.2&-0.2&6.4&0\\0&0&0&1\\6.4&0&-16.2&-0.2\end{bmatrix},\qquad B=\begin{bmatrix}0\\2\\0\\0\end{bmatrix}
+$$
 
 **Topic:**
 Coupled pendulums linearized state-space model
@@ -21949,7 +21434,9 @@ Coupled pendulums linearized state-space model
 **Question:**
 A stable linear time-invariant system has the transfer function
 
-$$G(s)=\frac{Y(s)}{U(s)}=\frac{6.375}{(s+1.5)\,(s^2+s+4.25)},$$
+$$
+G(s)=\frac{Y(s)}{U(s)}=\frac{6.375}{(s+1.5)\,(s^2+s+4.25)},
+$$
 
 with time $t$ in seconds. It is open loop, with no feedback. The system starts from rest (all initial conditions zero), and at $t=0$ a unit step $u(t)=1$ for $t\geq 0$ is applied. Let $y(t)$ be the resulting step response.
 
@@ -21962,39 +21449,53 @@ Find $t_p$ (in seconds) and $y_{\max}$, each to 4 significant figures.
 
 **Impulse response.** The relative degree is 3, so $h(0)=h'(0)=0$ and $y(0)=y'(0)=y''(0)=0$. Let $r$ be the residue of $G$ at $s=-1.5$. Then
 
-$$h(t)=r e^{-pt}+e^{-\sigma t}(D\cos\omega t+E\sin\omega t).$$
+$$
+h(t)=r e^{-pt}+e^{-\sigma t}(D\cos\omega t+E\sin\omega t).
+$$
 
 - The condition $h(0)=0$ gives $D=-r$.
 - The condition $h'(0)=0$ gives $-pr-\sigma D+\omega E=0$, so $E=r(p-\sigma)/\omega$.
 
 Therefore
 
-$$h(t)=r\left[e^{-pt}-e^{-\sigma t}\big(\cos\omega t-k\sin\omega t\big)\right],\qquad k=\frac{p-\sigma}{\omega}=0.5 .$$
+$$
+h(t)=r\left[e^{-pt}-e^{-\sigma t}\big(\cos\omega t-k\sin\omega t\big)\right],\qquad k=\frac{p-\sigma}{\omega}=0.5 .
+$$
 
 **Peak-time equation.** The peak occurs where $y'(t)=h(t)=0$. This gives
 
-$$\cos 2t-0.5\sin 2t=e^{-t}\;\Longleftrightarrow\;\sqrt{1.25}\,\cos(2t+\varphi)=e^{-t},\qquad \varphi=\arctan 0.5=0.4636476 .$$
+$$
+\cos 2t-0.5\sin 2t=e^{-t}\;\Longleftrightarrow\;\sqrt{1.25}\,\cos(2t+\varphi)=e^{-t},\qquad \varphi=\arctan 0.5=0.4636476 .
+$$
 
 For small $t$, $\cos 2t-0.5\sin 2t-e^{-t}\approx-2.5t^2<0$, so $h>0$ and $y$ rises. The left side stays below $e^{-t}$ until $\cos(2t+\varphi)$ becomes positive again with $2t+\varphi\in(3\pi/2,2\pi)$. So the first stationary point satisfies
 
-$$t=\tfrac12\left[2\pi-\varphi-\arccos\!\left(\frac{e^{-t}}{\sqrt{1.25}}\right)\right].$$
+$$
+t=\tfrac12\left[2\pi-\varphi-\arccos\!\left(\frac{e^{-t}}{\sqrt{1.25}}\right)\right].
+$$
 
 **Solving by fixed-point iteration.** This map contracts with factor $\approx 0.05$. Starting from $t=2.2$, the iterates are $2.17400,\ 2.17532,\dots$, and they converge to
 
-$$t_p=2.175253\ \text{s}.$$
+$$
+t_p=2.175253\ \text{s}.
+$$
 
 At this point $e^{-t_p}/\sqrt{1.25}=0.1015886$, $\arccos(\cdot)=1.4690322$, and the right side of the iteration returns $t_p$ again.
 
 **Peak value.** Write the step response as
 
-$$y=1-\frac{r}{p}e^{-pt}+e^{-\sigma t}(B\cos\omega t+C\sin\omega t).$$
+$$
+y=1-\frac{r}{p}e^{-pt}+e^{-\sigma t}(B\cos\omega t+C\sin\omega t).
+$$
 
 - The condition $y(0)=0$ gives $B=r/p-1$.
 - The condition $y'(0)=0$ gives $C=(\sigma B-r)/\omega$.
 
 At $t_p$, substitute $e^{-\sigma t}\cos\omega t=e^{-pt}+k\,e^{-\sigma t}\sin\omega t$. This gives
 
-$$y(t_p)=1-e^{-p t_p}-\frac{p}{\omega}e^{-\sigma t_p}\sin\omega t_p=1-e^{-1.5t_p}-0.75\,e^{-0.5t_p}\sin 2t_p .$$
+$$
+y(t_p)=1-e^{-p t_p}-\frac{p}{\omega}e^{-\sigma t_p}\sin\omega t_p=1-e^{-1.5t_p}-0.75\,e^{-0.5t_p}\sin 2t_p .
+$$
 
 With $2t_p=4.350506$, the values are:
 
@@ -22004,7 +21505,9 @@ With $2t_p=4.350506$, the values are:
 
 So
 
-$$y_{\max}=1-0.0382780+0.75(0.3370154)(0.9352316)=1.198113 .$$
+$$
+y_{\max}=1-0.0382780+0.75(0.3370154)(0.9352316)=1.198113 .
+$$
 
 **This is the global maximum.** Later local maxima are about one damped period ($\pi$ s) later. Their overshoot is scaled down by roughly $e^{-0.5\pi}\approx0.21$, so they are smaller.
 
@@ -22034,10 +21537,14 @@ Give $t_2$ (in seconds) and $y(t_2)$, each as a decimal to 4 significant figures
 **Stage 1.** The closed loop is $T(s) = \dfrac{K}{s^2 + a s + K}$. This is the standard form $\omega_n^2/(s^2 + 2\zeta\omega_n s + \omega_n^2)$ with unit DC gain.
 
 The overshoot satisfies $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}} = 0.1$. Let $L = \ln 10$. Then
-$$\zeta = \frac{L}{\sqrt{\pi^2 + L^2}} \approx 0.5912.$$
+$$
+\zeta = \frac{L}{\sqrt{\pi^2 + L^2}} \approx 0.5912.
+$$
 
 The peak time is $t_p = \pi/\omega_d$, so $\omega_d = \pi$ rad/s. This gives
-$$\omega_n = \frac{\omega_d}{\sqrt{1-\zeta^2}} = \sqrt{\pi^2 + L^2} \approx 3.895 \text{ rad/s}.$$
+$$
+\omega_n = \frac{\omega_d}{\sqrt{1-\zeta^2}} = \sqrt{\pi^2 + L^2} \approx 3.895 \text{ rad/s}.
+$$
 
 **Stage 2.** Matching coefficients gives:
 - $K = \omega_n^2 = \pi^2 + L^2 \approx 15.17$
@@ -22050,12 +21557,18 @@ $$\omega_n = \frac{\omega_d}{\sqrt{1-\zeta^2}} = \sqrt{\pi^2 + L^2} \approx 3.89
 The new damping ratio is $\zeta' = \zeta/2 \approx 0.2956$, which is underdamped.
 
 The step response is
-$$y(t) = 1 - e^{-\sigma t}\left(\cos\omega_d' t + \frac{\sigma}{\omega_d'}\sin\omega_d' t\right).$$
+$$
+y(t) = 1 - e^{-\sigma t}\left(\cos\omega_d' t + \frac{\sigma}{\omega_d'}\sin\omega_d' t\right).
+$$
 Its derivative is $\dot y = \dfrac{\omega_n'^2}{\omega_d'} e^{-\sigma t}\sin\omega_d' t$. So the extrema are at $t = k\pi/\omega_d'$, and $y(k\pi/\omega_d') = 1 - (-1)^k e^{-\sigma k\pi/\omega_d'}$.
 
 The maxima above 1 occur at odd $k$. The second overshoot peak is therefore at $k = 3$:
-$$t_2 = \frac{3\pi}{\sqrt{4\pi^2 + 3(\ln 10)^2}} \approx 1.26642 \text{ s}$$
-$$y(t_2) = 1 + e^{-\ln(10)\,t_2} \approx 1 + 0.054143 = 1.054143$$
+$$
+t_2 = \frac{3\pi}{\sqrt{4\pi^2 + 3(\ln 10)^2}} \approx 1.26642 \text{ s}
+$$
+$$
+y(t_2) = 1 + e^{-\ln(10)\,t_2} \approx 1 + 0.054143 = 1.054143
+$$
 
 **Final result:** $t_2 = 1.266$ s and $y(t_2) = 1.054$, each to 4 significant figures.
 
@@ -22067,7 +21580,9 @@ Second-order overshoot identification and prediction
 **Question:**
 Consider the stable, linear time-invariant system with transfer function
 
-$$G(s) = \frac{(s-1)(s-2)}{(s+1)(s+2)(s+3)}.$$
+$$
+G(s) = \frac{(s-1)(s-2)}{(s+1)(s+2)(s+3)}.
+$$
 
 It has two real right-half-plane zeros, at $s=1$ and $s=2$. Let $y(t)$ be its unit-step response: the input is $u(t)=1$ for $t \geq 0$ and all initial conditions are zero. There is no feedback; $G$ is the open-loop system.
 
@@ -22087,11 +21602,15 @@ A *sign change* of $y$ is a time $t^\ast > 0$ such that $y(t^\ast)=0$ and, for a
 
 As a check, $A+B+C+D=0=y(0)$, which is correct because the relative degree is 1. So
 
-$$y(t)=\tfrac13 - 3e^{-t} + 6e^{-2t} - \tfrac{10}{3}e^{-3t}.$$
+$$
+y(t)=\tfrac13 - 3e^{-t} + 6e^{-2t} - \tfrac{10}{3}e^{-3t}.
+$$
 
 **Reduce to a polynomial.** Substitute $x=e^{-t}$. The map is strictly decreasing, and $t\in(0,\infty)$ corresponds to $x\in(0,1)$. Then
 
-$$3y = 1 - 9x + 18x^2 - 10x^3 = (x-1)(-10x^2+8x-1) = (1-x)(10x^2-8x+1).$$
+$$
+3y = 1 - 9x + 18x^2 - 10x^3 = (x-1)(-10x^2+8x-1) = (1-x)(10x^2-8x+1).
+$$
 
 The factor $(1-x)$ is positive on $(0,1)$. It accounts only for $y(0)=0$, which is not counted.
 
@@ -22107,7 +21626,9 @@ This agrees with the general argument. Each real right-half-plane zero $z$ gives
 
 **First crossing.** The first crossing in time corresponds to the larger root $x=\frac{4+\sqrt6}{10}$. Since $(4+\sqrt6)(4-\sqrt6)=10$,
 
-$$t_1=\ln\frac{10}{4+\sqrt6}=\ln\!\left(4-\sqrt6\right)\approx 0.438584.$$
+$$
+t_1=\ln\frac{10}{4+\sqrt6}=\ln\!\left(4-\sqrt6\right)\approx 0.438584.
+$$
 
 The second crossing is at $t_2=\ln(4+\sqrt6)\approx 1.8639$.
 
@@ -22129,7 +21650,9 @@ Define percent overshoot for a unit step in $r$ (zero initial conditions) as $PO
 
 **Correct Answer:**
 **Closed loop.** With negative feedback, $L(s) = \dfrac{5(s+2)}{s(s+1)}$, so
-$$T(s) = \frac{5(s+2)}{s^2 + s + 5s + 10} = \frac{5(s+2)}{s^2 + 6s + 10} = \frac{5(s+2)}{(s+3)^2 + 1}.$$
+$$
+T(s) = \frac{5(s+2)}{s^2 + s + 5s + 10} = \frac{5(s+2)}{s^2 + 6s + 10} = \frac{5(s+2)}{(s+3)^2 + 1}.
+$$
 This gives $\omega_n^2 = 10$, $\zeta = 3/\sqrt{10} \approx 0.9487$, $\sigma = 3$ and $\omega_d = 1$. The closed loop is stable, and $T(0) = 1$, so $y_\infty = 1$.
 
 The feedback sign matters here. With positive feedback the denominator would be $s^2 - 4s - 10$, which is unstable and has no overshoot.
@@ -22141,13 +21664,21 @@ $$Y(s) = \frac{1}{s} - \frac{(s+3) - 2}{(s+3)^2 + 1}
 \quad\Rightarrow\quad y(t) = 1 - e^{-3t}(\cos t - 2\sin t).$$
 
 **Peak.** Differentiating:
-$$\dot y = e^{-3t}\big[3(\cos t - 2\sin t) + (\sin t + 2\cos t)\big] = 5e^{-3t}(\cos t - \sin t).$$
+$$
+\dot y = e^{-3t}\big[3(\cos t - 2\sin t) + (\sin t + 2\cos t)\big] = 5e^{-3t}(\cos t - \sin t).
+$$
 The first zero for $t > 0$ is at $t_p = \pi/4$. This is a maximum, since $\dot y$ changes sign from $+$ to $-$. Later maxima at $\pi/4 + 2\pi n$ are scaled down by $e^{-6\pi n}$, so the global maximum is at $t_p = \pi/4$:
-$$y(\pi/4) = 1 - e^{-3\pi/4}\left(\tfrac{\sqrt2}{2} - \sqrt2\right) = 1 + \tfrac{\sqrt2}{2}e^{-3\pi/4}.$$
-$$PO = 50\sqrt2\, e^{-3\pi/4}\ \% \approx 6.70196\ \% \approx 6.702\ \%.$$
+$$
+y(\pi/4) = 1 - e^{-3\pi/4}\left(\tfrac{\sqrt2}{2} - \sqrt2\right) = 1 + \tfrac{\sqrt2}{2}e^{-3\pi/4}.
+$$
+$$
+PO = 50\sqrt2\, e^{-3\pi/4}\ \% \approx 6.70196\ \% \approx 6.702\ \%.
+$$
 
 **No-zero system.** $T_0(s) = \dfrac{10}{s^2 + 6s + 10}$ has the standard overshoot
-$$PO_0 = 100\,e^{-\zeta\pi/\sqrt{1-\zeta^2}} = 100\,e^{-\sigma\pi/\omega_d} = 100\,e^{-3\pi} \approx 0.008070\ \%.$$
+$$
+PO_0 = 100\,e^{-\zeta\pi/\sqrt{1-\zeta^2}} = 100\,e^{-\sigma\pi/\omega_d} = 100\,e^{-3\pi} \approx 0.008070\ \%.
+$$
 
 The left-half-plane zero at $-2$ lies close to the poles ($\sigma = 3$). It adds a term $\tfrac{1}{a}\dot y_0$ to the step response, which greatly increases the overshoot.
 
@@ -22161,7 +21692,9 @@ Zero effect on second-order overshoot
 **Question:**
 A unity negative-feedback loop has loop transfer function $L(s) = K\,G(s)$, where
 
-$$G(s) = \frac{s^2 + 10s + 34}{(s+1)(s+9)(s^2 + 10s + 30)},$$
+$$
+G(s) = \frac{s^2 + 10s + 34}{(s+1)(s+9)(s^2 + 10s + 30)},
+$$
 
 and the gain $K$ is a real parameter with $K > 0$. The closed-loop poles are the roots of $1 + K\,G(s) = 0$. As $K$ increases from $0$ to $+\infty$, these roots trace the root locus.
 
@@ -22185,7 +21718,9 @@ Give all locations and gains as exact numbers (integers or fractions). Include e
 - $s^2 + 10s + 30 = x^2 + 5 = u + 5$
 
 So
-$$K = -\frac{(u-16)(u+5)}{u+9}, \qquad \frac{dK}{ds} = \frac{dK}{du}\cdot 2x .$$
+$$
+K = -\frac{(u-16)(u+5)}{u+9}, \qquad \frac{dK}{ds} = \frac{dK}{du}\cdot 2x .
+$$
 
 The condition $dK/ds = 0$ therefore splits into two cases.
 
@@ -22201,7 +21736,9 @@ The condition $dK/ds = 0$ therefore splits into two cases.
 - At $s=-4$ and $s=-6$ ($u=1$): $K = 15\cdot 6/10 = 9 > 0$.
 
 **Classifying the points.** The closed-loop equation in $u$ is
-$$(u-16)(u+5) + K(u+9) = 0 \quad\Longleftrightarrow\quad u^2 + (K-11)u + (9K - 80) = 0 .$$
+$$
+(u-16)(u+5) + K(u+9) = 0 \quad\Longleftrightarrow\quad u^2 + (K-11)u + (9K - 80) = 0 .
+$$
 Its discriminant is $(K-9)(K-49)$.
 
 - **$0 < K < 80/9$.** The product of the $u$-roots is negative. One root $u>0$ gives two real poles moving inward from $-1$ and $-9$. The other root $u<0$ gives a complex pair on the line $\mathrm{Re}\,s=-5$, coming from $-5 \pm j\sqrt5$.
@@ -22224,11 +21761,15 @@ Root-locus breakaway and break-in points
 **Question:**
 A plant has the transfer function
 
-$$P(s) = \frac{(2-s)(s+3)(s^2-2s+10)}{(s-1)(s+1)(s+4)(s+5)(s+6)(s^2+2s+5)}.$$
+$$
+P(s) = \frac{(2-s)(s+3)(s^2-2s+10)}{(s-1)(s+1)(s+4)(s+5)(s+6)(s^2+2s+5)}.
+$$
 
 It is controlled by a proportional controller $C(s)=K$ with $K>0$ in a standard negative-feedback loop. The closed-loop poles are therefore the roots of $1 + K P(s) = 0$, which is equivalent to
 
-$$(s-1)(s+1)(s+4)(s+5)(s+6)(s^2+2s+5) + K\,(2-s)(s+3)(s^2-2s+10) = 0.$$
+$$
+(s-1)(s+1)(s+4)(s+5)(s+6)(s^2+2s+5) + K\,(2-s)(s+3)(s^2-2s+10) = 0.
+$$
 
 The loop transfer function $KP(s)$ is non-minimum-phase and has relative degree 3.
 
@@ -22249,7 +21790,9 @@ The relative degree is $n-m=3$.
 
 **Sign bookkeeping.** The leading coefficient of $N(s)$ is $-1$, because of the factor $(2-s)$. Write $N(s) = -\tilde N(s)$, where $\tilde N(s)=(s-2)(s+3)(s^2-2s+10)$ is monic. The characteristic equation then becomes
 
-$$D(s) - K\tilde N(s)=0, \qquad \text{that is,} \qquad \frac{K\tilde N(s)}{D(s)} = +1.$$
+$$
+D(s) - K\tilde N(s)=0, \qquad \text{that is,} \qquad \frac{K\tilde N(s)}{D(s)} = +1.
+$$
 
 For $K>0$ this is the complementary (0°) root locus, not the usual 180° locus.
 
@@ -22281,7 +21824,9 @@ RHP pole count as gain tends to infinity
 **Question:**
 Consider the unity negative-feedback loop with loop transfer function
 
-$$L(s) = \frac{K e^{-sT}}{(s+1)(s+2)}, \qquad K = 2,\quad T = 0.5\ \text{s}.$$
+$$
+L(s) = \frac{K e^{-sT}}{(s+1)(s+2)}, \qquad K = 2,\quad T = 0.5\ \text{s}.
+$$
 
 Define the phase-crossover frequency $\omega_{pc} > 0$ as the frequency where $\arg L(j\omega) = -\pi$ rad, with the phase taken as the continuous function $\arg L(j\omega) = -\omega T - \arctan\omega - \arctan(\omega/2)$. (This phase is strictly decreasing in $\omega$, so exactly one such frequency exists.) Define the gain margin as $GM_{dB} = -20\log_{10}|L(j\omega_{pc})|$.
 
@@ -22290,7 +21835,9 @@ Find $GM_{dB}$ in decibels, to 4 significant figures.
 **Correct Answer:**
 **Phase crossover.** $\omega_{pc}$ solves
 
-$$g(\omega) = 0.5\,\omega + \arctan\omega + \arctan(\omega/2) = \pi .$$
+$$
+g(\omega) = 0.5\,\omega + \arctan\omega + \arctan(\omega/2) = \pi .
+$$
 
 $g$ is strictly increasing because $g'(\omega) = 0.5 + \frac{1}{1+\omega^2} + \frac{0.5}{1+\omega^2/4} > 0$, so there is exactly one root.
 
@@ -22301,7 +21848,9 @@ $g$ is strictly increasing because $g'(\omega) = 0.5 + \frac{1}{1+\omega^2} + \f
 
 **Magnitude at phase crossover.**
 
-$$|L(j\omega_{pc})| = \frac{2}{\sqrt{(1+\omega_{pc}^2)(4+\omega_{pc}^2)}}.$$
+$$
+|L(j\omega_{pc})| = \frac{2}{\sqrt{(1+\omega_{pc}^2)(4+\omega_{pc}^2)}}.
+$$
 
 With $\omega_{pc}^2 \approx 5.16426$:
 
@@ -22311,7 +21860,9 @@ With $\omega_{pc}^2 \approx 5.16426$:
 
 **Gain margin.**
 
-$$GM_{dB} = 20\log_{10}(7.51604/2) = 20\log_{10}(3.75802) \approx 11.4992\ \text{dB}.$$
+$$
+GM_{dB} = 20\log_{10}(7.51604/2) = 20\log_{10}(3.75802) \approx 11.4992\ \text{dB}.
+$$
 
 **Final answer: $GM_{dB} \approx 11.50$ dB.** Here $\omega_{pc} \approx 2.2725$ rad/s.
 
@@ -22323,7 +21874,9 @@ Gain margin with time delay
 **Question:**
 A unity negative-feedback loop has the plant
 
-$$P(s) = \frac{30}{(s+1)(s+3)(s+5)}$$
+$$
+P(s) = \frac{30}{(s+1)(s+3)(s+5)}
+$$
 
 and a proportional controller $C(s) = K$ with $K > 0$. The loop transfer function is $L(s) = K\,P(s)$.
 
@@ -22349,13 +21902,17 @@ Give each of $\omega_{gc}$, $K$ and $g_m$ as a decimal to 4 significant figures.
 **Correct Answer:**
 **Setup.** Write the denominator as $D(s) = (s+1)(s+3)(s+5) = s^3 + 9s^2 + 23s + 15$. On the imaginary axis:
 
-$$D(j\omega) = (15 - 9\omega^2) + j(23\omega - \omega^3).$$
+$$
+D(j\omega) = (15 - 9\omega^2) + j(23\omega - \omega^3).
+$$
 
 Since $K$ and $30$ are positive, $\arg L(j\omega) = -\arg D(j\omega)$.
 
 **(a) Gain crossover frequency.** We need $\arg L = -135^\circ$, so $\arg D = 135^\circ$. This requires $\operatorname{Re}D < 0$, $\operatorname{Im}D > 0$ and $\operatorname{Im}D = -\operatorname{Re}D$:
 
-$$23\omega - \omega^3 = 9\omega^2 - 15 \;\Longleftrightarrow\; \omega^3 + 9\omega^2 - 23\omega - 15 = 0.$$
+$$
+23\omega - \omega^3 = 9\omega^2 - 15 \;\Longleftrightarrow\; \omega^3 + 9\omega^2 - 23\omega - 15 = 0.
+$$
 
 This cubic has exactly one positive root. Newton's method from $\omega = 2.5$ gives $\omega_{gc} = 2.515243\ldots$ rad/s.
 
@@ -22363,17 +21920,23 @@ At this root, $9\omega^2 - 15 \approx 41.94 > 0$ and $\omega < \sqrt{23}$, so th
 
 **(b) Gain.** At $\omega_{gc}$ we have $|\operatorname{Re}D| = |\operatorname{Im}D|$, so
 
-$$|D(j\omega_{gc})| = \sqrt{2}\,(9\omega_{gc}^2 - 15) = \sqrt{2}\,(41.93804) = 59.30934.$$
+$$
+|D(j\omega_{gc})| = \sqrt{2}\,(9\omega_{gc}^2 - 15) = \sqrt{2}\,(41.93804) = 59.30934.
+$$
 
 Setting $|L(j\omega_{gc})| = 30K/|D(j\omega_{gc})| = 1$ gives
 
-$$K = \frac{59.30934}{30} = 1.976978 \approx 1.977.$$
+$$
+K = \frac{59.30934}{30} = 1.976978 \approx 1.977.
+$$
 
 **(c) Gain margin.** $\arg L = -180^\circ$ requires $\operatorname{Im}D = 0$ with $\operatorname{Re}D < 0$. That gives $\omega_{pc}^2 = 23$, so $\omega_{pc} = \sqrt{23} \approx 4.796$ rad/s.
 
 At that frequency $D(j\omega_{pc}) = 15 - 9\cdot 23 = -192$. Then
 
-$$g_m = \frac{1}{|L(j\omega_{pc})|} = \frac{192}{30K} = \frac{192}{59.30934} = 3.237261 \approx 3.237.$$
+$$
+g_m = \frac{1}{|L(j\omega_{pc})|} = \frac{192}{30K} = \frac{192}{59.30934} = 3.237261 \approx 3.237.
+$$
 
 Cross-check with the Routh test: the characteristic polynomial $s^3 + 9s^2 + 23s + 15 + 30K$ is marginally stable when $9\cdot 23 = 15 + 30K$, i.e. $K_c = 6.4$. Then $g_m = K_c/K = 6.4/1.976978 = 3.2373$, which agrees.
 
@@ -22387,7 +21950,9 @@ Proportional gain for 45° phase margin
 **Question:**
 A unity negative-feedback loop has loop transfer function
 
-$$L(s) = \frac{12}{s(s+1)(s+4)},$$
+$$
+L(s) = \frac{12}{s(s+1)(s+4)},
+$$
 
 so the closed-loop transfer function from reference $r$ to output $y$ is $T(s) = \dfrac{L(s)}{1+L(s)}$.
 
@@ -22403,21 +21968,29 @@ Define the resonant peak $M_r = \max_{\omega \geq 0} |T(j\omega)|$ and the reson
 
 (b) **Magnitude.** Put $s = j\omega$ and $x = \omega^2$:
 
-$$D(j\omega) = (12 - 5\omega^2) + j(4\omega - \omega^3).$$
+$$
+D(j\omega) = (12 - 5\omega^2) + j(4\omega - \omega^3).
+$$
 
 So
 
-$$|D|^2 = f(x) = (12 - 5x)^2 + x(4 - x)^2,$$
+$$
+|D|^2 = f(x) = (12 - 5x)^2 + x(4 - x)^2,
+$$
 
 and $|T(j\omega)| = 12/\sqrt{f(x)}$. Maximizing $|T|$ is the same as minimizing $f(x)$ for $x \geq 0$.
 
 **Stationary point.**
 
-$$f'(x) = -10(12 - 5x) + (4 - x)^2 - 2x(4 - x) = 3x^2 + 34x - 104.$$
+$$
+f'(x) = -10(12 - 5x) + (4 - x)^2 - 2x(4 - x) = 3x^2 + 34x - 104.
+$$
 
 Setting $f'(x) = 0$:
 
-$$x = \frac{-34 + \sqrt{34^2 + 12 \cdot 104}}{6} = \frac{-34 + \sqrt{2404}}{6}.$$
+$$
+x = \frac{-34 + \sqrt{34^2 + 12 \cdot 104}}{6} = \frac{-34 + \sqrt{2404}}{6}.
+$$
 
 The other root is negative. $f'(0) = -104 < 0$ and $f' > 0$ beyond this root, so it is the unique global minimizer on $x \geq 0$.
 
@@ -22497,7 +22070,7 @@ Solving for each eigenvalue:
 
 This confirms the result.
 
-**Final result:**
+Final result:
 (a) Controllable eigenvalues: $\{-2,\ 2\}$ (uncontrollable: $\{-1, -3\}$).
 (b) Observable eigenvalues: $\{-1,\ -2\}$ (unobservable: $\{-3, 2\}$).
 
@@ -22509,11 +22082,15 @@ PBH controllability and observability of eigenvalues
 **Question:**
 A plant has the transfer function
 
-$$P(s) = \frac{4}{s+3}.$$
+$$
+P(s) = \frac{4}{s+3}.
+$$
 
 It is controlled in a unity negative-feedback loop. The error is $e = r - y$, and the control signal is $U(s) = C(s)E(s)$. The controller is a PID controller whose derivative term has a first-order filter:
 
-$$C(s) = k_p + \frac{k_i}{s} + \frac{k_d\, s}{1 + T_f s}, \qquad T_f = \frac{1}{20}.$$
+$$
+C(s) = k_p + \frac{k_i}{s} + \frac{k_d\, s}{1 + T_f s}, \qquad T_f = \frac{1}{20}.
+$$
 
 Here $T_f$ is fixed. The three gains $k_p$, $k_i$, $k_d$ are free real parameters.
 
@@ -22526,19 +22103,27 @@ Give each gain as an exact rational number, and state how many such triples exis
 **Correct Answer:**
 **Characteristic polynomial.** Write $1 + PC = 0$ over the common denominator $s(s+3)(1+T_f s)$. The numerator is
 
-$$s(s+3)(1+T_f s) + 4\left[k_p s(1+T_f s) + k_i(1+T_f s) + k_d s^2\right].$$
+$$
+s(s+3)(1+T_f s) + 4\left[k_p s(1+T_f s) + k_i(1+T_f s) + k_d s^2\right].
+$$
 
 Expanding and collecting powers of $s$ gives
 
-$$T_f s^3 + \left(1 + 3T_f + 4k_pT_f + 4k_d\right)s^2 + \left(3 + 4k_p + 4k_iT_f\right)s + 4k_i.$$
+$$
+T_f s^3 + \left(1 + 3T_f + 4k_pT_f + 4k_d\right)s^2 + \left(3 + 4k_p + 4k_iT_f\right)s + 4k_i.
+$$
 
 Dividing by $T_f = 1/20$ makes it monic:
 
-$$s^3 + 20\left(1 + \tfrac{3}{20} + \tfrac{k_p}{5} + 4k_d\right)s^2 + 20\left(3 + 4k_p + \tfrac{k_i}{5}\right)s + 80k_i.$$
+$$
+s^3 + 20\left(1 + \tfrac{3}{20} + \tfrac{k_p}{5} + 4k_d\right)s^2 + 20\left(3 + 4k_p + \tfrac{k_i}{5}\right)s + 80k_i.
+$$
 
 **Target polynomial.**
 
-$$(s+2)^2(s+30) = (s^2 + 4s + 4)(s + 30) = s^3 + 34s^2 + 124s + 120.$$
+$$
+(s+2)^2(s+30) = (s^2 + 4s + 4)(s + 30) = s^3 + 34s^2 + 124s + 120.
+$$
 
 **Match the coefficients.** The system is triangular, so it is solved from the constant term upward.
 
@@ -22550,7 +22135,9 @@ The equations are linear in $(k_p, k_i, k_d)$ and the system is triangular with 
 
 **Final result.** Exactly one triple exists:
 
-$$(k_p, k_i, k_d) = \left(\tfrac{29}{40},\ \tfrac{3}{2},\ \tfrac{81}{800}\right) = (0.725,\ 1.5,\ 0.10125).$$
+$$
+(k_p, k_i, k_d) = \left(\tfrac{29}{40},\ \tfrac{3}{2},\ \tfrac{81}{800}\right) = (0.725,\ 1.5,\ 0.10125).
+$$
 
 **Topic:**
 Filtered PID pole placement, first-order plant
@@ -22560,13 +22147,17 @@ Filtered PID pole placement, first-order plant
 **Question:**
 A first-order plant has the scalar state equation
 
-$$\dot{x}(t) = x(t) + 2\,\big(u(t) + d(t)\big), \qquad y(t) = x(t),$$
+$$
+\dot{x}(t) = x(t) + 2\,\big(u(t) + d(t)\big), \qquad y(t) = x(t),
+$$
 
 where $u$ is the control input and $d$ is a load disturbance that enters at the plant input. The reference is $r(t) = 0$ for all $t$. The tracking error is $e(t) = r(t) - y(t)$.
 
 Integral action is added through the integrator state $z$, defined by $\dot{z}(t) = y(t) - r(t)$. The controller is the state feedback
 
-$$u(t) = -k_1\,x(t) - k_2\,z(t),$$
+$$
+u(t) = -k_1\,x(t) - k_2\,z(t),
+$$
 
 with real constant gains $k_1, k_2$.
 
@@ -22579,11 +22170,15 @@ with real constant gains $k_1, k_2$.
 **Correct Answer:**
 **(a)** With $r = 0$ and $d = 0$, the augmented system is
 
-$$\dot{x} = x + 2u, \qquad \dot{z} = x, \qquad u = -k_1 x - k_2 z.$$
+$$
+\dot{x} = x + 2u, \qquad \dot{z} = x, \qquad u = -k_1 x - k_2 z.
+$$
 
 This gives
 
-$$\begin{bmatrix}\dot{x}\\ \dot{z}\end{bmatrix} = \begin{bmatrix} 1 - 2k_1 & -2k_2 \\ 1 & 0\end{bmatrix}\begin{bmatrix}x\\ z\end{bmatrix}.$$
+$$
+\begin{bmatrix}\dot{x}\\ \dot{z}\end{bmatrix} = \begin{bmatrix} 1 - 2k_1 & -2k_2 \\ 1 & 0\end{bmatrix}\begin{bmatrix}x\\ z\end{bmatrix}.
+$$
 
 The characteristic polynomial is $s^2 + (2k_1 - 1)s + 2k_2$.
 
@@ -22600,27 +22195,39 @@ Matching coefficients:
 
 Substituting and multiplying through by $s$:
 
-$$X\,(s^2 + (2k_1 - 1)s + 2k_2) = 2sD,$$
+$$
+X\,(s^2 + (2k_1 - 1)s + 2k_2) = 2sD,
+$$
 
 so
 
-$$\frac{X}{D} = \frac{2s}{s^2 + 6s + 13}.$$
+$$
+\frac{X}{D} = \frac{2s}{s^2 + 6s + 13}.
+$$
 
 Since $e = -y = -x$,
 
-$$G_{ed}(s) = -\frac{2s}{s^2 + 6s + 13}.$$
+$$
+G_{ed}(s) = -\frac{2s}{s^2 + 6s + 13}.
+$$
 
 **(c)** For $D(s) = 1/s$, the error transform is
 
-$$E(s) = -\frac{2}{(s+3)^2 + 4},$$
+$$
+E(s) = -\frac{2}{(s+3)^2 + 4},
+$$
 
 so
 
-$$e(t) = -e^{-3t}\sin(2t), \quad t \geq 0.$$
+$$
+e(t) = -e^{-3t}\sin(2t), \quad t \geq 0.
+$$
 
 The integrator returns the error to zero in steady state. The magnitude $|e(t)| = e^{-3t}|\sin 2t|$ has stationary points where
 
-$$\frac{d}{dt}\big(e^{-3t}\sin 2t\big) = e^{-3t}(2\cos 2t - 3\sin 2t) = 0,$$
+$$
+\frac{d}{dt}\big(e^{-3t}\sin 2t\big) = e^{-3t}(2\cos 2t - 3\sin 2t) = 0,
+$$
 
 that is, where $\tan 2t = 2/3$.
 
@@ -22630,11 +22237,13 @@ Later extrema occur every $\pi/2$ in $t$. Each one is smaller than the one befor
 
 The peak error magnitude is
 
-$$\max_{t\geq 0}|e(t)| = \frac{2}{\sqrt{13}}\,e^{-\frac{3}{2}\arctan(2/3)}.$$
+$$
+\max_{t\geq 0}|e(t)| = \frac{2}{\sqrt{13}}\,e^{-\frac{3}{2}\arctan(2/3)}.
+$$
 
 Numerically, $e^{-0.882004} \approx 0.413952$ and $2/\sqrt{13} \approx 0.554700$, which gives $0.229620$.
 
-**Final results:**
+Final results:
 - $k_1 = 3.5$, $k_2 = 6.5$
 - $G_{ed}(s) = -2s/(s^2 + 6s + 13)$
 - $\max_{t \geq 0}|e(t)| = \dfrac{2}{\sqrt{13}}e^{-\frac{3}{2}\arctan(2/3)} \approx \mathbf{0.2296}$, reached at $t \approx 0.2940$, where $e \approx -0.2296$.
@@ -22661,7 +22270,9 @@ Work through the three stages in order.
 The partial-fraction expansion is $G(s)/s = 4\left[\frac{1}{s^2} - \frac{1}{s} + \frac{1}{s+1}\right]$.
 
 Take the z-transform of each term and multiply by $(1 - z^{-1})$. With $a = e^{-T}$ this gives
-$$G_d(z) = 4\,\frac{(T - 1 + a)\,z + (1 - a - Ta)}{(z-1)(z-a)}.$$
+$$
+G_d(z) = 4\,\frac{(T - 1 + a)\,z + (1 - a - Ta)}{(z-1)(z-a)}.
+$$
 
 With $T = 0.5$ we have $a = e^{-0.5} = 0.6065307$. Then:
 - $\beta_1 = 4(0.1065307) = 0.4261226$
@@ -22670,7 +22281,9 @@ With $T = 0.5$ we have $a = e^{-0.5} = 0.6065307$. Then:
 **(b) Characteristic polynomial.**
 
 The closed-loop characteristic equation is $(z-1)(z-a) + K(\beta_1 z + \beta_0) = 0$, which gives
-$$z^2 + (0.4261226K - 1.6065307)\,z + (0.6065307 + 0.3608160K) = 0.$$
+$$
+z^2 + (0.4261226K - 1.6065307)\,z + (0.6065307 + 0.3608160K) = 0.
+$$
 
 So $c_1 = 0.4261226K - 1.6065307$ and $c_0 = 0.6065307 + 0.3608160K$.
 
@@ -22683,7 +22296,9 @@ For a complex pair the poles satisfy:
 The mapped pole is $s = (\ln\rho \pm j\theta)/T$, so $\zeta = -\ln\rho / \sqrt{\ln^2\rho + \theta^2}$.
 
 Setting $\zeta = 0.5$ gives $\ln^2\rho = \tfrac13(\ln^2\rho + \theta^2)$, so $-\ln\rho = \theta/\sqrt3$. Therefore we must solve
-$$F(K) = \tfrac12\ln c_0(K) + \frac{1}{\sqrt3}\arccos\!\left(\frac{-c_1(K)}{2\sqrt{c_0(K)}}\right) = 0.$$
+$$
+F(K) = \tfrac12\ln c_0(K) + \frac{1}{\sqrt3}\arccos\!\left(\frac{-c_1(K)}{2\sqrt{c_0(K)}}\right) = 0.
+$$
 
 Evaluate $F$ at a few gains:
 - $K = 0.125$ (product $4K = 0.5$): $F \approx -0.0546$
@@ -22711,7 +22326,9 @@ Discrete P gain for equivalent damping
 **Question:**
 A continuous-time plant has transfer function
 
-$$G(s) = \frac{4(s+2)}{(s+1)(s+4)}.$$
+$$
+G(s) = \frac{4(s+2)}{(s+1)(s+4)}.
+$$
 
 It is discretized with sampling period $T = 0.5$ s using the matched pole-zero method, defined here as follows:
 
@@ -22722,7 +22339,9 @@ It is discretized with sampling period $T = 0.5$ s using the matched pole-zero m
 
 Write the result in the form
 
-$$G_d(z) = K_d \,\frac{(z - z_1)(z - z_2)}{(z - \pi_1)(z - \pi_2)},$$
+$$
+G_d(z) = K_d \,\frac{(z - z_1)(z - z_2)}{(z - \pi_1)(z - \pi_2)},
+$$
 
 where every factor is monic in $z$. Thus $K_d = \lim_{z\to\infty} G_d(z)$, which is the first sample $h[0]$ of the discrete impulse response. Note that $K_d$ is **not** the DC gain of $G_d$ and is **not** the leading coefficient of $G(s)$.
 
@@ -22739,15 +22358,21 @@ where every factor is monic in $z$. Thus $K_d = \lim_{z\to\infty} G_d(z)$, which
 
 **Match the DC gains.** The continuous DC gain is
 
-$$G(0) = \frac{4\cdot 2}{1\cdot 4} = 2.$$
+$$
+G(0) = \frac{4\cdot 2}{1\cdot 4} = 2.
+$$
 
 Evaluating the discrete form at $z=1$ and setting it equal to 2:
 
-$$G_d(1) = K_d\,\frac{(1-e^{-1})\cdot 2}{(1-e^{-0.5})(1-e^{-2})} = 2.$$
+$$
+G_d(1) = K_d\,\frac{(1-e^{-1})\cdot 2}{(1-e^{-0.5})(1-e^{-2})} = 2.
+$$
 
 Solving for $K_d$:
 
-$$K_d = \frac{(1-e^{-0.5})(1-e^{-2})}{1-e^{-1}}.$$
+$$
+K_d = \frac{(1-e^{-0.5})(1-e^{-2})}{1-e^{-1}}.
+$$
 
 **Evaluate numerically.**
 - $1-e^{-0.5} = 0.393469$
@@ -22772,7 +22397,9 @@ Matched pole-zero discretization gain
 **Question:**
 Consider a unity negative-feedback loop with nominal plant and static controller
 
-$$P(s)=\frac{1}{(s+1)^2},\qquad C(s)=2 .$$
+$$
+P(s)=\frac{1}{(s+1)^2},\qquad C(s)=2 .
+$$
 
 The true plant has additive uncertainty, $P_\Delta(s)=P(s)+\Delta(s)$, where $\Delta(s)$ is any proper, real-rational, asymptotically stable transfer function. The loop is $y=P_\Delta u$, $u=C(r-y)$. "Closed-loop stable" means internally asymptotically stable: every closed-loop pole lies in the open left half-plane, so poles on the imaginary axis count as unstable. $\|\Delta\|_\infty=\sup_{\omega\in\mathbb{R}}|\Delta(j\omega)|$.
 
@@ -22785,17 +22412,23 @@ Determine the set of **all** $\gamma>0$ for which the loop is $\gamma$-robust. G
 
 **Loop seen by $\Delta$.** Write $y=Pu+w$, where $w$ is the output of $\Delta$, and set $u=-Cy$ (with $r=0$). Then $u=-C(Pu+w)$, so
 
-$$u=M w,\qquad M=-\frac{C}{1+PC}=-\frac{2(s+1)^2}{s^2+2s+3}.$$
+$$
+u=M w,\qquad M=-\frac{C}{1+PC}=-\frac{2(s+1)^2}{s^2+2s+3}.
+$$
 
 $M$ is stable, so the uncertain loop is the feedback interconnection of the stable systems $M$ and $\Delta$.
 
 **Peak of $|M|$.** Let $x=\omega^2$. Then
 
-$$|M(j\omega)|^2=\frac{4(x+1)^2}{(3-x)^2+4x}=\frac{4(x+1)^2}{x^2-2x+9}.$$
+$$
+|M(j\omega)|^2=\frac{4(x+1)^2}{(3-x)^2+4x}=\frac{4(x+1)^2}{x^2-2x+9}.
+$$
 
 Differentiate the ratio $(x+1)^2/(x^2-2x+9)$ with respect to $x$. The numerator of the derivative is proportional to
 
-$$(x+1)\big[2(x^2-2x+9)-(x+1)(2x-2)\big]=(x+1)(20-4x).$$
+$$
+(x+1)\big[2(x^2-2x+9)-(x+1)(2x-2)\big]=(x+1)(20-4x).
+$$
 
 This vanishes at $x=5$. Compare the candidates:
 
@@ -22813,8 +22446,10 @@ Take $\Delta(s)=\pm\frac{1}{\sqrt6}\frac{a-s}{a+s}$ with $a>0$. This all-pass ha
 
 For any $\gamma>1/\sqrt6$, this $\Delta$ satisfies $\|\Delta\|_\infty<\gamma$. So the loop is not $\gamma$-robust for any such $\gamma$.
 
-**Result:**
-$$\{\gamma:\ \text{loop is }\gamma\text{-robust}\}=\left(0,\ \tfrac{1}{\sqrt6}\right]=\left(0,\ \tfrac{\sqrt6}{6}\right]\approx(0,\,0.4082].$$
+Result:
+$$
+\{\gamma:\ \text{loop is }\gamma\text{-robust}\}=\left(0,\ \tfrac{1}{\sqrt6}\right]=\left(0,\ \tfrac{\sqrt6}{6}\right]\approx(0,\,0.4082].
+$$
 
 The left endpoint $0$ is excluded because $\gamma>0$ is required. The right endpoint $1/\sqrt6$ is included.
 
@@ -22826,13 +22461,17 @@ Small-gain bound, additive uncertainty, endpoint inclusion
 **Question:**
 A plant has transfer function
 
-$$G(s) = \frac{8s}{(s+1)^4}$$
+$$
+G(s) = \frac{8s}{(s+1)^4}
+$$
 
 with input $u$ and output $y$. It is connected to an ideal relay of output level $d = 2$ in a loop with reference $r = 0$.
 
 **Sign convention (read carefully).** The sensor and relay introduce no sign inversion anywhere in the loop. The relay acts directly on the plant output:
 
-$$u(t) = +d\,\operatorname{sgn}\big(y(t)\big),$$
+$$
+u(t) = +d\,\operatorname{sgn}\big(y(t)\big),
+$$
 
 where $\operatorname{sgn}(y) = +1$ for $y > 0$ and $-1$ for $y < 0$. There is no summing junction with a minus sign. In other words, this is positive feedback through the relay.
 
@@ -22851,17 +22490,23 @@ Use the describing-function method:
 **Correct Answer:**
 **Harmonic balance for this loop.** With $y = a\sin\omega t$, the first harmonic of $u$ is $N(a)\,y$ with no sign change. Around the loop, $y = G(j\omega)\,N(a)\,y$, so
 
-$$1 - N(a)\,G(j\omega) = 0 \quad\Longleftrightarrow\quad G(j\omega) = \frac{1}{N(a)} = \frac{\pi a}{4d}.$$
+$$
+1 - N(a)\,G(j\omega) = 0 \quad\Longleftrightarrow\quad G(j\omega) = \frac{1}{N(a)} = \frac{\pi a}{4d}.
+$$
 
 The right-hand side is real and positive. We therefore need crossings of the **positive** real axis by $G(j\omega)$. This is not the usual negative-real-axis crossing used for negative feedback.
 
 **Phase condition.** The phase of $G$ is
 
-$$\arg G(j\omega) = 90^\circ - 4\arctan\omega.$$
+$$
+\arg G(j\omega) = 90^\circ - 4\arctan\omega.
+$$
 
 For $\omega > 0$ this decreases monotonically from $90^\circ$ to $-270^\circ$. It equals $0^\circ$ (mod $360^\circ$) only when $\arctan\omega = 22.5^\circ$. Hence there is exactly one crossing:
 
-$$\omega_0 = \tan 22.5^\circ = \sqrt2 - 1 \approx 0.4142 \text{ rad/s}.$$
+$$
+\omega_0 = \tan 22.5^\circ = \sqrt2 - 1 \approx 0.4142 \text{ rad/s}.
+$$
 
 (For comparison, negative feedback would instead select the $-180^\circ$ crossing at $\omega = \sqrt2 + 1$.)
 
@@ -22872,19 +22517,27 @@ $$\omega_0 = \tan 22.5^\circ = \sqrt2 - 1 \approx 0.4142 \text{ rad/s}.$$
 
 So
 
-$$G(j\omega_0) = \frac{8(\sqrt2-1)(6+4\sqrt2)}{16} = \frac{8(2+2\sqrt2)}{16} = 1+\sqrt2.$$
+$$
+G(j\omega_0) = \frac{8(\sqrt2-1)(6+4\sqrt2)}{16} = \frac{8(2+2\sqrt2)}{16} = 1+\sqrt2.
+$$
 
 Setting $1+\sqrt2 = \dfrac{\pi a_0}{4d} = \dfrac{\pi a_0}{8}$ gives
 
-$$a_0 = \frac{8(1+\sqrt2)}{\pi} \approx 6.148.$$
+$$
+a_0 = \frac{8(1+\sqrt2)}{\pi} \approx 6.148.
+$$
 
 **Stability.** Replace the relay by the gain $N > 0$ and let $g = NK = 8N$. The closed-loop characteristic polynomial is
 
-$$(s+1)^4 - g\,s = s^4 + 4s^3 + 6s^2 + (4-g)s + 1.$$
+$$
+(s+1)^4 - g\,s = s^4 + 4s^3 + 6s^2 + (4-g)s + 1.
+$$
 
 The Routh array has first-column entries $1,\ 4,\ \tfrac{20+g}{4},\ 4 - g - \tfrac{64}{20+g},\ 1$. With $g > 0$, all of these are positive if and only if
 
-$$(20+g)(4-g) > 64 \iff g^2 + 16g - 64 < 0 \iff g < 8(\sqrt2-1).$$
+$$
+(20+g)(4-g) > 64 \iff g^2 + 16g - 64 < 0 \iff g < 8(\sqrt2-1).
+$$
 
 The critical gain $g = 8(\sqrt2-1)$ corresponds to $N = \sqrt2-1 = 1/(1+\sqrt2)$, which is exactly $N(a_0)$. This is consistent with the harmonic-balance result.
 
@@ -22907,7 +22560,9 @@ Relay describing function, positive-feedback limit cycle
 **Question:**
 A unity negative-feedback loop has open-loop transfer function
 
-$$L(s) = \frac{K\,(s+3)}{s\,(s+1)\,(s^2+4s+13)},$$
+$$
+L(s) = \frac{K\,(s+3)}{s\,(s+1)\,(s^2+4s+13)},
+$$
 
 with gain $K \geq 0$. The closed-loop poles are the roots of $1 + L(s) = 0$. As $K$ increases from $0$, a root-locus branch leaves the open-loop pole at $s = -2 + 3j$.
 
@@ -22922,7 +22577,9 @@ Open-loop poles: $0,\ -1,\ -2 \pm 3j$. Open-loop zero: $-3$. Let $p = -2 + 3j$.
 
 For $K > 0$ with negative feedback, the angle condition is $\angle L(s) = 180^\circ \pmod{360^\circ}$. Near $p$ the departure angle $\theta_d$ therefore satisfies
 
-$$\theta_d = 180^\circ + \sum \angle(p - z_i) - \sum_{p_j \neq p} \angle(p - p_j).$$
+$$
+\theta_d = 180^\circ + \sum \angle(p - z_i) - \sum_{p_j \neq p} \angle(p - p_j).
+$$
 
 Angles of the vectors to $p$:
 
@@ -22933,7 +22590,9 @@ Angles of the vectors to $p$:
 
 Substituting:
 
-$$\theta_d = 180^\circ + \arctan 3 - \left(180^\circ - \arctan\tfrac{3}{2}\right) - \left(180^\circ - \arctan 3\right) - 90^\circ = -270^\circ + 2\arctan 3 + \arctan\tfrac{3}{2}.$$
+$$
+\theta_d = 180^\circ + \arctan 3 - \left(180^\circ - \arctan\tfrac{3}{2}\right) - \left(180^\circ - \arctan 3\right) - 90^\circ = -270^\circ + 2\arctan 3 + \arctan\tfrac{3}{2}.
+$$
 
 Simplify step by step:
 
@@ -22944,7 +22603,7 @@ Simplify step by step:
 
 This value lies in $(-180^\circ, 180^\circ]$. Numerically, $\arctan(17/6) = 70.5599^\circ$.
 
-**Final result:**
+Final result:
 (a) $\theta_d = -\arctan(17/6)$ degrees.
 (b) $\theta_d \approx -70.56^\circ$.
 
@@ -22958,7 +22617,9 @@ A plant is controlled by a computer with sampling period $h = 0.1$ s. The contro
 
 Without its transport delay, the ZOH-sampled plant has the pulse transfer function
 
-$$G_0(z) = \frac{0.2z^2 + 0.5z - 0.1}{z^3 - 1.2z^2 + 0.47z - 0.06} = \frac{0.2z^2 + 0.5z - 0.1}{(z-0.5)(z-0.4)(z-0.3)}.$$
+$$
+G_0(z) = \frac{0.2z^2 + 0.5z - 0.1}{z^3 - 1.2z^2 + 0.47z - 0.06} = \frac{0.2z^2 + 0.5z - 0.1}{(z-0.5)(z-0.4)(z-0.3)}.
+$$
 
 The plant also has a pure transport delay of exactly $0.2$ s on its input. Because this delay is an integer multiple of $h$, the complete sampled plant is $G(z) = z^{-2}G_0(z)$.
 
@@ -22980,7 +22641,9 @@ All signals and states are zero for $k < 0$. A unit step is applied at $k = 0$, 
 
 $G_0$ has relative degree 1, which is the one-sample delay introduced by the ZOH:
 
-$$G_0 = \frac{z^{-1}B'(z^{-1})}{A(z^{-1})},$$
+$$
+G_0 = \frac{z^{-1}B'(z^{-1})}{A(z^{-1})},
+$$
 
 with
 
@@ -22989,7 +22652,9 @@ with
 
 Including the transport delay gives
 
-$$G = \frac{z^{-3}B'(z^{-1})}{A(z^{-1})}.$$
+$$
+G = \frac{z^{-3}B'(z^{-1})}{A(z^{-1})}.
+$$
 
 $A$ and $B'$ are coprime: the roots of $B'$ (in $z$) are $\approx 0.186$ and $-2.686$, and neither is a plant pole.
 
@@ -23003,7 +22668,9 @@ Let $T = Y/R$. Then $U/R = T/G = T\,A/(z^{-3}B')$.
 
 Here $B'(1) = 0.2 + 0.5 - 0.1 = 0.6$. Therefore
 
-$$T = \frac{z^{-3}(0.2 + 0.5z^{-1} - 0.1z^{-2})}{0.6}, \qquad \frac{U}{R} = \frac{A(z^{-1})}{0.6}.$$
+$$
+T = \frac{z^{-3}(0.2 + 0.5z^{-1} - 0.1z^{-2})}{0.6}, \qquad \frac{U}{R} = \frac{A(z^{-1})}{0.6}.
+$$
 
 The resulting controller is $C = \dfrac{T}{G(1-T)} = \dfrac{A}{0.6 - z^{-3}B'}$.
 
@@ -23015,7 +22682,9 @@ The resulting controller is $C = \dfrac{T}{G(1-T)} = \dfrac{A}{0.6 - z^{-3}B'}$.
 
 The impulse response of $T$ is zero for $k \leq 2$, and then
 
-$$t_3 = \tfrac{0.2}{0.6} = \tfrac{1}{3}, \qquad t_4 = \tfrac{5}{6}, \qquad t_5 = -\tfrac{1}{6}.$$
+$$
+t_3 = \tfrac{0.2}{0.6} = \tfrac{1}{3}, \qquad t_4 = \tfrac{5}{6}, \qquad t_5 = -\tfrac{1}{6}.
+$$
 
 The step response is the running sum of these:
 
@@ -23054,7 +22723,9 @@ Ripple-free deadbeat control with delay
 **Question:**
 A unity-gain negative-feedback loop has loop transfer function
 
-$$L(s) = P(s)C(s) = \frac{6\,(s+3)}{(s-2)(s+4)}.$$
+$$
+L(s) = P(s)C(s) = \frac{6\,(s+3)}{(s-2)(s+4)}.
+$$
 
 The loop forms the closed-loop transfer functions in the usual way, and the sensitivity function is defined as $S(s) = \dfrac{1}{1+L(s)}$. The open-loop system has one pole in the open right half-plane, at $s=2$.
 
@@ -23062,7 +22733,9 @@ The loop forms the closed-loop transfer functions in the usual way, and the sens
 
 (b) Compute the following quantity exactly:
 
-$$J = \int_{0}^{\infty} \ln\lvert S(j\omega)\rvert \, d\omega .$$
+$$
+J = \int_{0}^{\infty} \ln\lvert S(j\omega)\rvert \, d\omega .
+$$
 
 Here $\ln$ is the natural logarithm, the integrand is not in decibels, and $\omega$ is angular frequency in rad/s. The integration runs over nonnegative frequencies only.
 
@@ -23073,37 +22746,51 @@ Give $J$ as an exact closed-form expression, for example a rational multiple of 
 **Correct Answer:**
 **(a) Stability.** The closed-loop characteristic polynomial is
 
-$$(s-2)(s+4) + 6(s+3) = s^2 + 2s - 8 + 6s + 18 = s^2 + 8s + 10.$$
+$$
+(s-2)(s+4) + 6(s+3) = s^2 + 2s - 8 + 6s + 18 = s^2 + 8s + 10.
+$$
 
 Both coefficients are positive and the polynomial is second order, so both roots lie in the open left half-plane. The roots are $-4 \pm \sqrt{6}$, which is approximately $-1.551$ and $-6.449$. The closed loop is therefore asymptotically stable.
 
 **(b) Integral.** The sensitivity function is
 
-$$S(s) = \frac{(s-2)(s+4)}{s^2+8s+10}.$$
+$$
+S(s) = \frac{(s-2)(s+4)}{s^2+8s+10}.
+$$
 
 **Route 1: Bode sensitivity integral with the relative-degree-one correction.** The closed loop is stable, and the open loop has unstable poles $p_k$. Let $k_\infty = \lim_{s\to\infty} sL(s)$. Then
 
-$$\int_0^\infty \ln|S(j\omega)|\,d\omega = \pi\sum_k \operatorname{Re}(p_k) - \frac{\pi}{2}k_\infty.$$
+$$
+\int_0^\infty \ln|S(j\omega)|\,d\omega = \pi\sum_k \operatorname{Re}(p_k) - \frac{\pi}{2}k_\infty.
+$$
 
 The correction term $-\tfrac{\pi}{2}k_\infty$ arises because $\ln S(s) \approx -L(s) \approx -k_\infty/s$ on the large semicircle of the Nyquist contour. When the relative degree is at least two, $k_\infty = 0$.
 
 For this loop, $k_\infty = \lim_{s\to\infty} \dfrac{6s(s+3)}{(s-2)(s+4)} = 6$, and the only unstable pole is $p = 2$. So
 
-$$J = 2\pi - \frac{\pi}{2}\cdot 6 = 2\pi - 3\pi = -\pi.$$
+$$
+J = 2\pi - \frac{\pi}{2}\cdot 6 = 2\pi - 3\pi = -\pi.
+$$
 
 **Route 2: Direct evaluation.** Write the squared magnitude of $S$:
 
-$$|S(j\omega)|^2 = \frac{(\omega^2+4)(\omega^2+16)}{(\omega^2+a^2)(\omega^2+b^2)},$$
+$$
+|S(j\omega)|^2 = \frac{(\omega^2+4)(\omega^2+16)}{(\omega^2+a^2)(\omega^2+b^2)},
+$$
 
 where $a = 4-\sqrt6$ and $b = 4+\sqrt6$ are the magnitudes of the closed-loop poles. Their sum is $a + b = 8$.
 
 Use the standard integral
 
-$$\int_0^\infty \ln\frac{\omega^2+\alpha^2}{\omega^2+\beta^2}\,d\omega = \pi(\alpha-\beta), \qquad \alpha,\beta>0.$$
+$$
+\int_0^\infty \ln\frac{\omega^2+\alpha^2}{\omega^2+\beta^2}\,d\omega = \pi(\alpha-\beta), \qquad \alpha,\beta>0.
+$$
 
 This gives
 
-$$J = \tfrac12\,\pi\big[(2+4) - (a+b)\big] = \tfrac12\,\pi(6-8) = -\pi.$$
+$$
+J = \tfrac12\,\pi\big[(2+4) - (a+b)\big] = \tfrac12\,\pi(6-8) = -\pi.
+$$
 
 The two routes agree.
 
